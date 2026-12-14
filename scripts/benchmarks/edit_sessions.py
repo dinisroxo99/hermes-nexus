@@ -13,7 +13,18 @@ from repository_report import ARMS, measurement, total_tokens
 MANIFEST = HERE / "edit-cases.json"
 ORACLE = HERE / "edit-acceptance.mjs"
 PROTOCOL = HERE.parents[1] / "docs/development/paired-edit-protocol.md"
+FOLLOWUP = PROTOCOL.with_name("paired-edit-grammar.md")
+GRAMMAR = HERE / "edit-expression.gbnf"
 STRATEGIES = (*ARMS, "adaptive")
+
+
+def expression_grammar(case):
+    variables = " | ".join(json.dumps(name) for name in case["names"])
+    return GRAMMAR.read_text(encoding="utf-8").replace("ALLOWED_NAMES", variables)
+
+
+def constrained_settings():
+    return {"tools": [], "grammarSha256": sha(GRAMMAR.read_bytes()), "followupSha256": sha(FOLLOWUP.read_bytes())}
 
 
 def corpus():
@@ -80,14 +91,18 @@ def run_session(args, row, case, observation):
         if sha(question.encode()) != observation["promptSha256"] or sha(source.encode()) != observation["sourceSha256"]:
             raise RuntimeError("edit_source_changed")
         evidence = projection(row["arm"], observation)
-        session = f"edit-{row['repeat']}-{row['task']}-{row['arm']}"
+        prefix = "grammar" if args.constrained else "edit"
+        session = f"{prefix}-{row['repeat']}-{row['task']}-{row['arm']}"
         row.update(sessionId=session, promptSha256=sha(question.encode()), evidenceSha256=sha((evidence or "").encode()),
                    evidenceBytes=len((evidence or "").encode()))
         home = folder / "session"
-        with local_server(args, folder) as (endpoint, version):
+        grammar = expression_grammar(case) if args.constrained else None
+        if grammar:
+            row["grammarSha256"] = sha(grammar.encode())
+        with local_server(args, folder, grammar) as (endpoint, version):
             row["engineVersion"] = version
             job = {"endpoint": endpoint, "sessionId": session, "prompt": question,
-                   "evidence": evidence, "readableFiles": files}
+                   "evidence": evidence, "readableFiles": files, "disableTools": args.constrained}
             result = invoke_worker(args, work, home, job)
         row.update(result)
         row["totalTokens"] = total_tokens(result)
@@ -122,6 +137,8 @@ def collect(args):
         report["runtime"] = runtime(args)
     except FAILURES as error:
         report["runtime"] = {"status": "unavailable", "reason": describe_failure(error)}
+    if args.constrained:
+        report["runtime"].update(constrained_settings())
     for project in projects:
         try:
             report["observations"].update(prepare_project(args.projects, project))
@@ -150,6 +167,7 @@ def main():
     parser.add_argument("--projects", required=True, type=Path, help="directory with d3-array and ramda Git clones")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--retain-sessions", action="store_true")
+    parser.add_argument("--constrained", action="store_true", help="separate expression grammar cohort with no tools")
     parser.add_argument("--repeats", type=int, default=1, choices=range(1, 9))
     for name in ("hermes", "python", "llama-server", "gguf"):
         parser.add_argument("--" + name, type=Path)

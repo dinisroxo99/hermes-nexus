@@ -1,15 +1,18 @@
 import copy
 import sqlite3
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "benchmarks"))
+from check_edit_upstream import observe_answers
 from edit_patches import check_change, evaluate_patch, score_checks, verify_controls
 from edit_report import edit_summary
-from edit_sessions import MANIFEST, ORACLE, PROTOCOL, corpus, projection, prompt
+from edit_sessions import MANIFEST, ORACLE, PROTOCOL, constrained_settings, corpus, expression_grammar, projection, prompt
 from grade_edits import verify_inputs, verify_messages, verify_native, verify_plan
 from paired_hermes import git, sha
 from paired_repositories import ENGINE_SHA, MODEL_SHA, plan, runtime_settings
@@ -54,6 +57,40 @@ def record():
 
 
 class PairedEditTests(unittest.TestCase):
+    def test_constrained_cohort_keeps_original_tasks_and_binds_decoding_and_tool_inventory(self):
+        projects = corpus()
+        cases = {c["id"]: c for p in projects for c in p["cases"]}
+        data = record()
+        data["runtime"].update(constrained_settings())
+        for row in data["rows"]:
+            row["sessionId"] = row["sessionId"].replace("edit-", "grammar-")
+            rule = expression_grammar(cases[row["task"]])
+            self.assertNotIn("ALLOWED_NAMES", rule)
+            self.assertNotIn(cases[row["task"]]["anchor"], rule)
+            row["grammarSha256"] = sha(rule.encode())
+        verify_plan(data, projects)
+        verify_inputs(data, data["observations"])
+        data["rows"][0]["fixtureReadCalls"] = 1
+        with self.assertRaisesRegex(ValueError, "unexpected_tool_activity"):
+            verify_inputs(data, data["observations"])
+        data["rows"][0].update(fixtureReadCalls=0, grammarSha256="tampered")
+        with self.assertRaisesRegex(ValueError, "changed_grammar"):
+            verify_inputs(data, data["observations"])
+        data["runtime"]["tools"] = ["read_benchmark_file"]
+        with self.assertRaisesRegex(ValueError, "unexpected_runtime"):
+            verify_plan(data, projects)
+
+    def test_upstream_probe_records_a_timeout_and_attempts_the_next_patch(self):
+        rows = record()["rows"][:2]
+        for row in rows:
+            row["answer"] = "n === 2 ? -1 : +step"
+        result = {"total": 1, "passed": 1, "failed": []}
+        failure = subprocess.TimeoutExpired("mocha", 20)
+        with patch("check_edit_upstream.observe", side_effect=[failure, result]):
+            outcomes = observe_answers(None, {"d3-range": {}}, rows)
+        self.assertEqual(outcomes[0]["status"], "upstream_error")
+        self.assertEqual(outcomes[1]["upstream"], result)
+
     def test_four_rotations_keep_inputs_and_each_position_balanced(self):
         data = record()
         verify_plan(data, corpus())

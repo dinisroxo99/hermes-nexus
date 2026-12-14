@@ -9,7 +9,8 @@ import sys
 
 from edit_patches import evaluate_patch, verify_controls
 from edit_report import save_report
-from edit_sessions import MANIFEST, ORACLE, PROTOCOL, corpus, prepare_project, projection
+from edit_sessions import MANIFEST, ORACLE, PROTOCOL, constrained_settings, corpus, expression_grammar
+from edit_sessions import prepare_project, projection
 from paired_hermes import HERE, sha
 from paired_repositories import ENGINE_SHA, MODEL_SHA, plan, runtime_settings
 from paired_repository_cases import unique_fields
@@ -40,6 +41,8 @@ def verify_plan(report, projects):
         require(row.get("score") == "not_evaluated", "already_scored")
     if any("sessionId" in row or row["execution"] == "completed" for row in rows):
         expected = dict(runtime_settings(), status="ready", modelSha256=MODEL_SHA, engineSha256=ENGINE_SHA)
+        if "grammarSha256" in report["runtime"]:
+            expected.update(constrained_settings())
         require(report["runtime"] == expected, "unexpected_runtime")
 
 
@@ -56,12 +59,19 @@ def stable_observation(observation):
 
 
 def verify_inputs(report, fresh):
+    constrained = "grammarSha256" in report["runtime"]
+    cases = {c["id"]: c for p in corpus() for c in p["cases"]}
     for row in report["rows"]:
         if "sessionId" not in row:
             require(row["execution"] in ("unavailable", "trial_error"), "missing_session")
             continue
-        sid = f"edit-{row['repeat']}-{row['task']}-{row['arm']}"
+        prefix = "grammar" if constrained else "edit"
+        sid = f"{prefix}-{row['repeat']}-{row['task']}-{row['arm']}"
         require(row["sessionId"] == sid, "incorrect_session")
+        grammar = sha(expression_grammar(cases[row["task"]]).encode()) if constrained else None
+        require(row.get("grammarSha256") == grammar, "changed_grammar")
+        if constrained:
+            require(not row.get("fixtureReadCalls") and not row.get("filesRead"), "unexpected_tool_activity")
         actual = fresh[row["task"]]
         stored = report["observations"][row["task"]]
         require(actual["sourceSha256"] == stored["sourceSha256"], "changed_source")
@@ -107,7 +117,7 @@ def clean_row(row):
     fields = ("project", "task", "revision", "repeat", "arm", "execution", "sessionId", "engineVersion",
               "score", "answer", "seconds", "usage", "totalTokens", "turnApiCalls", "turnExitReason",
               "filesRead", "fixtureReadCalls", "error", "timeoutSeconds", "nativeSnapshot", "nativeMetadata",
-              "promptSha256", "evidenceSha256", "evidenceBytes", "checkoutClean")
+              "promptSha256", "evidenceSha256", "evidenceBytes", "checkoutClean", "grammarSha256")
     return {key: row[key] for key in fields if key in row}
 
 
