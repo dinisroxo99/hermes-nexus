@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-14
 
+The [change contract producer](development/paired-cross.md) and two-module evaluation landed
+in `fc8bd3d8a870958837ef522c8620cd7b0d8edefc` (PR #85). They associate an observed direct
+import with public examples of requested and preserved behavior. The [four new tasks](development/paired-cross-results.md)
+required coordinated edits to both files. All four reference patches passed the 71 primary
+checks and a separate sweep of 2,200 assertions. Each strategy scored 0/4 with both 1.5B and 7B.
+Of 32 proposals, 21 were invalid. Of 11 tested patches, 11 broke a caller contract.
+All scores reproduced on the integrated revision. The feature remains opt-in.
+
 The [adaptive behavior producer](development/paired-behavior.md) and two-model runner landed
 in `897e745958d6f860e2d8b7ef652abf74419c01c3` (PR #83). They build on the ICM changes in
 PR #80, repository evaluation in PR #81 and initial edit study in PR #82.
@@ -57,6 +65,7 @@ The stock guarded worker could not start on this host because Bubblewrap was una
 
 | Area | Evidence on this branch | Remaining gap |
 |---|---|---|
+| Two-module edits | Provider-only controls broke 12 caller checks. Most model answers omitted a required call. | Calibrate the response format before drawing conclusions about the context strategy. |
 | Adaptive behavior | On the 7B model, all three Nexus arms solved variance where Baseline failed. All four failed divide. | Only one paired win per Nexus arm. No separate evidence of a behavior-specific gain. Preserve the current defaults. |
 | Initial code changes | One of 16 primary proposals produced a patch. Nine of 16 did so with constrained generation and no tools. The tests caught one regression in the first cohort and five in the second. | No demonstrated acceptance gain on those four tasks. The later study used fresh functions. |
 | Evaluation | The historical Coder comparison rescored at 2/6 for each arm. A new 18-session replay scored 3/6 baseline and 2/6 for full and compact. The median prompt deltas reproduced. | Small repeated fixture, no reads, unexplained absolute prompt shift. |

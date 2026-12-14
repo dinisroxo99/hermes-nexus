@@ -19,9 +19,16 @@ with the same inputs on two local models. Full led at 1.5B. At 7B all three Nexu
 3/4 against 2/4 for Baseline. Adaptive used the fewest tokens among the Nexus arms. The shared
 divide regression shows why independent preservation checks remain necessary.
 
-Next, test changes spanning a caller and implementation. Separate existing behavior to preserve
-from behavior the task supersedes. Compare structural evidence and public boundary examples
-under matched token budgets on fresh tasks. Keep acceptance tests and reference answers private.
+The [two-module comparison](../../docs/development/paired-cross-results.md) used four new requests
+on the same libraries. Changing just the provider broke 12 caller checks. The references passed
+all 71 primary checks. None of the 32 model answers passed. Only 11 could be tested as patches.
+The shared response format allowed pairs of numbers that omitted the required call.
+
+Next, calibrate the response format on separate development tasks. Compare the current two
+lines with explicitly named provider and caller fields using the same evidence and model.
+Measure valid edits, preservation of required calls and first-attempt acceptance independently.
+Freeze the chosen format before comparing evidence on fresh tasks. Keep scoring cases and
+reference answers out of prompts and report all attempts.
 Preserve the current defaults and grant checks. Semantic provider improvements, workflow transitions
 and cross-task conflict accuracy still need separate ground truth.
 
