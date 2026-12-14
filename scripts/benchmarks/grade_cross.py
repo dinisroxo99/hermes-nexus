@@ -8,7 +8,7 @@ import subprocess
 
 from cross_patches import evaluate_pair, verify_pair_controls
 from cross_sessions import expected_runtime, inputs
-from cross_study import BUDGET, FORMAT, bindings, prepare, projects
+from cross_study import BUDGET, FORMAT, NAMED_FORMAT, bindings, prepare, projects
 from cross_upstream import diagnose
 from edit_report import save_report
 from edit_sessions import STRATEGIES
@@ -24,11 +24,11 @@ def identical(left, right):
     return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(right, sort_keys=True, allow_nan=False)
 
 
-def verify_plan(report):
+def verify_plan(report, named=False):
     size = report["cohort"]
-    require(report["format"] == FORMAT and size in MODELS, "unexpected_cross_format")
-    require(all(report[key] == digest for key, digest in bindings().items()), "changed_cross_contract")
-    scheduled = plan(projects(), 1, True)
+    require(report["format"] == (NAMED_FORMAT if named else FORMAT) and size in MODELS, "unexpected_cross_format")
+    require(all(report[key] == digest for key, digest in bindings(named).items()), "changed_cross_contract")
+    scheduled = plan(projects(named), 1, True)
     rows = report["rows"]
     require(isinstance(rows, list) and len(rows) == len(scheduled), "invalid_trial_count")
     for row, expected in zip(rows, scheduled, strict=True):
@@ -53,8 +53,8 @@ def stable(observation):
     return data
 
 
-def verify_row(row, size, observation):
-    for key, value in inputs(size, row, observation).items():
+def verify_row(row, size, observation, named=False):
+    for key, value in inputs(size, row, observation, named).items():
         require(identical(row[key], value), "changed_" + key)
     tokens = row["evidenceTokens"]
     require(type(tokens) is int and 0 <= tokens <= BUDGET and (tokens == 0) == (row["arm"] == "baseline"),
@@ -76,14 +76,14 @@ def verify_activity(row):
         require(identical(row["totalTokens"], total_tokens(row)), "inconsistent_token_total")
 
 
-def verify_inputs(report, fresh):
+def verify_inputs(report, fresh, named=False):
     if all(row["execution"] == "unavailable" and "sessionId" not in row for row in report["rows"]):
         return
     require(set(report["observations"]) == set(fresh), "invalid_observation_set")
     for key, item in fresh.items():
         require(identical(stable(item), stable(report["observations"][key])), "changed_evidence")
     for row in report["rows"]:
-        verify_row(row, report["cohort"], fresh[row["task"]])
+        verify_row(row, report["cohort"], fresh[row["task"]], named)
 
 
 def controls(args, fresh):
@@ -99,16 +99,21 @@ def controls(args, fresh):
     return results, trials
 
 
-def grade_row(args, trial, raw, size):
+def verified_row(sessions, raw, size):
     row = clean_row(raw)
     row["evidenceTokens"] = raw.get("evidenceTokens")
     row["totalTokens"] = total_tokens(row)
-    row["nativeUsageVerified"] = verify_native(row, args.sessions, size) if "sessionId" in row else False
+    row["nativeUsageVerified"] = verify_native(row, sessions, size) if "sessionId" in row else False
     row["nativeMessagesVerified"] = row["nativeUsageVerified"] and row["execution"] == "completed"
+    if sessions and row["execution"] == "completed":
+        require(row["nativeMessagesVerified"], "missing_native_snapshot")
+    return row
+
+
+def grade_row(args, trial, raw, size):
+    row = verified_row(args.sessions, raw, size)
     if row["execution"] != "completed":
         return row
-    if args.sessions:
-        require(row["nativeMessagesVerified"], "missing_native_snapshot")
     try:
         row.update(evaluate_pair(args.projects, trial, row.get("answer"), args.output / "patches"))
     except FAILURES as error:
@@ -158,8 +163,8 @@ def grade(args):
     return 0 if report["measurement"]["status"] == "complete" else 2
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def grading_cli(description, run):
+    parser = argparse.ArgumentParser(description=description)
     for name in ("proposals", "projects", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--sessions", type=Path, help="verify retained private SQLite records")
@@ -169,11 +174,15 @@ def main():
     if args.tools:
         args.tools = args.tools.resolve()
     try:
-        return grade(args)
+        return run(args)
     except (ValueError, KeyError, TypeError, OSError, RuntimeError, subprocess.SubprocessError,
             sqlite3.Error, UsageError) as error:
         reason = str(error) if type(error) in (ValueError, RuntimeError) else type(error).__name__
         raise SystemExit("Cannot verify cross-module evaluation: " + reason)
+
+
+def main():
+    return grading_cli(__doc__, grade)
 
 
 if __name__ == "__main__":
