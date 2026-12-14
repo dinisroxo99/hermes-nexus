@@ -9,11 +9,16 @@ and [paired results](../../docs/development/paired-repository-results.md). The i
 an opt-in static import brief and explicit ICM context selection. Preserve the earlier fixture
 and its acceptance criteria for comparisons.
 
-Next, freeze held-out change tasks with executable acceptance checks and isolate evidence placement
-from graph selection. Reuse the bounded worker for authorized patch proposals. Keep grant checks,
-negative controls, untouched-file assertions and per-arm failure accounting. Measure completed tasks
-and regressions before expanding the default context strategy. Semantic provider improvements,
-workflow transitions and cross-task conflict accuracy still need separate ground truth.
+The [paired edit study](../../docs/development/paired-edit-results.md) adds four changes on d3-array
+and Ramda. Each strategy scored 0/4 in both the primary and exploratory comparisons. All four
+reference edits passed. The standalone grader covers bounded expression changes. The stock
+guarded worker still requires an environment with Bubblewrap.
+
+Next, compare examples of existing edge cases against structural evidence on fresh tasks.
+Hold tools, decoding and evidence placement constant. Keep acceptance tests out of prompts and
+measure regressions independently. Repeat with a stronger model in a separate comparison.
+Preserve the current defaults and grant checks. Semantic provider improvements, workflow transitions
+and cross-task conflict accuracy still need separate ground truth.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

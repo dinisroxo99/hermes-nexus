@@ -35,12 +35,20 @@ still count.
 
 ## Development checkpoint 2026-12-14
 
-The reviewed public baseline was `e6e65acbf14324a2f62e0999983fb49a379ddfdc` (PR #79).
-This checkpoint describes the development branch. Installation, deployment and runtime permissions
-are unchanged. The November table below records the starting capabilities and operational limits.
+The edit comparison builds on `bc4496e1cafa017a1c4d8f65fbdc5365c8848ff4` (PR #81), including the
+ICM selection changes in PR #80. Installation, deployment and runtime permissions are unchanged.
+The November table below records the starting capabilities and operational limits.
+
+The [edit evaluation](development/paired-edit-results.md) tested four changes in d3-array and Ramda.
+The four reference patches passed 21 new checks and 32 preservation checks. Each of the four Hermes
+strategies scored 0/4 in the primary comparison and 0/4 in a separate exploratory follow-up.
+The [replay commands](development/paired-edits.md) reproduce both sets of scores without a model.
+The task specified the exact expression to edit. The standalone grader checks the resulting files.
+The stock guarded worker could not start on this host because Bubblewrap was unavailable.
 
 | Area | Evidence on this branch | Remaining gap |
 |---|---|---|
+| Code changes | One of 16 primary proposals produced a patch. Nine of 16 did so with constrained generation and no tools. The tests caught one regression in the first cohort and five in the second. | No demonstrated acceptance gain. Test edge-case evidence on new tasks before changing the defaults. |
 | Evaluation | The historical Coder comparison rescored at 2/6 for each arm. A new 18-session replay scored 3/6 baseline and 2/6 for full and compact. The median prompt deltas reproduced. | Small repeated fixture, no reads, unexplained absolute prompt shift. |
 | Repository sessions | Across five real questions and four arms, 0/14 completed answers passed. Five attempts timed out and one ended in a repetition error. Adaptive used 49 more total tokens than baseline at the median of three matched pairs. | No demonstrated engineering or token benefit over the baseline. The 25 additional questions have retrieval measurements only. |
 | Project analysis | A frozen 30-question comparison on Nexus and p-limit returned 48/120 expected paths with default Impact. An opt-in structural import brief returned 120/120. | The development set covers only static import and test discovery. Transfer to edits, unseen projects and semantic compatibility remains unproven. |
