@@ -35,7 +35,7 @@ export function normalizeContextSources(sourceFiles) {
   }).sort((a, b) => compareContextStrings(a.path, b.path));
 }
 
-export function collectContextSources(project, options = {}) {
+export function collectContextSources(project, options = {}, includeFile = null) {
   const limits = Object.fromEntries(Object.entries(CONTEXT_SOURCE_LIMITS).map(([key, max]) => [key,
     Number.isFinite(options[key]) ? Math.max(key === "maxDepth" ? 0 : 1, Math.min(max, Math.floor(options[key]))) : max
   ]));
@@ -89,6 +89,7 @@ export function collectContextSources(project, options = {}) {
         if (depth >= limits.maxDepth) { issue("source_depth_limit", relative); continue; }
         visit(absolute, depth + 1);
       } else if (entry.isFile() && EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
+        if (includeFile && !includeFile(relative)) continue;
         if (files.length >= limits.maxFiles) { issue("source_file_limit"); continue; }
         let fd;
         try {
