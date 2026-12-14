@@ -9,12 +9,9 @@ from paired_repositories import FAILURES, describe_failure, implementation_diges
 from paired_repository_cases import checkout, prepare_evidence, tracked_sources, verify_checkout
 from paired_worker import read_repository_file
 from repository_report import ARMS, measurement, total_tokens
+from edit_study import BEHAVIOR_FORMAT, BEHAVIOR_IDS, BEHAVIOR_MANIFEST, EDIT_FORMAT, GRAMMAR, MANIFEST, MODELS
+from edit_study import ORACLE, PROTOCOL, constrained_settings, contract_digests, replacement_span, session_prefix
 
-MANIFEST = HERE / "edit-cases.json"
-ORACLE = HERE / "edit-acceptance.mjs"
-PROTOCOL = HERE.parents[1] / "docs/development/paired-edit-protocol.md"
-FOLLOWUP = PROTOCOL.with_name("paired-edit-grammar.md")
-GRAMMAR = HERE / "edit-expression.gbnf"
 STRATEGIES = (*ARMS, "adaptive")
 
 
@@ -23,27 +20,26 @@ def expression_grammar(case):
     return GRAMMAR.read_text(encoding="utf-8").replace("ALLOWED_NAMES", variables)
 
 
-def constrained_settings():
-    return {"tools": [], "grammarSha256": sha(GRAMMAR.read_bytes()), "followupSha256": sha(FOLLOWUP.read_bytes())}
-
-
-def corpus():
-    manifest = json.loads(MANIFEST.read_bytes())
+def corpus(behavior=False):
+    manifest = json.loads((BEHAVIOR_MANIFEST if behavior else MANIFEST).read_bytes())
     projects = manifest["projects"]
     if manifest["version"] != 1 or [p["id"] for p in projects] != ["d3-array", "ramda"]:
         raise ValueError("unexpected_edit_projects")
     ids = [c["id"] for p in projects for c in p["cases"]]
-    if ids != ["d3-range", "d3-ascending", "ramda-mathmod", "ramda-default"]:
+    expected = BEHAVIOR_IDS if behavior else ("d3-range", "d3-ascending", "ramda-mathmod", "ramda-default")
+    if tuple(ids) != expected:
         raise ValueError("unexpected_edit_tasks")
+    if behavior and any(c["kind"] != "behavior" for p in projects for c in p["cases"]):
+        raise ValueError("unexpected_behavior_evidence")
     return projects
 
 
 def prompt(case, source):
-    if source.count(case["anchor"]) != 1:
-        raise ValueError("ambiguous_edit_anchor")
+    replacement_span(case, source)
+    span = "return expression" if case["id"] in BEHAVIOR_IDS else "expression"
     return (f"Edit {case['target']}. {case['request']}\n"
             f"Current implementation:\n{source.strip()}\n"
-            f"Replace exactly this expression: {case['anchor']}\n"
+            f"Replace exactly this {span}: {case['anchor']}\n"
             f"Use only {', '.join(case['names'])}, null, undefined, booleans, numbers, the empty string, "
             "parentheses, arithmetic, comparisons, logical and ternary operators. No function calls. "
             "Reply only with the replacement JavaScript expression. No return keyword, explanation or Markdown.")
@@ -91,7 +87,7 @@ def run_session(args, row, case, observation):
         if sha(question.encode()) != observation["promptSha256"] or sha(source.encode()) != observation["sourceSha256"]:
             raise RuntimeError("edit_source_changed")
         evidence = projection(row["arm"], observation)
-        prefix = "grammar" if args.constrained else "edit"
+        prefix = session_prefix(args.behavior_model, args.constrained)
         session = f"{prefix}-{row['repeat']}-{row['task']}-{row['arm']}"
         row.update(sessionId=session, promptSha256=sha(question.encode()), evidenceSha256=sha((evidence or "").encode()),
                    evidenceBytes=len((evidence or "").encode()))
@@ -125,20 +121,22 @@ def persist(report, path):
 
 
 def collect(args):
-    projects = corpus()
+    model = args.behavior_model
+    projects = corpus(bool(model))
     cases = {c["id"]: c for p in projects for c in p["cases"]}
-    report = {"format": "nexus-edit-proposals-v1", "manifestSha256": sha(MANIFEST.read_bytes()),
-              "acceptanceSha256": sha(ORACLE.read_bytes()), "protocolSha256": sha(PROTOCOL.read_bytes()),
+    report = {"format": BEHAVIOR_FORMAT if model else EDIT_FORMAT, **contract_digests(bool(model)),
               "nexusBaseRevision": git(["rev-parse", "HEAD"], HERE),
               "implementationSha256": implementation_digest(), "rows": plan(projects, args.repeats, True),
               "observations": {}, "runtime": {"status": "pending"}}
+    if model:
+        report["cohort"] = model
     persist(report, args.output)
     try:
-        report["runtime"] = runtime(args)
+        report["runtime"] = runtime(args, MODELS[model][1]) if model else runtime(args)
     except FAILURES as error:
         report["runtime"] = {"status": "unavailable", "reason": describe_failure(error)}
     if args.constrained:
-        report["runtime"].update(constrained_settings())
+        report["runtime"].update(constrained_settings(bool(model)))
     for project in projects:
         try:
             report["observations"].update(prepare_project(args.projects, project))
@@ -168,11 +166,14 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--retain-sessions", action="store_true")
     parser.add_argument("--constrained", action="store_true", help="separate expression grammar cohort with no tools")
+    parser.add_argument("--behavior-model", choices=MODELS, help="new tasks with behavior evidence and fixed decoding")
     parser.add_argument("--repeats", type=int, default=1, choices=range(1, 9))
     for name in ("hermes", "python", "llama-server", "gguf"):
         parser.add_argument("--" + name, type=Path)
     parser.set_defaults(model="qwen2.5-coder-1.5b", threads=3)
     args = parser.parse_args()
+    if args.behavior_model:
+        args.model, args.threads, args.constrained = MODELS[args.behavior_model][0], 6, True
     args.projects = args.projects.resolve()
     try:
         args.output.mkdir(mode=0o700)

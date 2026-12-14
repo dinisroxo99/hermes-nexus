@@ -8,11 +8,16 @@ import tempfile
 import time
 
 from edit_sessions import ORACLE, source_bytes
+from edit_study import BEHAVIOR_IDS, BEHAVIOR_ORACLE, replacement_span
 from paired_hermes import HERE, git, sha
 from paired_repository_cases import checkout, verify_checkout
 
 # Independent positive controls, never included in the projection, prompts or tool inventory.
 REFERENCES = {
+    "d3-variance": "sum / count",
+    "d3-maxindex": "maxIndex === -1 ? null : maxIndex",
+    "ramda-divide": "b === 0 ? null : a / b",
+    "ramda-or": "a ?? b",
     "d3-range": "n < 3 ? (start > stop ? -1 : 1) : +step",
     "d3-ascending": "a == null ? (b == null ? 0 : 1) : b == null ? -1 : a < b ? -1 : a > b ? 1 : a >= b ? 0 : NaN",
     "ramda-mathmod": "m % p < 0 ? m % p + p : m % p + 0",
@@ -33,15 +38,15 @@ def parse_expression(task, answer):
 
 
 def measure(work, task):
-    args = ["node", "--no-warnings", "--experimental-vm-modules", "--max-old-space-size=96", str(ORACLE), task, work]
+    oracle = BEHAVIOR_ORACLE if task in BEHAVIOR_IDS else ORACLE
+    args = ["node", "--no-warnings", "--experimental-vm-modules", "--max-old-space-size=96", str(oracle), task, work]
     result = subprocess.run(args, cwd=work, env=environment(), capture_output=True, timeout=12, check=True)
     return json.loads(result.stdout)
 
 
 def build_patch(case, before, expression):
-    if before.count(case["anchor"]) != 1:
-        raise ValueError("ambiguous_edit_anchor")
-    after = before.replace(case["anchor"], "(" + expression + ")")
+    start, end = replacement_span(case, before)
+    after = before[:start] + "(" + expression + ")" + before[end:]
     path = case["target"]
     patch = "".join(unified_diff(before.splitlines(True), after.splitlines(True),
                                  fromfile="a/" + path, tofile="b/" + path))

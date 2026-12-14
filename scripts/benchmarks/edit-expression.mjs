@@ -64,7 +64,8 @@ export function validateExpression(task, answer) {
 
 if (process.argv[1] === import.meta.filename) {
   const { task, answer } = JSON.parse(fs.readFileSync(0, "utf8"));
-  const projects = JSON.parse(fs.readFileSync(new URL("edit-cases.json", import.meta.url))).projects;
+  const projects = ["edit-cases.json", "behavior-cases.json"].flatMap((file) =>
+    JSON.parse(fs.readFileSync(new URL(file, import.meta.url))).projects);
   const entry = projects.flatMap((p) => p.cases).find((c) => c.id === task);
   if (!entry) throw new Error("unknown_edit_task");
   process.stdout.write(JSON.stringify(validateExpression(entry, answer)) + "\n");
