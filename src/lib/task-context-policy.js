@@ -16,7 +16,7 @@ export function normalizeTaskContextRequest(input) {
   const fields = (object, allowed) => {
     if (!record(object) || Object.keys(object).some((key) => !allowed.includes(key))) throw invalid();
   };
-  fields(input, ["projectId", "task", "worktree", "limits", "includeExcerpts"]);
+  fields(input, ["projectId", "task", "worktree", "limits", "includeExcerpts", "includeExecutionHints", "workflowStage"]);
   validateProjectId(input.projectId);
   fields(input.task, ["id", "title", "description", "paths", "symbols"]);
   const text = (value, max, required = false) => {
@@ -38,6 +38,15 @@ export function normalizeTaskContextRequest(input) {
     limits[key] = value === undefined ? fallback : Math.max(key === "maxBytes" ? 16384 : 0, Math.min(max, Math.floor(value)));
   }
   if (input.includeExcerpts !== undefined && typeof input.includeExcerpts !== "boolean") throw invalid();
+  if (input.includeExecutionHints !== undefined && typeof input.includeExecutionHints !== "boolean") throw invalid();
+  let workflowStage;
+  if (input.workflowStage !== undefined) {
+    fields(input.workflowStage, ["id", "contextPath"]);
+    const { id, contextPath } = input.workflowStage;
+    if (typeof id !== "string" || !/^[a-z][a-z0-9-]{0,63}$/.test(id)) throw invalid();
+    if (!isContextPathAllowed(contextPath) || !/(?:^|\/)CONTEXT\.md$/.test(contextPath)) throw invalid();
+    workflowStage = { id, contextPath };
+  }
   let worktree;
   if (input.worktree !== undefined) {
     fields(input.worktree, ["rootId", "relativePath"]);
@@ -46,7 +55,12 @@ export function normalizeTaskContextRequest(input) {
     if (!isContextPathAllowed(location)) throw invalid();
     worktree = { rootId: input.worktree.rootId === undefined ? "default" : text(input.worktree.rootId, 128, true), relativePath: location };
   }
-  return { projectId: input.projectId, task: { id: text(input.task.id, 128) || null, title: text(input.task.title, 200, true), description: text(input.task.description, 2000), paths, symbols }, ...(worktree ? { worktree } : {}), limits, includeExcerpts: input.includeExcerpts === true };
+  const task = { id: text(input.task.id, 128) || null, title: text(input.task.title, 200, true),
+    description: text(input.task.description, 2000), paths, symbols };
+  return { projectId: input.projectId, task, ...(worktree ? { worktree } : {}), limits,
+    includeExcerpts: input.includeExcerpts === true,
+    ...(input.includeExecutionHints === true ? { includeExecutionHints: true } : {}),
+    ...(workflowStage ? { workflowStage } : {}) };
 }
 
 export function boundedContextText(value, maxBytes = 512) {

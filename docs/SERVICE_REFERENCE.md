@@ -171,6 +171,13 @@ and verified worktree locator. It is read-only and requires a persisted projectI
 it neither assigns IDs nor owns task execution. The deterministic, versioned pack
 includes current Git/worktree evidence, matched ICM declarations, relevant file/
 symbol/reference/test candidates, canonical document references and provenance.
+`includeExecutionHints: true` includes workspace-declared executors and reviewers
+in matched ICM constraints, under `declaredOnly: true`.
+An optional top-level `workflowStage` with `id` and `contextPath` selects an indexed
+`CONTEXT.md` independently of `task.paths`. Inspect `sections.documents.workflowStage`
+for source status and `sections.documents.items` for the retained evidence.
+[Workflow context contract](./project-intelligence/04_ICM_AND_CONTEXT_PACK.md#explicit-workflow-context)
+
 No full files/graphs are returned by default and no Context Pack cache is used.
 
 Source retrieval currently requires Linux/WSL `/proc/self/fd` descriptor
