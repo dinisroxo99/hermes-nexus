@@ -59,6 +59,10 @@ def verify_row(row, size, observation):
     tokens = row["evidenceTokens"]
     require(type(tokens) is int and 0 <= tokens <= BUDGET and (tokens == 0) == (row["arm"] == "baseline"),
             "invalid_evidence_budget")
+    verify_activity(row)
+
+
+def verify_activity(row):
     usage = row.get("usage") or {}
     if "sessionId" in usage or usage.get("status") == "present":
         require(usage.get("sessionId") == row["sessionId"], "incorrect_usage_session")
