@@ -1,0 +1,7 @@
+# The paired edit grader checks these inputs against the recorded SHA-256 digests.
+docs/development/paired-edit-protocol.md text eol=lf
+docs/development/paired-edit-grammar.md text eol=lf
+docs/development/paired-edit-*proposals.json text eol=lf
+scripts/benchmarks/edit-cases.json text eol=lf
+scripts/benchmarks/edit-acceptance.mjs text eol=lf
+scripts/benchmarks/edit-expression.gbnf text eol=lf
