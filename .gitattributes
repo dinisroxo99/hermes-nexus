@@ -13,3 +13,4 @@ docs/development/paired-cross-protocol.md text eol=lf
 docs/development/paired-cross-*proposals.json text eol=lf
 scripts/benchmarks/cross-cases.json text eol=lf
 scripts/benchmarks/cross-acceptance.mjs text eol=lf
+scripts/benchmarks/cross-sweep.mjs text eol=lf

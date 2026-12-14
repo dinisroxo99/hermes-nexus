@@ -47,6 +47,22 @@ def score_pair(checks):
     return {"score": score, "regressed": regression, "checks": checks}
 
 
+def sensitivity(work, task):
+    """Run the later boundary sweep separately. It cannot change a frozen acceptance score."""
+    sweep = HERE / "cross-sweep.mjs"
+    args = ["node", "--no-warnings", "--experimental-vm-modules", "--max-old-space-size=96", str(sweep), task, work]
+    try:
+        result = subprocess.run(args, cwd=work, env=environment(), capture_output=True, timeout=12, check=True)
+        data = json.loads(result.stdout)
+        failed = data["failed"]
+        if not isinstance(failed, list) or data["passed"] + len(failed) != data["total"] or data["total"] <= 0:
+            raise ValueError("invalid_sweep")
+        return {"status": "complete", "scriptSha256": sha(sweep.read_bytes()), "passed": data["passed"],
+                "total": data["total"], "firstFailures": failed[:8], "failuresSha256": sha(json.dumps(failed).encode())}
+    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
+        return {"status": "unavailable"}
+
+
 def source_pair(work, trial):
     verify_checkout(work, trial["revision"])
     paths = [trial["target"], trial["caller"]]
@@ -130,7 +146,9 @@ def evaluate_pair(projects, trial, answer, directory):
         expected, patch = apply_edits(work, trial, parsed["expressions"])
         checks = measure_pair(work, trial["id"])
         check_scope(work, trial, expected)
-    return {**score_pair(checks), "filesModified": list(expected), "outsideGrant": False,
+        sweep = sensitivity(work, trial["id"])
+        check_scope(work, trial, expected)
+    return {**score_pair(checks), "sensitivity": sweep, "filesModified": list(expected), "outsideGrant": False,
             "sourceSha256": trial["sourceSha256"], "editedSha256": {p: sha(s.encode()) for p, s in expected.items()},
             "patchSha256": record_patch(directory, patch), "validationSeconds": round(time.monotonic() - start, 3)}
 

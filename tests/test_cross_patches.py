@@ -95,6 +95,8 @@ class CrossPatchTests(unittest.TestCase):
         self.assertEqual(score_pair(controls["callerOnly"])["score"], "acceptance_failed")
         row = controls["reference"]
         self.assertEqual(row["score"], "pass")
+        self.assertEqual(row["sensitivity"]["status"], "complete")
+        self.assertEqual(row["sensitivity"]["passed"], 198)
         self.assertFalse(row["outsideGrant"])
         self.assertEqual(row["filesModified"], [COUNT["target"], COUNT["caller"]])
         saved = self.output / (row["patchSha256"] + ".patch")
@@ -112,6 +114,12 @@ class CrossPatchTests(unittest.TestCase):
                 self.assertEqual(row, {"score": status, "regressed": None, "filesModified": []})
                 checkout.assert_not_called()
         self.assertFalse(list(self.output.iterdir()))
+
+    def test_supplemental_failure_keeps_the_frozen_score(self):
+        example = "count % 9 || undefined\nresult || 1"
+        row = evaluate_pair(self.root, self.trial, example, self.output)
+        self.assertEqual(row["score"], "pass")
+        self.assertIn("count/array/9", row["sensitivity"]["firstFailures"])
 
     def test_partial_proposals_stale_caller_or_wrong_grant_never_write_the_provider(self):
         for expressions in (["1", None], "12", ["1"]):
