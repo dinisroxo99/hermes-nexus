@@ -38,6 +38,7 @@ class PairInput:
     hashes: dict
     extra: str | None
     named: bool = False
+    once: bool = False
 
 
 def run_session(args, row, case, observation):
@@ -52,7 +53,7 @@ def execute_pair(args, row, case, pair):
         checkout(args.projects / row["project"], work, row["revision"])
         sources = read_pair(work, case)
         question = prompt(case, sources, pair.named)
-        rules = grammar(case, pair.named)
+        rules = grammar(case, pair.named, pair.once)
         hashes = {path: sha(text.encode()) for path, text in sources.items()}
         if (hashes != pair.hashes or sha(question.encode()) != row["promptSha256"]
                 or sha(rules.encode()) != row["grammarSha256"] or sha((pair.extra or "").encode()) != row["evidenceSha256"]):
@@ -126,6 +127,8 @@ def parse_args(description, allow_named=False):
     parser = argparse.ArgumentParser(description=description)
     if allow_named:
         parser.add_argument("--named", action="store_true", help="use the held-out tasks and calibrated reply format")
+    else:
+        parser.add_argument("--once", action="store_true", help="calibrate unconditional caller invocation against Named")
     parser.add_argument("--model-size", required=True, choices=MODELS)
     parser.add_argument("--retain-sessions", action="store_true")
     for name in ("projects", "output", "hermes", "python", "llama-server", "gguf"):
