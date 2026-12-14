@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "d3-transpose",
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "target": "src/transpose.js",
+      "caller": "src/zip.js",
+      "request": "Change transpose to return null for a matrix with zero rows. Preserve all behavior when at least one row is present, including an empty row. Preserve zip returning a fresh empty array when called without arguments and its usual output otherwise.",
+      "edits": [
+        {
+          "path": "src/transpose.js",
+          "span": "if (!(n = matrix.length)) return [];",
+          "anchor": "[]",
+          "names": [
+            "empty"
+          ],
+          "aliases": {
+            "empty": "[]"
+          }
+        },
+        {
+          "path": "src/zip.js",
+          "span": "return transpose(arguments);",
+          "anchor": "transpose(arguments)",
+          "names": [
+            "result",
+            "empty"
+          ],
+          "aliases": {
+            "result": "transpose(arguments)",
+            "empty": "[]"
+          }
+        }
+      ],
+      "tests": [
+        "test/transpose-test.js",
+        "test/zip-test.js"
+      ]
+    },
+    {
+      "id": "ramda-isnil",
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "target": "source/isNil.js",
+      "caller": "source/isNotNil.js",
+      "request": "Make isNil return true for the primitive empty string as well as null and undefined. Keep every other outcome and currying. Preserve isNotNil returning false only for null and undefined and true for every other value including the empty string. Return strict booleans.",
+      "edits": [
+        {
+          "path": "source/isNil.js",
+          "span": "return x == null;",
+          "anchor": "x == null",
+          "names": [
+            "x"
+          ],
+          "aliases": {}
+        },
+        {
+          "path": "source/isNotNil.js",
+          "span": "return !isNil(x);",
+          "anchor": "!isNil(x)",
+          "names": [
+            "result",
+            "x"
+          ],
+          "aliases": {
+            "result": "isNil(x)"
+          }
+        }
+      ],
+      "tests": [
+        "test/isNil.js",
+        "test/isNotNil.js"
+      ]
+    }
+  ]
+}
