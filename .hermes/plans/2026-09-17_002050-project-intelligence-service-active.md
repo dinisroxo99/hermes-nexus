@@ -24,11 +24,15 @@ on the same libraries. Changing just the provider broke 12 caller checks. The re
 all 71 primary checks. None of the 32 model answers passed. Only 11 could be tested as patches.
 The shared response format allowed pairs of numbers that omitted the required call.
 
-Next, calibrate the response format on separate development tasks. Compare the current two
-lines with explicitly named provider and caller fields using the same evidence and model.
-Measure valid edits, preservation of required calls and first-attempt acceptance independently.
-Freeze the chosen format before comparing evidence on fresh tasks. Keep scoring cases and
-reference answers out of prompts and report all attempts.
+The [format calibration](../../docs/development/paired-format-results.md) tested two new
+development tasks on 1.5B and 7B with no extra evidence. Named produced one accepted edit
+in four matched comparisons and lost none. The frozen selection rule chose Named.
+
+Next, run a fresh two-module evaluation with the same Named instructions and grammar root
+for every strategy. Use four new changes outside the development and earlier study sets.
+Compare Baseline, Full, Compact and Adaptive at the same evidence ceiling on both models.
+Report syntax, required calls, tested edits, acceptance, caller regressions and native usage.
+Keep controls and scoring cases out of prompts. Retain all attempts and previous measurements.
 Preserve the current defaults and grant checks. Semantic provider improvements, workflow transitions
 and cross-task conflict accuracy still need separate ground truth.
 
