@@ -207,9 +207,9 @@ Expansion means resubmitting narrower paths/symbols or opting into bounded
 excerpts. Automatic stage inference, transition checks and workflow execution
 remain outside this explicit selection contract. There is no expansion endpoint,
 persistent Context Pack cache, LLM/provider routing, agent selection, scheduler or Hermes runtime.
-Impact v2 is implemented through its own bounded live service and HTTP operation;
-it does not alter this Context Pack contract or budget. Effective Scope, conflicts,
-Hermes enforcement and later phases remain unimplemented.
+Impact v2 has its own bounded service and HTTP operation. It leaves the Context Pack
+contract and budget unchanged. See [current status](../CURRENT_STATUS.md) for
+the separate Effective Scope, conflict comparison and guarded execution boundaries.
 
 The remaining proposed APIs, richer tiers and output sketches in this document
 describe the longer-term architecture, not the shipped Step 2 interface.

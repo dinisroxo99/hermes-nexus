@@ -2,6 +2,19 @@
 
 ## Current checkpoint
 
+On 2026-12-14 the active slice is Step 9, paired evaluation on real repositories.
+See the [current evidence and gaps](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-12-14)
+and [paired results](../../docs/development/paired-repository-results.md). The initial scope covers
+30 dependency and test-selection questions on two revisions, a five-question Hermes subset,
+an opt-in static import brief and explicit ICM context selection. Preserve the earlier fixture
+and its acceptance criteria for comparisons.
+
+Next, freeze held-out change tasks with executable acceptance checks and isolate evidence placement
+from graph selection. Reuse the bounded worker for authorized patch proposals. Keep grant checks,
+negative controls, untouched-file assertions and per-arm failure accounting. Measure completed tasks
+and regressions before expanding the default context strategy. Semantic provider improvements,
+workflow transitions and cross-task conflict accuracy still need separate ground truth.
+
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
 Hermes edits, native run and worker usage observations, local cited synthesis, compact task briefs, paired experiments, and

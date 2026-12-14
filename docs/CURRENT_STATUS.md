@@ -33,6 +33,31 @@ operations. This page does not invent `dirty: false` or opaque IDs. Untracked
 `__pycache__` is not Nexus dirty. Other untracked paths and all tracked dirt
 still count.
 
+## Development checkpoint 2026-12-14
+
+The reviewed public baseline was `e6e65acbf14324a2f62e0999983fb49a379ddfdc` (PR #79).
+This checkpoint describes the development branch. Installation, deployment and runtime permissions
+are unchanged. The November table below records the starting capabilities and operational limits.
+
+| Area | Evidence on this branch | Remaining gap |
+|---|---|---|
+| Evaluation | The historical Coder comparison rescored at 2/6 for each arm. A new 18-session replay scored 3/6 baseline and 2/6 for full and compact. The median prompt deltas reproduced. | Small repeated fixture, no reads, unexplained absolute prompt shift. |
+| Repository sessions | Across five real questions and four arms, 0/14 completed answers passed. Five attempts timed out and one ended in a repetition error. Adaptive used 49 more total tokens than baseline at the median of three matched pairs. | No demonstrated engineering or token benefit over the baseline. The 25 additional questions have retrieval measurements only. |
+| Project analysis | A frozen 30-question comparison on Nexus and p-limit returned 48/120 expected paths with default Impact. An opt-in structural import brief returned 120/120. | The development set covers only static import and test discovery. Transfer to edits, unseen projects and semantic compatibility remains unproven. |
+| Context and ICM | [Explicit stage selection and executor hints](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#explicit-workflow-context) use indexed evidence without broadening task paths. Manifest hints remain declared only. | Automatic routing, required-input validation and transition checks remain open. Hermes owns authorization and dispatch. |
+| Other intelligence | Existing scope, cross-revision conflicts, cited questions and bounded worker experiments remain available. | This cycle supplies no new conflict-accuracy, guard-enforcement or multi-runtime deployment evidence. |
+
+The [measured comparison](development/paired-repository-results.md) separates retrieval, scored
+answers and execution failures. The [runner](development/paired-repository-benchmark.md) records
+missing data, revision bindings and controlled inputs. Keep the existing default analyzer until a
+held-out evaluation shows improved engineering outcomes. The
+[active plan](../.hermes/plans/2026-09-17_002050-project-intelligence-service-active.md)
+records the next slice.
+
+The Track B coupling witness pins the full revision bytes of `docs/project-icm.md`.
+The new request examples live in the [Context Pack contract](project-intelligence/04_ICM_AND_CONTEXT_PACK.md).
+The witness and its independent integrity check remain unchanged.
+
 ## Development checkpoint 2026-11-09
 
 This section describes the tracked code and disposable integration proofs. Earlier dated sections record the
