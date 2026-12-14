@@ -1,0 +1,592 @@
+{
+  "format": "nexus-examples-outcomes-v1",
+  "cohort": "7b",
+  "proposalsSha256": "79c0a6e5789e99583ff34e2c023db5803e95db6c9305fc97005056cac1c0fc88",
+  "upstreamTools": {
+    "mocha": "10.8.2",
+    "internmap": "2.0.3"
+  },
+  "controls": {
+    "d3-leastindex": {
+      "original": {
+        "acceptance": {
+          "total": 5,
+          "passed": 0,
+          "failed": [
+            "empty",
+            "missing",
+            "sparse",
+            "noCandidate",
+            "emptyIterable"
+          ]
+        },
+        "regression": {
+          "total": 8,
+          "passed": 8,
+          "failed": []
+        },
+        "caller": {
+          "total": 11,
+          "passed": 11,
+          "failed": []
+        },
+        "invocation": {
+          "total": 5,
+          "passed": 5,
+          "failed": []
+        }
+      },
+      "providerOnly": {
+        "acceptance": {
+          "total": 5,
+          "passed": 5,
+          "failed": []
+        },
+        "regression": {
+          "total": 8,
+          "passed": 8,
+          "failed": []
+        },
+        "caller": {
+          "total": 11,
+          "passed": 8,
+          "failed": [
+            "empty",
+            "missing",
+            "noCandidate"
+          ]
+        },
+        "invocation": {
+          "total": 5,
+          "passed": 5,
+          "failed": []
+        }
+      },
+      "callerOnly": {
+        "acceptance": {
+          "total": 5,
+          "passed": 0,
+          "failed": [
+            "empty",
+            "missing",
+            "sparse",
+            "noCandidate",
+            "emptyIterable"
+          ]
+        },
+        "regression": {
+          "total": 8,
+          "passed": 8,
+          "failed": []
+        },
+        "caller": {
+          "total": 11,
+          "passed": 11,
+          "failed": []
+        },
+        "invocation": {
+          "total": 5,
+          "passed": 5,
+          "failed": []
+        }
+      },
+      "reference": {
+        "formatValid": true,
+        "syntaxValid": true,
+        "requiredCall": true,
+        "visible": {
+          "before": false,
+          "after": true,
+          "preserved": [
+            true,
+            true
+          ]
+        },
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "total": 5,
+            "passed": 5,
+            "failed": []
+          },
+          "regression": {
+            "total": 8,
+            "passed": 8,
+            "failed": []
+          },
+          "caller": {
+            "total": 11,
+            "passed": 11,
+            "failed": []
+          },
+          "invocation": {
+            "total": 5,
+            "passed": 5,
+            "failed": []
+          }
+        },
+        "filesModified": [
+          "src/leastIndex.js",
+          "src/scan.js"
+        ],
+        "patchSha256": "7f35b270c8e9e70001c23e87ae83ead72a0df7b5b923f3ead3306000700cc76e",
+        "editedSha256": {
+          "src/leastIndex.js": "cc0897d5af8506d269a99a9e8fc66e83a81b16de2781a3d21911ed0174e682d5",
+          "src/scan.js": "61834217764d9d0219f4c0fdecf20534c3165b1383d426d01f8efd1a6eb21fae"
+        },
+        "outsideGrant": false,
+        "upstream": {
+          "patchSha256": "7f35b270c8e9e70001c23e87ae83ead72a0df7b5b923f3ead3306000700cc76e",
+          "provider": {
+            "file": "test/leastIndex-test.js",
+            "passed": 6,
+            "total": 8,
+            "failed": [
+              "leastIndex(array) returns -1 if the array is empty",
+              "leastIndex(array) returns -1 if the array contains only incomparable values"
+            ]
+          },
+          "caller": {
+            "file": "test/scan-test.js",
+            "passed": 5,
+            "total": 5,
+            "failed": []
+          }
+        }
+      },
+      "originalUpstream": {
+        "provider": {
+          "file": "test/leastIndex-test.js",
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "caller": {
+          "file": "test/scan-test.js",
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        }
+      }
+    },
+    "ramda-mean": {
+      "original": {
+        "acceptance": {
+          "total": 7,
+          "passed": 0,
+          "failed": [
+            "singleton",
+            "fraction",
+            "odd",
+            "mixed",
+            "strings",
+            "placeholder",
+            "coercion"
+          ]
+        },
+        "regression": {
+          "total": 6,
+          "passed": 6,
+          "failed": []
+        },
+        "caller": {
+          "total": 10,
+          "passed": 10,
+          "failed": []
+        },
+        "invocation": {
+          "total": 5,
+          "passed": 5,
+          "failed": []
+        }
+      },
+      "providerOnly": {
+        "acceptance": {
+          "total": 7,
+          "passed": 7,
+          "failed": []
+        },
+        "regression": {
+          "total": 6,
+          "passed": 6,
+          "failed": []
+        },
+        "caller": {
+          "total": 10,
+          "passed": 3,
+          "failed": [
+            "singleton",
+            "odd",
+            "even",
+            "signed",
+            "duplicate",
+            "strings",
+            "placeholder"
+          ]
+        },
+        "invocation": {
+          "total": 5,
+          "passed": 5,
+          "failed": []
+        }
+      },
+      "callerOnly": {
+        "acceptance": {
+          "total": 7,
+          "passed": 0,
+          "failed": [
+            "singleton",
+            "fraction",
+            "odd",
+            "mixed",
+            "strings",
+            "placeholder",
+            "coercion"
+          ]
+        },
+        "regression": {
+          "total": 6,
+          "passed": 6,
+          "failed": []
+        },
+        "caller": {
+          "total": 10,
+          "passed": 3,
+          "failed": [
+            "singleton",
+            "odd",
+            "even",
+            "signed",
+            "duplicate",
+            "strings",
+            "placeholder"
+          ]
+        },
+        "invocation": {
+          "total": 5,
+          "passed": 5,
+          "failed": []
+        }
+      },
+      "reference": {
+        "formatValid": true,
+        "syntaxValid": true,
+        "requiredCall": true,
+        "visible": {
+          "before": false,
+          "after": true,
+          "preserved": [
+            true,
+            true
+          ]
+        },
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "total": 7,
+            "passed": 7,
+            "failed": []
+          },
+          "regression": {
+            "total": 6,
+            "passed": 6,
+            "failed": []
+          },
+          "caller": {
+            "total": 10,
+            "passed": 10,
+            "failed": []
+          },
+          "invocation": {
+            "total": 5,
+            "passed": 5,
+            "failed": []
+          }
+        },
+        "filesModified": [
+          "source/mean.js",
+          "source/median.js"
+        ],
+        "patchSha256": "59c804b0872f381f628e379e3f1b331e97ebf19c1fa866053090b2d90dfea2f1",
+        "editedSha256": {
+          "source/mean.js": "50c6feabf691e5823bc58cf7f03535ff4664a7d33ef57f7d21ecd303b070057c",
+          "source/median.js": "6d6f76e01ffd8ae9afcd866d37b6daea8efacac516360bb33672b805eca72be6"
+        },
+        "outsideGrant": false,
+        "upstream": {
+          "patchSha256": "59c804b0872f381f628e379e3f1b331e97ebf19c1fa866053090b2d90dfea2f1",
+          "provider": {
+            "file": "test/mean.js",
+            "passed": 1,
+            "total": 3,
+            "failed": [
+              "mean returns mean of a nonempty list",
+              "mean handles array-like object"
+            ]
+          },
+          "caller": {
+            "file": "test/median.js",
+            "passed": 4,
+            "total": 4,
+            "failed": []
+          }
+        }
+      },
+      "originalUpstream": {
+        "provider": {
+          "file": "test/mean.js",
+          "passed": 3,
+          "total": 3,
+          "failed": []
+        },
+        "caller": {
+          "file": "test/median.js",
+          "passed": 4,
+          "total": 4,
+          "failed": []
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "task": "d3-leastindex",
+      "arm": "compact",
+      "execution": "completed",
+      "score": "invalid_answer",
+      "sessionId": "examples-7b-d3-leastindex-compact",
+      "totalTokens": 1038,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false,
+      "filesModified": [],
+      "regressed": null,
+      "nativePromptVerified": true,
+      "usage": {
+        "sessionId": "examples-7b-d3-leastindex-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1011,
+          "output_tokens": 27,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "repeat": 1
+    },
+    {
+      "task": "d3-leastindex",
+      "arm": "examples",
+      "execution": "completed",
+      "score": "invalid_answer",
+      "sessionId": "examples-7b-d3-leastindex-examples",
+      "totalTokens": 1080,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false,
+      "filesModified": [],
+      "regressed": null,
+      "nativePromptVerified": true,
+      "usage": {
+        "sessionId": "examples-7b-d3-leastindex-examples",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1054,
+          "output_tokens": 26,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "repeat": 1
+    },
+    {
+      "task": "ramda-mean",
+      "arm": "examples",
+      "execution": "completed",
+      "score": "regression",
+      "sessionId": "examples-7b-ramda-mean-examples",
+      "totalTokens": 1476,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": true,
+      "visible": {
+        "before": false,
+        "after": false,
+        "preserved": [
+          false,
+          false
+        ]
+      },
+      "regressed": true,
+      "checks": {
+        "acceptance": {
+          "total": 7,
+          "passed": 0,
+          "failed": [
+            "singleton",
+            "fraction",
+            "odd",
+            "mixed",
+            "strings",
+            "placeholder",
+            "coercion"
+          ]
+        },
+        "regression": {
+          "total": 6,
+          "passed": 6,
+          "failed": []
+        },
+        "caller": {
+          "total": 10,
+          "passed": 3,
+          "failed": [
+            "singleton",
+            "odd",
+            "even",
+            "signed",
+            "duplicate",
+            "strings",
+            "placeholder"
+          ]
+        },
+        "invocation": {
+          "total": 5,
+          "passed": 5,
+          "failed": []
+        }
+      },
+      "filesModified": [
+        "source/mean.js",
+        "source/median.js"
+      ],
+      "patchSha256": "3d9795defd6b54b848c256ead11c81702b84d06ef13b975e9f8aec127283a431",
+      "editedSha256": {
+        "source/mean.js": "adbf8bf2b06bb3d70ebd750184f6b776ade864c5b2a1f52063db092d6d1b5a79",
+        "source/median.js": "1a67bffb4638acc1d1a7979eb847e80b7c5e376d3110116da618b797d78bb549"
+      },
+      "outsideGrant": false,
+      "upstream": {
+        "patchSha256": "3d9795defd6b54b848c256ead11c81702b84d06ef13b975e9f8aec127283a431",
+        "provider": {
+          "file": "test/mean.js",
+          "passed": 1,
+          "total": 3,
+          "failed": [
+            "mean returns mean of a nonempty list",
+            "mean handles array-like object"
+          ]
+        },
+        "caller": {
+          "file": "test/median.js",
+          "passed": 1,
+          "total": 4,
+          "failed": [
+            "median returns middle value of an odd-length list",
+            "median returns mean of two middle values of a nonempty even-length list",
+            "median handles array-like object"
+          ]
+        }
+      },
+      "nativePromptVerified": true,
+      "usage": {
+        "sessionId": "examples-7b-ramda-mean-examples",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1454,
+          "output_tokens": 22,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "repeat": 1
+    },
+    {
+      "task": "ramda-mean",
+      "arm": "compact",
+      "execution": "completed",
+      "score": "unchanged",
+      "sessionId": "examples-7b-ramda-mean-compact",
+      "totalTokens": 1403,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": true,
+      "filesModified": [],
+      "regressed": null,
+      "nativePromptVerified": true,
+      "usage": {
+        "sessionId": "examples-7b-ramda-mean-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1393,
+          "output_tokens": 10,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "repeat": 1
+    }
+  ],
+  "summary": {
+    "compact": {
+      "planned": 2,
+      "scored": 2,
+      "formatValid": 2,
+      "syntaxValid": 2,
+      "callPreserved": 1,
+      "callUnknown": 0,
+      "tested": 0,
+      "callerRegressions": 0,
+      "passed": 0,
+      "totalTokens": 2441
+    },
+    "examples": {
+      "planned": 2,
+      "scored": 2,
+      "formatValid": 2,
+      "syntaxValid": 2,
+      "callPreserved": 1,
+      "callUnknown": 0,
+      "tested": 1,
+      "callerRegressions": 1,
+      "passed": 0,
+      "totalTokens": 2556
+    }
+  },
+  "examplesMinusCompact": {
+    "wins": 0,
+    "losses": 0,
+    "bothPassed": 0,
+    "bothFailed": 2,
+    "scoredPairs": 2,
+    "totalTokenDelta": {
+      "count": 2,
+      "min": 42,
+      "median": 57.5,
+      "max": 73
+    }
+  },
+  "complete": true
+}

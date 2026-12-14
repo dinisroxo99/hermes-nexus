@@ -39,6 +39,11 @@ class PairInput:
     extra: str | None
     named: bool = False
     once: bool = False
+    inline: bool = False
+
+    def question(self, case, sources):
+        body = prompt(case, sources, self.named)
+        return self.extra + body if self.inline and self.extra else body
 
 
 def run_session(args, row, case, observation):
@@ -52,7 +57,7 @@ def execute_pair(args, row, case, pair):
         work = folder / "workspace"
         checkout(args.projects / row["project"], work, row["revision"])
         sources = read_pair(work, case)
-        question = prompt(case, sources, pair.named)
+        question = pair.question(case, sources)
         rules = grammar(case, pair.named, pair.once)
         hashes = {path: sha(text.encode()) for path, text in sources.items()}
         if (hashes != pair.hashes or sha(question.encode()) != row["promptSha256"]
@@ -63,7 +68,7 @@ def execute_pair(args, row, case, pair):
         with local_server(args, folder, rules) as (endpoint, version):
             row["engineVersion"] = version
             job = {"endpoint": endpoint, "sessionId": session, "prompt": question,
-                   "evidence": pair.extra, "readableFiles": {}, "disableTools": True}
+                   "evidence": None if pair.inline else pair.extra, "readableFiles": {}, "disableTools": True}
             result = invoke_worker(args, work, home, job)
         row.update(result)
         row["totalTokens"] = total_tokens(result)

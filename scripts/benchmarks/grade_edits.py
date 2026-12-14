@@ -95,14 +95,16 @@ def verify_inputs(report, fresh):
             require(row.get("checkoutClean") is True, "unverified_session_checkout")
 
 
-def verify_messages(path, row):
+def verify_messages(path, row, *, prompt_only=False):
     with open_snapshot(path) as db:
         def message(role, order):
             return db.execute("SELECT content FROM messages WHERE session_id=? AND role=? ORDER BY id "
                               + order + " LIMIT 1", (row["sessionId"], role)).fetchone()
         question = message("user", "ASC")
+        require(question and sha(question[0].encode()) == row["promptSha256"], "native_prompt_mismatch")
+        if prompt_only:
+            return
         answer = message("assistant", "DESC")
-    require(question and sha(question[0].encode()) == row["promptSha256"], "native_prompt_mismatch")
     require(answer and answer[0] == row["answer"], "native_answer_mismatch")
 
 
