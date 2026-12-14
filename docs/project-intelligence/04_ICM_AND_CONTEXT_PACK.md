@@ -90,6 +90,11 @@ When the bounded source snapshot contains `docs/CURRENT_STATUS.md`, task-context
 
 ### Explicit workflow context
 
+The [ICM reference implementation](https://github.com/RinDig/Interpretable-Context-Methodology)
+and [paper](https://arxiv.org/abs/2603.16021) describe stages with explicit
+inputs, a process and inspectable outputs. Nexus selects the requested contract.
+The caller decides whether the inputs are satisfied and the workflow may advance.
+
 The optional top-level `workflowStage` selects one indexed `CONTEXT.md`
 independently of workspace ancestry. Supply exactly `id` and `contextPath`.
 The ID is a caller-provided label matching `^[a-z][a-z0-9-]{0,63}$`. The path
