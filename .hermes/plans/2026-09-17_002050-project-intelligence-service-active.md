@@ -41,10 +41,15 @@ contracts regressed. Two sessions stopped for repetition. The supplementary deve
 check produced the same 7B transpose success with both grammars. Keep the primary decision
 incomplete and the supplementary data separate.
 
-Next, test whether executable examples for both the requested change and preserved caller
-improve first-attempt acceptance on new development tasks. Keep hidden grading assertions,
-mutable callbacks, transducers and invocation counts independent of examples in prompts.
-Report interruptions and unchanged responses alongside executable patches.
+The [executable example study](../../docs/development/paired-examples-results.md) compared
+Compact with three inline checks under Named. All eight first messages were verified.
+Both 1.5B Ramda turns stopped. Neither arm passed a change. All three executable proposals
+failed the visible examples and regressed in the hidden caller checks. Keep the comparison
+incomplete. No evidence supports a larger first-attempt example trial yet.
+
+Next, test one bounded correction with a failed public example against one correction
+without feedback on development cases. Retain the original attempts, keep private scores
+out of the feedback and report incremental acceptance, tokens and interruptions.
 Preserve the current defaults and grant checks. Semantic provider improvements, workflow transitions
 and cross-task conflict accuracy still need separate ground truth.
 

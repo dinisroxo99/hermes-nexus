@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-14
 
+The [executable examples comparison](development/paired-examples-results.md) verified
+all eight initial questions and six completed answers on two new development tasks.
+Neither Compact nor Examples passed a change. The two 1.5B Ramda sessions stopped for
+repetition. Three patches ran and passed all 15 invocation probes but failed every
+visible example. All 57 hidden reference checks passed. The comparison remains
+incomplete. Keep Named and the existing defaults.
+
 The [caller grammar calibration](development/paired-once-results.md) compared Named and
 Once on two new changes per model. Once kept one unconditional invocation in all three
 completed answers. Its three tested edits passed 16 invocation checks and broke three
@@ -86,7 +93,7 @@ The stock guarded worker could not start on this host because Bubblewrap was una
 
 | Area | Evidence on this branch | Remaining gap |
 |---|---|---|
-| Two-module edits | Provider-only controls broke 12 caller checks. Most model answers omitted a required call. | Compare the four evidence strategies under the calibrated format on unseen cases. |
+| Two-module edits | The four-arm Named comparison had no accepted patch. Executable examples exposed every tested regression in a separate two-task study. | Compare one correction with visible feedback against the same budget without feedback. Keep hidden checks independent. |
 | Adaptive behavior | On the 7B model, all three Nexus arms solved variance where Baseline failed. All four failed divide. | Only one paired win per Nexus arm. No separate evidence of a behavior-specific gain. Preserve the current defaults. |
 | Initial code changes | One of 16 primary proposals produced a patch. Nine of 16 did so with constrained generation and no tools. The tests caught one regression in the first cohort and five in the second. | No demonstrated acceptance gain on those four tasks. The later study used fresh functions. |
 | Evaluation | The historical Coder comparison rescored at 2/6 for each arm. A new 18-session replay scored 3/6 baseline and 2/6 for full and compact. The median prompt deltas reproduced. | Small repeated fixture, no reads, unexplained absolute prompt shift. |
