@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "d3-leastindex",
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "target": "src/leastIndex.js",
+      "caller": "src/scan.js",
+      "request": "In this fork leastIndex must return null when no candidate exists in the default or binary comparator loop. Preserve every successful zero-based index, first tie, comparator order, errors and the unary accessor delegation including its -1 sentinel. Keep scan returning undefined for any missing index and the original index otherwise, including zero.",
+      "edits": [
+        {
+          "path": "src/leastIndex.js",
+          "span": "return min;",
+          "anchor": "min",
+          "names": [
+            "min"
+          ],
+          "aliases": {}
+        },
+        {
+          "path": "src/scan.js",
+          "span": "const index = leastIndex(values, compare);",
+          "anchor": "leastIndex(values, compare)",
+          "names": [
+            "result"
+          ],
+          "aliases": {
+            "result": "leastIndex(values, compare)"
+          }
+        }
+      ],
+      "examples": {
+        "change": [
+          "leastIndex([null,NaN])",
+          "-1",
+          "null"
+        ],
+        "preserve": [
+          [
+            "scan([null,NaN])",
+            "undefined"
+          ],
+          [
+            "scan([2,8])",
+            "0"
+          ]
+        ]
+      },
+      "tests": [
+        "test/leastIndex-test.js",
+        "test/scan-test.js"
+      ]
+    },
+    {
+      "id": "ramda-mean",
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "target": "source/mean.js",
+      "caller": "source/median.js",
+      "request": "This fork processes byte counts. Change mean to return the arithmetic mean in KiB (1024 bytes per KiB). Keep median in bytes for both odd and even lengths. Preserve NaN on empty inputs, currying, sorting, coercion and input order. Assume small integer byte counts.",
+      "edits": [
+        {
+          "path": "source/mean.js",
+          "span": "return sum(list) / list.length;",
+          "anchor": "sum(list) / list.length",
+          "names": [
+            "total",
+            "size"
+          ],
+          "aliases": {
+            "total": "sum(list)",
+            "size": "list.length"
+          }
+        },
+        {
+          "path": "source/median.js",
+          "span": "return mean(Array.prototype.slice.call(list, 0).sort(function(a, b) {\n    return a < b ? -1 : a > b ? 1 : 0;\n  }).slice(idx, idx + width));",
+          "anchor": "mean(Array.prototype.slice.call(list, 0).sort(function(a, b) {\n    return a < b ? -1 : a > b ? 1 : 0;\n  }).slice(idx, idx + width))",
+          "names": [
+            "result"
+          ],
+          "aliases": {
+            "result": "mean(Array.prototype.slice.call(list, 0).sort(function(a, b) {\n    return a < b ? -1 : a > b ? 1 : 0;\n  }).slice(idx, idx + width))"
+          }
+        }
+      ],
+      "examples": {
+        "change": [
+          "mean([1024,3072])",
+          "2048",
+          "2"
+        ],
+        "preserve": [
+          [
+            "median([1024,3072])",
+            "2048"
+          ],
+          [
+            "median([256])",
+            "256"
+          ]
+        ]
+      },
+      "tests": [
+        "test/mean.js",
+        "test/median.js"
+      ]
+    }
+  ]
+}
