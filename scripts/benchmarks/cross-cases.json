@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "d3-array",
+      "source": "https://github.com/d3/d3-array.git",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "cases": [
+        {
+          "id": "d3-count",
+          "title": "Distinguish a missing count from a populated histogram",
+          "request": "Change count to return undefined instead of zero when nothing is countable. Preserve every positive count and accessor behavior. Keep thresholdSturges at one bucket when nothing is countable and preserve its normal formula.",
+          "kind": "production",
+          "target": "src/count.js",
+          "caller": "src/threshold/sturges.js",
+          "edits": [
+            {
+              "path": "src/count.js",
+              "anchor": "count",
+              "span": "return count;",
+              "names": [
+                "count"
+              ],
+              "aliases": {}
+            },
+            {
+              "path": "src/threshold/sturges.js",
+              "anchor": "count(values)",
+              "span": "Math.log(count(values))",
+              "names": [
+                "result"
+              ],
+              "aliases": {
+                "result": "count(values)"
+              }
+            }
+          ],
+          "examples": {
+            "change": [
+              "count([null])",
+              "0",
+              "undefined"
+            ],
+            "preserve": [
+              [
+                "count([0])",
+                "1"
+              ],
+              [
+                "thresholdSturges([])",
+                "1"
+              ]
+            ]
+          },
+          "tests": [
+            "test/count-test.js",
+            "test/threshold/sturges-test.js"
+          ]
+        },
+        {
+          "id": "d3-superset",
+          "title": "Report a missing superset without changing subset booleans",
+          "request": "Change superset to return null instead of false when a required value is missing. Keep true for success. Preserve subset as a strict boolean in every case, including a failed membership check. Preserve iteration and interning.",
+          "kind": "production",
+          "target": "src/superset.js",
+          "caller": "src/subset.js",
+          "edits": [
+            {
+              "path": "src/superset.js",
+              "anchor": "false",
+              "span": "if (done) return false;",
+              "names": [
+                "done"
+              ],
+              "aliases": {}
+            },
+            {
+              "path": "src/subset.js",
+              "anchor": "superset(other, values)",
+              "span": "return superset(other, values);",
+              "names": [
+                "result"
+              ],
+              "aliases": {
+                "result": "superset(other, values)"
+              }
+            }
+          ],
+          "examples": {
+            "change": [
+              "superset([2],[8])",
+              "false",
+              "null"
+            ],
+            "preserve": [
+              [
+                "superset([2],[2])",
+                "true"
+              ],
+              [
+                "subset([8],[2])",
+                "false"
+              ]
+            ]
+          },
+          "tests": [
+            "test/superset-test.js",
+            "test/subset-test.js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ramda",
+      "source": "https://github.com/ramda/ramda.git",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "cases": [
+        {
+          "id": "ramda-adjust",
+          "title": "Signal invalid adjustments while preserving update identity",
+          "request": "Change adjust to return null instead of the original list for an out-of-range integer index. Keep valid positive and negative indices, immutability and currying. Preserve update returning the original list object on invalid indices.",
+          "kind": "production",
+          "target": "source/adjust.js",
+          "caller": "source/update.js",
+          "edits": [
+            {
+              "path": "source/adjust.js",
+              "anchor": "list",
+              "span": "return list;",
+              "names": [
+                "list",
+                "idx",
+                "len"
+              ],
+              "aliases": {}
+            },
+            {
+              "path": "source/update.js",
+              "anchor": "adjust(idx, always(x), list)",
+              "span": "return adjust(idx, always(x), list);",
+              "names": [
+                "result",
+                "list"
+              ],
+              "aliases": {
+                "result": "adjust(idx, always(x), list)"
+              }
+            }
+          ],
+          "examples": {
+            "change": [
+              "adjust(4,fn,[7])",
+              "[7]",
+              "null"
+            ],
+            "preserve": [
+              [
+                "adjust(-1,increment,[7])",
+                "[8]"
+              ],
+              [
+                "update(4,0,[7])",
+                "same input object"
+              ]
+            ]
+          },
+          "tests": [
+            "test/adjust.js",
+            "test/update.js"
+          ]
+        },
+        {
+          "id": "ramda-drop",
+          "title": "Allow negative slice offsets without shortening oversized takeLast requests",
+          "request": "For arrays and strings change drop to interpret negative integer offsets like native slice, counting from the end. Preserve nonnegative offsets. Keep takeLast returning the full sequence for negative or oversized counts, an empty sequence at zero and the normal suffix otherwise. Keep currying and array copies.",
+          "kind": "production",
+          "target": "source/drop.js",
+          "caller": "source/takeLast.js",
+          "edits": [
+            {
+              "path": "source/drop.js",
+              "anchor": "Math.max(0, n)",
+              "span": "return slice(Math.max(0, n), Infinity, xs);",
+              "names": [
+                "n"
+              ],
+              "aliases": {}
+            },
+            {
+              "path": "source/takeLast.js",
+              "anchor": "n >= 0 ? xs.length - n : 0",
+              "span": "return drop(n >= 0 ? xs.length - n : 0, xs);",
+              "names": [
+                "n",
+                "size"
+              ],
+              "aliases": {
+                "size": "xs.length"
+              }
+            }
+          ],
+          "examples": {
+            "change": [
+              "drop(-1,[1,2])",
+              "[1,2]",
+              "[2]"
+            ],
+            "preserve": [
+              [
+                "drop(1,[1,2])",
+                "[2]"
+              ],
+              [
+                "takeLast(4,[1,2,3])",
+                "[1,2,3]"
+              ]
+            ]
+          },
+          "tests": [
+            "test/drop.js",
+            "test/takeLast.js"
+          ]
+        }
+      ]
+    }
+  ]
+}

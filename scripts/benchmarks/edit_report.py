@@ -34,6 +34,13 @@ def markdown(report):
     for arm, result in report["summary"]["outcomes"].items():
         fields = ("planned", "scored", "patchesTested", "passed", "regressions", "notEvaluated")
         lines.append("| " + arm + " | " + " | ".join(str(result[k]) for k in fields) + " |")
+    if "contracts" in report:
+        lines += ["", "A patch can fail multiple groups. Only tested patches enter this table.", "",
+                  "| Arm | Tested | Missed change | Provider regressions | Caller regressions |",
+                  "|---|---:|---:|---:|---:|"]
+        for arm, group in report["contracts"].items():
+            failures = [group[key]["patchesFailed"] for key in ("acceptance", "regression", "caller")]
+            lines.append(f"| {arm} | {group['tested']} | " + " | ".join(map(str, failures)) + " |")
     lines += ["", "| Difference | Scored pairs | Wins | Losses | Median total token delta (n) |",
               "|---|---:|---:|---:|---:|"]
     for key, result in report["summary"]["pairedOutcomes"].items():
@@ -41,7 +48,7 @@ def markdown(report):
         text = f"{delta['median']} ({delta['count']})" if delta else "unknown"
         lines.append(f"| {key} | {result['scoredPairs']} | {result['wins']} | {result['losses']} | {text} |")
     lines += ["", "Pass requires the new behavior and the preserved contracts. Invalid and unchanged answers fail.",
-              "The three feature requests intentionally replace selected upstream expectations.",
+              "Requested contract changes may replace selected upstream expectations.",
               "Reference controls do not enter model scores. Only tested patches have regression observations.", ""]
     return "\n".join(lines)
 
