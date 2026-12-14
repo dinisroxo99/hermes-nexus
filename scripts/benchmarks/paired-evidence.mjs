@@ -38,7 +38,16 @@ function observe(example) {
   if (job.adaptive && diagnostics) {
     const request = { target: example.target, kind: example.kind };
     const before = performance.now();
-    const adaptive = buildStaticImportBrief(projectId, request, { registry });
+    let adaptive;
+    try {
+      adaptive = buildStaticImportBrief(projectId, request, { registry });
+    } catch (error) {
+      // A shared identity or observation failure still invalidates the comparison.
+      if (error.message !== "static_import_evidence_unavailable") throw error;
+      result.adaptiveError = error.message;
+      result.generationMs.adaptive = performance.now() - before;
+      return result;
+    }
     if (adaptive.revision.commitSha !== revision || adaptive.revision.dirty !== false
         || adaptive.snapshotToken !== impact.snapshotToken
         || adaptive.projectId !== projectId || adaptive.target.hash !== impact.observation.targetSource?.hash) {

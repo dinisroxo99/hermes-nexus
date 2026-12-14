@@ -105,11 +105,16 @@ def record_evidence(case, observed):
     evidence = observed["evidence"]
     coverage = observed["coverage"]
     case.update(evidence=evidence, coverage=coverage, generationMs=observed["generationMs"])
-    if not coverage["targetObserved"] or evidence["status"] in ("unsupported", "unavailable"):
+    if not coverage["targetObserved"]:
         case.update(error="source_or_provider_unavailable", retrieval=None)
         return
-    paths = evidence["testCandidates"] if case["kind"] == "tests" else evidence["affected"]
-    case["retrieval"] = compare_paths(case["expected"], paths)
+    if evidence["status"] in ("unsupported", "unavailable") or evidence["finding"] == "not_evaluated":
+        case.update(standardError="standard_evidence_unavailable", retrieval=None)
+    else:
+        paths = evidence["testCandidates"] if case["kind"] == "tests" else evidence["affected"]
+        case["retrieval"] = compare_paths(case["expected"], paths)
+    if "adaptiveError" in observed:
+        case.update(adaptiveError=observed["adaptiveError"], adaptiveRetrieval=None)
     if "adaptive" in observed:
         case["adaptive"] = observed["adaptive"]
         selected = [item["path"] for item in observed["adaptive"]["items"]]
@@ -173,6 +178,13 @@ def run_trial(args, row, sample, example):
                 row["nativeSnapshot"] = {"status": "unavailable", "reason": "snapshot_retention_failed"}
 
 
+def unavailable_reason(case, arm, runtime_status):
+    shared = case.get("error") or runtime_status.get("reason")
+    if shared or arm == "baseline":
+        return shared
+    return case.get("adaptiveError" if arm == "adaptive" else "standardError")
+
+
 def evaluate(args, projects, report):
     cases = {c["task"]: c for c in report["cases"]}
     examples = {c["id"]: c for p in projects for c in p["cases"]}
@@ -192,7 +204,7 @@ def evaluate(args, projects, report):
             report["runtime"] = {"status": "unavailable", "reason": describe_failure(error)}
     for row in report["rows"]:
         case = cases[row["task"]]
-        reason = case.get("error") or report["runtime"].get("reason")
+        reason = unavailable_reason(case, row["arm"], report["runtime"])
         if reason:
             row.update(execution="unavailable", error=reason)
         else:
@@ -218,7 +230,7 @@ def main():
     report = initial_report(args, projects)
     persist(report, args.output)
     evaluate(args, projects, report)
-    if any("error" in c for c in report["cases"]):
+    if any({"error", "standardError", "adaptiveError"}.intersection(c) for c in report["cases"]):
         return 2
     if args.with_hermes and report["measurement"]["status"] != "complete":
         return 2

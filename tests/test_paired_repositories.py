@@ -13,7 +13,7 @@ SCRIPTS = ROOT / "scripts" / "benchmarks"
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(ROOT))
 from paired_hermes import git
-from paired_repositories import evaluate, initial_report, plan, record_evidence, runtime
+from paired_repositories import evaluate, initial_report, plan, record_evidence, runtime, unavailable_reason
 from paired_repository_cases import checkout, load_cases, repository_prompt, score_answer, tracked_sources, verify_checkout
 from paired_worker import observe_usage, read_repository_file
 from repository_report import ARMS, measurement, summarize_trials, total_tokens
@@ -91,7 +91,7 @@ class RepositoryTrials(unittest.TestCase):
     def test_unavailable_evidence_is_distinct_from_partial_delivery(self):
         case = {"kind": "tests", "expected": ["test.js"]}
         observed = {"coverage": {"targetObserved": False}, "generationMs": {"standard": 2.0},
-                    "evidence": {"status": "partial", "testCandidates": []}}
+                    "evidence": {"status": "partial", "finding": "evidence_found", "testCandidates": []}}
         missing = case.copy()
         record_evidence(missing, observed)
         self.assertIsNone(missing["retrieval"])
@@ -99,6 +99,31 @@ class RepositoryTrials(unittest.TestCase):
         record_evidence(case, observed)
         self.assertEqual(case["retrieval"]["recall"], 0)
         self.assertIsNone(case["retrieval"]["precision"])
+
+    def test_partial_producer_failure_affects_only_dependent_arms(self):
+        case = {"kind": "production", "expected": ["caller.js"]}
+        observed = {"coverage": {"targetObserved": True}, "generationMs": {"standard": 2.0},
+                    "evidence": {"status": "partial", "finding": "evidence_found", "affected": ["caller.js"]},
+                    "adaptiveError": "static_import_evidence_unavailable"}
+        first = case.copy()
+        record_evidence(first, observed)
+        self.assertTrue(first["retrieval"]["exact"])
+        self.assertIsNone(first["adaptiveRetrieval"])
+        for arm in ARMS:
+            self.assertIsNone(unavailable_reason(first, arm, {}))
+        self.assertEqual(unavailable_reason(first, "adaptive", {}), "static_import_evidence_unavailable")
+        del observed["adaptiveError"]
+        observed.update(adaptive={"items": [{"path": "caller.js"}]})
+        observed["evidence"]["finding"] = "not_evaluated"
+        record_evidence(case, observed)
+        self.assertIsNone(case["retrieval"])
+        self.assertTrue(case["adaptiveRetrieval"]["exact"])
+        for arm in ("nexus", "compact"):
+            self.assertEqual(unavailable_reason(case, arm, {}), "standard_evidence_unavailable")
+        for arm in ("baseline", "adaptive"):
+            self.assertIsNone(unavailable_reason(case, arm, {}))
+        for arm in [*ARMS, "adaptive"]:
+            self.assertEqual(unavailable_reason({"error": "revision_mismatch"}, arm, {}), "revision_mismatch")
 
     def test_disposable_checkouts_ignore_dirty_sources_and_isolate_concurrent_runs(self):
         with tempfile.TemporaryDirectory() as tmp:
