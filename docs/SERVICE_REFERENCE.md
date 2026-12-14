@@ -171,6 +171,8 @@ and verified worktree locator. It is read-only and requires a persisted projectI
 it neither assigns IDs nor owns task execution. The deterministic, versioned pack
 includes current Git/worktree evidence, matched ICM declarations, relevant file/
 symbol/reference/test candidates, canonical document references and provenance.
+`includeExecutionHints: true` includes workspace-declared executors and reviewers
+in matched ICM constraints, under `declaredOnly: true`.
 No full files/graphs are returned by default and no Context Pack cache is used.
 
 Source retrieval currently requires Linux/WSL `/proc/self/fd` descriptor

@@ -54,6 +54,7 @@ Request body:
 {
   "task": {"id": "task-1", "title": "Change One", "paths": ["src/one.ts"], "symbols": []},
   "includeExcerpts": false,
+  "includeExecutionHints": true,
   "limits": {"files": 16, "symbols": 24}
 }
 ```
@@ -100,9 +101,17 @@ of exposing internal absolute IDs. Unknown exact symbol lines are `null`.
 
 Trust classes distinguish fixed `trusted_policy`, `canonical_fact` declarations,
 `derived_analysis`, `untrusted_repository_text` and `untrusted_request_text`.
-Permissions and preconditions are explicitly `declaredOnly`, never effective
-permissions or runtime authorization. Canonical Markdown titles/excerpts remain
-untrusted text. No selected executors, agents, routing or task lifecycle appears.
+Matched workspace constraints carry `declaredOnly: true`. When the request
+sets `includeExecutionHints: true`, each retained constraint may also carry
+`executionHints.requiredExecutor` and `executionHints.recommendedReviewers`.
+These are the identifiers declared by the workspace's validated `AGENT.md`
+front matter, with the constraint's existing manifest path and SHA-256
+provenance. Overlapping matches can produce separate declarations for the same
+task path. A valid matching manifest is required for each hint, and the existing
+constraint and pack byte limits apply. The flag defaults to `false` and accepts
+only a JSON boolean. Runtime profile resolution and execution authorization
+remain the caller runtime's responsibility. Canonical Markdown titles and
+excerpts remain untrusted repository text.
 Ambiguous workspace/document identities are rejected; diagnostics and selected
 results are deterministically ordered before public truncation.
 

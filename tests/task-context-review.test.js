@@ -15,9 +15,16 @@ test("invalid workspace duplicates cannot shadow validated declaration metadata"
 });
 
 test("normalized workspace paths retain the exact validated metadata binding", () => {
-  const result = selectTaskContext(request, { sourceFiles, icm: { workspaces: [{ ...workspace, manifestPath: "area\\AGENT.md" }] } });
-  assert.equal(result.constraints.items[0].declaredPermissions.write, false);
-  assert.equal(result.constraints.items[0].provenance.source.path, "area/AGENT.md");
+  const area = { ...workspace, manifestPath: "area\\AGENT.md", executor: { required: "implementer" } };
+  const analysis = { sourceFiles, icm: { workspaces: [area] } };
+  const [plain] = selectTaskContext(request, analysis).constraints.items;
+  assert.equal(plain.declaredPermissions.write, false);
+  assert.equal(plain.provenance.source.path, "area/AGENT.md");
+  assert.equal(Object.hasOwn(plain, "executionHints"), false);
+  const enabled = selectTaskContext({ ...request, includeExecutionHints: true }, analysis);
+  assert.deepEqual(enabled.constraints.items, [{
+    ...plain, executionHints: { requiredExecutor: "implementer", recommendedReviewers: [] }
+  }]);
 });
 
 test("ambiguous contextual documents are rejected independent of order", () => {

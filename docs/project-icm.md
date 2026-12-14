@@ -408,6 +408,19 @@ It exposes only ICM availability, validity, counts, issue counts, and truncation
 metadata. Task-specific evidence belongs to the separate Task Context Pack API,
 not the overview response.
 
+### Task Context Pack execution hints
+
+Clients can opt in to workspace-declared executor and reviewer identifiers with
+`includeExecutionHints: true` on the [Task Context Pack request](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#implemented-step-2-contract).
+Each hint belongs to a matched workspace constraint and carries its manifest
+provenance. Runtime authorization and profile resolution remain with the caller.
+
+Workflow stages are an independent source of context. Upstream ICM gives each
+stage a readable contract with explicit inputs, a process and outputs that can
+be inspected before the next stage. A future Task Context Pack stage selector
+can request a stage contract independently of `task.paths`, which serves
+workspace and source matching. [ICM reference implementation](https://github.com/RinDig/Interpretable-Context-Methodology) · [ICM paper](https://arxiv.org/abs/2603.16021)
+
 ## HTTP API status
 
 Implemented Project Intelligence endpoints:

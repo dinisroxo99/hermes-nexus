@@ -36,6 +36,24 @@ test("task context POST resolves the route ID and returns a bounded no-store pac
   assert.equal(fs.existsSync(f.options.registry.discoveredProjectsFile), false);
 });
 
+test("task context POST returns declared executor hints on explicit request", {
+  skip: process.platform !== "linux" && "Source observations require Linux descriptor verification"
+}, async (t) => {
+  const f = taskContextFixture(t);
+  const body = { task: f.request.task };
+  const plain = await dispatch(f, body);
+  assert.equal(plain.status, 200);
+  assert.equal(plain.payload.data.sections.constraints.items[0].executionHints, undefined);
+
+  const enabled = await dispatch(f, { ...body, includeExecutionHints: true });
+  assert.equal(enabled.status, 200);
+  const [constraint] = enabled.payload.data.sections.constraints.items;
+  assert.equal(constraint.declaredOnly, true);
+  assert.deepEqual(constraint.executionHints, { requiredExecutor: "do-not-select", recommendedReviewers: [] });
+  assert.deepEqual(constraint.provenance, plain.payload.data.sections.constraints.items[0].provenance);
+  assert.equal((await dispatch(f, { ...body, includeExecutionHints: "true" })).status, 400);
+});
+
 test("task context route rejects malformed, oversized and identity-spoofing requests", async (t) => {
   const f = taskContextFixture(t);
   for (const body of ["{bad", [], { task: { title: "task", paths: ["../other"] } }, { task: f.request.task, projectId: "PrJ_Other" }, { task: f.request.task, provider: "forbidden" }]) {
