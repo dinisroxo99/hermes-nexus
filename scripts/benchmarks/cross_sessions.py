@@ -1,5 +1,6 @@
 """Collect paired two-expression proposals in isolated, read-only Hermes sessions."""
 import argparse
+from dataclasses import dataclass
 from pathlib import Path
 import tempfile
 
@@ -31,24 +32,36 @@ def inputs(size, row, observation):
                 grammarSha256=observation["grammarSha256"], evidenceSha256=sha(text), evidenceBytes=len(text))
 
 
+@dataclass(frozen=True)
+class PairInput:
+    hashes: dict
+    extra: str | None
+    named: bool = False
+
+
 def run_session(args, row, case, observation):
+    pair = PairInput(observation["sourceSha256"], evidence(row["arm"], observation))
+    execute_pair(args, row, case, pair)
+
+
+def execute_pair(args, row, case, pair):
     with tempfile.TemporaryDirectory(prefix="cross-trial-") as tmp:
         folder = Path(tmp)
         work = folder / "workspace"
         checkout(args.projects / row["project"], work, row["revision"])
         sources = read_pair(work, case)
-        question = prompt(case, sources)
-        rules = grammar(case)
+        question = prompt(case, sources, pair.named)
+        rules = grammar(case, pair.named)
         hashes = {path: sha(text.encode()) for path, text in sources.items()}
-        if (hashes != observation["sourceSha256"] or sha(question.encode()) != row["promptSha256"]
-                or sha(rules.encode()) != row["grammarSha256"]):
+        if (hashes != pair.hashes or sha(question.encode()) != row["promptSha256"]
+                or sha(rules.encode()) != row["grammarSha256"] or sha((pair.extra or "").encode()) != row["evidenceSha256"]):
             raise RuntimeError("cross_inputs_changed")
         home = folder / "session"
         session = row["sessionId"]
         with local_server(args, folder, rules) as (endpoint, version):
             row["engineVersion"] = version
             job = {"endpoint": endpoint, "sessionId": session, "prompt": question,
-                   "evidence": evidence(row["arm"], observation), "readableFiles": {}, "disableTools": True}
+                   "evidence": pair.extra, "readableFiles": {}, "disableTools": True}
             result = invoke_worker(args, work, home, job)
         row.update(result)
         row["totalTokens"] = total_tokens(result)
@@ -107,8 +120,8 @@ def collect(args):
     return 0 if report["measurement"]["status"] == "complete" else 2
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def parse_args(description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--model-size", required=True, choices=MODELS)
     parser.add_argument("--retain-sessions", action="store_true")
     for name in ("projects", "output", "hermes", "python", "llama-server", "gguf"):
@@ -122,7 +135,11 @@ def main():
             (args.output / "sessions").mkdir(mode=0o700)
     except OSError:
         raise SystemExit("--output must be a new directory under a writable parent")
-    return collect(args)
+    return args
+
+
+def main():
+    return collect(parse_args(__doc__))
 
 
 if __name__ == "__main__":

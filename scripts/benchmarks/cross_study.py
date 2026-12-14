@@ -39,9 +39,11 @@ def projects():
     return result
 
 
-def grammar(case):
+def grammar(case, named=False):
     lines = GRAMMAR.read_text(encoding="utf-8").splitlines()[1:]
     rules = [r'root ::= space expression-p "\n" space expression-c']
+    if named:
+        rules = [r'root ::= "provider:" space expression-p "\ncaller:" space expression-c']
     private = re.compile(r"\b(expression|term|atom|variable)\b")
     for suffix, edit in zip(("-p", "-c"), case["edits"], strict=True):
         names = " | ".join(json.dumps(name) for name in edit["names"])
@@ -63,18 +65,22 @@ def read_pair(work, case):
     return sources
 
 
-def prompt(case, sources):
+def prompt(case, sources, named=False):
     lines = [case["request"], "Return two JavaScript expressions, one per line in order."]
-    for number, edit in enumerate(case["edits"], 1):
+    labels = ("provider", "caller") if named else ("Line 1", "Line 2")
+    if named:
+        lines.append("Start the first line with provider: and the second with caller:")
+    for label, edit in zip(labels, case["edits"], strict=True):
         lines.extend([edit["path"], sources[edit["path"]].strip(),
-                      f'Line {number}: replace {edit["anchor"]} in {edit["span"]}',
+                      f'{label}: replace {edit["anchor"]} in {edit["span"]}',
                       "Allowed variables: " + ", ".join(edit["names"])])
         for alias, text in edit["aliases"].items():
             lines.append(f"Use {alias} for the existing expression {text}.")
         if "result" in edit["aliases"]:
             lines.append("Evaluate result exactly once, unconditionally.")
+    forbidden = "extra labels" if named else "labels"
     lines.append("Only variables above, literals, arithmetic, comparisons, logic and ternaries. "
-                 "No calls, properties, assignments, labels, semicolons or explanation.")
+                 f"No calls, properties, assignments, {forbidden}, semicolons or explanation.")
     return "\n".join(lines)
 
 
