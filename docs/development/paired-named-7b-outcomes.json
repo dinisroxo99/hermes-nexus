@@ -1,0 +1,2064 @@
+{
+  "cohort": "7b",
+  "proposalsSha256": "dbb0ec92ddc0db3ec7bbb9fe3aa7c898e552c7729d757c6b002dbd2cb852021f",
+  "measurement": {
+    "expectedGroups": 4,
+    "observedGroups": 4,
+    "status": "complete"
+  },
+  "controls": {
+    "d3-minindex": {
+      "original": {
+        "acceptance": {
+          "passed": 0,
+          "total": 7,
+          "failed": [
+            "empty",
+            "missing",
+            "first",
+            "final",
+            "tie",
+            "skipped",
+            "accessor"
+          ]
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 9,
+          "total": 9,
+          "failed": []
+        }
+      },
+      "providerOnly": {
+        "acceptance": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 3,
+          "total": 9,
+          "failed": [
+            "empty",
+            "invalid",
+            "first",
+            "tie",
+            "skipped",
+            "iterable"
+          ]
+        }
+      },
+      "callerOnly": {
+        "acceptance": {
+          "passed": 0,
+          "total": 7,
+          "failed": [
+            "empty",
+            "missing",
+            "first",
+            "final",
+            "tie",
+            "skipped",
+            "accessor"
+          ]
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 3,
+          "total": 9,
+          "failed": [
+            "empty",
+            "invalid",
+            "first",
+            "tie",
+            "skipped",
+            "iterable"
+          ]
+        }
+      },
+      "reference": {
+        "formatValid": true,
+        "syntaxValid": true,
+        "requiredCall": true,
+        "boundaries": {
+          "total": 66,
+          "passed": 66,
+          "failed": [],
+          "status": "complete",
+          "scriptSha256": "45e888163e119a0593b6a585c226f4ef6d2f198472365d7cc0fc2614af1afd0d"
+        },
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "passed": 7,
+            "total": 7,
+            "failed": []
+          },
+          "regression": {
+            "passed": 7,
+            "total": 7,
+            "failed": []
+          },
+          "caller": {
+            "passed": 9,
+            "total": 9,
+            "failed": []
+          }
+        },
+        "filesModified": [
+          "src/minIndex.js",
+          "src/leastIndex.js"
+        ],
+        "patchSha256": "0cf37fd2b2871e2da6f11d9addc8747e4bd2267c37127e0aa24399e7b579e9f8",
+        "editedSha256": {
+          "src/minIndex.js": "159b82e08694cb03b1e3884b7b1159d6ac9d25face917be1eae3d9e79946bc84",
+          "src/leastIndex.js": "bd2dbb2e53b28d3642f7158983d7c518acf3c97ce36945913d4b01682427d1f1"
+        },
+        "outsideGrant": false,
+        "upstream": {
+          "patchSha256": "0cf37fd2b2871e2da6f11d9addc8747e4bd2267c37127e0aa24399e7b579e9f8",
+          "provider": {
+            "file": "test/minIndex-test.js",
+            "passed": 2,
+            "total": 12,
+            "failed": [
+              "minIndex(array) returns the index of the least numeric value for numbers",
+              "minIndex(array) returns the index of the least lexicographic value for strings",
+              "minIndex(array) ignores null, undefined and NaN",
+              "minIndex(array) compares heterogenous types as numbers",
+              "minIndex(array) returns -1 if the array contains no numbers",
+              "minIndex(array, f) returns the index of the least numeric value for numbers",
+              "minIndex(array, f) returns the index of the least lexicographic value for strings",
+              "minIndex(array, f) ignores null, undefined and NaN",
+              "minIndex(array, f) compares heterogenous types as numbers",
+              "minIndex(array, f) returns -1 if the array contains no observed values"
+            ]
+          },
+          "caller": {
+            "file": "test/leastIndex-test.js",
+            "passed": 8,
+            "total": 8,
+            "failed": []
+          }
+        }
+      },
+      "originalUpstream": {
+        "provider": {
+          "file": "test/minIndex-test.js",
+          "passed": 12,
+          "total": 12,
+          "failed": []
+        },
+        "caller": {
+          "file": "test/leastIndex-test.js",
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        }
+      }
+    },
+    "d3-quantile": {
+      "original": {
+        "acceptance": {
+          "passed": 0,
+          "total": 7,
+          "failed": [
+            "onePercent",
+            "fractional",
+            "halfway",
+            "high",
+            "numericString",
+            "filtered",
+            "accessor"
+          ]
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "caller": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        }
+      },
+      "providerOnly": {
+        "acceptance": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "caller": {
+          "passed": 2,
+          "total": 8,
+          "failed": [
+            "odd",
+            "even",
+            "stringNumbers",
+            "filtered",
+            "iterable",
+            "accessor"
+          ]
+        }
+      },
+      "callerOnly": {
+        "acceptance": {
+          "passed": 0,
+          "total": 7,
+          "failed": [
+            "onePercent",
+            "fractional",
+            "halfway",
+            "high",
+            "numericString",
+            "filtered",
+            "accessor"
+          ]
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "caller": {
+          "passed": 2,
+          "total": 8,
+          "failed": [
+            "odd",
+            "even",
+            "stringNumbers",
+            "filtered",
+            "iterable",
+            "accessor"
+          ]
+        }
+      },
+      "reference": {
+        "formatValid": true,
+        "syntaxValid": true,
+        "requiredCall": null,
+        "boundaries": {
+          "total": 27,
+          "passed": 27,
+          "failed": [],
+          "status": "complete",
+          "scriptSha256": "45e888163e119a0593b6a585c226f4ef6d2f198472365d7cc0fc2614af1afd0d"
+        },
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "passed": 7,
+            "total": 7,
+            "failed": []
+          },
+          "regression": {
+            "passed": 8,
+            "total": 8,
+            "failed": []
+          },
+          "caller": {
+            "passed": 8,
+            "total": 8,
+            "failed": []
+          }
+        },
+        "filesModified": [
+          "src/quantile.js",
+          "src/median.js"
+        ],
+        "patchSha256": "79839f310bc774e52d0d8723209aa8c9a73bc355f23d593de71f2bc669fd3d40",
+        "editedSha256": {
+          "src/quantile.js": "70955c69a15e05ebdc95e8cc72c95cb87c6f037a962030ca1473c00789192d45",
+          "src/median.js": "53f6fd24749bc21dcdecf419212f136bd1b360abbf11ff9046adf00b45057ebc"
+        },
+        "outsideGrant": false,
+        "upstream": {
+          "patchSha256": "79839f310bc774e52d0d8723209aa8c9a73bc355f23d593de71f2bc669fd3d40",
+          "provider": {
+            "file": "test/quantile-test.js",
+            "passed": 7,
+            "total": 15,
+            "failed": [
+              "quantileSorted(array, p) requires sorted numeric input, quantile doesn't",
+              "quantile() accepts an iterable",
+              "quantile(array, p) uses the R-7 method",
+              "quantile(array, p) coerces values to numbers",
+              "quantile(array, p) returns an exact value for integer p-values",
+              "quantile(array, p) returns the expected value for integer or fractional p",
+              "quantile(array, p) returns the last value for p = 1",
+              "quantile(array, p, f) observes the specified accessor"
+            ]
+          },
+          "caller": {
+            "file": "test/median-test.js",
+            "passed": 15,
+            "total": 15,
+            "failed": []
+          }
+        }
+      },
+      "originalUpstream": {
+        "provider": {
+          "file": "test/quantile-test.js",
+          "passed": 15,
+          "total": 15,
+          "failed": []
+        },
+        "caller": {
+          "file": "test/median-test.js",
+          "passed": 15,
+          "total": 15,
+          "failed": []
+        }
+      }
+    },
+    "ramda-all": {
+      "original": {
+        "acceptance": {
+          "passed": 0,
+          "total": 4,
+          "failed": [
+            "vacuous",
+            "curried",
+            "placeholder",
+            "string"
+          ]
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 9,
+          "total": 9,
+          "failed": []
+        }
+      },
+      "providerOnly": {
+        "acceptance": {
+          "passed": 4,
+          "total": 4,
+          "failed": []
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 6,
+          "total": 9,
+          "failed": [
+            "empty",
+            "curriedEmpty",
+            "emptyString"
+          ]
+        }
+      },
+      "callerOnly": {
+        "acceptance": {
+          "passed": 0,
+          "total": 4,
+          "failed": [
+            "vacuous",
+            "curried",
+            "placeholder",
+            "string"
+          ]
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 9,
+          "total": 9,
+          "failed": []
+        }
+      },
+      "reference": {
+        "formatValid": true,
+        "syntaxValid": true,
+        "requiredCall": true,
+        "boundaries": {
+          "total": 67,
+          "passed": 66,
+          "failed": [
+            "none/mutating-predicate"
+          ],
+          "status": "complete",
+          "scriptSha256": "45e888163e119a0593b6a585c226f4ef6d2f198472365d7cc0fc2614af1afd0d"
+        },
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "passed": 4,
+            "total": 4,
+            "failed": []
+          },
+          "regression": {
+            "passed": 7,
+            "total": 7,
+            "failed": []
+          },
+          "caller": {
+            "passed": 9,
+            "total": 9,
+            "failed": []
+          }
+        },
+        "filesModified": [
+          "source/all.js",
+          "source/none.js"
+        ],
+        "patchSha256": "2a3a5aafe12c819ce10c0e5b83e745bbfc1df220c77c8b6b4e3a64b81aec0afc",
+        "editedSha256": {
+          "source/all.js": "e9a4a9a464017fe69de64913910f2789d26e72a97dab8be034874b755d0e65ed",
+          "source/none.js": "b9a71c322dd174e9d5db5a5a352c1dc15d716ba9e3db210a1f71b5c09229a4ca"
+        },
+        "outsideGrant": false,
+        "upstream": {
+          "patchSha256": "2a3a5aafe12c819ce10c0e5b83e745bbfc1df220c77c8b6b4e3a64b81aec0afc",
+          "provider": {
+            "file": "test/all.js",
+            "passed": 8,
+            "total": 9,
+            "failed": [
+              "all returns true for an empty list"
+            ]
+          },
+          "caller": {
+            "file": "test/none.js",
+            "passed": 5,
+            "total": 5,
+            "failed": []
+          }
+        }
+      },
+      "originalUpstream": {
+        "provider": {
+          "file": "test/all.js",
+          "passed": 9,
+          "total": 9,
+          "failed": []
+        },
+        "caller": {
+          "file": "test/none.js",
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        }
+      }
+    },
+    "ramda-times": {
+      "original": {
+        "acceptance": {
+          "passed": 0,
+          "total": 5,
+          "failed": [
+            "zero",
+            "minusZero",
+            "text",
+            "coercible",
+            "curried"
+          ]
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 9,
+          "total": 9,
+          "failed": []
+        }
+      },
+      "providerOnly": {
+        "acceptance": {
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 5,
+          "total": 9,
+          "failed": [
+            "empty",
+            "fresh",
+            "coerced",
+            "curriedEmpty"
+          ]
+        }
+      },
+      "callerOnly": {
+        "acceptance": {
+          "passed": 0,
+          "total": 5,
+          "failed": [
+            "zero",
+            "minusZero",
+            "text",
+            "coercible",
+            "curried"
+          ]
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 9,
+          "total": 9,
+          "failed": []
+        }
+      },
+      "reference": {
+        "formatValid": true,
+        "syntaxValid": true,
+        "requiredCall": true,
+        "boundaries": {
+          "total": 33,
+          "passed": 33,
+          "failed": [],
+          "status": "complete",
+          "scriptSha256": "45e888163e119a0593b6a585c226f4ef6d2f198472365d7cc0fc2614af1afd0d"
+        },
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "passed": 5,
+            "total": 5,
+            "failed": []
+          },
+          "regression": {
+            "passed": 7,
+            "total": 7,
+            "failed": []
+          },
+          "caller": {
+            "passed": 9,
+            "total": 9,
+            "failed": []
+          }
+        },
+        "filesModified": [
+          "source/times.js",
+          "source/repeat.js"
+        ],
+        "patchSha256": "810ac0863747361acfa6d556ed96b9c97bf71a4dbb64488a14e2e28e3301c10b",
+        "editedSha256": {
+          "source/times.js": "4323c2aa727be15c465639a45d32477f48a09c0cd75b96a11ba62f40267c1fa6",
+          "source/repeat.js": "535bf367a797452f95a5cbf00603be3ca2243097c28c1adaafcefdf7d9e64696"
+        },
+        "outsideGrant": false,
+        "upstream": {
+          "patchSha256": "810ac0863747361acfa6d556ed96b9c97bf71a4dbb64488a14e2e28e3301c10b",
+          "provider": {
+            "file": "test/times.js",
+            "passed": 2,
+            "total": 2,
+            "failed": []
+          },
+          "caller": {
+            "file": "test/repeat.js",
+            "passed": 2,
+            "total": 2,
+            "failed": []
+          }
+        }
+      },
+      "originalUpstream": {
+        "provider": {
+          "file": "test/times.js",
+          "passed": 2,
+          "total": 2,
+          "failed": []
+        },
+        "caller": {
+          "file": "test/repeat.js",
+          "passed": 2,
+          "total": 2,
+          "failed": []
+        }
+      }
+    }
+  },
+  "summary": {
+    "pairedNexusMinusBaseline": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": 157,
+        "median": 165.5,
+        "max": 167
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": 157,
+        "median": 165.5,
+        "max": 167
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": -8,
+        "median": -1.0,
+        "max": 1
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": -11.131,
+        "median": 0.7270000000000001,
+        "max": 6.597
+      }
+    },
+    "scores": {
+      "baseline": {
+        "invalid_answer": 2,
+        "regression": 2
+      },
+      "nexus": {
+        "invalid_answer": 2,
+        "regression": 1,
+        "unchanged": 1
+      },
+      "compact": {
+        "invalid_answer": 2,
+        "regression": 1,
+        "unchanged": 1
+      },
+      "adaptive": {
+        "invalid_answer": 2,
+        "regression": 2
+      }
+    },
+    "pairedCompactMinusBaseline": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": 11,
+        "median": 12.0,
+        "max": 18
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": 11,
+        "median": 12.0,
+        "max": 18
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": -12,
+        "median": -1.0,
+        "max": 8
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": -14.672,
+        "median": -10.071000000000002,
+        "max": -4.2
+      }
+    },
+    "pairedCompactMinusNexus": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": -155,
+        "median": -150.5,
+        "max": -146
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": -155,
+        "median": -150.5,
+        "max": -146
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": -4,
+        "median": 0.0,
+        "max": 7
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": -13.055,
+        "median": -11.807,
+        "max": 0.735
+      }
+    },
+    "pairedAdaptiveMinusBaseline": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": 51,
+        "median": 58.5,
+        "max": 60
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": 51,
+        "median": 58.5,
+        "max": 60
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": -8,
+        "median": 5.5,
+        "max": 13
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": -10.272,
+        "median": -6.630999999999999,
+        "max": -3.268
+      }
+    },
+    "pairedAdaptiveMinusNexus": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": -108,
+        "median": -106.5,
+        "max": -106
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": -108,
+        "median": -106.5,
+        "max": -106
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 5.0,
+        "max": 15
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": -9.957,
+        "median": -7.497,
+        "max": 1.229
+      }
+    },
+    "pairedAdaptiveMinusCompact": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": 40,
+        "median": 43.5,
+        "max": 48
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": 40,
+        "median": 43.5,
+        "max": 48
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 3.5,
+        "max": 15
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": 0.494,
+        "median": 2.62,
+        "max": 6.478
+      }
+    },
+    "outcomes": {
+      "baseline": {
+        "planned": 4,
+        "scored": 4,
+        "passed": 0,
+        "firstAttemptSuccessRate": 0.0,
+        "notEvaluated": 0,
+        "executions": {
+          "completed": 4
+        },
+        "patchesTested": 2,
+        "regressions": 2,
+        "regressionRate": 1.0,
+        "scopeChecks": 2,
+        "outsideGrant": 0
+      },
+      "nexus": {
+        "planned": 4,
+        "scored": 4,
+        "passed": 0,
+        "firstAttemptSuccessRate": 0.0,
+        "notEvaluated": 0,
+        "executions": {
+          "completed": 4
+        },
+        "patchesTested": 1,
+        "regressions": 1,
+        "regressionRate": 1.0,
+        "scopeChecks": 1,
+        "outsideGrant": 0
+      },
+      "compact": {
+        "planned": 4,
+        "scored": 4,
+        "passed": 0,
+        "firstAttemptSuccessRate": 0.0,
+        "notEvaluated": 0,
+        "executions": {
+          "completed": 4
+        },
+        "patchesTested": 1,
+        "regressions": 1,
+        "regressionRate": 1.0,
+        "scopeChecks": 1,
+        "outsideGrant": 0
+      },
+      "adaptive": {
+        "planned": 4,
+        "scored": 4,
+        "passed": 0,
+        "firstAttemptSuccessRate": 0.0,
+        "notEvaluated": 0,
+        "executions": {
+          "completed": 4
+        },
+        "patchesTested": 2,
+        "regressions": 2,
+        "regressionRate": 1.0,
+        "scopeChecks": 2,
+        "outsideGrant": 0
+      }
+    },
+    "pairedOutcomes": {
+      "nexus minus baseline": {
+        "wins": 0,
+        "losses": 0,
+        "bothPassed": 0,
+        "bothFailed": 4,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": 158,
+          "median": 160.5,
+          "max": 167
+        }
+      },
+      "compact minus baseline": {
+        "wins": 0,
+        "losses": 0,
+        "bothPassed": 0,
+        "bothFailed": 4,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": 0,
+          "median": 14.0,
+          "max": 19
+        }
+      },
+      "adaptive minus baseline": {
+        "wins": 0,
+        "losses": 0,
+        "bothPassed": 0,
+        "bothFailed": 4,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": 52,
+          "median": 60.5,
+          "max": 71
+        }
+      },
+      "compact minus nexus": {
+        "wins": 0,
+        "losses": 0,
+        "bothPassed": 0,
+        "bothFailed": 4,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": -158,
+          "median": -151.0,
+          "max": -139
+        }
+      },
+      "adaptive minus nexus": {
+        "wins": 0,
+        "losses": 0,
+        "bothPassed": 0,
+        "bothFailed": 4,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": -108,
+          "median": -101.0,
+          "max": -92
+        }
+      },
+      "adaptive minus compact": {
+        "wins": 0,
+        "losses": 0,
+        "bothPassed": 0,
+        "bothFailed": 4,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": 43,
+          "median": 49.5,
+          "max": 55
+        }
+      }
+    }
+  },
+  "contracts": {
+    "baseline": {
+      "tested": 2,
+      "acceptance": {
+        "patchesFailed": 0,
+        "passed": 11,
+        "total": 11
+      },
+      "regression": {
+        "patchesFailed": 1,
+        "passed": 10,
+        "total": 15
+      },
+      "caller": {
+        "patchesFailed": 2,
+        "passed": 6,
+        "total": 17
+      }
+    },
+    "nexus": {
+      "tested": 1,
+      "acceptance": {
+        "patchesFailed": 0,
+        "passed": 7,
+        "total": 7
+      },
+      "regression": {
+        "patchesFailed": 0,
+        "passed": 8,
+        "total": 8
+      },
+      "caller": {
+        "patchesFailed": 1,
+        "passed": 2,
+        "total": 8
+      }
+    },
+    "compact": {
+      "tested": 1,
+      "acceptance": {
+        "patchesFailed": 0,
+        "passed": 7,
+        "total": 7
+      },
+      "regression": {
+        "patchesFailed": 0,
+        "passed": 8,
+        "total": 8
+      },
+      "caller": {
+        "patchesFailed": 1,
+        "passed": 2,
+        "total": 8
+      }
+    },
+    "adaptive": {
+      "tested": 2,
+      "acceptance": {
+        "patchesFailed": 1,
+        "passed": 7,
+        "total": 11
+      },
+      "regression": {
+        "patchesFailed": 1,
+        "passed": 10,
+        "total": 15
+      },
+      "caller": {
+        "patchesFailed": 2,
+        "passed": 7,
+        "total": 17
+      }
+    }
+  },
+  "upstreamTools": {
+    "mocha": "10.8.2",
+    "internmap": "2.0.3"
+  },
+  "responses": {
+    "matchedTasks": [
+      "d3-minindex",
+      "d3-quantile",
+      "ramda-all",
+      "ramda-times"
+    ],
+    "arms": {
+      "baseline": {
+        "scored": 4,
+        "formatValid": 4,
+        "syntaxValid": 4,
+        "aliasTrials": 3,
+        "aliasKept": 1,
+        "aliasUnknown": 0,
+        "fixedCallTrials": 1,
+        "matchedPasses": 0,
+        "matchedTokens": 5640
+      },
+      "nexus": {
+        "scored": 4,
+        "formatValid": 4,
+        "syntaxValid": 4,
+        "aliasTrials": 3,
+        "aliasKept": 1,
+        "aliasUnknown": 0,
+        "fixedCallTrials": 1,
+        "matchedPasses": 0,
+        "matchedTokens": 6286
+      },
+      "compact": {
+        "scored": 4,
+        "formatValid": 4,
+        "syntaxValid": 4,
+        "aliasTrials": 3,
+        "aliasKept": 1,
+        "aliasUnknown": 0,
+        "fixedCallTrials": 1,
+        "matchedPasses": 0,
+        "matchedTokens": 5687
+      },
+      "adaptive": {
+        "scored": 4,
+        "formatValid": 4,
+        "syntaxValid": 4,
+        "aliasTrials": 3,
+        "aliasKept": 1,
+        "aliasUnknown": 0,
+        "fixedCallTrials": 1,
+        "matchedPasses": 0,
+        "matchedTokens": 5884
+      }
+    }
+  },
+  "format": "nexus-paired-named-outcomes-v1",
+  "rows": [
+    {
+      "arm": "baseline",
+      "task": "d3-minindex",
+      "repeat": 1,
+      "score": "invalid_answer",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [],
+      "regressed": null,
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false
+    },
+    {
+      "arm": "nexus",
+      "task": "d3-minindex",
+      "repeat": 1,
+      "score": "invalid_answer",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [],
+      "regressed": null,
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false
+    },
+    {
+      "arm": "compact",
+      "task": "d3-minindex",
+      "repeat": 1,
+      "score": "invalid_answer",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [],
+      "regressed": null,
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false
+    },
+    {
+      "arm": "adaptive",
+      "task": "d3-minindex",
+      "repeat": 1,
+      "score": "invalid_answer",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [],
+      "regressed": null,
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false
+    },
+    {
+      "arm": "nexus",
+      "task": "d3-quantile",
+      "repeat": 1,
+      "score": "regression",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/quantile.js",
+        "src/median.js"
+      ],
+      "regressed": true,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "caller": {
+          "passed": 2,
+          "total": 8,
+          "failed": [
+            "odd",
+            "even",
+            "stringNumbers",
+            "filtered",
+            "iterable",
+            "accessor"
+          ]
+        }
+      },
+      "patchSha256": "dc30436d561e6630daa8a7c1e859d6211ee08683c7ab427c966308aba4ae54f3",
+      "editedSha256": {
+        "src/quantile.js": "4234541883c9415c0035b4d1a927edee1d6117bebad04f98142934f8f277d06e",
+        "src/median.js": "e2290690c8c30d001444ab5bfa93954218545f85df883f3692c2bdc338c5984e"
+      },
+      "execution": "completed",
+      "callBinding": "fixed",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": null,
+      "upstream": {
+        "patchSha256": "dc30436d561e6630daa8a7c1e859d6211ee08683c7ab427c966308aba4ae54f3",
+        "provider": {
+          "file": "test/quantile-test.js",
+          "passed": 7,
+          "total": 15,
+          "failed": [
+            "quantileSorted(array, p) requires sorted numeric input, quantile doesn't",
+            "quantile() accepts an iterable",
+            "quantile(array, p) uses the R-7 method",
+            "quantile(array, p) coerces values to numbers",
+            "quantile(array, p) returns an exact value for integer p-values",
+            "quantile(array, p) returns the expected value for integer or fractional p",
+            "quantile(array, p) returns the last value for p = 1",
+            "quantile(array, p, f) observes the specified accessor"
+          ]
+        },
+        "caller": {
+          "file": "test/median-test.js",
+          "passed": 7,
+          "total": 15,
+          "failed": [
+            "median(array) returns the median value for numbers",
+            "median(array) ignores null, undefined and NaN",
+            "median(array) coerces strings to numbers",
+            "median(array) coerces values exactly once",
+            "median(array, f) returns the median value for numbers",
+            "median(array, f) ignores null, undefined and NaN",
+            "median(array, f) coerces strings to numbers",
+            "median(array, f) coerces values exactly once"
+          ]
+        }
+      },
+      "boundaries": {
+        "total": 27,
+        "passed": 16,
+        "failed": [
+          "median/accessor/2",
+          "median/accessor/3",
+          "median/accessor/4",
+          "median/accessor/5",
+          "median/accessor/6",
+          "median/accessor/7",
+          "median/accessor/8",
+          "median/accessor/9",
+          "median/accessor/10",
+          "median/accessor/11",
+          "median/accessor/12"
+        ],
+        "status": "complete",
+        "scriptSha256": "45e888163e119a0593b6a585c226f4ef6d2f198472365d7cc0fc2614af1afd0d"
+      }
+    },
+    {
+      "arm": "compact",
+      "task": "d3-quantile",
+      "repeat": 1,
+      "score": "regression",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/quantile.js",
+        "src/median.js"
+      ],
+      "regressed": true,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "caller": {
+          "passed": 2,
+          "total": 8,
+          "failed": [
+            "odd",
+            "even",
+            "stringNumbers",
+            "filtered",
+            "iterable",
+            "accessor"
+          ]
+        }
+      },
+      "patchSha256": "f3ffa6b44f55c204bd34d9b0047f6b90f86f386e740418ec6fb2554596e7dd12",
+      "editedSha256": {
+        "src/quantile.js": "4234541883c9415c0035b4d1a927edee1d6117bebad04f98142934f8f277d06e",
+        "src/median.js": "a583673072f9ec5d8ce9fe279bbbbae2d073bb3737269a2cc344de9bfdf78ac7"
+      },
+      "execution": "completed",
+      "callBinding": "fixed",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": null,
+      "upstream": {
+        "patchSha256": "f3ffa6b44f55c204bd34d9b0047f6b90f86f386e740418ec6fb2554596e7dd12",
+        "provider": {
+          "file": "test/quantile-test.js",
+          "passed": 7,
+          "total": 15,
+          "failed": [
+            "quantileSorted(array, p) requires sorted numeric input, quantile doesn't",
+            "quantile() accepts an iterable",
+            "quantile(array, p) uses the R-7 method",
+            "quantile(array, p) coerces values to numbers",
+            "quantile(array, p) returns an exact value for integer p-values",
+            "quantile(array, p) returns the expected value for integer or fractional p",
+            "quantile(array, p) returns the last value for p = 1",
+            "quantile(array, p, f) observes the specified accessor"
+          ]
+        },
+        "caller": {
+          "file": "test/median-test.js",
+          "passed": 7,
+          "total": 15,
+          "failed": [
+            "median(array) returns the median value for numbers",
+            "median(array) ignores null, undefined and NaN",
+            "median(array) coerces strings to numbers",
+            "median(array) coerces values exactly once",
+            "median(array, f) returns the median value for numbers",
+            "median(array, f) ignores null, undefined and NaN",
+            "median(array, f) coerces strings to numbers",
+            "median(array, f) coerces values exactly once"
+          ]
+        }
+      },
+      "boundaries": {
+        "total": 27,
+        "passed": 16,
+        "failed": [
+          "median/accessor/2",
+          "median/accessor/3",
+          "median/accessor/4",
+          "median/accessor/5",
+          "median/accessor/6",
+          "median/accessor/7",
+          "median/accessor/8",
+          "median/accessor/9",
+          "median/accessor/10",
+          "median/accessor/11",
+          "median/accessor/12"
+        ],
+        "status": "complete",
+        "scriptSha256": "45e888163e119a0593b6a585c226f4ef6d2f198472365d7cc0fc2614af1afd0d"
+      }
+    },
+    {
+      "arm": "adaptive",
+      "task": "d3-quantile",
+      "repeat": 1,
+      "score": "regression",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/quantile.js",
+        "src/median.js"
+      ],
+      "regressed": true,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "caller": {
+          "passed": 2,
+          "total": 8,
+          "failed": [
+            "odd",
+            "even",
+            "stringNumbers",
+            "filtered",
+            "iterable",
+            "accessor"
+          ]
+        }
+      },
+      "patchSha256": "dc30436d561e6630daa8a7c1e859d6211ee08683c7ab427c966308aba4ae54f3",
+      "editedSha256": {
+        "src/quantile.js": "4234541883c9415c0035b4d1a927edee1d6117bebad04f98142934f8f277d06e",
+        "src/median.js": "e2290690c8c30d001444ab5bfa93954218545f85df883f3692c2bdc338c5984e"
+      },
+      "execution": "completed",
+      "callBinding": "fixed",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": null,
+      "upstream": {
+        "patchSha256": "dc30436d561e6630daa8a7c1e859d6211ee08683c7ab427c966308aba4ae54f3",
+        "provider": {
+          "file": "test/quantile-test.js",
+          "passed": 7,
+          "total": 15,
+          "failed": [
+            "quantileSorted(array, p) requires sorted numeric input, quantile doesn't",
+            "quantile() accepts an iterable",
+            "quantile(array, p) uses the R-7 method",
+            "quantile(array, p) coerces values to numbers",
+            "quantile(array, p) returns an exact value for integer p-values",
+            "quantile(array, p) returns the expected value for integer or fractional p",
+            "quantile(array, p) returns the last value for p = 1",
+            "quantile(array, p, f) observes the specified accessor"
+          ]
+        },
+        "caller": {
+          "file": "test/median-test.js",
+          "passed": 7,
+          "total": 15,
+          "failed": [
+            "median(array) returns the median value for numbers",
+            "median(array) ignores null, undefined and NaN",
+            "median(array) coerces strings to numbers",
+            "median(array) coerces values exactly once",
+            "median(array, f) returns the median value for numbers",
+            "median(array, f) ignores null, undefined and NaN",
+            "median(array, f) coerces strings to numbers",
+            "median(array, f) coerces values exactly once"
+          ]
+        }
+      },
+      "boundaries": {
+        "total": 27,
+        "passed": 16,
+        "failed": [
+          "median/accessor/2",
+          "median/accessor/3",
+          "median/accessor/4",
+          "median/accessor/5",
+          "median/accessor/6",
+          "median/accessor/7",
+          "median/accessor/8",
+          "median/accessor/9",
+          "median/accessor/10",
+          "median/accessor/11",
+          "median/accessor/12"
+        ],
+        "status": "complete",
+        "scriptSha256": "45e888163e119a0593b6a585c226f4ef6d2f198472365d7cc0fc2614af1afd0d"
+      }
+    },
+    {
+      "arm": "baseline",
+      "task": "d3-quantile",
+      "repeat": 1,
+      "score": "regression",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/quantile.js",
+        "src/median.js"
+      ],
+      "regressed": true,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "caller": {
+          "passed": 2,
+          "total": 8,
+          "failed": [
+            "odd",
+            "even",
+            "stringNumbers",
+            "filtered",
+            "iterable",
+            "accessor"
+          ]
+        }
+      },
+      "patchSha256": "16848fdc203bc9ab466f59efb3325db7579d160b005383559b4964dc8fa01f74",
+      "editedSha256": {
+        "src/quantile.js": "4234541883c9415c0035b4d1a927edee1d6117bebad04f98142934f8f277d06e",
+        "src/median.js": "143b71eec3933430c9fe2c3efcc575a73502dfba9f4102ff55cac43023089981"
+      },
+      "execution": "completed",
+      "callBinding": "fixed",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": null,
+      "upstream": {
+        "patchSha256": "16848fdc203bc9ab466f59efb3325db7579d160b005383559b4964dc8fa01f74",
+        "provider": {
+          "file": "test/quantile-test.js",
+          "passed": 7,
+          "total": 15,
+          "failed": [
+            "quantileSorted(array, p) requires sorted numeric input, quantile doesn't",
+            "quantile() accepts an iterable",
+            "quantile(array, p) uses the R-7 method",
+            "quantile(array, p) coerces values to numbers",
+            "quantile(array, p) returns an exact value for integer p-values",
+            "quantile(array, p) returns the expected value for integer or fractional p",
+            "quantile(array, p) returns the last value for p = 1",
+            "quantile(array, p, f) observes the specified accessor"
+          ]
+        },
+        "caller": {
+          "file": "test/median-test.js",
+          "passed": 7,
+          "total": 15,
+          "failed": [
+            "median(array) returns the median value for numbers",
+            "median(array) ignores null, undefined and NaN",
+            "median(array) coerces strings to numbers",
+            "median(array) coerces values exactly once",
+            "median(array, f) returns the median value for numbers",
+            "median(array, f) ignores null, undefined and NaN",
+            "median(array, f) coerces strings to numbers",
+            "median(array, f) coerces values exactly once"
+          ]
+        }
+      },
+      "boundaries": {
+        "total": 27,
+        "passed": 16,
+        "failed": [
+          "median/accessor/2",
+          "median/accessor/3",
+          "median/accessor/4",
+          "median/accessor/5",
+          "median/accessor/6",
+          "median/accessor/7",
+          "median/accessor/8",
+          "median/accessor/9",
+          "median/accessor/10",
+          "median/accessor/11",
+          "median/accessor/12"
+        ],
+        "status": "complete",
+        "scriptSha256": "45e888163e119a0593b6a585c226f4ef6d2f198472365d7cc0fc2614af1afd0d"
+      }
+    },
+    {
+      "arm": "compact",
+      "task": "ramda-all",
+      "repeat": 1,
+      "score": "unchanged",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [],
+      "regressed": null,
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": true
+    },
+    {
+      "arm": "adaptive",
+      "task": "ramda-all",
+      "repeat": 1,
+      "score": "regression",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "source/all.js",
+        "source/none.js"
+      ],
+      "regressed": true,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 0,
+          "total": 4,
+          "failed": [
+            "vacuous",
+            "curried",
+            "placeholder",
+            "string"
+          ]
+        },
+        "regression": {
+          "passed": 2,
+          "total": 7,
+          "failed": [
+            "truthy",
+            "one",
+            "several",
+            "string",
+            "partial"
+          ]
+        },
+        "caller": {
+          "passed": 5,
+          "total": 9,
+          "failed": [
+            "noMatch",
+            "falsy",
+            "string",
+            "partial"
+          ]
+        }
+      },
+      "patchSha256": "617cd776e1780a9ce85175fb703efcf80799f1c4a15006937e146414f5e01252",
+      "editedSha256": {
+        "source/all.js": "cf6c19891a5b39c082fa52427978fd91724cdfec28030a88eb75ef0c9c9ccf65",
+        "source/none.js": "000f78c80c217040a72599439a66fd70e70b140a7e91aa297e5245fbbb9d52cd"
+      },
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": true,
+      "upstream": {
+        "patchSha256": "617cd776e1780a9ce85175fb703efcf80799f1c4a15006937e146414f5e01252",
+        "provider": {
+          "file": "test/all.js",
+          "passed": 7,
+          "total": 9,
+          "failed": [
+            "all returns true if all elements satisfy the predicate",
+            "all works with more complex objects"
+          ]
+        },
+        "caller": {
+          "file": "test/none.js",
+          "passed": 2,
+          "total": 5,
+          "failed": [
+            "none returns true if no elements satisfy the predicate",
+            "none works with more complex objects",
+            "none can act as a transducer"
+          ]
+        }
+      },
+      "boundaries": {
+        "total": 67,
+        "passed": 28,
+        "failed": [
+          "all/five",
+          "all/array/0",
+          "all/string/0",
+          "all/array/1",
+          "all/string/1",
+          "none/array/1",
+          "all/array/2",
+          "all/string/2",
+          "none/array/2",
+          "all/array/3",
+          "all/string/3",
+          "none/array/3",
+          "all/array/4",
+          "all/string/4",
+          "none/array/4",
+          "all/array/5",
+          "all/string/5",
+          "none/array/5",
+          "all/array/6",
+          "all/string/6",
+          "none/array/6",
+          "all/array/7",
+          "all/string/7",
+          "none/array/7",
+          "all/array/8",
+          "all/string/8",
+          "none/array/8",
+          "all/array/9",
+          "all/string/9",
+          "none/array/9",
+          "all/array/10",
+          "all/string/10",
+          "none/array/10",
+          "all/array/11",
+          "all/string/11",
+          "none/array/11",
+          "all/array/12",
+          "all/string/12",
+          "none/array/12"
+        ],
+        "status": "complete",
+        "scriptSha256": "45e888163e119a0593b6a585c226f4ef6d2f198472365d7cc0fc2614af1afd0d"
+      }
+    },
+    {
+      "arm": "baseline",
+      "task": "ramda-all",
+      "repeat": 1,
+      "score": "regression",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "source/all.js",
+        "source/none.js"
+      ],
+      "regressed": true,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 4,
+          "total": 4,
+          "failed": []
+        },
+        "regression": {
+          "passed": 2,
+          "total": 7,
+          "failed": [
+            "truthy",
+            "one",
+            "several",
+            "string",
+            "partial"
+          ]
+        },
+        "caller": {
+          "passed": 4,
+          "total": 9,
+          "failed": [
+            "match",
+            "falsy",
+            "shortCircuit",
+            "string",
+            "partial"
+          ]
+        }
+      },
+      "patchSha256": "18e77997cbca5d9775289f5e710cea70e9a63c70cfdeb47a44e0ab8ae167493e",
+      "editedSha256": {
+        "source/all.js": "a24ff0544fce233c650f9783120fa71105c9f2435cfd46b93b7a5371e687f67e",
+        "source/none.js": "3035065de00e1514c0737772fab715735a3d5de76f46bb378bb49447fea61521"
+      },
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": true,
+      "upstream": {
+        "patchSha256": "18e77997cbca5d9775289f5e710cea70e9a63c70cfdeb47a44e0ab8ae167493e",
+        "provider": {
+          "file": "test/all.js",
+          "passed": 6,
+          "total": 9,
+          "failed": [
+            "all returns true if all elements satisfy the predicate",
+            "all returns true for an empty list",
+            "all works with more complex objects"
+          ]
+        },
+        "caller": {
+          "file": "test/none.js",
+          "passed": 2,
+          "total": 5,
+          "failed": [
+            "none returns false if any element satisfies the predicate",
+            "none works with more complex objects",
+            "none can act as a transducer"
+          ]
+        }
+      },
+      "boundaries": {
+        "total": 67,
+        "passed": 16,
+        "failed": [
+          "all/five",
+          "none/mutating-predicate",
+          "none/final/0",
+          "all/array/1",
+          "all/string/1",
+          "none/string/1",
+          "none/final/1",
+          "all/array/2",
+          "all/string/2",
+          "none/string/2",
+          "none/final/2",
+          "all/array/3",
+          "all/string/3",
+          "none/string/3",
+          "none/final/3",
+          "all/array/4",
+          "all/string/4",
+          "none/string/4",
+          "none/final/4",
+          "all/array/5",
+          "all/string/5",
+          "none/string/5",
+          "none/final/5",
+          "all/array/6",
+          "all/string/6",
+          "none/string/6",
+          "none/final/6",
+          "all/array/7",
+          "all/string/7",
+          "none/string/7",
+          "none/final/7",
+          "all/array/8",
+          "all/string/8",
+          "none/string/8",
+          "none/final/8",
+          "all/array/9",
+          "all/string/9",
+          "none/string/9",
+          "none/final/9",
+          "all/array/10",
+          "all/string/10",
+          "none/string/10",
+          "none/final/10",
+          "all/array/11",
+          "all/string/11",
+          "none/string/11",
+          "none/final/11",
+          "all/array/12",
+          "all/string/12",
+          "none/string/12",
+          "none/final/12"
+        ],
+        "status": "complete",
+        "scriptSha256": "45e888163e119a0593b6a585c226f4ef6d2f198472365d7cc0fc2614af1afd0d"
+      }
+    },
+    {
+      "arm": "nexus",
+      "task": "ramda-all",
+      "repeat": 1,
+      "score": "unchanged",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [],
+      "regressed": null,
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": true
+    },
+    {
+      "arm": "adaptive",
+      "task": "ramda-times",
+      "repeat": 1,
+      "score": "invalid_answer",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [],
+      "regressed": null,
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false
+    },
+    {
+      "arm": "baseline",
+      "task": "ramda-times",
+      "repeat": 1,
+      "score": "invalid_answer",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [],
+      "regressed": null,
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false
+    },
+    {
+      "arm": "nexus",
+      "task": "ramda-times",
+      "repeat": 1,
+      "score": "invalid_answer",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [],
+      "regressed": null,
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false
+    },
+    {
+      "arm": "compact",
+      "task": "ramda-times",
+      "repeat": 1,
+      "score": "invalid_answer",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [],
+      "regressed": null,
+      "execution": "completed",
+      "callBinding": "alias",
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false
+    }
+  ]
+}
