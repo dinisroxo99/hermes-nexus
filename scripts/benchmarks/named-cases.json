@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "d3-array",
+      "source": "https://github.com/d3/d3-array.git",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "cases": [
+        {
+          "id": "d3-minindex",
+          "title": "Report one-based minimum positions",
+          "request": "Change minIndex to return a one-based position, with 0 for no comparable value. Keep the first minimum, skipped elements and zero-based accessor arguments. Keep leastIndex zero-based with -1 on failure for its default, comparator and unary accessor paths.",
+          "target": "src/minIndex.js",
+          "caller": "src/leastIndex.js",
+          "edits": [
+            {
+              "path": "src/minIndex.js",
+              "span": "return minIndex;",
+              "anchor": "minIndex",
+              "names": [
+                "minIndex"
+              ],
+              "aliases": {}
+            },
+            {
+              "path": "src/leastIndex.js",
+              "span": "if (compare.length === 1) return minIndex(values, compare);",
+              "anchor": "minIndex(values, compare)",
+              "names": [
+                "result"
+              ],
+              "aliases": {
+                "result": "minIndex(values, compare)"
+              }
+            }
+          ],
+          "examples": {
+            "change": [
+              "minIndex([9,3])",
+              "1",
+              "2"
+            ],
+            "preserve": [
+              [
+                "leastIndex([9,3],identity)",
+                "1"
+              ],
+              [
+                "leastIndex([],identity)",
+                "-1"
+              ]
+            ]
+          },
+          "tests": [
+            "test/minIndex-test.js",
+            "test/leastIndex-test.js"
+          ]
+        },
+        {
+          "id": "d3-quantile",
+          "title": "Use percentages in the default quantile API",
+          "request": "Change only the default quantile function to accept p as a percentage from 0 to 100 instead of a fraction. Keep coercion, clamping, interpolation, accessors and missing-value handling. Keep median at the 50th percentile and preserve the fractional scale of quantileIndex, quantileSorted and medianIndex's existing call.",
+          "target": "src/quantile.js",
+          "caller": "src/median.js",
+          "edits": [
+            {
+              "path": "src/quantile.js",
+              "span": "values = Float64Array.from(numbers(values, valueof));\n  if (!(n = values.length) || isNaN(p = +p)) return;",
+              "anchor": "+p",
+              "names": [
+                "p"
+              ],
+              "aliases": {}
+            },
+            {
+              "path": "src/median.js",
+              "span": "return quantile(values, 0.5, valueof);",
+              "anchor": "0.5",
+              "names": [
+                "half"
+              ],
+              "aliases": {
+                "half": "0.5"
+              }
+            }
+          ],
+          "examples": {
+            "change": [
+              "quantile([0,8],25)",
+              "8",
+              "2"
+            ],
+            "preserve": [
+              [
+                "quantile([1,7],0)",
+                "1"
+              ],
+              [
+                "median([2,10])",
+                "6"
+              ]
+            ]
+          },
+          "tests": [
+            "test/quantile-test.js",
+            "test/median-test.js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ramda",
+      "source": "https://github.com/ramda/ramda.git",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "cases": [
+        {
+          "id": "ramda-all",
+          "title": "Require a nonempty collection for universal success",
+          "request": "For arrays and strings, change all to return false on an empty input. Preserve strict booleans, short-circuiting, currying and nonempty behavior. Keep none true on empty input, true when no element matches and false on a match.",
+          "target": "source/all.js",
+          "caller": "source/none.js",
+          "edits": [
+            {
+              "path": "source/all.js",
+              "span": "return true;",
+              "anchor": "true",
+              "names": [
+                "idx"
+              ],
+              "aliases": {}
+            },
+            {
+              "path": "source/none.js",
+              "span": "return all(_complement(fn), input);",
+              "anchor": "all(_complement(fn), input)",
+              "names": [
+                "result",
+                "size"
+              ],
+              "aliases": {
+                "result": "all(_complement(fn), input)",
+                "size": "input.length"
+              }
+            }
+          ],
+          "examples": {
+            "change": [
+              "all(even,[])",
+              "true",
+              "false"
+            ],
+            "preserve": [
+              [
+                "all(even,[2,4])",
+                "true"
+              ],
+              [
+                "none(even,[])",
+                "true"
+              ]
+            ]
+          },
+          "tests": [
+            "test/all.js",
+            "test/none.js"
+          ]
+        },
+        {
+          "id": "ramda-times",
+          "title": "Represent a zero-length generation explicitly",
+          "request": "Make times return undefined when the coerced length is zero. Keep positive counts, callback indices, invalid-length RangeErrors and currying. Preserve repeat returning a fresh empty array at zero, object identity at positive counts, errors and currying.",
+          "target": "source/times.js",
+          "caller": "source/repeat.js",
+          "edits": [
+            {
+              "path": "source/times.js",
+              "span": "return list;",
+              "anchor": "list",
+              "names": [
+                "len",
+                "list"
+              ],
+              "aliases": {}
+            },
+            {
+              "path": "source/repeat.js",
+              "span": "return times(always(value), n);",
+              "anchor": "times(always(value), n)",
+              "names": [
+                "result",
+                "empty"
+              ],
+              "aliases": {
+                "result": "times(always(value), n)",
+                "empty": "[]"
+              }
+            }
+          ],
+          "examples": {
+            "change": [
+              "times(identity,0)",
+              "[]",
+              "undefined"
+            ],
+            "preserve": [
+              [
+                "times(identity,2)",
+                "[0,1]"
+              ],
+              [
+                "repeat(7,0)",
+                "[]"
+              ]
+            ]
+          },
+          "tests": [
+            "test/times.js",
+            "test/repeat.js"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -18,3 +18,7 @@ docs/development/paired-format-protocol.md text eol=lf
 docs/development/paired-format-*proposals.json text eol=lf
 scripts/benchmarks/calibration-cases.json text eol=lf
 scripts/benchmarks/calibration-acceptance.mjs text eol=lf
+docs/development/paired-named-protocol.md text eol=lf
+docs/development/paired-named-*proposals.json text eol=lf
+scripts/benchmarks/named-cases.json text eol=lf
+scripts/benchmarks/named-acceptance.mjs text eol=lf
