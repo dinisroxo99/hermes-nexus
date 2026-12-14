@@ -4,9 +4,9 @@ import { matchWorkspaceScopes } from "./workspace-scope.js";
 import { boundedContextText as text, contextError } from "./task-context-policy.js";
 import { isAnalyzerSymbolLabel } from "../analyzers/common/analyzer-provider-contract.js";
 import { AGENT_MANIFEST_LIMITS } from "./agent-manifest.js";
+import { isTestPath } from "./test-path.js";
 
 const within = (file, directory) => directory === "." || file === directory || file.startsWith(`${directory}/`);
-const isTest = (file) => /\.(?:tsx?|jsx?|cs|py|go|rs|java)$/i.test(file) && /(?:^|\/)(?:__tests__|tests?|specs?)(?:\/|$)|\.(?:test|spec)\.|Tests?\.cs$|(?:^|\/)test_|_test\.go$/i.test(file);
 const stem = (file) => path.posix.basename(file).replace(/\.[^.]+$/, "").replace(/(?:\.(?:test|spec)|_test|Tests?)$/i, "").replace(/^test_/i, "").toLowerCase();
 
 const source = (file, trust, reason) => ({ trust, reason, source: { path: file.path, sha256: file.sha256 } });
@@ -101,7 +101,7 @@ function selectFiles({ task, includeExcerpts }, files, symbols, { explicit, lexi
     path: file.path, byteSize: file.byteSize, ...excerpt(file, includeExcerpts),
     provenance: source(file, trust, explicit(file.path) ? "task_path" : "related_symbol_or_name")
   }));
-  const testItems = files.filter((file) => isTest(file.path)
+  const testItems = files.filter((file) => isTestPath(file.path)
     && (targets.has(file.path) || [...targets].some((target) => stem(target) === stem(file.path))))
     .map((file) => ({ path: file.path, confidence: "heuristic",
       provenance: source(file, "derived_analysis", targets.has(file.path) ? "task_path_or_reference" : "basename_convention")
