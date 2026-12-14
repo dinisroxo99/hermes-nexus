@@ -87,11 +87,12 @@ For a registered project, the service can:
 - Sync a project's validated run history and observe API usage on selected Kanban workers.
   [Run history](docs/development/run-history.md) · [Worker usage](docs/development/worker-usage-observer.md)
 - Reproduce measured baseline/Nexus experiments and score deterministic questions against a frozen corpus.
+  [Paired repository evaluation](docs/development/paired-repository-results.md) ·
   [Paired benchmark](docs/development/paired-hermes-benchmark.md) · [Frozen evaluation](docs/development/project-question-evaluation.md) · [Verified dataset export](docs/development/validated-datasets.md)
 - Check service readiness, monitor an observation window, and back up and restore the project registry and
   validated history. [Operations and recovery](docs/development/operations-and-recovery.md)
 
-The [current development checkpoint](docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09) records the
+The [current development checkpoint](docs/CURRENT_STATUS.md#development-checkpoint-2026-12-14) records the
 remaining product and runtime dependencies. Historical installation records follow.
 
 Public code checkpoint `050540d0ebb3899198a5695eaec913de59cb1b8d` (merge of

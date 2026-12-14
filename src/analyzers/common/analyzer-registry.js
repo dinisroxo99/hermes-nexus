@@ -1,6 +1,7 @@
 import { detectProjectType } from "./analyzer-detection.js";
 import { dotNetAnalyzer } from "../dotnet/dotnet-analyzer.js";
 import { typeScriptAnalyzer } from "../typescript/typescript-analyzer.js";
+import { STATIC_IMPORT_PROVIDER } from "../typescript/static-import-provider.js";
 import { normalizeProviderDescriptor, PROVIDER_LIMITS, providerError } from "./analyzer-provider-contract.js";
 import { SERENA_PROVIDER } from "../external/serena-provider.js";
 
@@ -43,9 +44,11 @@ registerAnalyzer(typeScriptAnalyzer);
 export function listAnalyzerProviders(externalProviders = [], options = {}) {
   if (!Array.isArray(externalProviders) || externalProviders.length > PROVIDER_LIMITS.providers - 2) throw providerError();
   if (options.serena) externalProviders = [...externalProviders, SERENA_PROVIDER];
-  if (externalProviders.length > PROVIDER_LIMITS.providers - 2) throw providerError();
+  const optional = options.staticImports === true ? [STATIC_IMPORT_PROVIDER] : [];
+  if (externalProviders.length + optional.length > PROVIDER_LIMITS.providers - 2) throw providerError();
   const capabilities = { boundedSourceAnalysis: "structural", detection: "structural", symbols: "structural", references: "structural", dependencies: "structural" };
   const providers = [
+    ...optional,
     normalizeProviderDescriptor({ id: "native.dotnet", version: "1", kind: "native", priority: 200, languages: ["csharp"], capabilities }),
     normalizeProviderDescriptor({ id: "native.typescript", version: "5", kind: "native", priority: 190, languages: ["typescript", "javascript"], capabilities }),
     ...externalProviders.map((provider) => {

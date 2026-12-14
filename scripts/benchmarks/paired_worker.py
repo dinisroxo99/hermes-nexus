@@ -1,4 +1,5 @@
 """One Hermes session in a fresh home. Its parent supplies an allowlisted process environment."""
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -25,25 +26,27 @@ def restrict_network(endpoint):
     sys.addaudithook(audit)
 
 
-def run(job):
-    restrict_network(job["endpoint"])
-    sys.path.insert(0, job["hermes"])
-    sys.path.insert(0, str(REPO))
+def register_read_tool(job, work, reads):
     from hermes_cli.plugins import PluginContext, PluginManifest, discover_plugins, get_plugin_manager
-    from hermes_state import SessionDB
-    from run_agent import AIAgent
-    from scripts.nexus_session_usage.report import report_usage
 
-    home = Path(job["home"])
-    work = Path(job["work"])
-    sid = job["sessionId"]
-    reads = []
+    readable = frozenset(job.get("readableFiles", FILES))
 
     def read_fixture(args, **_):
         name = args.get("path")
-        allowed = isinstance(name, str) and name in FILES
-        reads.append(name if allowed else None)
-        return json.dumps({"text": (work / name).read_text()} if allowed else {"error": "unknown_fixture_file"})
+        if not isinstance(name, str) or name not in readable:
+            reads.append(None)
+            return json.dumps({"error": "unknown_fixture_file"})
+        file = work / name
+        if "readableFiles" in job:
+            try:
+                payload = read_repository_file(work, file, job["readableFiles"][name])
+            except (OSError, ValueError):
+                reads.append(None)
+                return json.dumps({"error": "unreadable_repository_file"})
+        else:
+            payload = file.read_text()
+        reads.append(name)
+        return json.dumps({"text": payload})
 
     discover_plugins()
     ctx = PluginContext(PluginManifest(name="nexus_benchmark"), get_plugin_manager())
@@ -51,6 +54,65 @@ def run(job):
         "name": "read_benchmark_file", "description": "Read a repository fixture file by its exact listed path.",
         "parameters": {"type": "object", "required": ["path"], "properties": {"path": {"type": "string"}}}
     }, read_fixture)
+
+
+def read_repository_file(work, file, blob):
+    if file.resolve(strict=True) != work / file.relative_to(work):
+        raise ValueError("symlinked_repository_file")
+    with file.open("rb") as stream:
+        data = stream.read(64 * 1024 + 1)
+    if len(data) > 64 * 1024 or b"\x00" in data:
+        raise ValueError("unreadable_repository_file")
+    if hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest() != blob:
+        raise ValueError("repository_blob_mismatch")
+    return data.decode("utf-8")
+
+
+def session_metadata(db_path, sid):
+    from scripts.nexus_session_usage.snapshot import open_snapshot
+
+    with open_snapshot(db_path) as db:
+        row = db.execute(
+            "SELECT system_prompt_hash, cost_status, cost_source, estimated_cost_usd, actual_cost_usd "
+            "FROM sessions WHERE id = ?", (sid,)
+        ).fetchone()
+    if not row:
+        return None
+    digest, status, source, estimated, actual = row
+    return {"systemPromptHash": digest, "costStatus": status, "costSource": source,
+            "estimatedUsd": estimated if status == "estimated" else None,
+            "actualUsd": actual if status == "actual" else None}
+
+
+def observe_usage(db_path, sid, repository):
+    from scripts.nexus_session_usage.report import report_usage
+    from scripts.nexus_session_usage.snapshot import UsageError
+
+    try:
+        sample = report_usage(db_path, sid)["sessions"][0]
+    except UsageError as error:
+        return {"usage": {"status": "unavailable", "reason": str(error)}}
+    if not repository:
+        return {"usage": sample}
+    try:
+        metadata = session_metadata(db_path, sid)
+    except UsageError as error:
+        metadata = {"status": "unavailable", "reason": str(error)}
+    return {"usage": sample, "nativeMetadata": metadata}
+
+
+def run(job):
+    restrict_network(job["endpoint"])
+    sys.path.insert(0, job["hermes"])
+    sys.path.insert(0, str(REPO))
+    from hermes_state import SessionDB
+    from run_agent import AIAgent
+
+    home = Path(job["home"])
+    work = Path(job["work"])
+    sid = job["sessionId"]
+    reads = []
+    register_read_tool(job, work, reads)
     db_path = home / "benchmark.sqlite"
     db = SessionDB(db_path=db_path)
     agent = None
@@ -80,8 +142,8 @@ def run(job):
         if agent:
             agent.close()
         db.close()
-    sample = report_usage(db_path, sid)["sessions"][0]
-    result.update({"usage": sample, "fixtureReadCalls": len(reads), "filesRead": sorted({name for name in reads if name})})
+    result.update(observe_usage(db_path, sid, "readableFiles" in job))
+    result.update(fixtureReadCalls=len(reads), filesRead=sorted({name for name in reads if name}))
     return result
 
 

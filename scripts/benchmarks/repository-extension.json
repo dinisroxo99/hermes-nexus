@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "project": "hermes-nexus",
+  "revision": "e6e65acbf14324a2f62e0999983fb49a379ddfdc",
+  "cases": [
+    {
+      "id": "nexus-observed-task-callers",
+      "title": "Map the callers of observed task comparison",
+      "target": "src/lib/compare-observed-tasks.js",
+      "question": "Plan a change to the comparison result. Which other production JavaScript modules under src/ import src/lib/compare-observed-tasks.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/lib/guarded-task-context.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The guard and task-conflict route both import the comparator. The route leads to the intelligence router and then the server."
+    },
+    {
+      "id": "nexus-absence-witness-contract",
+      "title": "Review a change to destination absence evidence",
+      "target": "src/lib/create-destination-absence-witness.js",
+      "question": "A destination witness field may be renamed. Which other production JavaScript modules under src/ import src/lib/create-destination-absence-witness.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/lib/directory-transfer-evidence.js",
+        "src/lib/operation-tree-evidence.js",
+        "src/lib/project-create-observation.js",
+        "src/lib/project-operation-observation.js",
+        "src/lib/task-brief.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "Directory transfer and create observation import the witness. Their reverse branches reach tree and operation observation and task briefs, both HTTP handlers, the intelligence router and the server."
+    },
+    {
+      "id": "nexus-directory-move-refactor",
+      "title": "Trace the directory move implementation",
+      "target": "src/lib/directory-transfer-evidence.js",
+      "question": "Before refactoring directory move handling, identify its consumers. Which other production JavaScript modules under src/ import src/lib/directory-transfer-evidence.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/lib/project-operation-observation.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "Operation observation imports the transfer helper. The operation route imports that observation, then the intelligence router and server import the route chain."
+    },
+    {
+      "id": "nexus-scope-service-fanout",
+      "title": "Find the consumers of scope construction",
+      "target": "src/lib/effective-task-scope-service.js",
+      "question": "Review the effect of a change to scope construction. Which other production JavaScript modules under src/ import src/lib/effective-task-scope-service.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/lib/guarded-task-context.js",
+        "src/lib/project-operation-observation.js",
+        "src/lib/task-diff-audit.js",
+        "src/routes/effective-task-scope.routes.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The guard, diff audit and scope and conflict routes import the service. Diff audit also reaches operation observation and its route. Registration leads through the intelligence router to the server."
+    },
+    {
+      "id": "nexus-indexer-entry-points",
+      "title": "Locate the SCIP indexing entry points",
+      "target": "src/lib/indexer.js",
+      "question": "A new indexing option needs to reach the HTTP entry point. Which other production JavaScript modules under src/ import src/lib/indexer.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/routes/index.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The index route imports runScipIndex and the server imports the index route."
+    },
+    {
+      "id": "nexus-create-observation-callers",
+      "title": "Trace create observation across module boundaries",
+      "target": "src/lib/project-create-observation.js",
+      "question": "Inspect the consumers before changing create observation semantics. Which other production JavaScript modules under src/ import src/lib/project-create-observation.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/lib/directory-transfer-evidence.js",
+        "src/lib/operation-tree-evidence.js",
+        "src/lib/project-operation-observation.js",
+        "src/lib/task-brief.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "Tree evidence, operation observation and task briefs import create observation. Tree evidence feeds directory transfer. The two HTTP branches meet at the intelligence router and the server."
+    },
+    {
+      "id": "nexus-discovery-routing",
+      "title": "Trace project discovery to its public surface",
+      "target": "src/lib/project-discovery.js",
+      "question": "A discovery option is being considered. Which other production JavaScript modules under src/ import src/lib/project-discovery.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The intelligence router imports project discovery directly. The server imports that router."
+    },
+    {
+      "id": "nexus-history-answer-schema",
+      "title": "Assess a file history response change",
+      "target": "src/lib/project-file-history.js",
+      "question": "Assess the impact of extending the file history response. Which other production JavaScript modules under src/ import src/lib/project-file-history.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/lib/project-question.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "Project questions import file history. The question handler, intelligence router and server form the remaining importer chain."
+    },
+    {
+      "id": "nexus-operation-response",
+      "title": "Locate the operation observation API boundary",
+      "target": "src/lib/project-operation-observation.js",
+      "question": "An operation response field may change. Which other production JavaScript modules under src/ import src/lib/project-operation-observation.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The project operation handler imports observeProjectOperation. The intelligence router imports the handler and the server imports the router."
+    },
+    {
+      "id": "nexus-question-dispatch",
+      "title": "Trace the project question dispatcher",
+      "target": "src/lib/project-question.js",
+      "question": "Plan the service-side integration of a new question kind. Which other production JavaScript modules under src/ import src/lib/project-question.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The question route imports askProject. The intelligence router registers the route and is imported by the server. CLI programs are outside src/."
+    },
+    {
+      "id": "nexus-scope-symbol-declarations",
+      "title": "Assess a symbol evidence contract change",
+      "target": "src/lib/project-scope-symbol-evidence.js",
+      "question": "Review the reach of a change to the symbol declaration witness. Which other production JavaScript modules under src/ import src/lib/project-scope-symbol-evidence.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/lib/effective-task-scope-service.js",
+        "src/lib/guarded-task-context.js",
+        "src/lib/project-operation-observation.js",
+        "src/lib/task-diff-audit.js",
+        "src/routes/effective-task-scope.routes.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The scope service imports symbol evidence and feeds the guard, diff audit and scope and conflict handlers. The audit branch reaches operation observation and its handler. Both routing layers reach the server."
+    },
+    {
+      "id": "nexus-symbol-lookup-interface",
+      "title": "Locate consumers of project symbol lookup",
+      "target": "src/lib/project-symbol-location.js",
+      "question": "Trace a possible change to the symbol location interface. Which other production JavaScript modules under src/ import src/lib/project-symbol-location.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/lib/project-question.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The question dispatcher imports locateProjectSymbol. Its HTTP handler, the intelligence router and the server form the reverse chain."
+    },
+    {
+      "id": "nexus-brief-response-contract",
+      "title": "Identify consumers of the task brief response",
+      "target": "src/lib/task-brief.js",
+      "question": "Evaluate the reach of a change to the task brief response. Which other production JavaScript modules under src/ import src/lib/task-brief.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The task brief handler imports buildTaskBrief. The intelligence router imports this handler and the server imports the router."
+    },
+    {
+      "id": "nexus-conflict-result-consumers",
+      "title": "Map consumers of conflict findings",
+      "target": "src/lib/task-conflict-comparison.js",
+      "question": "Review which modules depend on the conflict result structure. Which other production JavaScript modules under src/ import src/lib/task-conflict-comparison.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/lib/compare-observed-tasks.js",
+        "src/lib/guarded-task-context.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "Observed task comparison imports compareTaskScopes. The guard and conflict handler import that comparison. Registration reaches the intelligence router and server."
+    },
+    {
+      "id": "nexus-impact-binding-change",
+      "title": "Trace impact binding checks through conflict analysis",
+      "target": "src/lib/task-conflict-impact.js",
+      "question": "Check the reach of a proposed revision-binding fix. Which other production JavaScript modules under src/ import src/lib/task-conflict-impact.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/lib/compare-observed-tasks.js",
+        "src/lib/guarded-task-context.js",
+        "src/lib/task-conflict-comparison.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "Both the scope comparator and the observed task comparator import impact binding logic. The latter leads to the guard and conflict handler, then to the intelligence router and server."
+    },
+    {
+      "id": "nexus-diff-baseline-audit",
+      "title": "Trace a diff baseline format change",
+      "target": "src/lib/task-diff-audit.js",
+      "question": "A change to diff baseline validation needs a consumer review. Which other production JavaScript modules under src/ import src/lib/task-diff-audit.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/lib/guarded-task-context.js",
+        "src/lib/project-operation-observation.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "Guard preparation and operation observation import the audit library. The operation route, intelligence router and server provide the HTTP path."
+    },
+    {
+      "id": "nexus-evidence-options",
+      "title": "Map shared evidence configuration across routes",
+      "target": "src/routes/project-evidence-options.js",
+      "question": "Assess a new field in the shared evidence options. Which other production JavaScript modules under src/ import src/routes/project-evidence-options.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The operation, question and brief handlers import projectEvidenceOptions. All three are imported by the intelligence router, which the server imports."
+    },
+    {
+      "id": "nexus-scope-route-reuse",
+      "title": "Check for reuse of scope request normalization",
+      "target": "src/routes/effective-task-scope.routes.js",
+      "question": "Before changing scope body normalization, inspect how the route module is reused. Which other production JavaScript modules under src/ import src/routes/effective-task-scope.routes.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The conflict handler and intelligence router both import the scope route module. The server imports the intelligence router."
+    },
+    {
+      "id": "nexus-json-body-readers",
+      "title": "Identify routes affected by JSON size limits",
+      "target": "src/utils/request-body.js",
+      "question": "A change to JSON request limits needs an impact review. Which other production JavaScript modules under src/ import src/utils/request-body.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/routes/effective-task-scope.routes.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/routes/task-context.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "Seven route modules import the body reader, including the intelligence router itself. The server imports the router."
+    },
+    {
+      "id": "nexus-validation-consumers",
+      "title": "Trace validation rules across API families",
+      "target": "src/utils/validation.js",
+      "question": "Plan a refactor of shared request validation. Which other production JavaScript modules under src/ import src/utils/validation.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "production",
+      "expected": [
+        "src/routes/cache.routes.js",
+        "src/routes/explore.routes.js",
+        "src/routes/index.routes.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/projects.routes.js",
+        "src/server.js"
+      ],
+      "oracle": "The cache, exploration, index, intelligence and project routes import validation utilities. All five are imported by the server."
+    },
+    {
+      "id": "nexus-coupling-rule-tests",
+      "title": "Select regression tests for the machine ID rule",
+      "target": "src/lib/direct-coupling-producer.js",
+      "question": "Before extending the coupling rule, locate its existing regression coverage. Which *.test.js files under tests/ import src/lib/direct-coupling-producer.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "tests",
+      "expected": [
+        "tests/direct-coupling-producer.test.js"
+      ],
+      "oracle": "The direct coupling producer test imports the witness functions directly. The separate witness CLI has no static path to another test."
+    },
+    {
+      "id": "nexus-guard-preparation-tests",
+      "title": "Find tests for guarded task preparation",
+      "target": "src/lib/guarded-task-context.js",
+      "question": "A new guarded-task test should complement existing coverage. Which *.test.js files under tests/ import src/lib/guarded-task-context.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "tests",
+      "expected": [
+        "tests/guarded-project-task.test.js"
+      ],
+      "oracle": "The guarded project task test imports prepareGuardedTask directly. Invoking a worker as a subprocess creates no static import edge."
+    },
+    {
+      "id": "nexus-local-synthesis-tests",
+      "title": "Locate tests for answer citation generation",
+      "target": "src/lib/local-project-synthesis.js",
+      "question": "Identify existing tests before adding cases for citation validation. Which *.test.js files under tests/ import src/lib/local-project-synthesis.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "tests",
+      "expected": [
+        "tests/project-question-synthesis.test.js"
+      ],
+      "oracle": "The project question synthesis test imports synthesizeProjectAnswer. The optional runtime import in project questions is dynamic and falls outside this traversal."
+    },
+    {
+      "id": "nexus-readiness-handler-tests",
+      "title": "Trace readiness handler coverage across startup",
+      "target": "src/routes/readiness.routes.js",
+      "question": "Identify the test scope of a readiness handler change. Which *.test.js files under tests/ import src/routes/readiness.routes.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "tests",
+      "expected": [
+        "tests/nexus-readiness.test.js",
+        "tests/server-startup.test.js"
+      ],
+      "oracle": "The readiness test imports checkNexusReadiness. The server imports handleReadiness and the startup test imports the server."
+    },
+    {
+      "id": "nexus-exploration-wiring-tests",
+      "title": "Check startup coverage for the exploration routes",
+      "target": "src/routes/explore.routes.js",
+      "question": "Select regression tests before changing exploration route wiring. Which *.test.js files under tests/ import src/routes/explore.routes.js directly or transitively through static local imports? Return repository-relative paths.",
+      "kind": "tests",
+      "expected": [
+        "tests/server-startup.test.js"
+      ],
+      "oracle": "The server statically imports the exploration handlers. Its startup test is the only test importer reachable through this path."
+    }
+  ]
+}

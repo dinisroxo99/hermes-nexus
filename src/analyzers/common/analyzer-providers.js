@@ -4,15 +4,21 @@ import { contextDigest } from "../../lib/project-context-files.js";
 import { readExternalSnapshotResponse } from "../external/snapshot-provider.js";
 import { SERENA_PROVIDER } from "../external/serena-provider.js";
 import { runSerenaSnapshot } from "../external/serena-transport.js";
+import { analyzeStaticImports, STATIC_IMPORT_PROVIDER } from "../typescript/static-import-provider.js";
 
-function nativeEvidence(provider, snapshot, limits) {
-  const projectType = provider.id === "native.dotnet" ? "dotnet" : "typescript";
+function nativeGraph(projectType, snapshot, limits) {
   const analyzer = getAnalyzer(projectType);
   if (!analyzer) return null;
   const project = { name: "snapshot", absolutePath: "/__project_context__" };
   const opts = { nodeLimit: limits.nodeLimit, edgeLimit: limits.edgeLimit, sourceFiles: snapshot.files };
-  const raw = analyzer.fullGraph ? analyzer.fullGraph(project, opts) : analyzer.analyze(project, opts);
-  if (raw.success === false) return null;
+  return analyzer.fullGraph ? analyzer.fullGraph(project, opts) : analyzer.analyze(project, opts);
+}
+
+function nativeEvidence(provider, snapshot, limits) {
+  const projectType = provider.id === "native.dotnet" ? "dotnet" : "typescript";
+  const staticImports = provider.id === STATIC_IMPORT_PROVIDER.id;
+  const raw = staticImports ? analyzeStaticImports(snapshot, limits) : nativeGraph(projectType, snapshot, limits);
+  if (!raw || raw.success === false) return null;
   const files = new Set(snapshot.files.map((file) => file.path));
   const counts = new Map();
   for (const node of raw.nodes || []) counts.set(node.id, (counts.get(node.id) || 0) + 1);
@@ -36,7 +42,8 @@ function nativeEvidence(provider, snapshot, limits) {
   }
   return { projectType, nodes, edges, definitions: [], implementations: [], diagnostics: [],
     limited: Boolean(raw.limited || nodes.length < (raw.nodes || []).length),
-    partial: Number.isSafeInteger(raw.unrepresentedImports) && raw.unrepresentedImports > 0 };
+    // Static relative imports alone cannot establish complete dependency coverage.
+    partial: staticImports || (Number.isSafeInteger(raw.unrepresentedImports) && raw.unrepresentedImports > 0) };
 }
 
 export function analyzeProviderSnapshot(project, sourceFiles, options = {}) {

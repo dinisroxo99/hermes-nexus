@@ -125,37 +125,46 @@ def retain_native_snapshot(directory, source, session):
         return {"status": "retained", "file": output.name, "sha256": hashlib.file_digest(stored, "sha256").hexdigest()}
 
 
-def run_arm(args, root, work, revision, endpoint, example, evidence, arm, repeat):
-    session = f"bench-{repeat}-{example['id']}-{arm}"
-    home = root / session
+def invoke_worker(args, work, home, job):
     home.mkdir()
     (home / "hermes").mkdir()
     # Present the single benchmark tool directly instead of deferring it behind Hermes's discovery bridge.
     (home / "hermes" / "config.yaml").write_text(json.dumps({"tools": {"tool_search": {"enabled": "off"}}}))
-    prompt = task_prompt(example)
-    projection = evidence_turn(arm, evidence)
-    job = {"endpoint": endpoint, "home": str(home), "work": str(work), "hermes": str(args.hermes.resolve()),
-           "sessionId": session, "model": args.model, "prompt": prompt, "evidence": projection,
-           "result": str(home / "result.json")}
+    job = {**job, "home": str(home), "work": str(work), "hermes": str(args.hermes.resolve()),
+           "model": args.model, "result": str(home / "result.json")}
     (home / "job.json").write_text(json.dumps(job))
     env = {"PATH": os.environ["PATH"], "HOME": str(home), "HERMES_HOME": str(home / "hermes"),
            "HF_HUB_OFFLINE": "1", "PYTHONDONTWRITEBYTECODE": "1", "NO_COLOR": "1", "LC_ALL": "C.UTF-8"}
-    row = {"repeat": repeat, "task": example["id"], "arm": arm, "promptSha256": sha(prompt.encode()),
-           "evidenceBytes": len((projection or "").encode()), "evidenceSha256": sha((projection or "").encode()), "fixtureRevision": revision, "sessionId": session}
-    if git(["rev-parse", "HEAD"], work) != revision or git(["status", "--porcelain"], work):
-        raise RuntimeError("fixture_changed")
     try:
         proc = subprocess.run([str(args.python.absolute()), str(HERE / "paired_worker.py"), str(home / "job.json")],
                               cwd=work, env=env, capture_output=True, timeout=135)
         if proc.returncode or not (home / "result.json").is_file():
             error = proc.stderr.decode(errors="replace").splitlines()[-1:] or ["missing worker result"]
-            return {**row, "execution": "worker_error", "exitCode": proc.returncode, "error": error[0][:360],
+            return {"execution": "worker_error", "exitCode": proc.returncode, "error": error[0][:360],
                     "usage": None, "score": "not_evaluated"}
     except subprocess.TimeoutExpired:
-        return {**row, "execution": "timeout", "timeoutSeconds": 135, "usage": None, "score": "not_evaluated"}
-    result = json.loads((home / "result.json").read_text())
+        return {"execution": "timeout", "timeoutSeconds": 135, "usage": None, "score": "not_evaluated"}
+    return json.loads((home / "result.json").read_text())
+
+
+def run_arm(args, fixture, trial, endpoint):
+    work, revision, evidence = fixture
+    example, arm, repeat = trial
+    session = f"bench-{repeat}-{example['id']}-{arm}"
+    home = work.parent / session
+    prompt = task_prompt(example)
+    projection = evidence_turn(arm, evidence[example["id"]])
+    job = {"endpoint": endpoint, "sessionId": session, "prompt": prompt, "evidence": projection}
+    row = {"repeat": repeat, "task": example["id"], "arm": arm, "promptSha256": sha(prompt.encode()),
+           "evidenceBytes": len((projection or "").encode()), "evidenceSha256": sha((projection or "").encode()),
+           "fixtureRevision": revision, "sessionId": session}
     if git(["rev-parse", "HEAD"], work) != revision or git(["status", "--porcelain"], work):
         raise RuntimeError("fixture_changed")
+    result = invoke_worker(args, work, home, job)
+    if git(["rev-parse", "HEAD"], work) != revision or git(["status", "--porcelain"], work):
+        raise RuntimeError("fixture_changed")
+    if result["execution"] in ("timeout", "worker_error"):
+        return {**row, **result}
     score = validate_answer(example, result["answer"]) if result["execution"] == "completed" else "not_evaluated"
     if args.session_dir and result.get("usage", {}).get("status") == "present":
         result["nativeSnapshot"] = retain_native_snapshot(args.session_dir, home / "benchmark.sqlite", session)
@@ -204,7 +213,8 @@ def evaluate(args, report):
                         with ExitStack() as session:
                             endpoint, version = shared or session.enter_context(local_server(args, root))
                             report["engineVersion"] = version
-                            row = run_arm(args, root, work, revision, endpoint, example, evidence[example["id"]], arm, repeat)
+                            fixture = work, revision, evidence
+                            row = run_arm(args, fixture, (example, arm, repeat), endpoint)
                         report["rows"].append(row)
                         report["summary"] = summarize(report["rows"], args.compact_cohort)
                         save(report, args.output)

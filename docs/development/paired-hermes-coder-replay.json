@@ -1,0 +1,906 @@
+{
+  "format": "nexus-paired-hermes-v1",
+  "hermesRevision": "903a57c540917cedd30c7d971938f1af7bdf60e2",
+  "model": "qwen2.5-coder-1.5b",
+  "repeats": 2,
+  "threads": 3,
+  "compactCohort": true,
+  "serverContextTokens": 65536,
+  "ropeScaling": "yarn",
+  "ropeScale": 2,
+  "originalContext": 32768,
+  "temperature": 0,
+  "seed": 42,
+  "maxOutputTokens": 160,
+  "rows": [
+    {
+      "repeat": 1,
+      "task": "local-fix",
+      "arm": "baseline",
+      "promptSha256": "86d207819af12492cf1426023ff58bc72aee2a0b3bdbe209e9be65561f438f6f",
+      "evidenceBytes": 0,
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-1-local-fix-baseline",
+      "execution": "completed",
+      "error": null,
+      "answer": "{\"operator\":\"ROUND\"}",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 31.036,
+      "usage": {
+        "sessionId": "bench-1-local-fix-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3048,
+          "output_tokens": 6,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-1-local-fix-baseline.sqlite",
+        "sha256": "433bc7ad2fcbb8bbfb9435354eac256b2c405883ab34e2212b44b666508b6c57"
+      },
+      "score": "invalid_answer",
+      "mentionsExpectedPaths": null
+    },
+    {
+      "repeat": 1,
+      "task": "local-fix",
+      "arm": "nexus",
+      "promptSha256": "86d207819af12492cf1426023ff58bc72aee2a0b3bdbe209e9be65561f438f6f",
+      "evidenceBytes": 850,
+      "evidenceSha256": "61b865c57641736c873628f58902c024d76285770cb515fd5b2e34e0a35a9593",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-1-local-fix-nexus",
+      "execution": "completed",
+      "error": null,
+      "answer": "{\"operator\":\"ROUND\"}",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 33.348,
+      "usage": {
+        "sessionId": "bench-1-local-fix-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3263,
+          "output_tokens": 6,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-1-local-fix-nexus.sqlite",
+        "sha256": "09057679bd43173b4952e3c5abc7d2e0001ea66fc196583f9dadad71ab489d9f"
+      },
+      "score": "invalid_answer",
+      "mentionsExpectedPaths": null
+    },
+    {
+      "repeat": 1,
+      "task": "local-fix",
+      "arm": "compact",
+      "promptSha256": "86d207819af12492cf1426023ff58bc72aee2a0b3bdbe209e9be65561f438f6f",
+      "evidenceBytes": 278,
+      "evidenceSha256": "ff1087204c4208743bd3414bca4e9e152b51e59a63e8abd9c27a6632fa6a302f",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-1-local-fix-compact",
+      "execution": "completed",
+      "error": null,
+      "answer": "{\"operator\":\"ROUND\"}",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 32.028,
+      "usage": {
+        "sessionId": "bench-1-local-fix-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3121,
+          "output_tokens": 6,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-1-local-fix-compact.sqlite",
+        "sha256": "0ee4d44f0edcdc2a692d97a5736ee61beacbad4160afedcda11820fdff0dea6a"
+      },
+      "score": "invalid_answer",
+      "mentionsExpectedPaths": null
+    },
+    {
+      "repeat": 1,
+      "task": "impact",
+      "arm": "baseline",
+      "promptSha256": "9808046f46edfbf1dc3f0aa4a913181698a14426414c4d7274b93f9280b67d4f",
+      "evidenceBytes": 0,
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-1-impact-baseline",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\n    \"src/invoice.js\",\n    \"src/print.js\"\n  ]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 32.561,
+      "usage": {
+        "sessionId": "bench-1-impact-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3041,
+          "output_tokens": 27,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-1-impact-baseline.sqlite",
+        "sha256": "82ab9e40110b0c6cfd607c3e9511cd0022ee883bfe06128945fef293bc2ee05d"
+      },
+      "score": "pass",
+      "mentionsExpectedPaths": true
+    },
+    {
+      "repeat": 1,
+      "task": "impact",
+      "arm": "compact",
+      "promptSha256": "9808046f46edfbf1dc3f0aa4a913181698a14426414c4d7274b93f9280b67d4f",
+      "evidenceBytes": 278,
+      "evidenceSha256": "ff1087204c4208743bd3414bca4e9e152b51e59a63e8abd9c27a6632fa6a302f",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-1-impact-compact",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\n    \"src/invoice.js\",\n    \"tests/invoice.test.js\",\n    \"src/print.js\",\n    \"tests/print.test.js\"\n  ]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 38.444,
+      "usage": {
+        "sessionId": "bench-1-impact-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3114,
+          "output_tokens": 42,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-1-impact-compact.sqlite",
+        "sha256": "712c358697f1507a00894cacbb3567d5a26c302b1360845e0b72570ebf5e1103"
+      },
+      "score": "wrong_answer",
+      "mentionsExpectedPaths": true
+    },
+    {
+      "repeat": 1,
+      "task": "impact",
+      "arm": "nexus",
+      "promptSha256": "9808046f46edfbf1dc3f0aa4a913181698a14426414c4d7274b93f9280b67d4f",
+      "evidenceBytes": 850,
+      "evidenceSha256": "61b865c57641736c873628f58902c024d76285770cb515fd5b2e34e0a35a9593",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-1-impact-nexus",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\n    \"src/invoice.js\",\n    \"src/print.js\",\n    \"tests/invoice.test.js\"\n  ]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 35.724,
+      "usage": {
+        "sessionId": "bench-1-impact-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3256,
+          "output_tokens": 35,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-1-impact-nexus.sqlite",
+        "sha256": "dbdf80bbfbc8532ccbdee6096eebd4e92c257b4fb5fb4390af93e60ba0750140"
+      },
+      "score": "wrong_answer",
+      "mentionsExpectedPaths": true
+    },
+    {
+      "repeat": 1,
+      "task": "tests",
+      "arm": "nexus",
+      "promptSha256": "807efafb2c4e74c5c77d55089a45195bbaa214914bdb58e16ef764bf0f90e666",
+      "evidenceBytes": 832,
+      "evidenceSha256": "1af825faae01ca4903941b57f433c67965be68b132526032cbc5e367d5e5a00e",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-1-tests-nexus",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\"tests/invoice.test.js\"]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 35.134,
+      "usage": {
+        "sessionId": "bench-1-tests-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3237,
+          "output_tokens": 18,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-1-tests-nexus.sqlite",
+        "sha256": "1858e52771e207c0d9ce8b3bda0eb335d452fe7556d610d522a39b83e7ed7642"
+      },
+      "score": "pass",
+      "mentionsExpectedPaths": true
+    },
+    {
+      "repeat": 1,
+      "task": "tests",
+      "arm": "baseline",
+      "promptSha256": "807efafb2c4e74c5c77d55089a45195bbaa214914bdb58e16ef764bf0f90e666",
+      "evidenceBytes": 0,
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-1-tests-baseline",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\n    \"tests/invoice.test.js\"\n  ]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 36.708,
+      "usage": {
+        "sessionId": "bench-1-tests-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3030,
+          "output_tokens": 22,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-1-tests-baseline.sqlite",
+        "sha256": "6a0625e8e89440845d4bfa684268313ad0de704b0de8cea8c57f8917ae99ec65"
+      },
+      "score": "pass",
+      "mentionsExpectedPaths": true
+    },
+    {
+      "repeat": 1,
+      "task": "tests",
+      "arm": "compact",
+      "promptSha256": "807efafb2c4e74c5c77d55089a45195bbaa214914bdb58e16ef764bf0f90e666",
+      "evidenceBytes": 244,
+      "evidenceSha256": "aface130b903b5b1deb5eb48275d16d41eedfa578b332a669396e2245ef5ee55",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-1-tests-compact",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\n    \"tests/invoice.test.js\"\n  ]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 33.587,
+      "usage": {
+        "sessionId": "bench-1-tests-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3091,
+          "output_tokens": 22,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-1-tests-compact.sqlite",
+        "sha256": "af42c11d448669c732c4950aa1afdf0146791d661013a952ddca0136995e72c1"
+      },
+      "score": "pass",
+      "mentionsExpectedPaths": true
+    },
+    {
+      "repeat": 2,
+      "task": "local-fix",
+      "arm": "nexus",
+      "promptSha256": "86d207819af12492cf1426023ff58bc72aee2a0b3bdbe209e9be65561f438f6f",
+      "evidenceBytes": 850,
+      "evidenceSha256": "61b865c57641736c873628f58902c024d76285770cb515fd5b2e34e0a35a9593",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-2-local-fix-nexus",
+      "execution": "completed",
+      "error": null,
+      "answer": "{\"operator\":\"ROUND\"}",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 37.458,
+      "usage": {
+        "sessionId": "bench-2-local-fix-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3263,
+          "output_tokens": 6,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-2-local-fix-nexus.sqlite",
+        "sha256": "13474bc25f3a1bb01ca90f3176d64aebf21afdc22054807e6ff51e7360acc4f6"
+      },
+      "score": "invalid_answer",
+      "mentionsExpectedPaths": null
+    },
+    {
+      "repeat": 2,
+      "task": "local-fix",
+      "arm": "compact",
+      "promptSha256": "86d207819af12492cf1426023ff58bc72aee2a0b3bdbe209e9be65561f438f6f",
+      "evidenceBytes": 278,
+      "evidenceSha256": "ff1087204c4208743bd3414bca4e9e152b51e59a63e8abd9c27a6632fa6a302f",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-2-local-fix-compact",
+      "execution": "completed",
+      "error": null,
+      "answer": "{\"operator\":\"ROUND\"}",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 41.663,
+      "usage": {
+        "sessionId": "bench-2-local-fix-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3121,
+          "output_tokens": 6,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-2-local-fix-compact.sqlite",
+        "sha256": "33fdd0c1474ea9f50f20c462fa42ddc3d3514e9fc98b2a8df870ba5d7e124703"
+      },
+      "score": "invalid_answer",
+      "mentionsExpectedPaths": null
+    },
+    {
+      "repeat": 2,
+      "task": "local-fix",
+      "arm": "baseline",
+      "promptSha256": "86d207819af12492cf1426023ff58bc72aee2a0b3bdbe209e9be65561f438f6f",
+      "evidenceBytes": 0,
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-2-local-fix-baseline",
+      "execution": "completed",
+      "error": null,
+      "answer": "{\"operator\":\"ROUND\"}",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 36.184,
+      "usage": {
+        "sessionId": "bench-2-local-fix-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3048,
+          "output_tokens": 6,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-2-local-fix-baseline.sqlite",
+        "sha256": "5f0cbca714e09a7b4cbabdb51f70805983c1a8c689e444e403ea97480806db2a"
+      },
+      "score": "invalid_answer",
+      "mentionsExpectedPaths": null
+    },
+    {
+      "repeat": 2,
+      "task": "impact",
+      "arm": "compact",
+      "promptSha256": "9808046f46edfbf1dc3f0aa4a913181698a14426414c4d7274b93f9280b67d4f",
+      "evidenceBytes": 278,
+      "evidenceSha256": "ff1087204c4208743bd3414bca4e9e152b51e59a63e8abd9c27a6632fa6a302f",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-2-impact-compact",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\n    \"src/invoice.js\",\n    \"tests/invoice.test.js\",\n    \"src/print.js\",\n    \"tests/print.test.js\"\n  ]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 34.294,
+      "usage": {
+        "sessionId": "bench-2-impact-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3114,
+          "output_tokens": 42,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-2-impact-compact.sqlite",
+        "sha256": "9799c060f9c367d5b2aca5047b7e66b972de2684702f1057ba324ae59fd85f38"
+      },
+      "score": "wrong_answer",
+      "mentionsExpectedPaths": true
+    },
+    {
+      "repeat": 2,
+      "task": "impact",
+      "arm": "baseline",
+      "promptSha256": "9808046f46edfbf1dc3f0aa4a913181698a14426414c4d7274b93f9280b67d4f",
+      "evidenceBytes": 0,
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-2-impact-baseline",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\n    \"src/invoice.js\",\n    \"src/print.js\",\n    \"tests/fees.test.js\",\n    \"tests/invoice.test.js\",\n    \"tests/packs.test.js\"\n  ]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 35.772,
+      "usage": {
+        "sessionId": "bench-2-impact-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3041,
+          "output_tokens": 52,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-2-impact-baseline.sqlite",
+        "sha256": "8fde5fc36b3007363dc8c996c5eedf531308670486e9e554571127a0735bf257"
+      },
+      "score": "wrong_answer",
+      "mentionsExpectedPaths": true
+    },
+    {
+      "repeat": 2,
+      "task": "impact",
+      "arm": "nexus",
+      "promptSha256": "9808046f46edfbf1dc3f0aa4a913181698a14426414c4d7274b93f9280b67d4f",
+      "evidenceBytes": 850,
+      "evidenceSha256": "61b865c57641736c873628f58902c024d76285770cb515fd5b2e34e0a35a9593",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-2-impact-nexus",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\n    \"src/invoice.js\",\n    \"src/print.js\",\n    \"tests/invoice.test.js\"\n  ]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 36.971,
+      "usage": {
+        "sessionId": "bench-2-impact-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3256,
+          "output_tokens": 35,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-2-impact-nexus.sqlite",
+        "sha256": "77012db040865c000ae9f19ce41967620e39b39f9af962f1ee30242f6e13637c"
+      },
+      "score": "wrong_answer",
+      "mentionsExpectedPaths": true
+    },
+    {
+      "repeat": 2,
+      "task": "tests",
+      "arm": "compact",
+      "promptSha256": "807efafb2c4e74c5c77d55089a45195bbaa214914bdb58e16ef764bf0f90e666",
+      "evidenceBytes": 244,
+      "evidenceSha256": "aface130b903b5b1deb5eb48275d16d41eedfa578b332a669396e2245ef5ee55",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-2-tests-compact",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\n    \"tests/invoice.test.js\"\n  ]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 31.91,
+      "usage": {
+        "sessionId": "bench-2-tests-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3091,
+          "output_tokens": 22,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-2-tests-compact.sqlite",
+        "sha256": "35084a67eb448f8a6925bc7fa5063ccccefb43f01c1550afb0a48be63e6729f7"
+      },
+      "score": "pass",
+      "mentionsExpectedPaths": true
+    },
+    {
+      "repeat": 2,
+      "task": "tests",
+      "arm": "nexus",
+      "promptSha256": "807efafb2c4e74c5c77d55089a45195bbaa214914bdb58e16ef764bf0f90e666",
+      "evidenceBytes": 832,
+      "evidenceSha256": "1af825faae01ca4903941b57f433c67965be68b132526032cbc5e367d5e5a00e",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-2-tests-nexus",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\"tests/invoice.test.js\"]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 33.538,
+      "usage": {
+        "sessionId": "bench-2-tests-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3237,
+          "output_tokens": 18,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-2-tests-nexus.sqlite",
+        "sha256": "470def08e84126470544726eb8c2e77443c0f5574c6483de01d3179045740a3e"
+      },
+      "score": "pass",
+      "mentionsExpectedPaths": true
+    },
+    {
+      "repeat": 2,
+      "task": "tests",
+      "arm": "baseline",
+      "promptSha256": "807efafb2c4e74c5c77d55089a45195bbaa214914bdb58e16ef764bf0f90e666",
+      "evidenceBytes": 0,
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+      "sessionId": "bench-2-tests-baseline",
+      "execution": "completed",
+      "error": null,
+      "answer": "```json\n{\n  \"paths\": [\n    \"tests/invoice.test.js\"\n  ]\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 34.714,
+      "usage": {
+        "sessionId": "bench-2-tests-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3030,
+          "output_tokens": 22,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "bench-2-tests-baseline.sqlite",
+        "sha256": "6b40ced3952963557cca2c9901bbfc5e9cb5fff0609ce159e4ddbd187d69556b"
+      },
+      "score": "pass",
+      "mentionsExpectedPaths": true
+    }
+  ],
+  "unmeasured": [
+    "human_acceptance",
+    "coordination_incidents",
+    "paid_cost",
+    "runtime_retry_count"
+  ],
+  "modelSha256": "f530705d447660a4336c329981af164b471b60b974b1d808d57e8ec9fe23b239",
+  "engineSha256": "523c55e2d680718afd84b0ac980f852531d96fea93a9a9762ab4ae52ce094422",
+  "protocolSha256": "07aed5635c69b73372f72825ff9dcf0a6f96ed3885c2e53139663c0e4e22f85a",
+  "nexusBaseRevision": "e6e65acbf14324a2f62e0999983fb49a379ddfdc",
+  "fixtureRevision": "0894ac84d787d907bec32f1d76e0797fdd233b7a",
+  "evidencePreparationSecondsAllCases": 0.974,
+  "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+  "summary": {
+    "pairedNexusMinusBaseline": {
+      "prompt_tokens": {
+        "count": 6,
+        "min": 207,
+        "median": 215.0,
+        "max": 215
+      },
+      "input_tokens": {
+        "count": 6,
+        "min": 207,
+        "median": 215.0,
+        "max": 215
+      },
+      "cache_read_tokens": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 6,
+        "min": -17,
+        "median": -2.0,
+        "max": 8
+      },
+      "reasoning_tokens": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 6,
+        "min": -1.574,
+        "median": 1.2365,
+        "max": 3.163
+      }
+    },
+    "scores": {
+      "baseline": {
+        "invalid_answer": 2,
+        "pass": 3,
+        "wrong_answer": 1
+      },
+      "nexus": {
+        "invalid_answer": 2,
+        "wrong_answer": 2,
+        "pass": 2
+      },
+      "compact": {
+        "invalid_answer": 2,
+        "wrong_answer": 2,
+        "pass": 2
+      }
+    },
+    "pairedCompactMinusBaseline": {
+      "prompt_tokens": {
+        "count": 6,
+        "min": 61,
+        "median": 73.0,
+        "max": 73
+      },
+      "input_tokens": {
+        "count": 6,
+        "min": 61,
+        "median": 73.0,
+        "max": 73
+      },
+      "cache_read_tokens": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 6,
+        "min": -10,
+        "median": 0.0,
+        "max": 15
+      },
+      "reasoning_tokens": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 6,
+        "min": -3.121,
+        "median": -0.243,
+        "max": 5.883
+      }
+    },
+    "pairedCompactMinusNexus": {
+      "prompt_tokens": {
+        "count": 6,
+        "min": -146,
+        "median": -142.0,
+        "max": -142
+      },
+      "input_tokens": {
+        "count": 6,
+        "min": -146,
+        "median": -142.0,
+        "max": -142
+      },
+      "cache_read_tokens": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 6,
+        "min": 0,
+        "median": 4.0,
+        "max": 7
+      },
+      "reasoning_tokens": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 6,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 6,
+        "min": -2.677,
+        "median": -1.4335,
+        "max": 4.205
+      }
+    }
+  },
+  "measurement": {
+    "status": "complete",
+    "expectedTriplets": 6,
+    "observedTriplets": 6
+  }
+}

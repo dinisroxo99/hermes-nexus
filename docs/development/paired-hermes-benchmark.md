@@ -1,5 +1,8 @@
 # Paired Hermes development benchmark
 
+The [December replay and real repository comparison](paired-repository-results.md) keep these fixture
+results separate. See the [repository runner](paired-repository-benchmark.md) for reproduction commands.
+
 This local pilot compares a Hermes agent with one read-only fixture tool against the same agent with a revision-bound
 Nexus evidence projection added to its system turn. The comparator uses the real Context Pack and Impact producers.
 Both arms receive the same task prompt, model, tool schema, starting repository and generation settings. The agent

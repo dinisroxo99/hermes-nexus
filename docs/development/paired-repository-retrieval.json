@@ -1,0 +1,1917 @@
+{
+  "manifestSha256": "d4960930139c4a51ed5a7f1fabf44348a90be654a7b012dbd69d555c33d298ad",
+  "extensionSha256": "8126aedb4edc84c8a8e39bf494e1ce9af84d2c3804cd0c2eebbd655edaea00b7",
+  "nexusBaseRevision": "e6e65acbf14324a2f62e0999983fb49a379ddfdc",
+  "implementationSha256": "d4d4000891094710144017c38122c1580cfb5bb54f37f282c8dc1656542531cc",
+  "preparationSeconds": {
+    "hermes-nexus": 189.742,
+    "p-limit": 2.905
+  },
+  "retrieval": {
+    "planned": 30,
+    "observed": 30,
+    "exact": 2,
+    "hits": 48,
+    "returned": 59,
+    "expected": 120,
+    "precision": 0.8135593220338984,
+    "recall": 0.4
+  },
+  "adaptiveRetrieval": {
+    "planned": 30,
+    "observed": 30,
+    "exact": 30,
+    "hits": 120,
+    "returned": 120,
+    "expected": 120,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "format": "nexus-retrieval-observations-v1",
+  "projects": {
+    "hermes-nexus": {
+      "revision": "e6e65acbf14324a2f62e0999983fb49a379ddfdc",
+      "source": "https://github.com/dinisroxo99/hermes-nexus.git",
+      "sourceDigest": "5e0e71a8102f98c47cc1d9cd4ec71f715779308f604ab2ade83e3373baec2521",
+      "snapshotToken": "474db0855df3c63d13f5f4b45edea0bc4f0eb9e77414daba55535e0312c4313a",
+      "overReadLimit": [
+        "src/lib/effective-task-scope-policy.js",
+        "src/lib/track-a-symbol-resolution.js",
+        "src/lib/unicode-data/kernel-nfdicf-12.1.0.js",
+        "src/public/vendor/3d-force-graph.min.js",
+        "src/public/vendor/cytoscape.min.js",
+        "tests/create-destination-absence-witness.test.js",
+        "tests/effective-task-scope-create.test.js",
+        "tests/project-impact.test.js",
+        "tests/track-a1-symbol-resolution.test.js"
+      ],
+      "provider": {
+        "id": "native.typescript",
+        "version": "5",
+        "kind": "native",
+        "priority": 190,
+        "languages": [
+          "javascript",
+          "typescript"
+        ],
+        "capabilities": {
+          "boundedSourceAnalysis": "structural",
+          "definitions": "unsupported",
+          "dependencies": "structural",
+          "detection": "structural",
+          "diagnostics": "unsupported",
+          "implementations": "unsupported",
+          "references": "structural",
+          "symbols": "structural"
+        }
+      },
+      "adaptiveProvider": {
+        "id": "native.typescript.static-imports",
+        "version": "1"
+      }
+    },
+    "p-limit": {
+      "revision": "7d14b3f04aa990f621a853e24e2a4b796baf1ec9",
+      "source": "https://github.com/sindresorhus/p-limit.git",
+      "sourceDigest": "07d007ca49df83014f273ea78a97b5c519050704bc0a551293812160b1e0338b",
+      "snapshotToken": "1f67de833c747f381e48758f1e15555f5271734731c69d2e1967f39393cbc995",
+      "overReadLimit": [],
+      "provider": {
+        "id": "native.typescript",
+        "version": "5",
+        "kind": "native",
+        "priority": 190,
+        "languages": [
+          "javascript",
+          "typescript"
+        ],
+        "capabilities": {
+          "boundedSourceAnalysis": "structural",
+          "definitions": "unsupported",
+          "dependencies": "structural",
+          "detection": "structural",
+          "diagnostics": "unsupported",
+          "implementations": "unsupported",
+          "references": "structural",
+          "symbols": "structural"
+        }
+      },
+      "adaptiveProvider": {
+        "id": "native.typescript.static-imports",
+        "version": "1"
+      }
+    }
+  },
+  "cases": [
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-brief-renderer-consumers",
+      "kind": "production",
+      "expected": [
+        "src/lib/task-brief.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 6450.588974,
+        "adaptive": 1843.852820000001
+      },
+      "target": {
+        "path": "src/lib/task-brief-renderer.js",
+        "hash": "67a1ffe995318c4031eebe12032ddb2cde11f5bed18dccdb7b28163cadc5c023"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/lib/task-brief.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 14,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/task-brief.js": 1,
+        "src/routes/task-brief.routes.js": 2,
+        "src/routes/intelligence.routes.js": 3,
+        "src/server.js": 4
+      },
+      "adaptiveTextSha256": "b4cb0baaff9639f02deda2b7a56c7e1941b23e6b8f4481ef952ad313e07fed43"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-operation-tree-consumers",
+      "kind": "production",
+      "expected": [
+        "src/lib/directory-transfer-evidence.js",
+        "src/lib/project-operation-observation.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 4939.133406999999,
+        "adaptive": 1367.653574
+      },
+      "target": {
+        "path": "src/lib/operation-tree-evidence.js",
+        "hash": "1d2428c19db1906e9caa890a061a66ed58fc02fec35c59d4855f4e23dc5af0d9"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/lib/directory-transfer-evidence.js",
+        "src/lib/project-operation-observation.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 16,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/directory-transfer-evidence.js": 1,
+        "src/lib/project-operation-observation.js": 1,
+        "src/routes/project-operation.routes.js": 2,
+        "src/routes/intelligence.routes.js": 3,
+        "src/server.js": 4
+      },
+      "adaptiveTextSha256": "a23ccaa205ad93a8258b6fb3a5dc6c22c84a159e32a7fa213dc7bee0f050dadb"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-registry-readiness-tests",
+      "kind": "tests",
+      "expected": [
+        "tests/nexus-readiness.test.js",
+        "tests/server-startup.test.js"
+      ],
+      "generationMs": {
+        "standard": 4554.763649,
+        "adaptive": 1407.9806639999988
+      },
+      "target": {
+        "path": "src/lib/registry-readiness.js",
+        "hash": "8e39133838c293cb16490caa09dd832066f6e36209b6a54911698d8590dd6953"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 2,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "tests/nexus-readiness.test.js": 2,
+        "tests/server-startup.test.js": 3
+      },
+      "adaptiveTextSha256": "af83c6ef2e2ec73403204dba1e678f8bac0d1cd7c076f7b4b971d8f474e4613f"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-observed-task-callers",
+      "kind": "production",
+      "expected": [
+        "src/lib/guarded-task-context.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 4629.321253000002,
+        "adaptive": 1157.9780369999971
+      },
+      "target": {
+        "path": "src/lib/compare-observed-tasks.js",
+        "hash": "a02fb3a4476ea5f5042028cd769ca2ad2c9009d73fad28bc72918e40380654b1"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/lib/guarded-task-context.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 15,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/guarded-task-context.js": 1,
+        "src/routes/task-conflicts.routes.js": 1,
+        "src/routes/intelligence.routes.js": 2,
+        "src/server.js": 3
+      },
+      "adaptiveTextSha256": "595708b8c52ae95029155fbc96245a540dbe62c87b3ca0a48c04c4019a655922"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-absence-witness-contract",
+      "kind": "production",
+      "expected": [
+        "src/lib/directory-transfer-evidence.js",
+        "src/lib/operation-tree-evidence.js",
+        "src/lib/project-create-observation.js",
+        "src/lib/project-operation-observation.js",
+        "src/lib/task-brief.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 4500.660020000003,
+        "adaptive": 1504.1151580000005
+      },
+      "target": {
+        "path": "src/lib/create-destination-absence-witness.js",
+        "hash": "c96053b368d14b4a28edbe295e0f50c2df5dfd2417bcc7ab7c36cda5dfe1543b"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/lib/directory-transfer-evidence.js",
+        "src/lib/project-create-observation.js",
+        "tests/effective-task-scope-create.test.js",
+        "src/lib/project-operation-observation.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [
+            "depth_limit"
+          ],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 18,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/directory-transfer-evidence.js": 1,
+        "src/lib/project-create-observation.js": 1,
+        "src/lib/operation-tree-evidence.js": 2,
+        "src/lib/project-operation-observation.js": 2,
+        "src/lib/task-brief.js": 2,
+        "src/routes/project-operation.routes.js": 3,
+        "src/routes/task-brief.routes.js": 3,
+        "src/routes/intelligence.routes.js": 4,
+        "src/server.js": 5
+      },
+      "adaptiveTextSha256": "c8b3c36945ca7958e050655c03d04a53aa5923b6aef662cd2cf19bb861d28b9d"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-directory-move-refactor",
+      "kind": "production",
+      "expected": [
+        "src/lib/project-operation-observation.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 7261.923463,
+        "adaptive": 2266.2736179999993
+      },
+      "target": {
+        "path": "src/lib/directory-transfer-evidence.js",
+        "hash": "6715299be686370128a6dd4bb7c8a4705172e14475c957a68d77267f5ce2b603"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/lib/project-operation-observation.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 16,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/project-operation-observation.js": 1,
+        "src/routes/project-operation.routes.js": 2,
+        "src/routes/intelligence.routes.js": 3,
+        "src/server.js": 4
+      },
+      "adaptiveTextSha256": "b4dc97ec02b323be5383edbbaf90c4525ce22c7b50574fe9631e60efb7b6fd70"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-scope-service-fanout",
+      "kind": "production",
+      "expected": [
+        "src/lib/guarded-task-context.js",
+        "src/lib/project-operation-observation.js",
+        "src/lib/task-diff-audit.js",
+        "src/routes/effective-task-scope.routes.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 5377.6007180000015,
+        "adaptive": 1460.6636389999985
+      },
+      "target": {
+        "path": "src/lib/effective-task-scope-service.js",
+        "hash": "0975b35ea7b23882a58829812319ca30ccc7d0b9be7773d82a1e84261b91ad6e"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/lib/guarded-task-context.js",
+        "src/lib/task-diff-audit.js",
+        "src/routes/effective-task-scope.routes.js",
+        "tests/task-diff-audit.test.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 19,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/guarded-task-context.js": 1,
+        "src/lib/task-diff-audit.js": 1,
+        "src/routes/effective-task-scope.routes.js": 1,
+        "src/routes/task-conflicts.routes.js": 1,
+        "src/lib/project-operation-observation.js": 2,
+        "src/routes/intelligence.routes.js": 2,
+        "src/routes/project-operation.routes.js": 3,
+        "src/server.js": 3
+      },
+      "adaptiveTextSha256": "8145415fc8cbcf8479d712402703886320508a8adc49ecb1fdb97a8220bbd40a"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-indexer-entry-points",
+      "kind": "production",
+      "expected": [
+        "src/routes/index.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 5714.187565,
+        "adaptive": 1578.2463000000025
+      },
+      "target": {
+        "path": "src/lib/indexer.js",
+        "hash": "7023b8106c4c71eb74c1019b8291bcd861d63bebabc7184c16640b5b32f8d83a"
+      },
+      "status": "partial",
+      "finding": "no_evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 1,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/routes/index.routes.js": 1,
+        "src/server.js": 2
+      },
+      "adaptiveTextSha256": "ae4f02e4ad983effd36de78850035cb225ed93c4b6c926d9f1aaac8eb852fb73"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-create-observation-callers",
+      "kind": "production",
+      "expected": [
+        "src/lib/directory-transfer-evidence.js",
+        "src/lib/operation-tree-evidence.js",
+        "src/lib/project-operation-observation.js",
+        "src/lib/task-brief.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 5226.667163999999,
+        "adaptive": 1648.149093
+      },
+      "target": {
+        "path": "src/lib/project-create-observation.js",
+        "hash": "d778afdaa7559d5f87574c66e03ae7b0764dbb387c44033d6d33c241698959bf"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/lib/operation-tree-evidence.js",
+        "src/lib/project-operation-observation.js",
+        "src/lib/task-brief.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 17,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/operation-tree-evidence.js": 1,
+        "src/lib/project-operation-observation.js": 1,
+        "src/lib/task-brief.js": 1,
+        "src/lib/directory-transfer-evidence.js": 2,
+        "src/routes/project-operation.routes.js": 2,
+        "src/routes/task-brief.routes.js": 2,
+        "src/routes/intelligence.routes.js": 3,
+        "src/server.js": 4
+      },
+      "adaptiveTextSha256": "8cc91b9933de132c645f28194fd1f6b4d18261a0778f6fe3d3606f7d0cbb9716"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-discovery-routing",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 5618.550805000003,
+        "adaptive": 1440.6473239999978
+      },
+      "target": {
+        "path": "src/lib/project-discovery.js",
+        "hash": "2c05604eb169801404bcf0dbc52cd50823e984a20f908317740d19623692bf88"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/routes/intelligence.routes.js",
+        "tests/project-discovery.test.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 16,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/routes/intelligence.routes.js": 1,
+        "src/server.js": 2
+      },
+      "adaptiveTextSha256": "53ebd009aa5adde9b835b20ab01355dc41795d9752b3ccc5083a0a1c832ee94b"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-history-answer-schema",
+      "kind": "production",
+      "expected": [
+        "src/lib/project-question.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 7812.687336,
+        "adaptive": 2230.4492339999997
+      },
+      "target": {
+        "path": "src/lib/project-file-history.js",
+        "hash": "43e335f83380603135d898ebafbbce1f32928baa7027cfecd5002cbf79ae8251"
+      },
+      "status": "partial",
+      "finding": "no_evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 18,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/project-question.js": 1,
+        "src/routes/project-question.routes.js": 2,
+        "src/routes/intelligence.routes.js": 3,
+        "src/server.js": 4
+      },
+      "adaptiveTextSha256": "71b82ecd338e87b479572ad8d371fe4ec828af406cdccf329c57e7f5e3ede3b8"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-operation-response",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 5347.762842,
+        "adaptive": 1750.647732999998
+      },
+      "target": {
+        "path": "src/lib/project-operation-observation.js",
+        "hash": "5f19f791074431c2fad380ab2ac335505aa6337d8a3758c9b6a89f5f6a30c3a9"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/routes/project-operation.routes.js",
+        "tests/directory-transfer-evidence.test.js",
+        "src/routes/intelligence.routes.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 16,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/routes/project-operation.routes.js": 1,
+        "src/routes/intelligence.routes.js": 2,
+        "src/server.js": 3
+      },
+      "adaptiveTextSha256": "b93f29f2d59da37fa94dc9c38205eb58085131c0a9634279db39a043d30ecc38"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-question-dispatch",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 5249.176839,
+        "adaptive": 1440.3860539999987
+      },
+      "target": {
+        "path": "src/lib/project-question.js",
+        "hash": "f8a1e3e0ab4e3bfd284781e6c33ec61994dcc08929e96317476deb9f4a7b49c2"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/routes/project-question.routes.js",
+        "tests/project-question-evaluation.test.js",
+        "tests/project-question-synthesis.test.js",
+        "src/routes/intelligence.routes.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 17,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/routes/project-question.routes.js": 1,
+        "src/routes/intelligence.routes.js": 2,
+        "src/server.js": 3
+      },
+      "adaptiveTextSha256": "e75e4f5d8e8b0db213ff878a570703148925cf4e5b89e0fe8253b7c226a6f709"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-scope-symbol-declarations",
+      "kind": "production",
+      "expected": [
+        "src/lib/effective-task-scope-service.js",
+        "src/lib/guarded-task-context.js",
+        "src/lib/project-operation-observation.js",
+        "src/lib/task-diff-audit.js",
+        "src/routes/effective-task-scope.routes.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 4022.0658030000013,
+        "adaptive": 924.9747150000003
+      },
+      "target": {
+        "path": "src/lib/project-scope-symbol-evidence.js",
+        "hash": "5b312b8b8fc9262363919453129b3cf641335bee513172419e290ba29aa4e582"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [
+          "depth_limit"
+        ],
+        "output": []
+      },
+      "returned": [
+        "src/lib/effective-task-scope-service.js",
+        "src/lib/guarded-task-context.js",
+        "src/lib/task-diff-audit.js",
+        "src/routes/effective-task-scope.routes.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 19,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/effective-task-scope-service.js": 1,
+        "src/lib/guarded-task-context.js": 2,
+        "src/lib/task-diff-audit.js": 2,
+        "src/routes/effective-task-scope.routes.js": 2,
+        "src/routes/task-conflicts.routes.js": 2,
+        "src/lib/project-operation-observation.js": 3,
+        "src/routes/intelligence.routes.js": 3,
+        "src/routes/project-operation.routes.js": 4,
+        "src/server.js": 4
+      },
+      "adaptiveTextSha256": "33d46a9b2a8326b2fbfc3456e6b4010a93cd6a86d7ca3936ac97840f2f011071"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-symbol-lookup-interface",
+      "kind": "production",
+      "expected": [
+        "src/lib/project-question.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 3686.160522000002,
+        "adaptive": 1434.450456999999
+      },
+      "target": {
+        "path": "src/lib/project-symbol-location.js",
+        "hash": "095b6e99a12f554d3de0561eea10593d298657c2f26e118fcab4426803c3c499"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "tests/project-symbol-location.test.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 18,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/project-question.js": 1,
+        "src/routes/project-question.routes.js": 2,
+        "src/routes/intelligence.routes.js": 3,
+        "src/server.js": 4
+      },
+      "adaptiveTextSha256": "71b82ecd338e87b479572ad8d371fe4ec828af406cdccf329c57e7f5e3ede3b8"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-brief-response-contract",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 6689.049199000001,
+        "adaptive": 2100.158089999999
+      },
+      "target": {
+        "path": "src/lib/task-brief.js",
+        "hash": "93fd3697221142cb0d84d9365cee3e7794ee9e10f757e0587005b650e47cdba2"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/routes/task-brief.routes.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 14,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/routes/task-brief.routes.js": 1,
+        "src/routes/intelligence.routes.js": 2,
+        "src/server.js": 3
+      },
+      "adaptiveTextSha256": "2cdcd5cab2355314f88fe1bec9f5e839150580544c7db02a6030f244fdb95006"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-conflict-result-consumers",
+      "kind": "production",
+      "expected": [
+        "src/lib/compare-observed-tasks.js",
+        "src/lib/guarded-task-context.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 4521.883935,
+        "adaptive": 1225.061407000001
+      },
+      "target": {
+        "path": "src/lib/task-conflict-comparison.js",
+        "hash": "c0c5bd8a9a2f3df5e5234acedf8cb39cb7dec326d49cb1fb43d660b657010d44"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/lib/compare-observed-tasks.js",
+        "tests/task-conflict-comparison.test.js",
+        "src/lib/guarded-task-context.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 16,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/compare-observed-tasks.js": 1,
+        "src/lib/guarded-task-context.js": 2,
+        "src/routes/task-conflicts.routes.js": 2,
+        "src/routes/intelligence.routes.js": 3,
+        "src/server.js": 4
+      },
+      "adaptiveTextSha256": "6129d563639063b4a17adaf40a02a461af106cb4ecbdfa38257245fb47e889cc"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-impact-binding-change",
+      "kind": "production",
+      "expected": [
+        "src/lib/compare-observed-tasks.js",
+        "src/lib/guarded-task-context.js",
+        "src/lib/task-conflict-comparison.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 3211.937822,
+        "adaptive": 684.5189580000006
+      },
+      "target": {
+        "path": "src/lib/task-conflict-impact.js",
+        "hash": "581932ef371f8d5ed5ca4587d3ca078ca2e575c4cc1d057f1f613b4a3abefbb3"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/lib/compare-observed-tasks.js",
+        "src/lib/task-conflict-comparison.js",
+        "src/lib/guarded-task-context.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 16,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/compare-observed-tasks.js": 1,
+        "src/lib/task-conflict-comparison.js": 1,
+        "src/lib/guarded-task-context.js": 2,
+        "src/routes/task-conflicts.routes.js": 2,
+        "src/routes/intelligence.routes.js": 3,
+        "src/server.js": 4
+      },
+      "adaptiveTextSha256": "f2a3366c15de06a388ef2382419f3169165bd4ebb0d5f65cddffd9bdfc76dfd4"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-diff-baseline-audit",
+      "kind": "production",
+      "expected": [
+        "src/lib/guarded-task-context.js",
+        "src/lib/project-operation-observation.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 3501.9899189999996,
+        "adaptive": 1331.8034370000023
+      },
+      "target": {
+        "path": "src/lib/task-diff-audit.js",
+        "hash": "c644ac9c3254ffe8acf0725566bea068e1c9f2c59d0878ae1b7d613e2c9c3f17"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/lib/guarded-task-context.js",
+        "src/lib/project-operation-observation.js",
+        "tests/task-diff-audit.test.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 18,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/lib/guarded-task-context.js": 1,
+        "src/lib/project-operation-observation.js": 1,
+        "src/routes/project-operation.routes.js": 2,
+        "src/routes/intelligence.routes.js": 3,
+        "src/server.js": 4
+      },
+      "adaptiveTextSha256": "36cc8b53245e2f60b26a45414a01c04f8b8d666e7f75c9050d717965b54e1ecb"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-evidence-options",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 4270.545099999999,
+        "adaptive": 1123.3105290000021
+      },
+      "target": {
+        "path": "src/routes/project-evidence-options.js",
+        "hash": "08c16064b13bf07b81374d130c1dadb45180dc56bc9e00331d063dfbfe089957"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/routes/project-operation.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/routes/intelligence.routes.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 14,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/routes/project-operation.routes.js": 1,
+        "src/routes/project-question.routes.js": 1,
+        "src/routes/task-brief.routes.js": 1,
+        "src/routes/intelligence.routes.js": 2,
+        "src/server.js": 3
+      },
+      "adaptiveTextSha256": "c3c0cb7001ab1bfdaa13705513f39b479711c3b027feb0bec4a20ee8db16ce54"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-scope-route-reuse",
+      "kind": "production",
+      "expected": [
+        "src/routes/intelligence.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 6660.248013,
+        "adaptive": 2115.6792589999995
+      },
+      "target": {
+        "path": "src/routes/effective-task-scope.routes.js",
+        "hash": "d9d2f36bf27affbc986125b79947c94a5e99bde238c3abed33ca63b86218fd0a"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/routes/intelligence.routes.js",
+        "tests/effective-task-scope-routes.test.js",
+        "tests/project-scope-symbol-evidence.test.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 15,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/routes/intelligence.routes.js": 1,
+        "src/routes/task-conflicts.routes.js": 1,
+        "src/server.js": 2
+      },
+      "adaptiveTextSha256": "7b9be2f94c4bef840319f61efa1b2537b4b66141fe9a03e13200043305bf504d"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-json-body-readers",
+      "kind": "production",
+      "expected": [
+        "src/routes/effective-task-scope.routes.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/routes/task-brief.routes.js",
+        "src/routes/task-conflicts.routes.js",
+        "src/routes/task-context.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 4756.000394000001,
+        "adaptive": 1356.1610340000007
+      },
+      "target": {
+        "path": "src/utils/request-body.js",
+        "hash": "f9d9d20d469246bf2e002de047acddee93cfaa31f9e10e12f7e10ec29b444b8f"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/routes/effective-task-scope.routes.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/project-operation.routes.js",
+        "src/routes/project-question.routes.js",
+        "src/routes/task-brief.routes.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 15,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/routes/effective-task-scope.routes.js": 1,
+        "src/routes/intelligence.routes.js": 1,
+        "src/routes/project-operation.routes.js": 1,
+        "src/routes/project-question.routes.js": 1,
+        "src/routes/task-brief.routes.js": 1,
+        "src/routes/task-conflicts.routes.js": 1,
+        "src/routes/task-context.routes.js": 1,
+        "src/server.js": 2
+      },
+      "adaptiveTextSha256": "1a7655f6e8be950f83b164c50bb88f1220f800fcaeb50f567ea5b1eab494ff63"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-validation-consumers",
+      "kind": "production",
+      "expected": [
+        "src/routes/cache.routes.js",
+        "src/routes/explore.routes.js",
+        "src/routes/index.routes.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/projects.routes.js",
+        "src/server.js"
+      ],
+      "generationMs": {
+        "standard": 4879.795813999997,
+        "adaptive": 1283.7292400000006
+      },
+      "target": {
+        "path": "src/utils/validation.js",
+        "hash": "7b94f55e0e8ad86e52ea14efb9909ba22e522a45ee2a3c9b7fa82303a0a1ab4c"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "src/routes/cache.routes.js",
+        "src/routes/explore.routes.js",
+        "src/routes/intelligence.routes.js",
+        "src/routes/projects.routes.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 15,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "src/routes/cache.routes.js": 1,
+        "src/routes/explore.routes.js": 1,
+        "src/routes/index.routes.js": 1,
+        "src/routes/intelligence.routes.js": 1,
+        "src/routes/projects.routes.js": 1,
+        "src/server.js": 2
+      },
+      "adaptiveTextSha256": "87c5f3154f908a18acdc91f9ff0ee776438a9dd924ea5400da82c42015605412"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-coupling-rule-tests",
+      "kind": "tests",
+      "expected": [
+        "tests/direct-coupling-producer.test.js"
+      ],
+      "generationMs": {
+        "standard": 4088.0531330000013,
+        "adaptive": 767.8258810000007
+      },
+      "target": {
+        "path": "src/lib/direct-coupling-producer.js",
+        "hash": "6e234fae4c617ee5cbc743db5e39a87c0c7b1ec2cee0f6dbe2ca519949535ae0"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "tests/direct-coupling-producer.test.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 1,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "tests/direct-coupling-producer.test.js": 1
+      },
+      "adaptiveTextSha256": "b314d9f71fd3b3e2b4fbb6aeed61596cfb101d824ad7b3c8da4c461fc27577eb"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-guard-preparation-tests",
+      "kind": "tests",
+      "expected": [
+        "tests/guarded-project-task.test.js"
+      ],
+      "generationMs": {
+        "standard": 3714.7205299999987,
+        "adaptive": 1094.6778159999994
+      },
+      "target": {
+        "path": "src/lib/guarded-task-context.js",
+        "hash": "e5ce459d1af13688e052843109d45dfa39452b20c024392b9fb47b58efbe8863"
+      },
+      "status": "partial",
+      "finding": "no_evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 0,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "tests/guarded-project-task.test.js": 1
+      },
+      "adaptiveTextSha256": "0928a252c030d948da9a50039f698d59a36e01ea6ecaf1f39e35795e16f5773b"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-local-synthesis-tests",
+      "kind": "tests",
+      "expected": [
+        "tests/project-question-synthesis.test.js"
+      ],
+      "generationMs": {
+        "standard": 5318.312282,
+        "adaptive": 1230.1426109999993
+      },
+      "target": {
+        "path": "src/lib/local-project-synthesis.js",
+        "hash": "b2bcb0c5b7aa11360759e6df45f7b617bd1ba5eb6af152600cf824b61777f182"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "tests/project-question-synthesis.test.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 0,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "tests/project-question-synthesis.test.js": 1
+      },
+      "adaptiveTextSha256": "cf9db05fa6122e5e47d854046afd0b5c77e624480d4c0de205106f094056d16e"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-readiness-handler-tests",
+      "kind": "tests",
+      "expected": [
+        "tests/nexus-readiness.test.js",
+        "tests/server-startup.test.js"
+      ],
+      "generationMs": {
+        "standard": 3628.9762419999997,
+        "adaptive": 997.7459400000007
+      },
+      "target": {
+        "path": "src/routes/readiness.routes.js",
+        "hash": "37a2abd25cc50bd2c3104ab02a804c8b828919dbf2386aa5123b39170b4b4705"
+      },
+      "status": "partial",
+      "finding": "evidence_found",
+      "testsFinding": "evidence_found",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [
+        "tests/nexus-readiness.test.js"
+      ],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 1,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "tests/nexus-readiness.test.js": 1,
+        "tests/server-startup.test.js": 2
+      },
+      "adaptiveTextSha256": "af83c6ef2e2ec73403204dba1e678f8bac0d1cd7c076f7b4b971d8f474e4613f"
+    },
+    {
+      "project": "hermes-nexus",
+      "task": "nexus-exploration-wiring-tests",
+      "kind": "tests",
+      "expected": [
+        "tests/server-startup.test.js"
+      ],
+      "generationMs": {
+        "standard": 3074.036575,
+        "adaptive": 1164.1365409999999
+      },
+      "target": {
+        "path": "src/routes/explore.routes.js",
+        "hash": "3643fc0dcac4d960cabfcda3ab2b79a2d78e5b51b1ceb34cbab378161281c875"
+      },
+      "status": "partial",
+      "finding": "no_evidence_found",
+      "testsFinding": "not_evaluated",
+      "completeness": {
+        "source": [
+          "source_limit"
+        ],
+        "provider": [
+          "provider_partial",
+          "uncovered_language"
+        ],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial",
+            "uncovered_language"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 1,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "tests/server-startup.test.js": 2
+      },
+      "adaptiveTextSha256": "2ec2ce959c1e77fef3a142c18a3f923fdcfc511d838223687e9bbb3e0d75596a"
+    },
+    {
+      "project": "p-limit",
+      "task": "p-limit-runtime-tests",
+      "kind": "tests",
+      "expected": [
+        "test.js"
+      ],
+      "generationMs": {
+        "standard": 550.9700950000001,
+        "adaptive": 196.13064200000008
+      },
+      "target": {
+        "path": "index.js",
+        "hash": "4c87c6def171663d055c973f0afad6b85012483d5d3ddd8c17d3763c77e90279"
+      },
+      "status": "available",
+      "finding": "no_evidence_found",
+      "testsFinding": "no_evidence_found",
+      "completeness": {
+        "source": [],
+        "provider": [],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [],
+          "provider": [
+            "provider_partial"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 0,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "test.js": 1
+      },
+      "adaptiveTextSha256": "d2820a664b505b4751f117f0a9b5766574bd84ec56332372f99efb10283ad07b"
+    },
+    {
+      "project": "p-limit",
+      "task": "p-limit-type-contract-tests",
+      "kind": "tests",
+      "expected": [
+        "index.test-d.ts"
+      ],
+      "generationMs": {
+        "standard": 313.13833899999963,
+        "adaptive": 165.86927100000003
+      },
+      "target": {
+        "path": "index.d.ts",
+        "hash": "98af2800b73d30adba3f338506b87e1329bcab2eb61b6cc19587bab8e2c3d9ae"
+      },
+      "status": "available",
+      "finding": "evidence_found",
+      "testsFinding": "no_evidence_found",
+      "completeness": {
+        "source": [],
+        "provider": [],
+        "traversal": [],
+        "output": []
+      },
+      "returned": [],
+      "adaptiveCoverage": {
+        "incomplete": true,
+        "completeness": {
+          "source": [],
+          "provider": [
+            "provider_partial"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "maxBytes": 2048,
+        "excludedByRole": 0,
+        "truncated": false
+      },
+      "adaptiveDistances": {
+        "index.test-d.ts": 1
+      },
+      "adaptiveTextSha256": "d8042c86ce0ac8c2ca8a183afa238352964ad42b9f672b0bc6866f407ea1d607"
+    }
+  ]
+}
