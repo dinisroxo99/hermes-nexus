@@ -113,6 +113,9 @@ test("equal Scott outputs cannot hide missing, duplicate or conditional provider
   // Every pair of evaluations makes two calls in total, but neither evaluation makes exactly one.
   const balanced = "let index = 0;" + scott("++index % 2 ? sample(xs) : (deviation([]), deviation(xs) / 2)");
   invocationOnly(run(next, balanced));
+  const throws = grade(run(next, scott("(() => { deviation(xs); throw Error(); })()")));
+  assert.deepEqual(throws.invocation.failed, []);
+  assert.equal(throws.caller.passed, 0);
 });
 
 const curry = `

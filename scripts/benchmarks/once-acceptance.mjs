@@ -143,7 +143,11 @@ function helpers() {
   };
   function once(run) {
     calls = 0;
-    run();
+    try {
+      run();
+    } catch {
+      // The separate caller group checks outputs and exception propagation.
+    }
     return calls === 1;
   }
   function propagates(run) {
