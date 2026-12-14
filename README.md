@@ -87,6 +87,7 @@ For a registered project, the service can:
 - Sync a project's validated run history and observe API usage on selected Kanban workers.
   [Run history](docs/development/run-history.md) · [Worker usage](docs/development/worker-usage-observer.md)
 - Reproduce measured baseline/Nexus experiments and score deterministic questions against a frozen corpus.
+  [Real code changes](docs/development/paired-edit-results.md) · [Replay the acceptance tests](docs/development/paired-edits.md) ·
   [Paired repository evaluation](docs/development/paired-repository-results.md) ·
   [Paired benchmark](docs/development/paired-hermes-benchmark.md) · [Frozen evaluation](docs/development/project-question-evaluation.md) · [Verified dataset export](docs/development/validated-datasets.md)
 - Check service readiness, monitor an observation window, and back up and restore the project registry and

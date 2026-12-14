@@ -112,7 +112,9 @@ def run(job):
     work = Path(job["work"])
     sid = job["sessionId"]
     reads = []
-    register_read_tool(job, work, reads)
+    no_tools = job.get("disableTools") is True
+    if not no_tools:
+        register_read_tool(job, work, reads)
     db_path = home / "benchmark.sqlite"
     db = SessionDB(db_path=db_path)
     agent = None
@@ -121,12 +123,12 @@ def run(job):
     try:
         agent = AIAgent(base_url=job["endpoint"], provider="custom", api_mode="chat_completions",
                         api_key="benchmark-loopback", model=job["model"], cwd=str(work),
-                        enabled_toolsets=["nexus_benchmark"], max_iterations=4, max_tokens=160,
+                        enabled_toolsets=[] if no_tools else ["nexus_benchmark"], max_iterations=4, max_tokens=160,
                         request_overrides={"temperature": 0, "seed": 42}, quiet_mode=True,
                         skip_context_files=True, skip_memory=True, skip_background_review=True,
                         session_id=sid, session_db=db, fallback_model=None,
                         ephemeral_system_prompt=job.get("evidence"), run_budget_seconds=110)
-        if agent.valid_tool_names != {"read_benchmark_file"}:
+        if agent.valid_tool_names != (set() if no_tools else {"read_benchmark_file"}):
             raise RuntimeError("unexpected_tools:" + ",".join(sorted(agent.valid_tool_names)))
         reply = agent.run_conversation(job["prompt"])
         result["answer"] = reply.get("final_response")

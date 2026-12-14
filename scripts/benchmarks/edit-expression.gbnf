@@ -1,0 +1,8 @@
+root ::= space expression
+expression ::= term (space operator space term)* (space "?" space expression space ":" space expression)?
+term ::= ("!" | "-" | "+")? atom
+atom ::= "(" space expression space ")" | value | variable
+value ::= [0-9]+ ("." [0-9]+)? | "true" | "false" | "null" | "undefined" | "''" | "\"\""
+operator ::= "+" | "-" | "*" | "/" | "%" | "**" | "==" | "===" | "!=" | "!==" | "<" | ">" | "<=" | ">=" | "&&" | "||" | "??"
+space ::= [ \t]?
+variable ::= ALLOWED_NAMES

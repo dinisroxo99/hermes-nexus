@@ -36,11 +36,15 @@ def parse_args():
     return parser.parse_args()
 
 
+def runtime_settings(model="qwen2.5-coder-1.5b", threads=3):
+    return {"model": model, "provider": "custom/llama.cpp", "threads": threads,
+            "hermesRevision": HERMES_PIN, "maxIterations": 4, "maxOutputTokens": 160,
+            "temperature": 0, "seed": 42, "serverContextTokens": 65536, "runBudgetSeconds": 110,
+            "workerTimeoutSeconds": 135, "tools": ["read_benchmark_file"], "freshServerPerSession": True}
+
+
 def runtime(args):
-    settings = {"model": args.model, "provider": "custom/llama.cpp", "threads": args.threads,
-                "hermesRevision": HERMES_PIN, "maxIterations": 4, "maxOutputTokens": 160,
-                "temperature": 0, "seed": 42, "serverContextTokens": 65536, "runBudgetSeconds": 110,
-                "workerTimeoutSeconds": 135, "tools": ["read_benchmark_file"], "freshServerPerSession": True}
+    settings = runtime_settings(args.model, args.threads)
     for name in ("hermes", "python", "llama_server", "gguf"):
         if getattr(args, name) is None:
             return {**settings, "status": "unavailable", "reason": name + "_missing"}

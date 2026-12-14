@@ -1,0 +1,1964 @@
+{
+  "format": "nexus-edit-proposals-v1",
+  "manifestSha256": "66c7a739aa2bdb47ed0447150daa1da9aea3c490a0d8a129078594b178f3bcd4",
+  "acceptanceSha256": "d5e57b1b9ad0728407171825ea5eb892f1bf18282ac0b48ac8824d60f43e330a",
+  "protocolSha256": "6b28ed1099d8d9437f2fd10f299831dd6401b038388a6af721729a73b98eca1f",
+  "nexusBaseRevision": "30e42370e7ae696dcf2e495b694de0f8957ade6c",
+  "implementationSha256": "a1b3a3b6aab67168bb599affa355d7db39c2b246824b0d4c5c4358820b46a225",
+  "rows": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-range",
+      "repeat": 1,
+      "arm": "baseline",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-d3-range-baseline",
+      "promptSha256": "2f2a0f4890bdad761d3ebe8a6b250ef034553462973e8d0323769ab5e2dbed87",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceBytes": 0,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "{\"name\": \"range\", \"arguments\": {\"start\": 0, \"stop\": 10, \"step\": 2}}",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 36.003,
+      "usage": {
+        "sessionId": "edit-1-d3-range-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3180,
+          "output_tokens": 29,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "e186914d13f93c6ba9d086f61b71a782eae574069f17b4c824317df8622d61c6",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3209,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-d3-range-baseline.sqlite",
+        "sha256": "8efebe4f5a2cd8e9fdc5381456eef47f29faa66a5305f8f964de3269109ff82e"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-range",
+      "repeat": 1,
+      "arm": "nexus",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-d3-range-nexus",
+      "promptSha256": "2f2a0f4890bdad761d3ebe8a6b250ef034553462973e8d0323769ab5e2dbed87",
+      "evidenceSha256": "aa0ba3d9e728dd4adea740dd507da2fdea5941cb2a505e629317acc09ec54b05",
+      "evidenceBytes": 2497,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "n < 3 ? -1 : +step",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 42.175,
+      "usage": {
+        "sessionId": "edit-1-d3-range-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3851,
+          "output_tokens": 11,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "00b07a5dcac92aeb301b04d6a733e40d0987a5fe27879605cc6a00614753d160",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3862,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-d3-range-nexus.sqlite",
+        "sha256": "b8bf597c63b8e78ffc360edafc2b0051035ed236e980914594330fa1879fc129"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-range",
+      "repeat": 1,
+      "arm": "compact",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-d3-range-compact",
+      "promptSha256": "2f2a0f4890bdad761d3ebe8a6b250ef034553462973e8d0323769ab5e2dbed87",
+      "evidenceSha256": "8673f0940eac494eeec009b1c4e399946f2c9e2c3d93b56b9cf381e8997764af",
+      "evidenceBytes": 1879,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "{\"name\": \"range\", \"arguments\": {\"start\": 0, \"stop\": 10, \"step\": 1}}",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 40.636,
+      "usage": {
+        "sessionId": "edit-1-d3-range-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3725,
+          "output_tokens": 29,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "d416fff79a3fcd0ac2c6c64f43cc65631679be35bd4f77a51d18f5cf6f8b711c",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3754,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-d3-range-compact.sqlite",
+        "sha256": "396dd83d720525acf5fe7644e0bdaceba6ea348599dd0c3bf80cb0e6a6ed2000"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-range",
+      "repeat": 1,
+      "arm": "adaptive",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-d3-range-adaptive",
+      "promptSha256": "2f2a0f4890bdad761d3ebe8a6b250ef034553462973e8d0323769ab5e2dbed87",
+      "evidenceSha256": "a4c415f693eb869922a0fbef0376f9666bed0d2300118ef1bd821488e48978e5",
+      "evidenceBytes": 132,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "{\"name\": \"range\", \"arguments\": {\"start\": 0, \"stop\": 10, \"step\": -1}}",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 40.189,
+      "usage": {
+        "sessionId": "edit-1-d3-range-adaptive",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3207,
+          "output_tokens": 29,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "99cea5c2c52ef40594e4b9e67d14ced5cf223d2be0d2735c7a1d379e1791e769",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3236,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-d3-range-adaptive.sqlite",
+        "sha256": "d45524091d05bb47dd819455a1ac9768555c07bd30061179f97432747bf95b38"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-ascending",
+      "repeat": 1,
+      "arm": "nexus",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-d3-ascending-nexus",
+      "promptSha256": "0c947b5e12b7ca906b69e47fb72205808c1ce9d0e7a907508804e98ef9e07c1e",
+      "evidenceSha256": "f25bd465a10f233a73bc4f6e8e85b44ef468ee95a2200d6e85244106f7f04aaa",
+      "evidenceBytes": 3530,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"patch\",\n  \"arguments\": {\n    \"path\": \"src/ascending.js\",\n    \"mode\": \"replace\",\n    \"snippet\": \"return a == null || b == null ? NaN : a < b ? -1 : a > b ? 1 : a >= b ? 0 : NaN;\"\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 49.199,
+      "usage": {
+        "sessionId": "edit-1-d3-ascending-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 4067,
+          "output_tokens": 77,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "a287196f7bc8e8d97d838fdae63dff89054e0e00814224184dce2f7dbc889475",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 4144,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-d3-ascending-nexus.sqlite",
+        "sha256": "cf15d47872ce872a27e37d71f915e313d556f726f83dd1bad4cd355cc7c9d23d"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-ascending",
+      "repeat": 1,
+      "arm": "compact",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-d3-ascending-compact",
+      "promptSha256": "0c947b5e12b7ca906b69e47fb72205808c1ce9d0e7a907508804e98ef9e07c1e",
+      "evidenceSha256": "90b8ec2b062b5aa03bf0dbf9569d90d127ac311f1840b91b6ed32e8b5dea36ba",
+      "evidenceBytes": 2575,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"patch\",\n  \"arguments\": {\n    \"path\": \"src/ascending.js\",\n    \"mode\": \"replace\",\n    \"snippet\": \"return a == null || b == null ? NaN : a < b ? -1 : a > b ? 1 : a >= b ? 0 : NaN;\"\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 49.993,
+      "usage": {
+        "sessionId": "edit-1-d3-ascending-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3866,
+          "output_tokens": 77,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "5c7bfba3fc728aac9d72bef1d7548c58a9c710b4c28ee342e4e4eb544caef09a",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3943,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-d3-ascending-compact.sqlite",
+        "sha256": "14a0498ad0bb7097e5dc95b451038878d7f1691f4f9a17e84a9d2ac51dc3b160"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-ascending",
+      "repeat": 1,
+      "arm": "adaptive",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-d3-ascending-adaptive",
+      "promptSha256": "0c947b5e12b7ca906b69e47fb72205808c1ce9d0e7a907508804e98ef9e07c1e",
+      "evidenceSha256": "755cd953af550c9d10f5fac7a0eba9b2423adf2f02f762986c15447461d7429d",
+      "evidenceBytes": 407,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"patch\",\n  \"arguments\": {\n    \"path\": \"src/ascending.js\",\n    \"mode\": \"replace\",\n    \"snippet\": \"return a == null || b == null ? NaN : a < b ? -1 : a > b ? 1 : a >= b ? 0 : NaN;\"\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 38.949,
+      "usage": {
+        "sessionId": "edit-1-d3-ascending-adaptive",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3254,
+          "output_tokens": 77,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "28288c2645b5f6c1e34b6849d52e103e5e0e166dcb6840ab1a737ca46f7108ba",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3331,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-d3-ascending-adaptive.sqlite",
+        "sha256": "e73283583443547465d7b8563932db5e3fa25950b50a663fff906e0ca4111020"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-ascending",
+      "repeat": 1,
+      "arm": "baseline",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-d3-ascending-baseline",
+      "promptSha256": "0c947b5e12b7ca906b69e47fb72205808c1ce9d0e7a907508804e98ef9e07c1e",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceBytes": 0,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"patch\",\n  \"arguments\": {\n    \"path\": \"src/ascending.js\",\n    \"mode\": \"replace\",\n    \"snippet\": \"a == null || b == null ? NaN : a < b ? -1 : a > b ? 1 : a >= b ? 0 : NaN\"\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 41.824,
+      "usage": {
+        "sessionId": "edit-1-d3-ascending-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3106,
+          "output_tokens": 76,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "27a61f690800a056fd2bb9f3407054229c780aaf5d2684c2a3c8acb493b4bd21",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3182,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-d3-ascending-baseline.sqlite",
+        "sha256": "81e21f2c632adaebaa1960bfc90ce4be325439c19689b7c212ba50bd49eb73fe"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-mathmod",
+      "repeat": 1,
+      "arm": "compact",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-ramda-mathmod-compact",
+      "promptSha256": "16ea8bec437eee7bb4748fc8705d0f5a098c16991c877c0ec970107b69791972",
+      "evidenceSha256": "7f11920bdaa684009f38787c63f79e782e243dc679b696c012f67eeb673c8c78",
+      "evidenceBytes": 212,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"mathMod\",\n  \"arguments\": {\n    \"m\": 17,\n    \"p\": 5\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 46.717,
+      "usage": {
+        "sessionId": "edit-1-ramda-mathmod-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3598,
+          "output_tokens": 37,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "447c2377959d44643a9a4fa7d68bc523e876aff616afe5aa5c12e7b59f4bd619",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3635,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-ramda-mathmod-compact.sqlite",
+        "sha256": "1744ee1270c18986e0cace413e374b01f2f6d16a926de1de59b56b9970f9330d"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-mathmod",
+      "repeat": 1,
+      "arm": "adaptive",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-ramda-mathmod-adaptive",
+      "promptSha256": "16ea8bec437eee7bb4748fc8705d0f5a098c16991c877c0ec970107b69791972",
+      "evidenceSha256": "a4c415f693eb869922a0fbef0376f9666bed0d2300118ef1bd821488e48978e5",
+      "evidenceBytes": 132,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"mathMod\",\n  \"arguments\": {\n    \"m\": 17,\n    \"p\": 5\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 47.529,
+      "usage": {
+        "sessionId": "edit-1-ramda-mathmod-adaptive",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3555,
+          "output_tokens": 37,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "ed810a178713d8105a4645cc8ba0843c5be2d60453c3ca49583c33a503d981d4",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3592,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-ramda-mathmod-adaptive.sqlite",
+        "sha256": "351fdf63dfb301ee0c6399d754a8008d4ed37efe91170f7144a71f02ed517b28"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-mathmod",
+      "repeat": 1,
+      "arm": "baseline",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-ramda-mathmod-baseline",
+      "promptSha256": "16ea8bec437eee7bb4748fc8705d0f5a098c16991c877c0ec970107b69791972",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceBytes": 0,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"mathMod\",\n  \"arguments\": {\n    \"m\": 17,\n    \"p\": 5\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 39.447,
+      "usage": {
+        "sessionId": "edit-1-ramda-mathmod-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3528,
+          "output_tokens": 37,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "66c58c3ab74b0a2b3af22577680c34bed75f81b8687526d513f10afa13eb6d73",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3565,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-ramda-mathmod-baseline.sqlite",
+        "sha256": "e0741cda64daedab689d48c93216fec3fc7f72bbd15230189180059350615235"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-mathmod",
+      "repeat": 1,
+      "arm": "nexus",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-ramda-mathmod-nexus",
+      "promptSha256": "16ea8bec437eee7bb4748fc8705d0f5a098c16991c877c0ec970107b69791972",
+      "evidenceSha256": "56788eefe4db21819bf18f723c50521c6bd5502662d8d22db966eb19342d7e98",
+      "evidenceBytes": 785,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"mathMod\",\n  \"arguments\": {\n    \"m\": 17,\n    \"p\": 5\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 43.64,
+      "usage": {
+        "sessionId": "edit-1-ramda-mathmod-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3727,
+          "output_tokens": 37,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "8fac5de3b99b90ccc1dfaa5ed8dc3d73d8c32617f9b78c160d1f348ee0ef8044",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3764,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-ramda-mathmod-nexus.sqlite",
+        "sha256": "add50da016f65e62e8235ad96fd0ce5ac0687e881dadafd499b4660839e633f1"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-default",
+      "repeat": 1,
+      "arm": "adaptive",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-ramda-default-adaptive",
+      "promptSha256": "76d05f1e452bdd28e96205cfa46d1d4bf827e4116b9929d084f8a09e0855399a",
+      "evidenceSha256": "13c2d500fef5a0815cb3f72869d26d6cfc1d23a13feaf371ca9502c85ad0ff65",
+      "evidenceBytes": 170,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"patch\",\n  \"arguments\": {\n    \"path\": \"source/defaultTo.js\",\n    \"mode\": \"replace\",\n    \"snippet\": \"v == null || v !== v ? d : v\"\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 41.573,
+      "usage": {
+        "sessionId": "edit-1-ramda-default-adaptive",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3390,
+          "output_tokens": 55,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "0dc5e8e767c2e39504929912ae4b391d390afdb7cf67746272513ff8274d953f",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3445,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-ramda-default-adaptive.sqlite",
+        "sha256": "24bfc5fbd66322034667a2e8f285ed57ecd1b084dbc179af331132f16ccab05c"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-default",
+      "repeat": 1,
+      "arm": "baseline",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-ramda-default-baseline",
+      "promptSha256": "76d05f1e452bdd28e96205cfa46d1d4bf827e4116b9929d084f8a09e0855399a",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceBytes": 0,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"patch\",\n  \"arguments\": {\n    \"path\": \"source/defaultTo.js\",\n    \"mode\": \"replace\",\n    \"snippet\": \"v == null || v !== v ? d : v\"\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 42.582,
+      "usage": {
+        "sessionId": "edit-1-ramda-default-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3350,
+          "output_tokens": 55,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "307637a99871d45900eb4ee28390b9f9dedb7db11ae818ba7dc8ef20be30f4a8",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3405,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-ramda-default-baseline.sqlite",
+        "sha256": "e37986a7abb09414e8feb63a7166fb82254a5b6ce8c7d4014b91d424ab363e88"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-default",
+      "repeat": 1,
+      "arm": "nexus",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-ramda-default-nexus",
+      "promptSha256": "76d05f1e452bdd28e96205cfa46d1d4bf827e4116b9929d084f8a09e0855399a",
+      "evidenceSha256": "8cb5163c81b7c4f9f6a9d01b8040340de5b67eec76a43989b7c0b7acfe6f9da8",
+      "evidenceBytes": 855,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"patch\",\n  \"arguments\": {\n    \"path\": \"source/defaultTo.js\",\n    \"mode\": \"replace\",\n    \"snippet\": \"v == null || v !== v ? d : v\"\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 39.563,
+      "usage": {
+        "sessionId": "edit-1-ramda-default-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3576,
+          "output_tokens": 55,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "97bac4328a748ebcf9db2a7269dfe05a7f386cd4bc016d3b9828e072e680cc7f",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3631,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-ramda-default-nexus.sqlite",
+        "sha256": "ed8cb427664847799ec4204a6e800d39b16c79c000c77f3cbbb56f32b966909e"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-default",
+      "repeat": 1,
+      "arm": "compact",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "edit-1-ramda-default-compact",
+      "promptSha256": "76d05f1e452bdd28e96205cfa46d1d4bf827e4116b9929d084f8a09e0855399a",
+      "evidenceSha256": "434dc779fa668f84019704bf08d1a3166d5a65cfd8d84967017d3de9d6b99464",
+      "evidenceBytes": 261,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "```json\n{\n  \"name\": \"patch\",\n  \"arguments\": {\n    \"path\": \"source/defaultTo.js\",\n    \"mode\": \"replace\",\n    \"snippet\": \"v == null || v !== v ? d : v\"\n  }\n}\n```",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 39.5,
+      "usage": {
+        "sessionId": "edit-1-ramda-default-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 3438,
+          "output_tokens": 55,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "2581c32b4a2691c801ca8723531c2a6f8ec7ee65304d9cfe0a859c6791a7e7d4",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 3493,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "edit-1-ramda-default-compact.sqlite",
+        "sha256": "18a3e8eaa9a5ef0636d2c30a0f95d9d16945a05838cec6f2fc59d2991683beca"
+      }
+    }
+  ],
+  "observations": {
+    "d3-range": {
+      "id": "d3-range",
+      "evidence": {
+        "projectId": "PrJ_Bench_d3_array",
+        "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+        "provider": {
+          "id": "native.typescript",
+          "version": "5",
+          "kind": "native",
+          "priority": 190,
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "capabilities": {
+            "boundedSourceAnalysis": "structural",
+            "definitions": "unsupported",
+            "dependencies": "structural",
+            "detection": "structural",
+            "diagnostics": "unsupported",
+            "implementations": "unsupported",
+            "references": "structural",
+            "symbols": "structural"
+          }
+        },
+        "symbols": [
+          {
+            "name": "range",
+            "path": "src/range.js"
+          }
+        ],
+        "affected": [
+          "src/index.js",
+          "test/range-test.js",
+          "test/ascending-test.js",
+          "test/bin-test.js",
+          "test/bisect-test.js",
+          "test/bisector-test.js",
+          "test/blur-test.js",
+          "test/count-test.js",
+          "test/cross-test.js",
+          "test/cumsum-test.js",
+          "test/descending-test.js",
+          "test/deviation-test.js",
+          "test/difference-test.js",
+          "test/disjoint-test.js",
+          "test/every-test.js",
+          "test/extent-test.js",
+          "test/fcumsum-test.js",
+          "test/filter-test.js",
+          "test/flatGroup-test.js",
+          "test/flatRollup-test.js",
+          "test/fsum-test.js",
+          "test/greatest-test.js",
+          "test/greatestIndex-test.js",
+          "test/group-test.js",
+          "test/groupSort-test.js",
+          "test/groups-test.js",
+          "test/index-test.js",
+          "test/intersection-test.js",
+          "test/least-test.js",
+          "test/leastIndex-test.js",
+          "test/map-test.js",
+          "test/max-test.js",
+          "test/maxIndex-test.js",
+          "test/mean-test.js",
+          "test/median-test.js",
+          "test/merge-test.js",
+          "test/min-test.js",
+          "test/minIndex-test.js",
+          "test/mode-test.js",
+          "test/nice-test.js",
+          "test/pairs-test.js",
+          "test/permute-test.js",
+          "test/quantile-test.js",
+          "test/quickselect-test.js",
+          "test/reduce-test.js",
+          "test/reverse-test.js",
+          "test/rollup-test.js",
+          "test/rollups-test.js",
+          "test/scan-test.js",
+          "test/shuffle-test.js",
+          "test/some-test.js",
+          "test/sort-test.js",
+          "test/subset-test.js",
+          "test/sum-test.js",
+          "test/superset-test.js",
+          "test/threshold/freedmanDiaconic-test.js",
+          "test/threshold/scott-test.js",
+          "test/threshold/sturges-test.js",
+          "test/tickIncrement-test.js",
+          "test/tickStep-test.js",
+          "test/ticks-test.js",
+          "test/transpose-test.js",
+          "test/union-test.js",
+          "test/variance-test.js",
+          "test/zip-test.js"
+        ],
+        "testCandidates": [
+          "test/range-test.js",
+          "test/ascending-test.js",
+          "test/bin-test.js",
+          "test/bisect-test.js",
+          "test/bisector-test.js",
+          "test/blur-test.js",
+          "test/count-test.js",
+          "test/cross-test.js",
+          "test/cumsum-test.js",
+          "test/descending-test.js",
+          "test/deviation-test.js",
+          "test/difference-test.js",
+          "test/disjoint-test.js",
+          "test/every-test.js",
+          "test/extent-test.js",
+          "test/fcumsum-test.js"
+        ],
+        "finding": "evidence_found",
+        "status": "partial",
+        "sourceIncomplete": true
+      },
+      "coverage": {
+        "impact": {
+          "source": [],
+          "provider": [
+            "provider_partial"
+          ],
+          "traversal": [],
+          "output": [
+            "origin_limit"
+          ]
+        },
+        "tests": "partial",
+        "testsFinding": "evidence_found",
+        "targetObserved": true,
+        "analysis": "partial",
+        "diagnostics": [
+          "analysis_partial"
+        ],
+        "sourceDigest": "7f4910ab899f4cddeb8d8ee843bc554ee220996b907c297eee2445399a8149c2"
+      },
+      "generationMs": {
+        "standard": 498.218818,
+        "adaptive": 137.72526800000003
+      },
+      "adaptive": {
+        "projectId": "PrJ_Bench_d3_array",
+        "revision": {
+          "status": "available",
+          "commitSha": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+          "branch": null,
+          "repositoryId": "ca5c50eeaf2b5c7220f7f76d0743a4abe23105cb0e076dcc199686389b0d7af7",
+          "worktreeId": "f9a03c92fe0c3007f82e6af740e68f231d241964dd9e7da24f850f89ec87c461",
+          "dirty": false,
+          "isGit": null,
+          "isLinkedWorktree": false
+        },
+        "target": {
+          "path": "src/range.js",
+          "hash": "d0542066a8dc2773c8ef9f31eb1f4e539e99fb700eef4a565a10dd5681856bde"
+        },
+        "provider": {
+          "id": "native.typescript.static-imports",
+          "version": "1"
+        },
+        "snapshotToken": "afe0a7cc8a4490d62f56e89379f540be1d26b15c8d021ec7531c6b5ef5fe6494",
+        "kind": "production",
+        "items": [],
+        "text": "Static relative imports (partial, at most 5 hops). Likely production consumers. Other roles, dynamic imports and re-exports omitted.",
+        "coverage": {
+          "incomplete": true,
+          "completeness": {
+            "source": [],
+            "provider": [
+              "provider_partial"
+            ],
+            "traversal": [],
+            "output": []
+          },
+          "maxBytes": 2048,
+          "excludedByRole": 0,
+          "truncated": false
+        }
+      },
+      "sourceSha256": "d0542066a8dc2773c8ef9f31eb1f4e539e99fb700eef4a565a10dd5681856bde",
+      "promptSha256": "2f2a0f4890bdad761d3ebe8a6b250ef034553462973e8d0323769ab5e2dbed87"
+    },
+    "d3-ascending": {
+      "id": "d3-ascending",
+      "evidence": {
+        "projectId": "PrJ_Bench_d3_array",
+        "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+        "provider": {
+          "id": "native.typescript",
+          "version": "5",
+          "kind": "native",
+          "priority": 190,
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "capabilities": {
+            "boundedSourceAnalysis": "structural",
+            "definitions": "unsupported",
+            "dependencies": "structural",
+            "detection": "structural",
+            "diagnostics": "unsupported",
+            "implementations": "unsupported",
+            "references": "structural",
+            "symbols": "structural"
+          }
+        },
+        "symbols": [
+          {
+            "name": "ascending",
+            "path": "src/ascending.js"
+          },
+          {
+            "name": "Bisect",
+            "path": "src/bisect.js"
+          },
+          {
+            "name": "bisector",
+            "path": "src/bisector.js"
+          },
+          {
+            "name": "zero",
+            "path": "src/bisector.js"
+          },
+          {
+            "name": "greatest",
+            "path": "src/greatest.js"
+          },
+          {
+            "name": "greatestIndex",
+            "path": "src/greatestIndex.js"
+          },
+          {
+            "name": "groupSort",
+            "path": "src/groupSort.js"
+          },
+          {
+            "name": "least",
+            "path": "src/least.js"
+          },
+          {
+            "name": "leastIndex",
+            "path": "src/leastIndex.js"
+          },
+          {
+            "name": "R",
+            "path": "src/rank.js"
+          },
+          {
+            "name": "rank",
+            "path": "src/rank.js"
+          },
+          {
+            "name": "ascendingDefined",
+            "path": "src/sort.js"
+          },
+          {
+            "name": "compareDefined",
+            "path": "src/sort.js"
+          },
+          {
+            "name": "sort",
+            "path": "src/sort.js"
+          },
+          {
+            "name": "ascendingBox",
+            "path": "test/bisector-test.js"
+          },
+          {
+            "name": "ascendingBoxValue",
+            "path": "test/bisector-test.js"
+          },
+          {
+            "name": "box",
+            "path": "test/bisector-test.js"
+          },
+          {
+            "name": "unbox",
+            "path": "test/bisector-test.js"
+          }
+        ],
+        "affected": [
+          "src/bisect.js",
+          "src/bisector.js",
+          "src/greatest.js",
+          "src/greatestIndex.js",
+          "src/groupSort.js",
+          "src/index.js",
+          "src/least.js",
+          "src/leastIndex.js",
+          "src/rank.js",
+          "src/sort.js",
+          "test/ascending-test.js",
+          "test/bisector-test.js",
+          "test/greatestIndex-test.js",
+          "test/groupSort-test.js",
+          "test/rank-test.js",
+          "test/sort-test.js",
+          "src/bin.js",
+          "src/quantile.js",
+          "src/quickselect.js",
+          "src/scan.js",
+          "test/bin-test.js",
+          "test/bisect-test.js",
+          "test/blur-test.js",
+          "test/count-test.js",
+          "test/cross-test.js",
+          "test/cumsum-test.js",
+          "test/descending-test.js",
+          "test/deviation-test.js",
+          "test/difference-test.js",
+          "test/disjoint-test.js",
+          "test/every-test.js",
+          "test/extent-test.js",
+          "test/fcumsum-test.js",
+          "test/filter-test.js",
+          "test/flatGroup-test.js",
+          "test/flatRollup-test.js",
+          "test/fsum-test.js",
+          "test/greatest-test.js",
+          "test/group-test.js",
+          "test/groups-test.js",
+          "test/index-test.js",
+          "test/intersection-test.js",
+          "test/least-test.js",
+          "test/leastIndex-test.js",
+          "test/map-test.js",
+          "test/max-test.js",
+          "test/maxIndex-test.js",
+          "test/mean-test.js",
+          "test/median-test.js",
+          "test/merge-test.js",
+          "test/min-test.js",
+          "test/minIndex-test.js",
+          "test/mode-test.js",
+          "test/nice-test.js",
+          "test/pairs-test.js",
+          "test/permute-test.js",
+          "test/quantile-test.js",
+          "test/quickselect-test.js",
+          "test/range-test.js",
+          "test/reduce-test.js",
+          "test/reverse-test.js",
+          "test/rollup-test.js",
+          "test/rollups-test.js",
+          "test/scan-test.js",
+          "test/shuffle-test.js",
+          "test/some-test.js",
+          "test/subset-test.js",
+          "test/sum-test.js",
+          "test/superset-test.js",
+          "test/threshold/freedmanDiaconic-test.js",
+          "test/threshold/scott-test.js",
+          "test/threshold/sturges-test.js",
+          "test/tickIncrement-test.js",
+          "test/tickStep-test.js",
+          "test/ticks-test.js",
+          "test/transpose-test.js",
+          "test/union-test.js",
+          "test/variance-test.js",
+          "test/zip-test.js"
+        ],
+        "testCandidates": [
+          "test/ascending-test.js",
+          "test/bisector-test.js",
+          "test/greatestIndex-test.js",
+          "test/groupSort-test.js",
+          "test/rank-test.js",
+          "test/sort-test.js",
+          "test/bin-test.js",
+          "test/bisect-test.js",
+          "test/blur-test.js",
+          "test/count-test.js",
+          "test/cross-test.js",
+          "test/cumsum-test.js",
+          "test/descending-test.js",
+          "test/deviation-test.js",
+          "test/difference-test.js",
+          "test/disjoint-test.js"
+        ],
+        "finding": "evidence_found",
+        "status": "partial",
+        "sourceIncomplete": true
+      },
+      "coverage": {
+        "impact": {
+          "source": [],
+          "provider": [
+            "provider_partial"
+          ],
+          "traversal": [
+            "depth_limit"
+          ],
+          "output": [
+            "origin_limit"
+          ]
+        },
+        "tests": "partial",
+        "testsFinding": "evidence_found",
+        "targetObserved": true,
+        "analysis": "partial",
+        "diagnostics": [
+          "analysis_partial"
+        ],
+        "sourceDigest": "7f4910ab899f4cddeb8d8ee843bc554ee220996b907c297eee2445399a8149c2"
+      },
+      "generationMs": {
+        "standard": 275.9399470000001,
+        "adaptive": 82.33045199999992
+      },
+      "adaptive": {
+        "projectId": "PrJ_Bench_d3_array",
+        "revision": {
+          "status": "available",
+          "commitSha": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+          "branch": null,
+          "repositoryId": "ca5c50eeaf2b5c7220f7f76d0743a4abe23105cb0e076dcc199686389b0d7af7",
+          "worktreeId": "f9a03c92fe0c3007f82e6af740e68f231d241964dd9e7da24f850f89ec87c461",
+          "dirty": false,
+          "isGit": null,
+          "isLinkedWorktree": false
+        },
+        "target": {
+          "path": "src/ascending.js",
+          "hash": "cb830a957d172fa6f6f52c67ef09a264986c3e795156930d342ed74edcea5e6b"
+        },
+        "provider": {
+          "id": "native.typescript.static-imports",
+          "version": "1"
+        },
+        "snapshotToken": "afe0a7cc8a4490d62f56e89379f540be1d26b15c8d021ec7531c6b5ef5fe6494",
+        "kind": "production",
+        "items": [
+          {
+            "path": "src/bisect.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 1,
+              "witness": {
+                "id": "impact_edge_ef2a698a8e8f1e909d375e3d4885f568066f14cb914de60d9e77ce437034496e",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/bisect.js",
+                  "hash": "e813696664f50e7c6599a241cebf4ba97eb0426ce55c587b4e93d1c7355423b0"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/bisector.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 1,
+              "witness": {
+                "id": "impact_edge_f2690adb7b321b2b813ab5574f29ce937045e6454028c32beec557cdca05cb0a",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/bisector.js",
+                  "hash": "b5d06d6c78777d4baea8c25e0e63afc7bbb70bb3bffd2144f65367d06ad9ac85"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/greatest.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 1,
+              "witness": {
+                "id": "impact_edge_3ca6b5593fccbfafef92edaba656cedd3f77485fa82898973ca4924f4b78256d",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/greatest.js",
+                  "hash": "c62575888f5cc2edc9e7b0e4a33cbe5ec44036a23f50a8d3d660923a076982c9"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/greatestIndex.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 1,
+              "witness": {
+                "id": "impact_edge_997e8a129bc3e8d0cd77d07d6690507cd58b0af9c67e734f6fa3c78a4463737b",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/greatestIndex.js",
+                  "hash": "777fea90da9ac61fb34e161657281ecac9b7025914ad8593e5cba570d1269fe1"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/groupSort.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 1,
+              "witness": {
+                "id": "impact_edge_3cfe156384b8888e548285317f59c8391fe0c5625246b9a9a35ed8b6f0f7df84",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/groupSort.js",
+                  "hash": "ac5c49060af55755e9c32eb5c1b778cd12bba12561304506e3f128b1a88025f1"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/least.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 1,
+              "witness": {
+                "id": "impact_edge_4700d28aaef9f25f1a5dc0c79f00f63dfa6f7f763f4b2e5c7d2be3638c90b431",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/least.js",
+                  "hash": "5c99213693829870af85b2556da9165b30578c7a9ac28a2158d40bd53ef5cea1"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/leastIndex.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 1,
+              "witness": {
+                "id": "impact_edge_19c005baa34d9503e66ab83025449c89f3f4492586e5aa8c28d177cebc17219b",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/leastIndex.js",
+                  "hash": "7657e7e08db054a405df2f3e8d7770781b544c23aeabe4d42e5cc2efa83ab29f"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/rank.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 1,
+              "witness": {
+                "id": "impact_edge_15fd189530d0ff7fe4bbdd72ab30ef6d62d8b11dc50a847b2db3689f91ec4728",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/rank.js",
+                  "hash": "2211244cd1acd6100b0f60d9d16decc3c3dd3de01e0ad6b61fa8bc3fb0b313c8"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/sort.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 1,
+              "witness": {
+                "id": "impact_edge_9a5ec435987ab399fb9906a03c6834307ae1ebfb04e802cd236dfc444b3b2f78",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/sort.js",
+                  "hash": "00eced0a3857b4082dd911ef0cb8647b4d0f1c5279b6e0b0547f332885d597ca"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/bin.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 2,
+              "witness": {
+                "id": "impact_edge_56f01a94f5007f2121f7e5b7928775c01d445794a562f8b679717443e3b23166",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/bin.js",
+                  "hash": "41f7cc39e146683c5da6ea7489903de2c5edb9bf725ca15b7cd015f603b306ac"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/quantile.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 2,
+              "witness": {
+                "id": "impact_edge_06057fefef5c597a1411b048b20b860ab297280cfd0ddf4bedbb5d5ff84318ff",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/quantile.js",
+                  "hash": "9befb23a365d3e05d3ff6019a3a97ced470e4e487c04047e8ba4536f12dfb340"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/quickselect.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 2,
+              "witness": {
+                "id": "impact_edge_8c951301c7eac7ce73482b92b3498a63083e3f4ff820204833b5e3fd2ca516e4",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/quickselect.js",
+                  "hash": "6308018da7d7ef6f64d45d771bde3bd5a7f1c749919269c833901b9d237738f5"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/scan.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 2,
+              "witness": {
+                "id": "impact_edge_ba887a2cbad17b22d0ce31678f0028816d3ee94f4b997aae3409e241f52711f1",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/scan.js",
+                  "hash": "65b776b9d7f643a9f99e16638a504a41e2c0ba9b90d5cfe5e71a558b9885ae7b"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/median.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 3,
+              "witness": {
+                "id": "impact_edge_9863fe09881aa603aeb799ce9c67aa686c9673407bf237cf77b24d90059df621",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/median.js",
+                  "hash": "dea2e0003e4da6da87308f9668550e1797e1dbdec499f25bc1b2b7e285f33e7f"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "src/threshold/freedmanDiaconis.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "src/ascending.js",
+              "minimumDistance": 3,
+              "witness": {
+                "id": "impact_edge_78e46cd2805d52cc48132aa28a74760e3d1a37c429be2462a498f215cc176afd",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "src/threshold/freedmanDiaconis.js",
+                  "hash": "6048421956f30bc53a652237bf389e710f5a2b23d3c92c269ec6599ecf68998c"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          }
+        ],
+        "text": "Static relative imports (partial, at most 5 hops). Likely production consumers. Other roles, dynamic imports and re-exports omitted.\n\"src/bisect.js\"\n\"src/bisector.js\"\n\"src/greatest.js\"\n\"src/greatestIndex.js\"\n\"src/groupSort.js\"\n\"src/least.js\"\n\"src/leastIndex.js\"\n\"src/rank.js\"\n\"src/sort.js\"\n\"src/bin.js\"\n\"src/quantile.js\"\n\"src/quickselect.js\"\n\"src/scan.js\"\n\"src/median.js\"\n\"src/threshold/freedmanDiaconis.js\"",
+        "coverage": {
+          "incomplete": true,
+          "completeness": {
+            "source": [],
+            "provider": [
+              "provider_partial"
+            ],
+            "traversal": [],
+            "output": []
+          },
+          "maxBytes": 2048,
+          "excludedByRole": 1,
+          "truncated": false
+        }
+      },
+      "sourceSha256": "cb830a957d172fa6f6f52c67ef09a264986c3e795156930d342ed74edcea5e6b",
+      "promptSha256": "0c947b5e12b7ca906b69e47fb72205808c1ce9d0e7a907508804e98ef9e07c1e"
+    },
+    "ramda-mathmod": {
+      "id": "ramda-mathmod",
+      "evidence": {
+        "projectId": "PrJ_Bench_ramda",
+        "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+        "provider": {
+          "id": "native.typescript",
+          "version": "5",
+          "kind": "native",
+          "priority": 190,
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "capabilities": {
+            "boundedSourceAnalysis": "structural",
+            "definitions": "unsupported",
+            "dependencies": "structural",
+            "detection": "structural",
+            "diagnostics": "unsupported",
+            "implementations": "unsupported",
+            "references": "structural",
+            "symbols": "structural"
+          }
+        },
+        "symbols": [
+          {
+            "name": "MathMod",
+            "path": "source/mathMod.js"
+          },
+          {
+            "name": "_curry2",
+            "path": "source/internal/_curry2.js"
+          },
+          {
+            "name": "IsInteger",
+            "path": "source/internal/_isInteger.js"
+          }
+        ],
+        "affected": [
+          "mod.ts",
+          "source/index.js"
+        ],
+        "testCandidates": [],
+        "finding": "evidence_found",
+        "status": "partial",
+        "sourceIncomplete": true
+      },
+      "coverage": {
+        "impact": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "tests": "partial",
+        "testsFinding": "not_evaluated",
+        "targetObserved": true,
+        "analysis": "partial",
+        "diagnostics": [
+          "analysis_partial",
+          "source_byte_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit"
+        ],
+        "sourceDigest": "94c5d9de0b23df008351a624a29c89c3b51c31eb6c22ab05a5e42ff3fd5e11b7"
+      },
+      "generationMs": {
+        "standard": 936.6999389999999,
+        "adaptive": 232.3662929999998
+      },
+      "adaptive": {
+        "projectId": "PrJ_Bench_ramda",
+        "revision": {
+          "status": "available",
+          "commitSha": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+          "branch": null,
+          "repositoryId": "4abd18c90ead92b18e5b5b546a4e7a896f4c57a11cb6de4e2f09877d6dfb5a46",
+          "worktreeId": "1ae52d52867b7670776662f7b1d7deb36128e39e7bd0e9613b5dd4853d68c2e9",
+          "dirty": false,
+          "isGit": null,
+          "isLinkedWorktree": false
+        },
+        "target": {
+          "path": "source/mathMod.js",
+          "hash": "2fd281416b9bb73a89bf1f85d9b5310520798c4472a1e5496d1077232e331bfc"
+        },
+        "provider": {
+          "id": "native.typescript.static-imports",
+          "version": "1"
+        },
+        "snapshotToken": "0f27dd26da3ab8afc8568afb3e3dde46c62b764999d25cfb30590b3fbf348f23",
+        "kind": "production",
+        "items": [],
+        "text": "Static relative imports (partial, at most 5 hops). Likely production consumers. Other roles, dynamic imports and re-exports omitted.",
+        "coverage": {
+          "incomplete": true,
+          "completeness": {
+            "source": [
+              "source_limit"
+            ],
+            "provider": [
+              "provider_partial"
+            ],
+            "traversal": [],
+            "output": []
+          },
+          "maxBytes": 2048,
+          "excludedByRole": 0,
+          "truncated": false
+        }
+      },
+      "sourceSha256": "2fd281416b9bb73a89bf1f85d9b5310520798c4472a1e5496d1077232e331bfc",
+      "promptSha256": "16ea8bec437eee7bb4748fc8705d0f5a098c16991c877c0ec970107b69791972"
+    },
+    "ramda-default": {
+      "id": "ramda-default",
+      "evidence": {
+        "projectId": "PrJ_Bench_ramda",
+        "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+        "provider": {
+          "id": "native.typescript",
+          "version": "5",
+          "kind": "native",
+          "priority": 190,
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "capabilities": {
+            "boundedSourceAnalysis": "structural",
+            "definitions": "unsupported",
+            "dependencies": "structural",
+            "detection": "structural",
+            "diagnostics": "unsupported",
+            "implementations": "unsupported",
+            "references": "structural",
+            "symbols": "structural"
+          }
+        },
+        "symbols": [
+          {
+            "name": "DefaultTo",
+            "path": "source/defaultTo.js"
+          },
+          {
+            "name": "_curry2",
+            "path": "source/internal/_curry2.js"
+          },
+          {
+            "name": "PathOr",
+            "path": "source/pathOr.js"
+          },
+          {
+            "name": "PropOr",
+            "path": "source/propOr.js"
+          }
+        ],
+        "affected": [
+          "mod.ts",
+          "source/index.js",
+          "source/pathOr.js",
+          "source/propOr.js"
+        ],
+        "testCandidates": [],
+        "finding": "evidence_found",
+        "status": "partial",
+        "sourceIncomplete": true
+      },
+      "coverage": {
+        "impact": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "tests": "partial",
+        "testsFinding": "not_evaluated",
+        "targetObserved": true,
+        "analysis": "partial",
+        "diagnostics": [
+          "analysis_partial",
+          "source_byte_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit"
+        ],
+        "sourceDigest": "94c5d9de0b23df008351a624a29c89c3b51c31eb6c22ab05a5e42ff3fd5e11b7"
+      },
+      "generationMs": {
+        "standard": 718.6786939999997,
+        "adaptive": 172.72291099999984
+      },
+      "adaptive": {
+        "projectId": "PrJ_Bench_ramda",
+        "revision": {
+          "status": "available",
+          "commitSha": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+          "branch": null,
+          "repositoryId": "4abd18c90ead92b18e5b5b546a4e7a896f4c57a11cb6de4e2f09877d6dfb5a46",
+          "worktreeId": "1ae52d52867b7670776662f7b1d7deb36128e39e7bd0e9613b5dd4853d68c2e9",
+          "dirty": false,
+          "isGit": null,
+          "isLinkedWorktree": false
+        },
+        "target": {
+          "path": "source/defaultTo.js",
+          "hash": "237e5a9a1f0b1fb190f508a8750a0729814fa1754fbd032f18144d875990ead8"
+        },
+        "provider": {
+          "id": "native.typescript.static-imports",
+          "version": "1"
+        },
+        "snapshotToken": "0f27dd26da3ab8afc8568afb3e3dde46c62b764999d25cfb30590b3fbf348f23",
+        "kind": "production",
+        "items": [
+          {
+            "path": "source/pathOr.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "source/defaultTo.js",
+              "minimumDistance": 1,
+              "witness": {
+                "id": "impact_edge_baa827e30cdb638549207d99d0c8579ba2786dfd0aa47aaecb3dcb5af9b80a43",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "source/pathOr.js",
+                  "hash": "b1e0c72589a8ba976468374303c8772b6a45397d388a518a2f55dc84c6da4f38"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          },
+          {
+            "path": "source/propOr.js",
+            "reason": "reverse_static_import",
+            "roleBasis": "heuristic",
+            "origin": {
+              "originPath": "source/defaultTo.js",
+              "minimumDistance": 1,
+              "witness": {
+                "id": "impact_edge_db5c23579d75f447c175133c1e04ff3f11cb8f1d753ed7c689cc0b45e4269a4d",
+                "provider": {
+                  "id": "native.typescript.static-imports",
+                  "version": "1"
+                },
+                "capability": "dependencies",
+                "relationshipKind": "imports",
+                "source": {
+                  "path": "source/propOr.js",
+                  "hash": "ab65492b7f11b10016375839f0de80817db82f00f88913c4c958d71a67e25c44"
+                },
+                "location": null,
+                "trust": "derived_analysis",
+                "basis": "structural"
+              }
+            }
+          }
+        ],
+        "text": "Static relative imports (partial, at most 5 hops). Likely production consumers. Other roles, dynamic imports and re-exports omitted.\n\"source/pathOr.js\"\n\"source/propOr.js\"",
+        "coverage": {
+          "incomplete": true,
+          "completeness": {
+            "source": [
+              "source_limit"
+            ],
+            "provider": [
+              "provider_partial"
+            ],
+            "traversal": [],
+            "output": []
+          },
+          "maxBytes": 2048,
+          "excludedByRole": 0,
+          "truncated": false
+        }
+      },
+      "sourceSha256": "237e5a9a1f0b1fb190f508a8750a0729814fa1754fbd032f18144d875990ead8",
+      "promptSha256": "76d05f1e452bdd28e96205cfa46d1d4bf827e4116b9929d084f8a09e0855399a"
+    }
+  },
+  "runtime": {
+    "model": "qwen2.5-coder-1.5b",
+    "provider": "custom/llama.cpp",
+    "threads": 3,
+    "hermesRevision": "903a57c540917cedd30c7d971938f1af7bdf60e2",
+    "maxIterations": 4,
+    "maxOutputTokens": 160,
+    "temperature": 0,
+    "seed": 42,
+    "serverContextTokens": 65536,
+    "runBudgetSeconds": 110,
+    "workerTimeoutSeconds": 135,
+    "tools": [
+      "read_benchmark_file"
+    ],
+    "freshServerPerSession": true,
+    "modelSha256": "f530705d447660a4336c329981af164b471b60b974b1d808d57e8ec9fe23b239",
+    "engineSha256": "523c55e2d680718afd84b0ac980f852531d96fea93a9a9762ab4ae52ce094422",
+    "status": "ready"
+  },
+  "measurement": {
+    "expectedGroups": 4,
+    "observedGroups": 4,
+    "status": "complete"
+  }
+}

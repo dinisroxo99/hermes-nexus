@@ -63,7 +63,7 @@ def prepare(root):
 
 
 @contextmanager
-def local_server(args, root):
+def local_server(args, root, grammar=None):
     server = args.llama_server.resolve(strict=True)
     model = args.gguf.resolve(strict=True)
     with socket.socket() as sock:
@@ -78,7 +78,8 @@ def local_server(args, root):
         p = subprocess.Popen([str(server), "-m", str(model), "--alias", args.model, "--host", "127.0.0.1",
                               "--port", str(port), "-c", "65536", "-t", str(args.threads), "-np", "1",
                               "-ngl", "0", "--jinja", "--rope-scaling", "yarn", "--rope-scale", "2",
-                              "--yarn-orig-ctx", "32768"], env=env, stdout=log, stderr=log)
+                              "--yarn-orig-ctx", "32768", *(["--grammar", grammar] if grammar else [])],
+                             env=env, stdout=log, stderr=log)
         try:
             opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
             for _ in range(150):
