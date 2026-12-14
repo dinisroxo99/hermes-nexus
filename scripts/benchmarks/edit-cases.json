@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "d3-array",
+      "source": "https://github.com/d3/d3-array.git",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "cases": [
+        {
+          "id": "d3-range",
+          "title": "Infer the default descending step in two-argument ranges",
+          "target": "src/range.js",
+          "kind": "production",
+          "change": "feature",
+          "anchor": "n < 3 ? 1 : +step",
+          "names": ["n", "start", "stop", "step"],
+          "request": "In this fork, range(start, stop) must infer step -1 when start is greater than stop and +1 otherwise. Here n is the argument count. Preserve explicit steps with numeric coercion when supplied. Leave the one-argument behavior unchanged."
+        },
+        {
+          "id": "d3-ascending",
+          "title": "Order missing keys last in ascending comparisons",
+          "target": "src/ascending.js",
+          "kind": "production",
+          "change": "feature",
+          "anchor": "a == null || b == null ? NaN : a < b ? -1 : a > b ? 1 : a >= b ? 0 : NaN",
+          "names": ["a", "b", "NaN"],
+          "request": "In this fork, sort null and undefined after every non-nullish value. Two nullish values compare equal. Preserve the existing ascending comparison for every other pair including incomparable values."
+        }
+      ]
+    },
+    {
+      "id": "ramda",
+      "source": "https://github.com/ramda/ramda.git",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "cases": [
+        {
+          "id": "ramda-mathmod",
+          "title": "Avoid unsafe addition in the integer modulo implementation",
+          "target": "source/mathMod.js",
+          "kind": "production",
+          "change": "bugfix",
+          "anchor": "((m % p) + p) % p",
+          "names": ["m", "p"],
+          "request": "Fix mathMod for safe integer m and positive safe integer p near the precision limit. Adding p to a positive remainder can lose precision. Return a result in [0, p), including positive zero for exact multiples. Keep negative dividends working."
+        },
+        {
+          "id": "ramda-default",
+          "title": "Allow an empty string to trigger a fallback",
+          "target": "source/defaultTo.js",
+          "kind": "production",
+          "change": "feature",
+          "anchor": "v == null || v !== v ? d : v",
+          "names": ["v", "d"],
+          "request": "In this fork, defaultTo must also return d for the exact empty string. Preserve fallback for null, undefined and NaN. Keep zero, false, whitespace and all other values unchanged."
+        }
+      ]
+    }
+  ]
+}
