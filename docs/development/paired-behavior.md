@@ -1,6 +1,7 @@
 # Adaptive context from existing behavior
 
-[Study protocol](paired-behavior-protocol.md) · [Grading and controls](paired-edits.md) ·
+[Two-model results](paired-behavior-results.md) · [Study protocol](paired-behavior-protocol.md) ·
+[Grading and controls](paired-edits.md) ·
 [Previous edit study](paired-edit-results.md)
 
 ## Read a behavior brief

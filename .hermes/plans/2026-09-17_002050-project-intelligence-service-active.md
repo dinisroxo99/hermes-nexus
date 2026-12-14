@@ -14,9 +14,14 @@ and Ramda. Each strategy scored 0/4 in both the primary and exploratory comparis
 reference edits passed. The standalone grader covers bounded expression changes. The stock
 guarded worker still requires an environment with Bubblewrap.
 
-Next, compare examples of existing edge cases against structural evidence on fresh tasks.
-Hold tools, decoding and evidence placement constant. Keep acceptance tests out of prompts and
-measure regressions independently. Repeat with a stronger model in a separate comparison.
+The [behavior study](../../docs/development/paired-behavior-results.md) compared four fresh edits
+with the same inputs on two local models. Full led at 1.5B. At 7B all three Nexus arms passed
+3/4 against 2/4 for Baseline. Adaptive used the fewest tokens among the Nexus arms. The shared
+divide regression shows why independent preservation checks remain necessary.
+
+Next, test changes spanning a caller and implementation. Separate existing behavior to preserve
+from behavior the task supersedes. Compare structural evidence and public boundary examples
+under matched token budgets on fresh tasks. Keep acceptance tests and reference answers private.
 Preserve the current defaults and grant checks. Semantic provider improvements, workflow transitions
 and cross-task conflict accuracy still need separate ground truth.
 

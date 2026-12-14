@@ -50,10 +50,37 @@ class EditObservations(unittest.TestCase):
             self.assertEqual(group["passed"] + len(group["failed"]), group["total"])
 
     def test_published_cohorts_preserve_inputs_and_independent_scores(self):
-        projects = corpus()
+        self.assert_comparison(corpus(), ("paired-edit-", "paired-edit-constrained-"))
+
+    def test_paired_behavior_models_share_inputs_and_independent_oracles(self):
+        sizes = ("1.5b", "7b")
+        prefixes = ["paired-behavior-" + size + "-" for size in sizes]
+        self.assert_comparison(corpus(True), prefixes)
+        bindings = []
+        for size, prefix in zip(sizes, prefixes, strict=True):
+            _, report, results = read_pair(prefix)
+            self.assertEqual(report["cohort"], size)
+            self.assertEqual(results["cohort"], size)
+            self.assertEqual(results["format"], "nexus-paired-behavior-outcomes-v1")
+            for entry in report["observations"].values():
+                brief = entry["adaptive"]
+                self.assertEqual(brief["kind"], "behavior")
+                self.assertTrue(brief["coverage"]["incomplete"])
+                self.assertLessEqual(len(brief["text"].encode()), 768)
+                self.assertTrue(brief["items"])
+                for item in brief["items"]:
+                    self.assertIn(item["example"], brief["text"])
+                    self.assertRegex(item["origin"]["sha256"], "^[a-f0-9]{64}$")
+                    self.assertGreater(item["line"], 0)
+            self.assertEqual(set(report["observations"]), set(results["controls"]))
+            bindings.append((report["implementationSha256"], report["nexusBaseRevision"],
+                             [r["grammarSha256"] for r in report["rows"]], results["upstreamControls"]))
+        self.assertEqual(*bindings)
+
+    def assert_comparison(self, projects, prefixes):
         tasks = {case["id"]: case for project in projects for case in project["cases"]}
         common = None
-        for prefix in ("paired-edit-", "paired-edit-constrained-"):
+        for prefix in prefixes:
             raw, report, results = read_pair(prefix)
             self.assertEqual(sha(raw), results["proposalsSha256"])
             verify_plan(report, projects)
@@ -73,6 +100,7 @@ class EditObservations(unittest.TestCase):
                 self.assertEqual(control["original"]["acceptance"]["passed"], 0)
                 self.assertEqual(control["original"]["regression"]["failed"], [])
                 self.assertEqual(control["reference"]["score"], "pass")
+                self.assertEqual(score_checks(tasks[task], control["reference"]["checks"])["score"], "pass")
                 upstream = results["upstreamControls"][task]
                 self.assertEqual(upstream["original"]["failed"], [])
                 self.assertEqual(upstream["reference"]["patchSha256"], control["reference"]["patchSha256"])
