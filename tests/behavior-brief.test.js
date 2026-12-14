@@ -88,3 +88,18 @@ test("invalid inputs and absent sources cannot produce a behavior brief", (t) =>
   }
   assert.throws(() => f.read({ target: "src/missing.js" }), /behavior_evidence_unavailable/);
 });
+
+test("sibling packages and ambiguous production modules cannot supply another module's behavior", (t) => {
+  const f = fixture(t);
+  const target = "packages/a/src/value.js";
+  f.write(target, "export default function value(x) { return x; }");
+  f.write("packages/a/test/value.js", "eq(value(4), 4);");
+  f.write("packages/b/test/value.js", "eq(value(7), 7);");
+  f.commit();
+  const brief = f.read({ target });
+  assert.match(brief.text, /value\(4\)/);
+  assert.doesNotMatch(brief.text, /value\(7\)/);
+  f.write("packages/b/src/value.js", "export default function value(x) { return x + 1; }");
+  f.commit();
+  assert.throws(() => f.read({ target }), /behavior_evidence_unavailable/);
+});

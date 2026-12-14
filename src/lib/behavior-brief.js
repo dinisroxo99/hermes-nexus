@@ -23,13 +23,23 @@ function normalize(request) {
 function matches(file, target, symbol) {
   if (file === target) return true;
   const name = stem(file);
-  return /\.[jt]s$/.test(file) && (isTestPath(file) || /-test$/.test(name))
+  if (!/\.[jt]s$/.test(file)) return false;
+  if (name === symbol && !isTestPath(file)) return true;
+  const prefix = target.match(/^(.*\/)(?:src|source)\//)?.[1];
+  if (prefix && !file.startsWith(prefix)) return false;
+  return (isTestPath(file) || /-test$/.test(name))
     && name.replace(/[.-](test|spec)$/, "") === symbol;
 }
 
 // Only render a restricted signature on the named top-level declaration, never arbitrary JSDoc text.
 function signature(file, symbol) {
-  const source = ts.createSourceFile(file.path, file.text, ts.ScriptTarget.Latest, true);
+  let source;
+  try {
+    source = ts.createSourceFile(file.path, file.text, ts.ScriptTarget.Latest, true);
+  } catch (error) {
+    if (error instanceof RangeError) return null;
+    throw error;
+  }
   if (source.parseDiagnostics.length) return null;
   for (const statement of source.statements) {
     const declaration = ts.isVariableStatement(statement) ? statement.declarationList.declarations[0] : statement;
@@ -92,13 +102,16 @@ export function buildBehaviorBrief(projectId, request, options = {}) {
   const { target, symbol, maxBytes } = input;
   let observed;
   // The normal scan may exhaust its file budget before reaching tests. Apply the same safety
-  // checks and entry limits while reading only the named module and same-stem tests.
+  // checks and entry limits while reading matching modules and same-stem tests.
   const collectSources = (project, config) => {
     observed = collectContextSources(project, config, (file) => matches(file, target, symbol));
     return observed;
   };
   const impact = buildProjectImpact(projectId, { paths: [target] }, { ...options, collectSources });
   const source = impact.observation.targetSource;
+  const ambiguous = observed.files.some((f) =>
+    f.path !== target && stem(f.path) === symbol && !isTestPath(f.path));
+  if (ambiguous) throw new Error("behavior_evidence_unavailable");
   if (!source || impact.revision.status !== "available" || !observed.files.some((f) =>
     f.path === target && f.sha256 === source.hash)) throw new Error("behavior_evidence_unavailable");
   const { items, text, omitted } = select(candidates(observed.files, input), maxBytes);
