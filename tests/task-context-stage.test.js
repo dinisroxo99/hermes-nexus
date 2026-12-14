@@ -46,6 +46,17 @@ test("an explicit stage selects only its indexed contract independently of works
   assert.equal(limited.observation.incomplete, true);
 });
 
+test("normalizing a complete CRLF stage excerpt preserves its coverage", (t) => {
+  const f = taskContextFixture(t);
+  f.write(workflowStage.contextPath, stageText.replaceAll("\n", "\r\n"));
+  f.commit();
+  const pack = buildProjectTaskContext({ ...request, workflowStage, includeExcerpts: true }, f.options);
+  const documents = pack.sections.documents;
+  assert.equal(documents.items[0].excerpt.text, stageText);
+  assert.equal(documents.items[0].excerpt.truncated, false);
+  assert.equal(documents.status, "available");
+});
+
 test("stage input rejects malformed metadata and unsafe or noncanonical document paths", () => {
   const paths = [
     "../CONTEXT.md", "icm/../CONTEXT.md", "./CONTEXT.md", "/CONTEXT.md", "icm\\CONTEXT.md",

@@ -112,8 +112,9 @@ function selectFiles({ task, includeExcerpts }, files, symbols, { explicit, lexi
 function excerpt(file, includeExcerpts) {
   if (!includeExcerpts) return {};
   const lines = file.text.split(/\r?\n/);
-  const value = text(lines.slice(0, 12).join("\n"));
-  const truncated = lines.length > 12 || Buffer.byteLength(value) < Buffer.byteLength(file.text);
+  const selected = lines.slice(0, 12).join("\n");
+  const value = text(selected);
+  const truncated = lines.length > 12 || Buffer.byteLength(value) < Buffer.byteLength(selected);
   return { excerpt: { text: value, startLine: 1, endLine: Math.min(12, value.split("\n").length), truncated } };
 }
 
