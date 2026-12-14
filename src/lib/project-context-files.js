@@ -35,87 +35,98 @@ export function normalizeContextSources(sourceFiles) {
   }).sort((a, b) => compareContextStrings(a.path, b.path));
 }
 
-export function collectContextSources(project, options = {}) {
+// Kernel-backed descriptor paths bind the opened object, not a raceable pathname.
+// Without this facility collection fails closed; never fall back to path prechecks.
+function verifyDescriptor(fd, expected) {
+  if (fs.readlinkSync(`/proc/self/fd/${fd}`) !== expected) throw new Error("Context source moved.");
+}
+
+function readSource(scan, absolute, relative) {
+  const { root, limits, files, issue, includeFile } = scan;
+  if (includeFile && !includeFile(relative)) return;
+  if (files.length >= limits.maxFiles) { issue("source_file_limit"); return; }
+  let fd;
+  try {
+    if (!isPathInsideRoot(root, fs.realpathSync(absolute))) { issue("source_unavailable"); return; }
+    fd = fs.openSync(absolute, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW || 0) | (fs.constants.O_NONBLOCK || 0));
+    verifyDescriptor(fd, absolute);
+    const before = fs.fstatSync(fd);
+    if (!before.isFile() || before.size > limits.maxFileBytes || scan.bytes + before.size > limits.maxTotalBytes) {
+      issue("source_byte_limit", relative); return;
+    }
+    const buffer = Buffer.alloc(before.size + 1);
+    const count = fs.readSync(fd, buffer, 0, buffer.length, 0);
+    scan.bytes += count;
+    const after = fs.fstatSync(fd);
+    if (count !== before.size || after.size !== before.size || after.mtimeMs !== before.mtimeMs
+        || after.ctimeMs !== before.ctimeMs) {
+      issue("source_changed", relative); return;
+    }
+    const text = buffer.subarray(0, count).toString("utf8");
+    if (text.includes("\0") || text.includes("\ufffd")) { issue("source_binary", relative); return; }
+    files.push({ path: relative, text, byteSize: count, sha256: contextDigest(text) });
+  } catch { issue("source_unavailable", relative); }
+  finally { if (fd !== undefined) fs.closeSync(fd); }
+}
+
+function visit(scan, dir, depth) {
+  const { root, limits, excluded, issue } = scan;
+  if (scan.visited > limits.maxEntries) return;
+  const entries = [];
+  let handle;
+  let directoryFd;
+  try {
+    directoryFd = fs.openSync(dir, fs.constants.O_RDONLY | (fs.constants.O_DIRECTORY || 0) | (fs.constants.O_NOFOLLOW || 0));
+    verifyDescriptor(directoryFd, dir);
+    handle = fs.opendirSync(`/proc/self/fd/${directoryFd}`);
+    let entry;
+    while ((entry = handle.readSync())) {
+      scan.visited += 1;
+      if (scan.visited > limits.maxEntries) { issue("source_scan_limit"); return; }
+      entries.push(entry);
+    }
+  } catch { issue("source_directory_unavailable"); return; }
+  finally { handle?.closeSync(); if (directoryFd !== undefined) fs.closeSync(directoryFd); }
+  entries.sort((a, b) => compareContextStrings(a.name, b.name));
+  for (const entry of entries) {
+    const absolute = path.join(dir, entry.name);
+    const relative = path.relative(root, absolute).replaceAll("\\", "/");
+    if (!isContextPathAllowed(relative) || entry.isSymbolicLink()
+      || excluded.some((p) => relative === p || relative.startsWith(`${p}/`))) continue;
+    if (entry.isDirectory()) {
+      try { fs.lstatSync(path.join(absolute, ".git")); continue; } catch (error) {
+        if (error.code !== "ENOENT") { issue("source_unavailable", relative); continue; }
+      }
+      if (depth >= limits.maxDepth) { issue("source_depth_limit", relative); continue; }
+      visit(scan, absolute, depth + 1);
+    } else if (entry.isFile() && EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
+      readSource(scan, absolute, relative);
+    }
+  }
+}
+
+export function collectContextSources(project, options = {}, includeFile = null) {
   const limits = Object.fromEntries(Object.entries(CONTEXT_SOURCE_LIMITS).map(([key, max]) => [key,
     Number.isFinite(options[key]) ? Math.max(key === "maxDepth" ? 0 : 1, Math.min(max, Math.floor(options[key]))) : max
   ]));
   const root = path.resolve(project.absolutePath);
-  if (fs.realpathSync(root) !== root) throw Object.assign(new Error("Resolved context root changed."), { code: "invalid_context_sources" });
+  if (fs.realpathSync(root) !== root) {
+    throw Object.assign(new Error("Resolved context root changed."), { code: "invalid_context_sources" });
+  }
   const excluded = options.excludedPaths || [];
   if (!Array.isArray(excluded) || excluded.some((p) => !isContextPathAllowed(p))) {
     throw Object.assign(new Error("Invalid context boundaries."), { code: "invalid_context_sources" });
   }
   const files = [];
   const diagnostics = [];
-  let visited = 0;
-  let bytes = 0;
   let truncated = false;
   const issue = (code, file) => {
     truncated = true;
     if (diagnostics.length < 40) diagnostics.push({ code, ...(file ? { path: file } : {}) });
   };
-  // Kernel-backed descriptor paths bind the opened object, not a raceable pathname.
-  // Without this facility collection fails closed; never fall back to path prechecks.
-  const verifyDescriptor = (fd, expected) => {
-    if (fs.readlinkSync(`/proc/self/fd/${fd}`) !== expected) throw new Error("Context source moved.");
-  };
-  function visit(dir, depth) {
-    if (visited > limits.maxEntries) return;
-    const entries = [];
-    let handle;
-    let directoryFd;
-    try {
-      directoryFd = fs.openSync(dir, fs.constants.O_RDONLY | (fs.constants.O_DIRECTORY || 0) | (fs.constants.O_NOFOLLOW || 0));
-      verifyDescriptor(directoryFd, dir);
-      handle = fs.opendirSync(`/proc/self/fd/${directoryFd}`);
-      let entry;
-      while ((entry = handle.readSync())) {
-        visited += 1;
-        if (visited > limits.maxEntries) { issue("source_scan_limit"); return; }
-        entries.push(entry);
-      }
-    } catch { issue("source_directory_unavailable"); return; }
-    finally { handle?.closeSync(); if (directoryFd !== undefined) fs.closeSync(directoryFd); }
-    entries.sort((a, b) => compareContextStrings(a.name, b.name));
-    for (const entry of entries) {
-      const absolute = path.join(dir, entry.name);
-      const relative = path.relative(root, absolute).replaceAll("\\", "/");
-      if (!isContextPathAllowed(relative) || entry.isSymbolicLink()
-        || excluded.some((p) => relative === p || relative.startsWith(`${p}/`))) continue;
-      if (entry.isDirectory()) {
-        try { fs.lstatSync(path.join(absolute, ".git")); continue; } catch (error) {
-          if (error.code !== "ENOENT") { issue("source_unavailable", relative); continue; }
-        }
-        if (depth >= limits.maxDepth) { issue("source_depth_limit", relative); continue; }
-        visit(absolute, depth + 1);
-      } else if (entry.isFile() && EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
-        if (files.length >= limits.maxFiles) { issue("source_file_limit"); continue; }
-        let fd;
-        try {
-          if (!isPathInsideRoot(root, fs.realpathSync(absolute))) { issue("source_unavailable"); continue; }
-          fd = fs.openSync(absolute, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW || 0) | (fs.constants.O_NONBLOCK || 0));
-          verifyDescriptor(fd, absolute);
-          const before = fs.fstatSync(fd);
-          if (!before.isFile() || before.size > limits.maxFileBytes || bytes + before.size > limits.maxTotalBytes) {
-            issue("source_byte_limit", relative); continue;
-          }
-          const buffer = Buffer.alloc(before.size + 1);
-          const count = fs.readSync(fd, buffer, 0, buffer.length, 0);
-          bytes += count;
-          const after = fs.fstatSync(fd);
-          if (count !== before.size || after.size !== before.size || after.mtimeMs !== before.mtimeMs || after.ctimeMs !== before.ctimeMs) {
-            issue("source_changed", relative); continue;
-          }
-          const text = buffer.subarray(0, count).toString("utf8");
-          if (text.includes("\0") || text.includes("\ufffd")) { issue("source_binary", relative); continue; }
-          files.push({ path: relative, text, byteSize: count, sha256: contextDigest(text) });
-        } catch { issue("source_unavailable", relative); }
-        finally { if (fd !== undefined) fs.closeSync(fd); }
-      }
-    }
-  }
-  visit(root, 0);
+  visit({ root, limits, excluded, files, issue, includeFile, visited: 0, bytes: 0 }, root, 0);
   files.sort((a, b) => compareContextStrings(a.path, b.path));
   diagnostics.sort((a, b) => compareContextStrings(JSON.stringify(a), JSON.stringify(b)));
-  return { files, limits, truncated, diagnostics, digest: contextDigest(JSON.stringify(files.map((file) => [file.path, file.sha256]))) };
+  const digest = contextDigest(JSON.stringify(files.map((file) => [file.path, file.sha256])));
+  return { files, limits, truncated, diagnostics, digest };
 }

@@ -7,11 +7,14 @@ import tempfile
 
 from edit_patches import REFERENCES, apply_change, check_change, environment, parse_expression
 from edit_sessions import corpus, prepare_project, source_bytes
+from edit_study import cohort
 from grade_edits import require, verify_inputs, verify_plan
 from paired_hermes import save, sha
 from paired_repository_cases import checkout, unique_fields, verify_checkout
 
-TESTS = {"d3-ascending": "test/ascending-test.js", "d3-range": "test/range-test.js",
+TESTS = {"d3-variance": "test/variance-test.js", "d3-maxindex": "test/maxIndex-test.js",
+         "ramda-divide": "test/divide.js", "ramda-or": "test/or.js",
+         "d3-ascending": "test/ascending-test.js", "d3-range": "test/range-test.js",
          "ramda-mathmod": "test/mathMod.js", "ramda-default": "test/defaultTo.js"}
 
 
@@ -89,7 +92,7 @@ def main():
         require(json.loads(info.read_bytes())["version"] == version, "wrong_tool_version")
     raw = args.proposals.read_bytes()
     proposals = json.loads(raw, object_pairs_hook=unique_fields)
-    projects = corpus()
+    projects = corpus(bool(cohort(proposals)))
     verify_plan(proposals, projects)
     args.output.mkdir(mode=0o700)
     report = inspect(args, projects, proposals)

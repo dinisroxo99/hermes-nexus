@@ -4,11 +4,26 @@ import path from "node:path";
 import { buildProjectTaskContext } from "../../src/lib/task-context.js";
 import { buildProjectImpact } from "../../src/lib/project-impact-service.js";
 import { buildStaticImportBrief } from "../../src/lib/static-import-brief.js";
+import { buildBehaviorBrief } from "../../src/lib/behavior-brief.js";
 
 const job = JSON.parse(fs.readFileSync(0, "utf8"));
 const { root, revision, cases, projectId = "PrJ_Bench", diagnostics = false } = job;
 const registry = { roots: [{ id: "bench", path: root }], manualProjectsFile: path.join(root, "projects.json"),
   discoveredProjectsFile: path.join(root, "discovered-projects.json") };
+
+function verifyAdaptive(adaptive, impact, example) {
+  // Behavior evidence has a dedicated, narrower source snapshot. Bind the same worktree and target.
+  const sameSnapshot = example.kind === "behavior"
+    ? adaptive.revision.repositoryId === impact.revision.repositoryId
+      && adaptive.revision.worktreeId === impact.revision.worktreeId
+      && adaptive.target.path === example.target
+    : adaptive.snapshotToken === impact.snapshotToken;
+  if (adaptive.revision.commitSha !== revision || adaptive.revision.dirty !== false || !sameSnapshot
+      || adaptive.projectId !== projectId || adaptive.target.hash !== impact.observation.targetSource?.hash) {
+    throw new Error("adaptive_revision_mismatch");
+  }
+}
+
 function observe(example) {
   const task = { id: example.id, title: example.title, paths: [example.target] };
   const start = performance.now();
@@ -36,23 +51,22 @@ function observe(example) {
   const result = { id: example.id, evidence, coverage };
   if (diagnostics) result.generationMs = { standard: standardMs };
   if (job.adaptive && diagnostics) {
+    const behavior = example.kind === "behavior";
     const request = { target: example.target, kind: example.kind };
     const before = performance.now();
     let adaptive;
     try {
-      adaptive = buildStaticImportBrief(projectId, request, { registry });
+      adaptive = behavior
+        ? buildBehaviorBrief(projectId, { target: example.target }, { registry })
+        : buildStaticImportBrief(projectId, request, { registry });
     } catch (error) {
       // A shared identity or observation failure still invalidates the comparison.
-      if (error.message !== "static_import_evidence_unavailable") throw error;
+      if (!["static_import_evidence_unavailable", "behavior_evidence_unavailable"].includes(error.message)) throw error;
       result.adaptiveError = error.message;
       result.generationMs.adaptive = performance.now() - before;
       return result;
     }
-    if (adaptive.revision.commitSha !== revision || adaptive.revision.dirty !== false
-        || adaptive.snapshotToken !== impact.snapshotToken
-        || adaptive.projectId !== projectId || adaptive.target.hash !== impact.observation.targetSource?.hash) {
-      throw new Error("adaptive_revision_mismatch");
-    }
+    verifyAdaptive(adaptive, impact, example);
     result.adaptive = adaptive;
     result.generationMs.adaptive = performance.now() - before;
   }

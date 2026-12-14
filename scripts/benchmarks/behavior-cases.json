@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "d3-array",
+      "source": "https://github.com/d3/d3-array.git",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "cases": [
+        {
+          "id": "d3-variance",
+          "title": "Use population variance for observed samples",
+          "target": "src/variance.js",
+          "kind": "behavior",
+          "change": "feature",
+          "anchor": "sum / (count - 1)",
+          "names": [
+            "sum",
+            "count"
+          ],
+          "request": "In this fork, compute population variance for at least two observations instead of sample variance. Preserve the existing result for fewer observations, missing values and accessors."
+        },
+        {
+          "id": "d3-maxindex",
+          "title": "Use a nullable missing maximum index",
+          "target": "src/maxIndex.js",
+          "kind": "behavior",
+          "change": "feature",
+          "anchor": "maxIndex",
+          "names": [
+            "maxIndex"
+          ],
+          "request": "In this fork, return null instead of -1 when no comparable maximum exists. Otherwise preserve the first maximum's original index, including zero, ties, skipped values and accessor behavior."
+        }
+      ]
+    },
+    {
+      "id": "ramda",
+      "source": "https://github.com/ramda/ramda.git",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "cases": [
+        {
+          "id": "ramda-divide",
+          "title": "Return null for a numeric zero divisor",
+          "target": "source/divide.js",
+          "kind": "behavior",
+          "change": "feature",
+          "anchor": "a / b",
+          "names": [
+            "a",
+            "b"
+          ],
+          "request": "In this fork, return null when the divisor is the number +0 or -0. Preserve JavaScript division in every other case, including nonnumeric divisors, NaN and numeric strings. Keep currying."
+        },
+        {
+          "id": "ramda-or",
+          "title": "Preserve non-nullish left operands",
+          "target": "source/or.js",
+          "kind": "behavior",
+          "change": "feature",
+          "anchor": "a || b",
+          "names": [
+            "a",
+            "b"
+          ],
+          "request": "In this fork, fall back to the second argument only if the first is null or undefined. Return every other first argument unchanged, even falsy values. Preserve object identity and currying."
+        }
+      ]
+    }
+  ]
+}

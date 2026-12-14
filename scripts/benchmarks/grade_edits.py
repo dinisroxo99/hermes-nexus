@@ -9,7 +9,8 @@ import sys
 
 from edit_patches import evaluate_patch, verify_controls
 from edit_report import save_report
-from edit_sessions import MANIFEST, ORACLE, PROTOCOL, constrained_settings, corpus, expression_grammar
+from edit_sessions import corpus, expression_grammar
+from edit_study import MODELS, cohort, constrained_settings, contract_digests, session_prefix
 from edit_sessions import prepare_project, projection
 from paired_hermes import HERE, sha
 from paired_repositories import ENGINE_SHA, MODEL_SHA, plan, runtime_settings
@@ -27,9 +28,10 @@ def require(condition, reason):
 
 
 def verify_plan(report, projects):
-    require(report["format"] == "nexus-edit-proposals-v1", "unknown_proposal_format")
-    for key, file in (("manifestSha256", MANIFEST), ("acceptanceSha256", ORACLE), ("protocolSha256", PROTOCOL)):
-        require(report[key] == sha(file.read_bytes()), "changed_edit_contract")
+    model = cohort(report)
+    require(projects == corpus(bool(model)), "unexpected_corpus")
+    for key, digest in contract_digests(bool(model)).items():
+        require(report[key] == digest, "changed_edit_contract")
     rows = report["rows"]
     require(isinstance(rows, list) and 16 <= len(rows) <= 128 and len(rows) % 16 == 0, "invalid_trial_count")
     scheduled = plan(projects, len(rows) // 16, adaptive=True)
@@ -40,9 +42,11 @@ def verify_plan(report, projects):
                                      "worker_error"}, "unfinished_collection")
         require(row.get("score") == "not_evaluated", "already_scored")
     if any("sessionId" in row or row["execution"] == "completed" for row in rows):
-        expected = dict(runtime_settings(), status="ready", modelSha256=MODEL_SHA, engineSha256=ENGINE_SHA)
-        if "grammarSha256" in report["runtime"]:
-            expected.update(constrained_settings())
+        settings = runtime_settings(MODELS[model][0], 6) if model else runtime_settings()
+        digest = MODELS[model][1] if model else MODEL_SHA
+        expected = dict(settings, status="ready", modelSha256=digest, engineSha256=ENGINE_SHA)
+        if model or "grammarSha256" in report["runtime"]:
+            expected.update(constrained_settings(bool(model)))
         require(report["runtime"] == expected, "unexpected_runtime")
 
 
@@ -53,21 +57,25 @@ def stable_observation(observation):
     adaptive.pop("snapshotToken", None)
     for key in ("worktreeId", "repositoryId"):
         adaptive.get("revision", {}).pop(key, None)
-    for item in adaptive.get("items", []):
-        item["origin"]["witness"].pop("id", None)
+    if adaptive.get("kind") != "behavior":
+        for item in adaptive.get("items", []):
+            item["origin"]["witness"].pop("id", None)
     return stable
 
 
 def verify_inputs(report, fresh):
     constrained = "grammarSha256" in report["runtime"]
-    cases = {c["id"]: c for p in corpus() for c in p["cases"]}
+    model = cohort(report)
+    cases = {c["id"]: c for p in corpus(bool(model)) for c in p["cases"]}
     for row in report["rows"]:
         if "sessionId" not in row:
             require(row["execution"] in ("unavailable", "trial_error"), "missing_session")
             continue
-        prefix = "grammar" if constrained else "edit"
+        prefix = session_prefix(model, constrained)
         sid = f"{prefix}-{row['repeat']}-{row['task']}-{row['arm']}"
         require(row["sessionId"] == sid, "incorrect_session")
+        if model and row.get("usage") is not None:
+            require(row["usage"].get("sessionId") == sid, "incorrect_usage_session")
         grammar = sha(expression_grammar(cases[row["task"]]).encode()) if constrained else None
         require(row.get("grammarSha256") == grammar, "changed_grammar")
         if constrained:
@@ -98,7 +106,7 @@ def verify_messages(path, row):
     require(answer and answer[0] == row["answer"], "native_answer_mismatch")
 
 
-def verify_native(row, folder):
+def verify_native(row, folder, model=None):
     if not folder or row.get("nativeSnapshot", {}).get("status") != "retained":
         return False
     snapshot = row["nativeSnapshot"]
@@ -107,6 +115,10 @@ def verify_native(row, folder):
     path = folder.resolve(strict=True) / name
     require(not path.is_symlink() and path.stat().st_size <= 32 * 1024 * 1024, "unexpected_database")
     require(sha(path.read_bytes()) == snapshot["sha256"], "changed_database")
+    if model:
+        with open_snapshot(path) as db:
+            session = db.execute("SELECT model, tool_call_count FROM sessions WHERE id=?", (row["sessionId"],)).fetchone()
+            require(session and session[0] == MODELS[model][0] and session[1] == 0, "native_model_or_tools_mismatch")
     actual = observe_usage(path, row["sessionId"], True)
     require(actual["usage"]["status"] == "present" and actual["usage"] == row["usage"]
             and actual["nativeMetadata"] == row["nativeMetadata"], "database_counter_mismatch")
@@ -124,10 +136,10 @@ def clean_row(row):
     return {key: row[key] for key in fields if key in row}
 
 
-def grade_row(args, trial, raw):
+def grade_row(args, trial, raw, model=None):
     row = clean_row(raw)
     row["totalTokens"] = total_tokens(row)
-    row["nativeUsageVerified"] = verify_native(row, args.sessions)
+    row["nativeUsageVerified"] = verify_native(row, args.sessions, model)
     row["nativeMessagesVerified"] = row["nativeUsageVerified"] and row["execution"] == "completed"
     if row["execution"] != "completed":
         return row
@@ -156,9 +168,9 @@ def build_controls(args, projects):
 
 
 def grade(args):
-    projects = corpus()
     raw = args.proposals.read_bytes()
     proposals = json.loads(raw, object_pairs_hook=unique_fields)
+    projects = corpus(bool(cohort(proposals)))
     verify_plan(proposals, projects)
     fresh = {}
     for project in projects:
@@ -170,9 +182,11 @@ def grade(args):
     keys = ("manifestSha256", "acceptanceSha256", "protocolSha256", "nexusBaseRevision",
             "implementationSha256", "runtime", "observations")
     report = {key: proposals[key] for key in keys}
+    if cohort(proposals):
+        report["cohort"] = cohort(proposals)
     report.update(format="nexus-edit-results-v1", proposalsSha256=sha(raw), controls=controls,
                   unmeasured=["human_interventions", "runtime_retries", "host_confinement", "full_upstream_suite"])
-    report["rows"] = [grade_row(args, trials[row["task"]], row) for row in proposals["rows"]]
+    report["rows"] = [grade_row(args, trials[row["task"]], row, cohort(proposals)) for row in proposals["rows"]]
     save_report(report, args.output)
     return 0 if report["measurement"]["status"] == "complete" else 2
 

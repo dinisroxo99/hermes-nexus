@@ -43,7 +43,7 @@ def runtime_settings(model="qwen2.5-coder-1.5b", threads=3):
             "workerTimeoutSeconds": 135, "tools": ["read_benchmark_file"], "freshServerPerSession": True}
 
 
-def runtime(args):
+def runtime(args, expected_model_sha=MODEL_SHA):
     settings = runtime_settings(args.model, args.threads)
     for name in ("hermes", "python", "llama_server", "gguf"):
         if getattr(args, name) is None:
@@ -56,7 +56,7 @@ def runtime(args):
     with args.gguf.open("rb") as model:
         settings["modelSha256"] = hashlib.file_digest(model, "sha256").hexdigest()
     settings["engineSha256"] = sha(args.llama_server.read_bytes())
-    if settings["modelSha256"] != MODEL_SHA or settings["engineSha256"] != ENGINE_SHA:
+    if settings["modelSha256"] != expected_model_sha or settings["engineSha256"] != ENGINE_SHA:
         return {**settings, "status": "unsupported", "reason": "model_or_engine_mismatch"}
     return {**settings, "status": "ready"}
 

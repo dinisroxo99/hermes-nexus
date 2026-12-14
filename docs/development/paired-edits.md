@@ -2,6 +2,8 @@
 
 [Protocol](paired-edit-protocol.md) · [Results](paired-edit-results.md) · [Earlier retrieval study](paired-repository-results.md)
 
+For four additional tasks and two model sizes see [Adaptive context from existing behavior](paired-behavior.md).
+
 The runner collects proposals from real local Hermes sessions. A separate grader applies each eligible
 change using Git and runs executable tests against the edited module. The unit of work is one expression
 in an existing source file. Each prompt includes the complete original file and names the exact span.
