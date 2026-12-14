@@ -71,7 +71,10 @@ def verify_inputs(report, fresh):
         grammar = sha(expression_grammar(cases[row["task"]]).encode()) if constrained else None
         require(row.get("grammarSha256") == grammar, "changed_grammar")
         if constrained:
-            require(not row.get("fixtureReadCalls") and not row.get("filesRead"), "unexpected_tool_activity")
+            reads = row.get("fixtureReadCalls")
+            paths = row.get("filesRead")
+            if row["execution"] == "completed" or reads is not None or paths is not None:
+                require(type(reads) is int and reads == 0 and paths == [], "unexpected_tool_activity")
         actual = fresh[row["task"]]
         stored = report["observations"][row["task"]]
         require(actual["sourceSha256"] == stored["sourceSha256"], "changed_source")

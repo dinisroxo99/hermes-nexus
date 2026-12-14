@@ -68,12 +68,14 @@ class PairedEditTests(unittest.TestCase):
             self.assertNotIn("ALLOWED_NAMES", rule)
             self.assertNotIn(cases[row["task"]]["anchor"], rule)
             row["grammarSha256"] = sha(rule.encode())
+            row.update(fixtureReadCalls=0, filesRead=[])
         verify_plan(data, projects)
         verify_inputs(data, data["observations"])
-        data["rows"][0]["fixtureReadCalls"] = 1
-        with self.assertRaisesRegex(ValueError, "unexpected_tool_activity"):
-            verify_inputs(data, data["observations"])
-        data["rows"][0].update(fixtureReadCalls=0, grammarSha256="tampered")
+        for reads, paths in [(1, []), (0, ["a.js"]), (False, []), (None, None), (0, None)]:
+            data["rows"][0].update(fixtureReadCalls=reads, filesRead=paths)
+            with self.assertRaisesRegex(ValueError, "unexpected_tool_activity"):
+                verify_inputs(data, data["observations"])
+        data["rows"][0].update(fixtureReadCalls=0, filesRead=[], grammarSha256="tampered")
         with self.assertRaisesRegex(ValueError, "changed_grammar"):
             verify_inputs(data, data["observations"])
         data["runtime"]["tools"] = ["read_benchmark_file"]
