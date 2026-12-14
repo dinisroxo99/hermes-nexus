@@ -9,3 +9,7 @@ docs/development/paired-behavior-protocol.md text eol=lf
 docs/development/paired-behavior-*proposals.json text eol=lf
 scripts/benchmarks/behavior-cases.json text eol=lf
 scripts/benchmarks/behavior-acceptance.mjs text eol=lf
+docs/development/paired-cross-protocol.md text eol=lf
+docs/development/paired-cross-*proposals.json text eol=lf
+scripts/benchmarks/cross-cases.json text eol=lf
+scripts/benchmarks/cross-acceptance.mjs text eol=lf
