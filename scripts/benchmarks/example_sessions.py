@@ -1,5 +1,6 @@
 """Compare Compact with executable examples, both inside the verifiable Named question."""
 import json
+from dataclasses import dataclass
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -29,10 +30,35 @@ PREFIX_TOKENS = {"d3-leastindex": {"compact": 16, "examples": 55},
                  "ramda-mean": {"compact": 15, "examples": 72}}
 
 
-def bindings():
-    return {key: sha(file.read_bytes()) for key, file in (
+@dataclass(frozen=True)
+class Study:
+    name: str
+    arms: tuple
+    tokens: dict
+
+
+EXAMPLES = Study("examples", ARMS, PREFIX_TOKENS)
+
+
+def options(parser):
+    parser.add_argument("--feedback", action="store_true", help="compare two single corrections of frozen proposals")
+
+
+def select(feedback):
+    if feedback:
+        import feedback_study
+        return Study("feedback", feedback_study.ARMS, feedback_study.PREFIX_TOKENS)
+    return EXAMPLES
+
+
+def bindings(study=EXAMPLES):
+    digests = {key: sha(file.read_bytes()) for key, file in (
         ("manifestSha256", MANIFEST), ("acceptanceSha256", ORACLE), ("probesSha256", PROBES),
         ("protocolSha256", PROTOCOL), ("grammarTemplateSha256", GRAMMAR))}
+    if study.name == "feedback":
+        from feedback_study import bindings as correction_bindings
+        digests.update(correction_bindings())
+    return digests
 
 
 def tasks():
@@ -46,11 +72,11 @@ def tasks():
     return {case["id"]: case for case in cases}
 
 
-def schedule(size, cases):
+def schedule(size, cases, study=EXAMPLES):
     rows = []
     for index, (task, case) in enumerate(cases.items()):
-        for arm in (ARMS if index == 0 else ARMS[::-1]):
-            session = f"examples-{size.replace('.', 'p')}-{task}-{arm}"
+        for arm in (study.arms if index == 0 else study.arms[::-1]):
+            session = f"{study.name}-{size.replace('.', 'p')}-{task}-{arm}"
             rows.append(dict(project=case["project"], revision=case["revision"], task=task, arm=arm,
                              repeat=1, sessionId=session, execution="pending", score="not_evaluated"))
     return rows
@@ -66,7 +92,18 @@ def pair(observation, arm):
     return PairInput(observation["sourceSha256"], observation["prefixes"][arm], named=True, inline=True)
 
 
-def prepare(projects, case):
+def project_inputs(observation, case, sources):
+    inputs = {}
+    for arm in observation["prefixes"]:
+        request = pair(observation, arm)
+        evidence = request.extra.encode()
+        inputs[arm] = dict(promptSha256=sha(request.question(case, sources).encode()),
+                           grammarSha256=observation["grammarSha256"],
+                           evidenceSha256=sha(evidence), evidenceBytes=len(evidence))
+    return inputs
+
+
+def prepare(projects, case, study=EXAMPLES):
     project = dict(id=case["project"], revision=case["revision"], cases=[case])
     with tempfile.TemporaryDirectory(prefix="examples-input-") as tmp:
         work = Path(tmp) / "workspace"
@@ -82,14 +119,12 @@ def prepare(projects, case):
         compact = brief["compact"] + "\n"
         observation["prefixes"] = {"compact": compact, "examples": compact + result["text"] + "\n"}
         sources = read_pair(work, case)
-        observation["inputs"] = {}
-        for arm in ARMS:
-            request = pair(observation, arm)
-            evidence = request.extra.encode()
-            observation["inputs"][arm] = dict(promptSha256=sha(request.question(case, sources).encode()),
-                                               grammarSha256=observation["grammarSha256"],
-                                               evidenceSha256=sha(evidence), evidenceBytes=len(evidence))
+        observation["inputs"] = project_inputs(observation, case, sources)
         verify_checkout(work, case["revision"])
+        if study.name == "feedback":
+            from feedback_study import rebuild
+            observation.update(rebuild(work, case, observation))
+            observation["inputs"] = project_inputs(observation, case, sources)
         return observation
 
 
@@ -115,6 +150,7 @@ class ExampleEvaluator(PairEvaluator):
 
 def preflight(args, report, cases):
     size = args.model_size
+    study = select(args.feedback)
     report["runtime"] = {**runtime(args, MODELS[size][1]), **constraints()}
     if report["runtime"] != expected_runtime(size):
         raise RuntimeError(report["runtime"].get("reason", "unexpected_example_runtime"))
@@ -123,26 +159,28 @@ def preflight(args, report, cases):
         (output / "references").mkdir()
         evaluator = ExampleEvaluator(SimpleNamespace(projects=args.projects, output=output, sessions=None, tools=None))
         for task, case in cases.items():
-            report["observations"][task] = prepare(args.projects, case)
+            report["observations"][task] = prepare(args.projects, case, study)
             evaluator.controls(case)
     for row in report["rows"]:
         observation = report["observations"][row["task"]]
         arm = row["arm"]
         row.update(observation["inputs"][arm], evidenceTokens=token_count(args, observation["prefixes"][arm]))
-        require(row["evidenceTokens"] == PREFIX_TOKENS[row["task"]][arm], "changed_example_tokens")
+        require(row["evidenceTokens"] == study.tokens[row["task"]][arm], "changed_example_tokens")
 
 
 def collect(args):
     cases = tasks()
-    report = {"format": FORMAT, "cohort": args.model_size, **bindings(), "rows": schedule(args.model_size, cases),
+    study = select(args.feedback)
+    report = {"format": f"nexus-{study.name}-proposals-v1", "cohort": args.model_size, **bindings(study),
+              "rows": schedule(args.model_size, cases, study),
               "nexusBaseRevision": git(["rev-parse", "HEAD"], HERE), "implementationSha256": implementation_digest(),
               "observations": {}, "runtime": {"status": "pending"}}
 
     def request(row):
         return pair(report["observations"][row["task"]], row["arm"])
 
-    return run_trials(args, report, cases, ARMS, preflight, request)
+    return run_trials(args, report, cases, study.arms, preflight, request)
 
 
 if __name__ == "__main__":
-    raise SystemExit(collect(parse_args(__doc__)))
+    raise SystemExit(collect(parse_args(__doc__, options=options)))

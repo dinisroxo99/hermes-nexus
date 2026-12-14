@@ -8,7 +8,7 @@ from calibration_summary import summarize
 from check_edit_upstream import verify_tools
 from cross_sessions import expected_runtime
 from edit_study import MODELS
-from example_sessions import ARMS, FORMAT, PREFIX_TOKENS, ExampleEvaluator, bindings, prepare, schedule, tasks
+from example_sessions import EXAMPLES, ExampleEvaluator, bindings, options, prepare, schedule, select, tasks
 from grade_calibration import grade_row, verify_inputs, verify_trials
 from grade_edits import UsageError, require, verify_messages
 from paired_hermes import save, sha
@@ -17,28 +17,29 @@ from paired_repository_cases import unique_fields
 from repository_report import paired_outcomes
 
 
-def verify_schedule(raw, cases):
+def verify_schedule(raw, cases, study=EXAMPLES):
     size = raw["cohort"]
-    require(raw["format"] == FORMAT and size in MODELS, "wrong_example_study")
-    require(all(raw[k] == v for k, v in bindings().items()), "changed_example_contract")
-    verify_trials(raw, schedule(size, cases), ARMS, expected_runtime(size))
+    require(raw["format"] == f"nexus-{study.name}-proposals-v1" and size in MODELS, "wrong_example_study")
+    require(all(raw[k] == v for k, v in bindings(study).items()), "changed_example_contract")
+    verify_trials(raw, schedule(size, cases, study), study.arms, expected_runtime(size))
     for row in raw["rows"]:
         if row["execution"] != "unavailable":
             tokens = row["evidenceTokens"]
-            require(type(tokens) is int and tokens == PREFIX_TOKENS[row["task"]][row["arm"]], "invalid_example_budget")
+            require(type(tokens) is int and tokens == study.tokens[row["task"]][row["arm"]], "invalid_example_budget")
 
 
 def grade(args):
     contents = args.proposals.read_bytes()
     raw = json.loads(contents, object_pairs_hook=unique_fields)
     cases = tasks()
-    verify_schedule(raw, cases)
-    fresh = {task: prepare(args.projects, case) for task, case in cases.items()}
+    study = select(args.feedback)
+    verify_schedule(raw, cases, study)
+    fresh = {task: prepare(args.projects, case, study) for task, case in cases.items()}
     verify_inputs(raw, fresh)
     args.output.mkdir(mode=0o700)
     for name in ("references", "patches"):
         (args.output / name).mkdir()
-    result = dict(format="nexus-examples-outcomes-v1", cohort=raw["cohort"], proposalsSha256=sha(contents))
+    result = dict(format=f"nexus-{study.name}-outcomes-v1", cohort=raw["cohort"], proposalsSha256=sha(contents))
     if args.tools:
         result["upstreamTools"] = verify_tools(args.tools)
     evaluator = ExampleEvaluator(args)
@@ -56,8 +57,14 @@ def grade(args):
         row.update(usage=trial.get("usage"), repeat=trial["repeat"])
         rows.append(row)
     result["rows"] = rows
-    result["summary"] = summarize(rows, ARMS)
-    result["examplesMinusCompact"] = paired_outcomes(rows, *ARMS)
+    if args.feedback:
+        from feedback_study import corrections
+        result["corrections"] = corrections(evaluator, cases, fresh, raw["cohort"], rows)
+        result["summary"] = {role: summarize([r for r in rows if r["source"] == role], study.arms)
+                             for role in result["corrections"]}
+    else:
+        result["summary"] = summarize(rows, study.arms)
+        result["examplesMinusCompact"] = paired_outcomes(rows, *study.arms)
     result["complete"] = (raw["measurement"]["status"] == "complete"
                           and all(r["execution"] == "completed" for r in rows))
     save(result, args.output / "result.json")
@@ -66,6 +73,7 @@ def grade(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    options(parser)
     for name in ("proposals", "projects", "output", "sessions", "tools"):
         parser.add_argument("--" + name, type=Path, required=name not in {"sessions", "tools"})
     args = parser.parse_args()
