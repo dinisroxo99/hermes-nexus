@@ -21,11 +21,43 @@ DIGESTS = {"1.5b": "bbb03734bdae1b23b2c85b8e9653f661caf611d629ec9e2124c1bc55c65f
            "7b": "79c0a6e5789e99583ff34e2c023db5803e95db6c9305fc97005056cac1c0fc88"}
 PREFIX_TOKENS = {"d3-leastindex": {"review": 88, "feedback": 105},
                  "ramda-mean": {"review": 113, "feedback": 143}}
+INITIAL_SHA = "712c3f29a3b0adb600007b5dd0729a4a4936a915ab5d57f438a034fad1477b35"
 
 
 def bindings():
     return dict(firstProposalsSha256=DIGESTS, feedbackProbeSha256=sha(PROBE.read_bytes()),
                 feedbackProtocolSha256=sha(PROTOCOL.read_bytes()))
+
+
+def startup_bindings(polls):
+    protocol = DOCS / "paired-feedback-startup-protocol.md"
+    return dict(initialProposalsSha256=INITIAL_SHA, startupProtocolSha256=sha(protocol.read_bytes()),
+                serverHealthPollLimit=polls)
+
+
+def initial():
+    contents = (DOCS / "paired-feedback-7b-proposals.json").read_bytes()
+    require(sha(contents) == INITIAL_SHA, "changed_initial_study")
+    return json.loads(contents, object_pairs_hook=unique_fields)
+
+
+def unstarted(size, rows):
+    """Schedule only requests that did not reach a worker, with fresh identifiers."""
+    require(size == "7b", "wrong_startup_cohort")
+    selected = []
+    for row, prior in zip(rows, initial()["rows"], strict=True):
+        require(all(row[k] == prior[k] for k in ("project", "task", "arm", "revision")), "wrong_prior_trial")
+        if prior["execution"] != "trial_error" or prior.get("error") != "local_model_startup_timeout":
+            continue
+        require(not {"engineVersion", "usage", "answer", "turnApiCalls", "nativeSnapshot"}.intersection(prior),
+                "prior_worker_activity")
+        selected.append(dict(row, initialSessionId=prior["sessionId"]))
+    require(len(selected) == 3, "unexpected_unstarted_count")
+    return selected
+
+
+def verify_original(task, observation):
+    require(identical(initial()["observations"][task], observation), "changed_startup_inputs")
 
 
 def original(task, observation):
@@ -95,7 +127,8 @@ def corrections(evaluator, cases, observations, size, rows):
 
 def decision(reports):
     """Apply the rule to verified same-model outcomes, independent of transfer interruptions."""
-    if sorted(r["cohort"] for r in reports) != sorted(SOURCES.values()):
+    if (sorted(r["cohort"] for r in reports) != sorted(SOURCES.values())
+            or any(r["format"] != "nexus-feedback-outcomes-v1" for r in reports)):
         return "incomplete"
     primary = []
     for report in reports:

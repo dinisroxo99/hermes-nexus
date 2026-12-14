@@ -63,7 +63,7 @@ def prepare(root):
 
 
 @contextmanager
-def local_server(args, root, grammar=None):
+def local_server(args, root, grammar=None, *, startup_polls=150):
     server = args.llama_server.resolve(strict=True)
     model = args.gguf.resolve(strict=True)
     with socket.socket() as sock:
@@ -82,7 +82,7 @@ def local_server(args, root, grammar=None):
                              env=env, stdout=log, stderr=log)
         try:
             opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-            for _ in range(150):
+            for _ in range(startup_polls):
                 if p.poll() is not None:
                     raise RuntimeError("local_model_server_failed")
                 try:

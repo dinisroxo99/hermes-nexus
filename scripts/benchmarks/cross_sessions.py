@@ -3,6 +3,7 @@ import argparse
 from dataclasses import dataclass
 from pathlib import Path
 import tempfile
+import time
 
 from cross_study import BUDGET, FORMAT, NAMED_FORMAT, TOKENIZER_SHA, bindings, evidence, grammar, prepare, projects
 from cross_study import prompt, read_pair, token_count
@@ -40,6 +41,7 @@ class PairInput:
     named: bool = False
     once: bool = False
     inline: bool = False
+    startup_polls: int = 150
 
     def question(self, case, sources):
         body = prompt(case, sources, self.named)
@@ -65,7 +67,10 @@ def execute_pair(args, row, case, pair):
             raise RuntimeError("cross_inputs_changed")
         home = folder / "session"
         session = row["sessionId"]
-        with local_server(args, folder, rules) as (endpoint, version):
+        started = time.monotonic()
+        with local_server(args, folder, rules, startup_polls=pair.startup_polls) as (endpoint, version):
+            if pair.startup_polls != 150:
+                row["startupSeconds"] = round(time.monotonic() - started, 3)
             row["engineVersion"] = version
             job = {"endpoint": endpoint, "sessionId": session, "prompt": question,
                    "evidence": None if pair.inline else pair.extra, "readableFiles": {}, "disableTools": True}

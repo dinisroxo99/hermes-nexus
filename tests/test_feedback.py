@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts/benchmarks"))
 
 from cross_study import BUDGET
 from example_sessions import bindings, schedule, select, tasks
-from feedback_study import ARMS, DOCS, PREFIX_TOKENS, SOURCES, decision, original, prefixes
+from feedback_study import ARMS, DOCS, PREFIX_TOKENS, SOURCES, decision, initial, original, prefixes, verify_original
 
 
 def baseline(task):
@@ -21,7 +21,8 @@ def baseline(task):
 def primary(size, wins=0, losses=0, pairs=1):
     task = next(k for k, v in SOURCES.items() if v == size)
     group = dict(task=task, feedbackMinusReview=dict(scoredPairs=pairs, wins=wins, losses=losses))
-    return dict(cohort=size, complete=False, corrections={"sameModel": group, "otherModel": {}})
+    return dict(format="nexus-feedback-outcomes-v1", cohort=size, complete=False,
+                corrections={"sameModel": group, "otherModel": {}})
 
 
 class Feedback(unittest.TestCase):
@@ -85,3 +86,24 @@ class Feedback(unittest.TestCase):
         two = primary("7b", pairs=0)
         two["corrections"]["otherModel"] = one["corrections"]["sameModel"]
         self.assertEqual(decision([one, two]), "incomplete")
+
+    def test_longer_startup_is_separate_and_excludes_all_dispatched_questions(self):
+        study = select(True, True)
+        self.assertEqual(bindings(study)["serverHealthPollLimit"], 600)
+        self.assertEqual(select(True).startup_polls, 150)
+        rows = schedule("7b", tasks(), study)
+        self.assertEqual([r["arm"] for r in rows], ["review", "feedback", "review"])
+        prior = initial()
+        self.assertEqual([r["initialSessionId"] for r in rows],
+                         [r["sessionId"] for r in prior["rows"] if r["execution"] == "trial_error"])
+        self.assertFalse({r["sessionId"] for r in rows}.intersection(r["sessionId"] for r in prior["rows"]))
+        with self.assertRaisesRegex(ValueError, "wrong_startup_cohort"):
+            schedule("1.5b", tasks(), study)
+        with self.assertRaisesRegex(ValueError, "changed_startup_inputs"):
+            verify_original("ramda-mean", {})
+        prior["rows"][0]["turnApiCalls"] = 1
+        with patch("feedback_study.initial", return_value=prior):
+            with self.assertRaisesRegex(ValueError, "prior_worker_activity"):
+                schedule("7b", tasks(), study)
+        extra = dict(primary("7b", wins=1), format="nexus-feedback-startup-outcomes-v1")
+        self.assertEqual(decision([primary("1.5b"), extra]), "incomplete")

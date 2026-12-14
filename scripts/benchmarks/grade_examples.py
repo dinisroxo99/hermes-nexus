@@ -1,6 +1,7 @@
 """Replay inline examples, first-attempt edits and held-out contracts without inference."""
 import argparse
 import json
+import math
 from pathlib import Path
 import sqlite3
 
@@ -23,6 +24,9 @@ def verify_schedule(raw, cases, study=EXAMPLES):
     require(all(raw[k] == v for k, v in bindings(study).items()), "changed_example_contract")
     verify_trials(raw, schedule(size, cases, study), study.arms, expected_runtime(size))
     for row in raw["rows"]:
+        if study.name == "feedback-startup" and ("engineVersion" in row or row["execution"] == "completed"):
+            seconds = row["startupSeconds"]
+            require(type(seconds) in (float, int) and math.isfinite(seconds) and seconds > 0, "bad_startup_time")
         if row["execution"] != "unavailable":
             tokens = row["evidenceTokens"]
             require(type(tokens) is int and tokens == study.tokens[row["task"]][row["arm"]], "invalid_example_budget")
@@ -32,7 +36,7 @@ def grade(args):
     contents = args.proposals.read_bytes()
     raw = json.loads(contents, object_pairs_hook=unique_fields)
     cases = tasks()
-    study = select(args.feedback)
+    study = select(args.feedback, args.startup_check)
     verify_schedule(raw, cases, study)
     fresh = {task: prepare(args.projects, case, study) for task, case in cases.items()}
     verify_inputs(raw, fresh)
@@ -55,6 +59,8 @@ def grade(args):
             require(sha(path.read_bytes()) == trial["nativeSnapshot"]["sha256"], "changed_database")
             row["nativePromptVerified"] = True
         row.update(usage=trial.get("usage"), repeat=trial["repeat"])
+        if args.startup_check:
+            row.update(startupSeconds=trial.get("startupSeconds"), initialSessionId=trial["initialSessionId"])
         rows.append(row)
     result["rows"] = rows
     if args.feedback:
