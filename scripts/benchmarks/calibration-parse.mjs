@@ -27,10 +27,11 @@ export function parseCalibration(edits, format, answer) {
   const syntaxValid = formatValid && lines.every((line, i) => allowed(edits[i], line));
   const metrics = { formatValid, syntaxValid, requiredCall: null };
   if (!syntaxValid) return { ...metrics, status: "invalid_answer" };
-  // Both calibration cases have one result alias. After closed syntax validation the remaining
-  // rejection is a missing, repeated or conditionally evaluated result in the caller.
+  // The result alias is checked by validatePair. With an argument-only edit the
+  // original call is outside the editable span and has no alias to measure.
   const proposal = validatePair(edits, lines.join("\n"));
-  return { ...proposal, ...metrics, pair: lines.join("\n"), requiredCall: proposal.status !== "invalid_answer" };
+  const requiredCall = Object.hasOwn(edits[1].aliases, "result") ? proposal.status !== "invalid_answer" : null;
+  return { ...proposal, ...metrics, pair: lines.join("\n"), requiredCall };
 }
 
 if (process.argv[1] === import.meta.filename) {

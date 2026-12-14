@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import tempfile
 
-from cross_study import BUDGET, FORMAT, TOKENIZER_SHA, bindings, evidence, grammar, prepare, projects
+from cross_study import BUDGET, FORMAT, NAMED_FORMAT, TOKENIZER_SHA, bindings, evidence, grammar, prepare, projects
 from cross_study import prompt, read_pair, token_count
 from edit_sessions import STRATEGIES
 from edit_study import MODELS
@@ -25,9 +25,10 @@ def expected_runtime(size):
             "modelSha256": digest, "engineSha256": ENGINE_SHA}
 
 
-def inputs(size, row, observation):
+def inputs(size, row, observation, named=False):
     text = (evidence(row["arm"], observation) or "").encode()
-    session = f"cross-{size.replace('.', '')}-{row['repeat']}-{row['task']}-{row['arm']}"
+    prefix = "named-" + size.replace(".", "p") if named else "cross-" + size.replace(".", "")
+    session = f"{prefix}-{row['repeat']}-{row['task']}-{row['arm']}"
     return dict(sessionId=session, promptSha256=observation["promptSha256"],
                 grammarSha256=observation["grammarSha256"], evidenceSha256=sha(text), evidenceBytes=len(text))
 
@@ -40,7 +41,7 @@ class PairInput:
 
 
 def run_session(args, row, case, observation):
-    pair = PairInput(observation["sourceSha256"], evidence(row["arm"], observation))
+    pair = PairInput(observation["sourceSha256"], evidence(row["arm"], observation), args.named)
     execute_pair(args, row, case, pair)
 
 
@@ -87,16 +88,17 @@ def preflight(args, report, corpus):
     if report["runtime"] != expected_runtime(size):
         raise RuntimeError(settings.get("reason", "unexpected_cross_runtime"))
     for project in corpus:
-        report["observations"].update(prepare(args.projects, project))
+        report["observations"].update(prepare(args.projects, project, args.named))
     for row in report["rows"]:
         observation = report["observations"][row["task"]]
-        row.update(inputs(size, row, observation), evidenceTokens=token_count(args, evidence(row["arm"], observation)))
+        tokens = token_count(args, evidence(row["arm"], observation))
+        row.update(inputs(size, row, observation, args.named), evidenceTokens=tokens)
 
 
 def collect(args):
-    corpus = projects()
+    corpus = projects(args.named)
     cases = {c["id"]: c for p in corpus for c in p["cases"]}
-    report = {"format": FORMAT, "cohort": args.model_size, **bindings(),
+    report = {"format": NAMED_FORMAT if args.named else FORMAT, "cohort": args.model_size, **bindings(args.named),
               "nexusBaseRevision": git(["rev-parse", "HEAD"], HERE),
               "implementationSha256": implementation_digest(), "rows": plan(corpus, 1, True),
               "observations": {}, "runtime": {"status": "pending"}}
@@ -120,8 +122,10 @@ def collect(args):
     return 0 if report["measurement"]["status"] == "complete" else 2
 
 
-def parse_args(description):
+def parse_args(description, allow_named=False):
     parser = argparse.ArgumentParser(description=description)
+    if allow_named:
+        parser.add_argument("--named", action="store_true", help="use the held-out tasks and calibrated reply format")
     parser.add_argument("--model-size", required=True, choices=MODELS)
     parser.add_argument("--retain-sessions", action="store_true")
     for name in ("projects", "output", "hermes", "python", "llama-server", "gguf"):
@@ -139,7 +143,7 @@ def parse_args(description):
 
 
 def main():
-    return collect(parse_args(__doc__))
+    return collect(parse_args(__doc__, allow_named=True))
 
 
 if __name__ == "__main__":
