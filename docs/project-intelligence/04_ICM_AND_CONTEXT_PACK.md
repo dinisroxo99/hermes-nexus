@@ -53,6 +53,7 @@ Request body:
 ```json
 {
   "task": {"id": "task-1", "title": "Change One", "paths": ["src/one.ts"], "symbols": []},
+  "workflowStage": {"id": "implementation", "contextPath": "icm/02-implementation/CONTEXT.md"},
   "includeExcerpts": false,
   "includeExecutionHints": true,
   "limits": {"files": 16, "symbols": 24}
@@ -86,6 +87,31 @@ documents remain available; localized documents follow task/workspace ancestry;
 ADRs need explicit or lexical relevance. This is not a coverage guarantee.
 
 When the bounded source snapshot contains `docs/CURRENT_STATUS.md`, task-context selection includes that exact path with the root canonical documents. Absence does not invent the path. No other `CURRENT_STATUS.md` path is canonical.
+
+### Explicit workflow context
+
+The optional top-level `workflowStage` selects one indexed `CONTEXT.md`
+independently of workspace ancestry. Supply exactly `id` and `contextPath`.
+The ID is a caller-provided label matching `^[a-z][a-z0-9-]{0,63}$`. The path
+must be a canonical project-relative path ending in the exact filename
+`CONTEXT.md` and pass the same source-boundary checks as other context paths.
+Only the selected checkout's bounded ICM index and observed source bytes can
+supply the document. Directory numbering has no routing semantics.
+
+The request appears under `sections.documents.workflowStage` with
+`declaredOnly: true`, `trust: "untrusted_request_text"` and a `sourceStatus`
+of `indexed`, `unavailable` or `ambiguous`. An indexed stage has first priority
+within the document count limit. Its retained item has
+`provenance.reason: "requested_workflow_stage"`, a source path and SHA-256.
+The usual `includeExcerpts` option controls text delivery. Check the returned
+items for delivery, as the pack byte budget can evict an indexed document.
+Unavailable or ambiguous stages and truncated excerpts mark the document
+section partial. Item or byte omissions set `truncated`. Each of these cases
+sets `observation.incomplete`, even when `limits.diagnostics` is zero.
+
+The stage label and path serve only document selection. Source selection,
+workspace matching and execution hints continue to use the task's own inputs.
+The runtime owns execution and grants.
 
 ### Versioned output and provenance
 
@@ -173,8 +199,9 @@ support is inherited from TypeScript/JavaScript and .NET analyzers, plus optiona
 sandboxed Serena/Python. Mixed-language snapshots retain native priority and
 explicit partial coverage; unsupported languages have file/document evidence only.
 Expansion means resubmitting narrower paths/symbols or opting into bounded
-excerpts. There is no expansion endpoint, persistent Context Pack cache, stage
-resolver, LLM/provider routing, agent selection, scheduler or Hermes runtime.
+excerpts. Automatic stage inference, transition checks and workflow execution
+remain outside this explicit selection contract. There is no expansion endpoint,
+persistent Context Pack cache, LLM/provider routing, agent selection, scheduler or Hermes runtime.
 Impact v2 is implemented through its own bounded live service and HTTP operation;
 it does not alter this Context Pack contract or budget. Effective Scope, conflicts,
 Hermes enforcement and later phases remain unimplemented.

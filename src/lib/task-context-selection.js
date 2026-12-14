@@ -142,6 +142,35 @@ function selectWorkspaces({ task, includeExecutionHints }, workspaces, byPath) {
   return { workspaceItems, constraintItems, warnings: matched.warnings };
 }
 
+function selectDocuments(request, documents, { byPath, workspaceItems }, matchers) {
+  const stagePath = request.workflowStage?.contextPath;
+  const isStage = (doc) => doc.path === stagePath;
+  return documents.filter((doc) => {
+    if (!byPath.has(doc.path) || typeof doc.title !== "string" || doc.title.length > 1024) return false;
+    if (isStage(doc)) return doc.kind === "context";
+    if (["PROJECT.md", "AGENTS.md", "CONTEXT.md", "docs/CURRENT_STATUS.md"].includes(doc.path)) return true;
+    if (matchers.explicit(doc.path)) return true;
+    if (doc.kind === "adr") return matchers.lexical(`${doc.path} ${doc.title}`);
+    const directory = path.posix.dirname(doc.path);
+    return request.task.paths.some((p) => within(p, directory))
+      || workspaceItems.some((w) => within(w.workspacePath, directory));
+  }).sort((a, b) => Number(isStage(b)) - Number(isStage(a)) || compare(a.path, b.path)).map((doc) => ({
+    path: doc.path, kind: ["project", "agents", "context", "adr"].includes(doc.kind) ? doc.kind : "context",
+    title: text(doc.title, 256), ...excerpt(byPath.get(doc.path), request.includeExcerpts),
+    provenance: source(byPath.get(doc.path), "untrusted_repository_text",
+      isStage(doc) ? "requested_workflow_stage" : "canonical_document_relevance")
+  }));
+}
+
+function describeStage(section, stage, selected, indexed) {
+  const { id, contextPath } = stage;
+  const observed = selected[0]?.path === contextPath;
+  const ambiguous = indexed.filter((doc) => doc?.path === contextPath).length > 1;
+  const sourceStatus = observed ? "indexed" : ambiguous ? "ambiguous" : "unavailable";
+  section.workflowStage = { id, contextPath, declaredOnly: true, trust: "untrusted_request_text", sourceStatus };
+  if (!observed || !section.items.length || section.items[0].excerpt?.truncated) section.status = "partial";
+}
+
 export function selectTaskContext(request, { sourceFiles, graph = { nodes: [], edges: [] }, icm = {} }) {
   const files = normalizeContextSources(sourceFiles);
   const byPath = new Map(files.map((file) => [file.path, file]));
@@ -151,18 +180,7 @@ export function selectTaskContext(request, { sourceFiles, graph = { nodes: [], e
   const { symbols, references } = selectSymbols(request, graph, byPath, matchers);
   const { fileItems, testItems } = selectFiles(request, files, symbols, matchers);
   const { workspaceItems, constraintItems, warnings } = selectWorkspaces(request, workspaces, byPath);
-  const documentItems = documents.filter((doc) => {
-    if (!byPath.has(doc.path) || typeof doc.title !== "string" || doc.title.length > 1024) return false;
-    if (["PROJECT.md", "AGENTS.md", "CONTEXT.md", "docs/CURRENT_STATUS.md"].includes(doc.path)) return true;
-    if (matchers.explicit(doc.path)) return true;
-    if (doc.kind === "adr") return matchers.lexical(`${doc.path} ${doc.title}`);
-    const directory = path.posix.dirname(doc.path);
-    return task.paths.some((p) => within(p, directory)) || workspaceItems.some((w) => within(w.workspacePath, directory));
-  }).sort((a, b) => compare(a.path, b.path)).map((doc) => ({
-    path: doc.path, kind: ["project", "agents", "context", "adr"].includes(doc.kind) ? doc.kind : "context",
-    title: text(doc.title, 256), ...excerpt(byPath.get(doc.path), request.includeExcerpts),
-    provenance: source(byPath.get(doc.path), "untrusted_repository_text", "canonical_document_relevance")
-  }));
+  const documentItems = selectDocuments(request, documents, { byPath, workspaceItems }, matchers);
   const diagnostics = [...(icm.errors || []), ...(icm.warnings || []), ...warnings, ...selectionIssues]
     .map((issue) => ({ code: typeof issue?.code === "string" && issue.code.length <= 80
       && /^[a-z_]{1,80}$/.test(issue.code) ? issue.code : "icm_issue",
@@ -174,9 +192,13 @@ export function selectTaskContext(request, { sourceFiles, graph = { nodes: [], e
     status: items.length ? "available" : "empty",
     provenance: { projectId, revisionRef: "revision", trust, producer }
   });
+  const documentSection = section("documents", documentItems, "untrusted_repository_text", "icm-index");
+  if (request.workflowStage) {
+    describeStage(documentSection, request.workflowStage, documentItems, icm.documents ?? []);
+  }
   return {
     workspaces: section("workspaces", workspaceItems, "derived_analysis", "workspace-scope"),
-    documents: section("documents", documentItems, "untrusted_repository_text", "icm-index"),
+    documents: documentSection,
     constraints: section("constraints", constraintItems, "canonical_fact", "agent-manifest"),
     files: section("files", fileItems, "untrusted_repository_text", "context-source-observation"),
     symbols: section("symbols", symbols, "derived_analysis", "analyzer-service"),

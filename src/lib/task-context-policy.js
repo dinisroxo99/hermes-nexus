@@ -16,7 +16,7 @@ export function normalizeTaskContextRequest(input) {
   const fields = (object, allowed) => {
     if (!record(object) || Object.keys(object).some((key) => !allowed.includes(key))) throw invalid();
   };
-  fields(input, ["projectId", "task", "worktree", "limits", "includeExcerpts", "includeExecutionHints"]);
+  fields(input, ["projectId", "task", "worktree", "limits", "includeExcerpts", "includeExecutionHints", "workflowStage"]);
   validateProjectId(input.projectId);
   fields(input.task, ["id", "title", "description", "paths", "symbols"]);
   const text = (value, max, required = false) => {
@@ -39,6 +39,14 @@ export function normalizeTaskContextRequest(input) {
   }
   if (input.includeExcerpts !== undefined && typeof input.includeExcerpts !== "boolean") throw invalid();
   if (input.includeExecutionHints !== undefined && typeof input.includeExecutionHints !== "boolean") throw invalid();
+  let workflowStage;
+  if (input.workflowStage !== undefined) {
+    fields(input.workflowStage, ["id", "contextPath"]);
+    const { id, contextPath } = input.workflowStage;
+    if (typeof id !== "string" || !/^[a-z][a-z0-9-]{0,63}$/.test(id)) throw invalid();
+    if (!isContextPathAllowed(contextPath) || !/(?:^|\/)CONTEXT\.md$/.test(contextPath)) throw invalid();
+    workflowStage = { id, contextPath };
+  }
   let worktree;
   if (input.worktree !== undefined) {
     fields(input.worktree, ["rootId", "relativePath"]);
@@ -51,7 +59,8 @@ export function normalizeTaskContextRequest(input) {
     description: text(input.task.description, 2000), paths, symbols };
   return { projectId: input.projectId, task, ...(worktree ? { worktree } : {}), limits,
     includeExcerpts: input.includeExcerpts === true,
-    ...(input.includeExecutionHints === true ? { includeExecutionHints: true } : {}) };
+    ...(input.includeExecutionHints === true ? { includeExecutionHints: true } : {}),
+    ...(workflowStage ? { workflowStage } : {}) };
 }
 
 export function boundedContextText(value, maxBytes = 512) {

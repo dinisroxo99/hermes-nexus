@@ -415,11 +415,19 @@ Clients can opt in to workspace-declared executor and reviewer identifiers with
 Each hint belongs to a matched workspace constraint and carries its manifest
 provenance. Runtime authorization and profile resolution remain with the caller.
 
-Workflow stages are an independent source of context. Upstream ICM gives each
-stage a readable contract with explicit inputs, a process and outputs that can
-be inspected before the next stage. A future Task Context Pack stage selector
-can request a stage contract independently of `task.paths`, which serves
-workspace and source matching. [ICM reference implementation](https://github.com/RinDig/Interpretable-Context-Methodology) · [ICM paper](https://arxiv.org/abs/2603.16021)
+### Workflow stage context
+
+Upstream ICM gives each stage a readable contract with explicit inputs, a process
+and outputs that can be inspected before the next stage.
+[ICM reference implementation](https://github.com/RinDig/Interpretable-Context-Methodology) · [ICM paper](https://arxiv.org/abs/2603.16021)
+
+The Task Context Pack accepts one optional `workflowStage` with a caller-provided
+`id` and the precise project-relative `contextPath` of an indexed `CONTEXT.md`.
+For example, the implementation stage can request `icm/02-implementation/CONTEXT.md`
+while `task.paths` contains only `src/one.ts`. The stage affects document
+selection independently of source scope and workspace declarations. Missing or
+ambiguous stage documents and truncated evidence yield incomplete coverage.
+[Request, output and limits](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#explicit-workflow-context)
 
 ## HTTP API status
 
