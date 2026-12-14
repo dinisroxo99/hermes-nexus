@@ -28,11 +28,16 @@ The [format calibration](../../docs/development/paired-format-results.md) tested
 development tasks on 1.5B and 7B with no extra evidence. Named produced one accepted edit
 in four matched comparisons and lost none. The frozen selection rule chose Named.
 
-Next, run a fresh two-module evaluation with the same Named instructions and grammar root
-for every strategy. Use four new changes outside the development and earlier study sets.
-Compare Baseline, Full, Compact and Adaptive at the same evidence ceiling on both models.
-Report syntax, required calls, tested edits, acceptance, caller regressions and native usage.
-Keep controls and scoring cases out of prompts. Retain all attempts and previous measurements.
+The [Named comparison](../../docs/development/paired-named-results.md) retained 32 first
+attempts across both models on four new tasks. Four stopped for repetition at 1.5B.
+All 28 completed answers parsed. Eleven lost or duplicated the required invocation, six
+left an edit unchanged and all 11 executable patches broke a caller contract. No arm won.
+All four 7B percentile changes passed the provider checks and broke the same six median checks.
+
+Next, calibrate an exactly-once caller grammar against Named on independent development
+cases. Keep argument-only grants separate. Verify mutation during callbacks, transducers
+and original caller behavior before freezing new references. Preserve the first attempts,
+keep grading assertions out of prompts and use fresh tasks for subsequent comparisons.
 Preserve the current defaults and grant checks. Semantic provider improvements, workflow transitions
 and cross-task conflict accuracy still need separate ground truth.
 

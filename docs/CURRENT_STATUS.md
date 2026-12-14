@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-14
 
+The [Named comparison](development/paired-named-results.md) ran all four strategies on four
+new two-module changes per model. The [grader](development/paired-named.md) on `e5953d3`
+reproduced 12 scored attempts at 1.5B and 16 at 7B. Four 1.5B sessions stopped for repetition.
+All completed answers parsed. None passed, and all 11 tested patches broke caller behavior.
+At 7B Compact used 9.5% fewer tokens than Full over four matched tasks. The frozen references
+passed 87 primary checks. An additional mutable-predicate probe failed on the `none` reference.
+Keep defaults unchanged and calibrate caller invocation constraints separately.
+
 The [response format calibration](development/paired-format-results.md) measured eight additional
 sessions with no supplementary evidence. Named fields produced one accepted two-file edit
 at 7B. All four unlabelled answers omitted the required call. The declared rule selects Named
