@@ -16,21 +16,29 @@ PROTOCOL = HERE.parents[1] / "docs/development/paired-cross-protocol.md"
 TOKENIZER_SHA = "7c3f70571062369fc096448742930ac934a7693473826fc7131186368946806e"
 BUDGET = 192
 FORMAT = "nexus-cross-proposals-v1"
+NAMED_FORMAT = "nexus-named-proposals-v1"
+NAMED_MANIFEST = HERE / "named-cases.json"
+NAMED_ORACLE = HERE / "named-acceptance.mjs"
+NAMED_PROTOCOL = PROTOCOL.with_name("paired-named-protocol.md")
 
 
-def bindings():
+def bindings(named=False):
     return {key: sha(file.read_bytes()) for key, file in (
-        ("manifestSha256", MANIFEST), ("acceptanceSha256", ORACLE),
-        ("protocolSha256", PROTOCOL), ("grammarTemplateSha256", GRAMMAR))}
+        ("manifestSha256", NAMED_MANIFEST if named else MANIFEST),
+        ("acceptanceSha256", NAMED_ORACLE if named else ORACLE),
+        ("protocolSha256", NAMED_PROTOCOL if named else PROTOCOL), ("grammarTemplateSha256", GRAMMAR))}
 
 
-def projects():
-    data = json.loads(MANIFEST.read_bytes(), object_pairs_hook=unique_fields)
+def projects(named=False):
+    manifest = NAMED_MANIFEST if named else MANIFEST
+    data = json.loads(manifest.read_bytes(), object_pairs_hook=unique_fields)
     result = data["projects"]
     names = [c["id"] for p in result for c in p["cases"]]
     if data["version"] != 1 or [p["id"] for p in result] != ["d3-array", "ramda"]:
         raise ValueError("unexpected_cross_projects")
-    if names != ["d3-count", "d3-superset", "ramda-adjust", "ramda-drop"]:
+    expected = (["d3-minindex", "d3-quantile", "ramda-all", "ramda-times"] if named else
+                ["d3-count", "d3-superset", "ramda-adjust", "ramda-drop"])
+    if names != expected:
         raise ValueError("unexpected_cross_tasks")
     for p in result:
         for c in p["cases"]:
@@ -108,7 +116,7 @@ def token_count(args, text):
     return len(ids)
 
 
-def observe(work, project):
+def observe(work, project, named=False):
     name = project["id"]
     project_id = "PrJ_Bench_" + name.replace("-", "_")
     record = {"name": name, "rootId": "bench", "relativePath": work.name, "projectId": project_id}
@@ -125,14 +133,14 @@ def observe(work, project):
         brief = entry["brief"]
         if hashes != {brief[k]["path"]: brief[k]["hash"] for k in ("target", "caller")}:
             raise RuntimeError("cross_source_mismatch")
-        entry.update(sourceSha256=hashes, promptSha256=sha(prompt(case, sources).encode()),
-                     grammarSha256=sha(grammar(case).encode()))
+        entry.update(sourceSha256=hashes, promptSha256=sha(prompt(case, sources, named).encode()),
+                     grammarSha256=sha(grammar(case, named).encode()))
     verify_checkout(work, project["revision"])
     return result
 
 
-def prepare(root, project):
+def prepare(root, project, named=False):
     with tempfile.TemporaryDirectory(prefix="cross-input-") as tmp:
         work = Path(tmp) / "workspace"
         checkout(root / project["id"], work, project["revision"])
-        return observe(work, project)
+        return observe(work, project, named)
