@@ -93,8 +93,7 @@ def calibration_runtime(size):
     return dict(settings, evidenceTokenLimit=0)
 
 
-def persist(report, path):
-    arms = ARMS if report["format"] == FORMAT else ONCE_ARMS
+def persist(report, path, arms):
     report["measurement"] = measurement(report["rows"], arms)
     save(report, path / "proposals.json")
 
@@ -119,25 +118,32 @@ def collect(args):
               **bindings(once, check), "rows": schedule(args.model_size, once, check),
               "nexusBaseRevision": git(["rev-parse", "HEAD"], HERE), "implementationSha256": implementation_digest(),
               "observations": {}, "runtime": {"status": "pending"}}
-    persist(report, args.output)
+
+    def request(row):
+        hashes = report["observations"][row["task"]]["sourceSha256"]
+        return PairInput(hashes, extra=None, named=row["arm"] != "lines", once=row["arm"] == "once")
+
+    return run_trials(args, report, cases, ONCE_ARMS if once or check else ARMS, preflight, request)
+
+
+def run_trials(args, report, cases, arms, setup, request):
+    """Persist the entire schedule before setup and preserve interrupted attempts."""
+    persist(report, args.output, arms)
     try:
-        preflight(args, report, cases)
+        setup(args, report, cases)
     except FAILURES as error:
         for row in report["rows"]:
             row.update(execution="unavailable", error=describe_failure(error))
-        persist(report, args.output)
+        persist(report, args.output, arms)
         return 2
     for row in report["rows"]:
         row["execution"] = "running"
-        persist(report, args.output)
+        persist(report, args.output, arms)
         try:
-            task = row["task"]
-            hashes = report["observations"][task]["sourceSha256"]
-            pair = PairInput(hashes, extra=None, named=row["arm"] != "lines", once=row["arm"] == "once")
-            execute_pair(args, row, cases[task], pair)
+            execute_pair(args, row, cases[row["task"]], request(row))
         except FAILURES as error:
             row.update(execution="trial_error", error=describe_failure(error))
-        persist(report, args.output)
+        persist(report, args.output, arms)
         print(row["task"], row["arm"], row["execution"], flush=True)
     return 0 if report["measurement"]["status"] == "complete" else 2
 

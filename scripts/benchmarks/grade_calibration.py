@@ -28,8 +28,11 @@ def verify_schedule(raw, once=False, check=False):
     size = raw["cohort"]
     require(raw["format"] == study_format(once, check) and size in MODELS, "wrong_calibration")
     require(all(raw[k] == v for k, v in bindings(once, check).items()), "changed_calibration_contract")
+    verify_trials(raw, schedule(size, once, check), ONCE_ARMS if once or check else ARMS, calibration_runtime(size))
+
+
+def verify_trials(raw, expected, arms, settings):
     rows = raw["rows"]
-    expected = schedule(size, once, check)
     require(isinstance(rows, list) and len(rows) == len(expected), "wrong_row_count")
     for row, planned in zip(rows, expected, strict=True):
         for key in planned.keys() - {"execution"}:
@@ -37,10 +40,9 @@ def verify_schedule(raw, once=False, check=False):
         require(row["execution"] in {"completed", "trial_error", "unavailable", "agent_error", "timeout",
                                      "worker_error"}, "unfinished_collection")
         verify_activity(row)
-    arms = ONCE_ARMS if once or check else ARMS
     require(identical(raw["measurement"], measurement(rows, arms)), "invalid_measurement")
     if any(row["execution"] != "unavailable" for row in rows):
-        require(identical(raw["runtime"], calibration_runtime(size)), "wrong_runtime")
+        require(identical(raw["runtime"], settings), "wrong_runtime")
 
 
 def verify_inputs(raw, observations):
