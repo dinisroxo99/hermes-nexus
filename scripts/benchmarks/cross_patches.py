@@ -34,7 +34,7 @@ def measure_pair(work, task, oracle=ORACLE):
     result = subprocess.run(args, cwd=work, env=environment(), capture_output=True, timeout=12, check=True)
     checks = json.loads(result.stdout)
     groups = ["acceptance", "regression", "caller"]
-    if oracle.name == "once-acceptance.mjs":
+    if oracle.name in {"once-acceptance.mjs", "once-check.mjs"}:
         groups.append("invocation")
     for name in groups:
         group = checks[name]

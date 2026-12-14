@@ -21,9 +21,26 @@ ONCE_FORMAT = "nexus-once-proposals-v1"
 ONCE_ORACLE = HERE / "once-acceptance.mjs"
 ONCE_CASES = HERE / "once-cases.json"
 ONCE_PROTOCOL = PROTOCOL.with_name("paired-once-protocol.md")
+CHECK_FORMAT = "nexus-once-check-proposals-v1"
+CHECK_ORACLE = HERE / "once-check.mjs"
+CHECK_PROTOCOL = PROTOCOL.with_name("paired-once-check-protocol.md")
 
 
-def bindings(once=False):
+def options(parser):
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--once", action="store_true", help="compare Named with Once on new tasks")
+    group.add_argument("--once-check", action="store_true", help="compare Named with Once on prior development tasks")
+
+
+def study_format(once, check):
+    return CHECK_FORMAT if check else ONCE_FORMAT if once else FORMAT
+
+
+def bindings(once=False, check=False):
+    if check:
+        return {key: sha(file.read_bytes()) for key, file in (
+            ("manifestSha256", CASES), ("acceptanceSha256", ORACLE), ("invocationSha256", CHECK_ORACLE),
+            ("protocolSha256", CHECK_PROTOCOL), ("grammarTemplateSha256", GRAMMAR))}
     return {key: sha(file.read_bytes()) for key, file in (
         ("manifestSha256", ONCE_CASES if once else CASES), ("acceptanceSha256", ONCE_ORACLE if once else ORACLE),
         ("protocolSha256", ONCE_PROTOCOL if once else PROTOCOL), ("grammarTemplateSha256", GRAMMAR))}
@@ -42,10 +59,10 @@ def tasks(once=False):
     return data["tasks"]
 
 
-def schedule(size, once=False):
+def schedule(size, once=False, check=False):
     rows = []
-    arms = ONCE_ARMS if once else ARMS
-    prefix = "call" if once else "cal"
+    arms = ONCE_ARMS if once or check else ARMS
+    prefix = "check" if check else "call" if once else "cal"
     for index, case in enumerate(tasks(once)):
         for arm in (arms if index == 0 else arms[::-1]):
             session = f"{prefix}-{size.replace('.', 'p')}-{case['id']}-{arm}"
@@ -77,7 +94,7 @@ def calibration_runtime(size):
 
 
 def persist(report, path):
-    arms = ONCE_ARMS if report["format"] == ONCE_FORMAT else ARMS
+    arms = ARMS if report["format"] == FORMAT else ONCE_ARMS
     report["measurement"] = measurement(report["rows"], arms)
     save(report, path / "proposals.json")
 
@@ -90,15 +107,16 @@ def preflight(args, report, cases):
     if settings != calibration_runtime(size):
         raise RuntimeError(settings.get("reason", "unexpected_calibration_runtime"))
     for task, case in cases.items():
-        report["observations"][task] = prepare(args.projects, case, args.once)
+        report["observations"][task] = prepare(args.projects, case, args.once or args.once_check)
     for row in report["rows"]:
         row.update(report["observations"][row["task"]]["inputs"][row["arm"]])
 
 
 def collect(args):
+    once, check = args.once, args.once_check
     cases = {case["id"]: case for case in tasks(args.once)}
-    report = {"format": ONCE_FORMAT if args.once else FORMAT, "cohort": args.model_size,
-              **bindings(args.once), "rows": schedule(args.model_size, args.once),
+    report = {"format": study_format(once, check), "cohort": args.model_size,
+              **bindings(once, check), "rows": schedule(args.model_size, once, check),
               "nexusBaseRevision": git(["rev-parse", "HEAD"], HERE), "implementationSha256": implementation_digest(),
               "observations": {}, "runtime": {"status": "pending"}}
     persist(report, args.output)
@@ -125,4 +143,4 @@ def collect(args):
 
 
 if __name__ == "__main__":
-    raise SystemExit(collect(parse_args(__doc__)))
+    raise SystemExit(collect(parse_args(__doc__, options=options)))

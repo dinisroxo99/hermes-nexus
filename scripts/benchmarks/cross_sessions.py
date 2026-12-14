@@ -123,12 +123,12 @@ def collect(args):
     return 0 if report["measurement"]["status"] == "complete" else 2
 
 
-def parse_args(description, allow_named=False):
+def parse_args(description, allow_named=False, options=None):
     parser = argparse.ArgumentParser(description=description)
     if allow_named:
         parser.add_argument("--named", action="store_true", help="use the held-out tasks and calibrated reply format")
-    else:
-        parser.add_argument("--once", action="store_true", help="calibrate unconditional caller invocation against Named")
+    if options:
+        options(parser)
     parser.add_argument("--model-size", required=True, choices=MODELS)
     parser.add_argument("--retain-sessions", action="store_true")
     for name in ("projects", "output", "hermes", "python", "llama-server", "gguf"):

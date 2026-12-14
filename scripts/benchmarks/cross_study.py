@@ -72,7 +72,7 @@ def once_grammar(case):
     provider, caller = case["edits"]
     names = caller["names"]
     if ("result" in provider["names"] or names.count("result") != 1
-            or caller["aliases"].get("result") != caller["anchor"]
+            or caller["aliases"].get("result") != caller["anchor"].removeprefix("!")
             or not all(re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", name) for name in names)):
         raise ValueError("invalid_call_binding")
     remaining = [name for name in names if name != "result"]
