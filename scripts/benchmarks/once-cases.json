@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "d3-deviation",
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "target": "src/deviation.js",
+      "caller": "src/threshold/scott.js",
+      "request": "Return two sample standard deviations from deviation instead of one. Preserve zero, undefined, NaN, iteration and accessor behavior. Keep thresholdScott returning exactly the same bin counts as before, including its fallback for missing or zero spread.",
+      "edits": [
+        {
+          "path": "src/deviation.js",
+          "span": "return v ? Math.sqrt(v) : v;",
+          "anchor": "Math.sqrt(v)",
+          "names": [
+            "sigma"
+          ],
+          "aliases": {
+            "sigma": "Math.sqrt(v)"
+          }
+        },
+        {
+          "path": "src/threshold/scott.js",
+          "span": "const c = count(values), d = deviation(values);",
+          "anchor": "deviation(values)",
+          "names": [
+            "result"
+          ],
+          "aliases": {
+            "result": "deviation(values)"
+          }
+        }
+      ],
+      "tests": [
+        "test/deviation-test.js",
+        "test/threshold/scott-test.js"
+      ]
+    },
+    {
+      "id": "ramda-filter",
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "target": "source/filter.js",
+      "caller": "source/reject.js",
+      "request": "Make filter return null only on an empty native array in the built-in array branch. Preserve filtering on nonempty arrays even with no matches, strings, objects, currying and transducers. Keep reject returning a fresh empty array on empty array input and preserve its other results and predicate order. Custom dispatch is in scope for non-nullish return values.",
+      "edits": [
+        {
+          "path": "source/filter.js",
+          "span": "_filter(pred, filterable)",
+          "anchor": "_filter(pred, filterable)",
+          "names": [
+            "array",
+            "size",
+            "filtered"
+          ],
+          "aliases": {
+            "array": "Array.isArray(filterable)",
+            "size": "filterable.length",
+            "filtered": "_filter(pred, filterable)"
+          }
+        },
+        {
+          "path": "source/reject.js",
+          "span": "return filter(_complement(pred), filterable);",
+          "anchor": "filter(_complement(pred), filterable)",
+          "names": [
+            "result",
+            "empty"
+          ],
+          "aliases": {
+            "result": "filter(_complement(pred), filterable)",
+            "empty": "[]"
+          }
+        }
+      ],
+      "tests": [
+        "test/filter.js",
+        "test/reject.js"
+      ]
+    }
+  ]
+}
