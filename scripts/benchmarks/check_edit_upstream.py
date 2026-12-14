@@ -19,16 +19,28 @@ TESTS = {"d3-variance": "test/variance-test.js", "d3-maxindex": "test/maxIndex-t
 
 
 def mocha(tools, work, task):
+    return mocha_file(tools, work, TESTS[task])
+
+
+def mocha_file(tools, work, test_file):
     runner = tools / "node_modules/mocha/bin/mocha.js"
     command = ["node", "--no-warnings", "--max-old-space-size=128", str(runner), "--no-config",
-               "--no-package", "--reporter", "json", TESTS[task]]
+               "--no-package", "--reporter", "json", test_file]
     proc = subprocess.run(command, cwd=work, env=environment(), timeout=20, capture_output=True)
     data = json.loads(proc.stdout)
     failures = [test["fullTitle"] for test in data["failures"]]
     stats = data["stats"]
     require(stats["tests"] > 0 and not stats["pending"] and stats["passes"] + len(failures) == stats["tests"]
             and proc.returncode == len(failures), "incomplete_upstream_run")
-    return {"file": TESTS[task], "passed": stats["passes"], "total": stats["tests"], "failed": failures}
+    return {"file": test_file, "passed": stats["passes"], "total": stats["tests"], "failed": failures}
+
+
+def verify_tools(tools):
+    versions = {"mocha": "10.8.2", "internmap": "2.0.3"}
+    for package, version in versions.items():
+        info = tools / "node_modules" / package / "package.json"
+        require(json.loads(info.read_bytes())["version"] == version, "wrong_tool_version")
+    return versions
 
 
 def observe(args, trial, expression):
@@ -86,10 +98,7 @@ def main():
     args = parser.parse_args()
     args.tools = args.tools.resolve(strict=True)
     args.projects = args.projects.resolve(strict=True)
-    versions = {"mocha": "10.8.2", "internmap": "2.0.3"}
-    for package, version in versions.items():
-        info = args.tools / "node_modules" / package / "package.json"
-        require(json.loads(info.read_bytes())["version"] == version, "wrong_tool_version")
+    versions = verify_tools(args.tools)
     raw = args.proposals.read_bytes()
     proposals = json.loads(raw, object_pairs_hook=unique_fields)
     projects = corpus(bool(cohort(proposals)))
