@@ -10,7 +10,7 @@ from cross_sessions import expected_runtime
 from edit_study import MODELS
 from example_sessions import ARMS, FORMAT, PREFIX_TOKENS, ExampleEvaluator, bindings, prepare, schedule, tasks
 from grade_calibration import grade_row, verify_inputs, verify_trials
-from grade_edits import UsageError, require
+from grade_edits import UsageError, require, verify_messages
 from paired_hermes import save, sha
 from paired_repositories import FAILURES
 from paired_repository_cases import unique_fields
@@ -46,6 +46,13 @@ def grade(args):
     rows = []
     for trial in raw["rows"]:
         row = grade_row(evaluator, cases[trial["task"]], trial, raw["cohort"])
+        row["nativePromptVerified"] = row["nativeMessagesVerified"]
+        if row["nativeUsageVerified"] and trial["execution"] == "agent_error" and trial.get("turnApiCalls"):
+            # A stopped turn can have a continuation message. Only the initial question is the treatment.
+            path = args.sessions / (trial["sessionId"] + ".sqlite")
+            verify_messages(path, trial, prompt_only=True)
+            require(sha(path.read_bytes()) == trial["nativeSnapshot"]["sha256"], "changed_database")
+            row["nativePromptVerified"] = True
         row.update(usage=trial.get("usage"), repeat=trial["repeat"])
         rows.append(row)
     result["rows"] = rows
