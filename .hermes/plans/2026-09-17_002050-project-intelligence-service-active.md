@@ -34,10 +34,17 @@ All 28 completed answers parsed. Eleven lost or duplicated the required invocati
 left an edit unchanged and all 11 executable patches broke a caller contract. No arm won.
 All four 7B percentile changes passed the provider checks and broke the same six median checks.
 
-Next, calibrate an exactly-once caller grammar against Named on independent development
-cases. Keep argument-only grants separate. Verify mutation during callbacks, transducers
-and original caller behavior before freezing new references. Preserve the first attempts,
-keep grading assertions out of prompts and use fresh tasks for subsequent comparisons.
+The [caller grammar calibration](../../docs/development/paired-once-results.md) verified
+the first invocation in real module graphs. Once retained one unconditional call in 3/3
+completed primary answers. All 16 Once invocation checks passed but all three caller
+contracts regressed. Two sessions stopped for repetition. The supplementary development
+check produced the same 7B transpose success with both grammars. Keep the primary decision
+incomplete and the supplementary data separate.
+
+Next, test whether executable examples for both the requested change and preserved caller
+improve first-attempt acceptance on new development tasks. Keep hidden grading assertions,
+mutable callbacks, transducers and invocation counts independent of examples in prompts.
+Report interruptions and unchanged responses alongside executable patches.
 Preserve the current defaults and grant checks. Semantic provider improvements, workflow transitions
 and cross-task conflict accuracy still need separate ground truth.
 

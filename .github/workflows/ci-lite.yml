@@ -127,6 +127,7 @@ jobs:
           python -B -m unittest discover -s tests -p 'test_cross*.py'
           python -B -m unittest discover -s tests -p 'test_calibration*.py'
           python -B -m unittest discover -s tests -p 'test_named*.py'
+          python -B -m unittest discover -s tests -p 'test_once*.py'
 
       - name: Run npm test (Serena/Docker tests must stay skipped)
         env:

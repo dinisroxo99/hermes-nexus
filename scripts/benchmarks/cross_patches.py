@@ -33,7 +33,10 @@ def measure_pair(work, task, oracle=ORACLE):
     args = ["node", "--no-warnings", "--experimental-vm-modules", "--max-old-space-size=96", str(oracle), task, work]
     result = subprocess.run(args, cwd=work, env=environment(), capture_output=True, timeout=12, check=True)
     checks = json.loads(result.stdout)
-    for name in ("acceptance", "regression", "caller"):
+    groups = ["acceptance", "regression", "caller"]
+    if oracle.name in {"once-acceptance.mjs", "once-check.mjs"}:
+        groups.append("invocation")
+    for name in groups:
         group = checks[name]
         if (group["total"] <= 0 or group["passed"] < 0 or not isinstance(group["failed"], list)
                 or group["passed"] + len(group["failed"]) != group["total"]):
@@ -42,7 +45,8 @@ def measure_pair(work, task, oracle=ORACLE):
 
 
 def score_pair(checks):
-    regression = bool(checks["regression"]["failed"] or checks["caller"]["failed"])
+    regression = bool(checks["regression"]["failed"] or checks["caller"]["failed"]
+                      or checks.get("invocation", {}).get("failed"))
     score = "regression" if regression else "acceptance_failed" if checks["acceptance"]["failed"] else "pass"
     return {"score": score, "regressed": regression, "checks": checks}
 

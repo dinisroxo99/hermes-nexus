@@ -87,6 +87,7 @@ For a registered project, the service can:
 - Sync a project's validated run history and observe API usage on selected Kanban workers.
   [Run history](docs/development/run-history.md) · [Worker usage](docs/development/worker-usage-observer.md)
 - Reproduce measured baseline/Nexus experiments and score deterministic questions against a frozen corpus.
+  [Named vs Once and direct call counts](docs/development/paired-once-results.md) ·
   [Named comparison on four new changes](docs/development/paired-named-results.md) ·
   [Collect and replay](docs/development/paired-named.md) ·
   [Response format calibration](docs/development/paired-format-results.md) ·

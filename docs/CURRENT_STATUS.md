@@ -35,13 +35,20 @@ still count.
 
 ## Development checkpoint 2026-12-14
 
+The [caller grammar calibration](development/paired-once-results.md) compared Named and
+Once on two new changes per model. Once kept one unconditional invocation in all three
+completed answers. Its three tested edits passed 16 invocation checks and broke three
+caller contracts. Two stopped sessions left the primary decision incomplete. In a separate
+eight-session check on prior development cases, both grammars produced the same accepted
+7B transpose patch. No production default changed.
+
 The [Named comparison](development/paired-named-results.md) ran all four strategies on four
 new two-module changes per model. The [grader](development/paired-named.md) on `e5953d3`
 reproduced 12 scored attempts at 1.5B and 16 at 7B. Four 1.5B sessions stopped for repetition.
 All completed answers parsed. None passed, and all 11 tested patches broke caller behavior.
 At 7B Compact used 9.5% fewer tokens than Full over four matched tasks. The frozen references
 passed 87 primary checks. An additional mutable-predicate probe failed on the `none` reference.
-Keep defaults unchanged and calibrate caller invocation constraints separately.
+The subsequent caller calibration measures invocation and behavioral correctness separately.
 
 The [response format calibration](development/paired-format-results.md) measured eight additional
 sessions with no supplementary evidence. Named fields produced one accepted two-file edit

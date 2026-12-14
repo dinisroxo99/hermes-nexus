@@ -1,0 +1,284 @@
+{
+  "format": "nexus-once-check-proposals-v1",
+  "cohort": "7b",
+  "manifestSha256": "e19d57bcdb5a226c10d1df0e95603e01b5c2300946b06bc291a11783a3acdd95",
+  "acceptanceSha256": "024efe5a841852ca2e7f82a3d3d991ded1e20b91b51822a1303ca6954819d93e",
+  "invocationSha256": "b73e19db34edfc020cb0a7e50088f7a83b72c68119492c45207259c6f928dc94",
+  "protocolSha256": "f330292e51599d50f6d13da2d4a4704f8ec4df864a7e39f600ef080e0d5923ef",
+  "grammarTemplateSha256": "f91af2d6d2a1a0fbfccfca15d46cbd939853871a0d709c8bfe69d672b7526ac7",
+  "rows": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-transpose",
+      "arm": "named",
+      "repeat": 1,
+      "sessionId": "check-7b-d3-transpose-named",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "promptSha256": "901cacd6db066b6185058b61cdbff198dec82ea8879ba66c85365f1b4385982a",
+      "grammarSha256": "f1fa8f4255b57ea0e04cb8a1b25acc6afc14d7ec37ea33922ba54db4f7f373e8",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceTokens": 0,
+      "evidenceBytes": 0,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "provider: null\ncaller: result || empty",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 23.81,
+      "usage": {
+        "sessionId": "check-7b-d3-transpose-named",
+        "status": "present",
+        "counters": {
+          "input_tokens": 957,
+          "output_tokens": 10,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "08de953800b55731249ac926019783b2bb69204936e8e47e96b864b9d86aeac3",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 967,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "check-7b-d3-transpose-named.sqlite",
+        "sha256": "ecb584cc31c3b1ec70fb20961818418ae7b1668a9c215a6166006e2eb6dda630"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-transpose",
+      "arm": "once",
+      "repeat": 1,
+      "sessionId": "check-7b-d3-transpose-once",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "promptSha256": "901cacd6db066b6185058b61cdbff198dec82ea8879ba66c85365f1b4385982a",
+      "grammarSha256": "b00b838703f6ab1a2210f149742d61940e2fd474f6a6b82a0ec4a12473803c57",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceTokens": 0,
+      "evidenceBytes": 0,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "provider: null\ncaller: result || empty",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 26.737,
+      "usage": {
+        "sessionId": "check-7b-d3-transpose-once",
+        "status": "present",
+        "counters": {
+          "input_tokens": 957,
+          "output_tokens": 10,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "22b8e13fb2c1816da977d1899c0f991a926bab240f749490f36ca170076aea18",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 967,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "check-7b-d3-transpose-once.sqlite",
+        "sha256": "6041d264a39e7722e39b6c0f8a3d0aad6a2cd17c5d55aa3eeb704d5f110d7729"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-isnil",
+      "arm": "once",
+      "repeat": 1,
+      "sessionId": "check-7b-ramda-isnil-once",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "promptSha256": "30346cfb26ad509f34e9a84d385caf9d1ca68d65346c618135d34dfd27425a02",
+      "grammarSha256": "0f1d3dad36ce3ecd71f6d82738f82e6ed69530d4b75bf2ab3534829a4cbfafc9",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceTokens": 0,
+      "evidenceBytes": 0,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "provider: x == null\ncaller: result ? false : true",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 33.774,
+      "usage": {
+        "sessionId": "check-7b-ramda-isnil-once",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1173,
+          "output_tokens": 14,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "5f79f49b2a9ac417b455d138190ed9c82a5bfd3898ef8a97c496ae1d117acce8",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1187,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "check-7b-ramda-isnil-once.sqlite",
+        "sha256": "1455e25d1405ec8cc9efdffa514b19704e9e00a0b9faae55038d5c4a90783782"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-isnil",
+      "arm": "named",
+      "repeat": 1,
+      "sessionId": "check-7b-ramda-isnil-named",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "promptSha256": "30346cfb26ad509f34e9a84d385caf9d1ca68d65346c618135d34dfd27425a02",
+      "grammarSha256": "e08fc7c4dadb5cecfecfc36316ae1abe9f1a2ee23fa1210ba624ebeeeab36a0b",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceTokens": 0,
+      "evidenceBytes": 0,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "provider: x == null\ncaller: result ? true : false",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 36.483,
+      "usage": {
+        "sessionId": "check-7b-ramda-isnil-named",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1185,
+          "output_tokens": 14,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "570a9dfa3b113faa69ab267399595fda0dbf2959f93114ae17ee7cf6f21c296e",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1199,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "check-7b-ramda-isnil-named.sqlite",
+        "sha256": "ed146de9871541108c18f6c101a9e1a6edf1d569defa0515848bdeead3ee5e05"
+      }
+    }
+  ],
+  "nexusBaseRevision": "ba0ca61dd8c77b49e2882d2f8f54c67e3c2b56dc",
+  "implementationSha256": "a8a5c76c15b8344f0557e1df9b96ed405754f5c722774a7f1d481aa5e6709ce6",
+  "observations": {
+    "d3-transpose": {
+      "sourceSha256": {
+        "src/transpose.js": "9e1758c775f94b55b1342564c423208aad395519e8060a49b37f535abcd87cc5",
+        "src/zip.js": "3f311254aaf6620552270613fbd4be33ef12d3bda1fd5a8df2e2a7b19f00261c"
+      },
+      "inputs": {
+        "named": {
+          "promptSha256": "901cacd6db066b6185058b61cdbff198dec82ea8879ba66c85365f1b4385982a",
+          "grammarSha256": "f1fa8f4255b57ea0e04cb8a1b25acc6afc14d7ec37ea33922ba54db4f7f373e8",
+          "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceTokens": 0,
+          "evidenceBytes": 0
+        },
+        "once": {
+          "promptSha256": "901cacd6db066b6185058b61cdbff198dec82ea8879ba66c85365f1b4385982a",
+          "grammarSha256": "b00b838703f6ab1a2210f149742d61940e2fd474f6a6b82a0ec4a12473803c57",
+          "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceTokens": 0,
+          "evidenceBytes": 0
+        }
+      }
+    },
+    "ramda-isnil": {
+      "sourceSha256": {
+        "source/isNil.js": "8b2f125a75429b4176fc868359a00ed17b1d7fb2b16b4e02fa118bd4e7eb3305",
+        "source/isNotNil.js": "b387f4e9b1a02befd8751362923de3af7031fbdfb20e18caaeff9b61b8918ed9"
+      },
+      "inputs": {
+        "named": {
+          "promptSha256": "30346cfb26ad509f34e9a84d385caf9d1ca68d65346c618135d34dfd27425a02",
+          "grammarSha256": "e08fc7c4dadb5cecfecfc36316ae1abe9f1a2ee23fa1210ba624ebeeeab36a0b",
+          "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceTokens": 0,
+          "evidenceBytes": 0
+        },
+        "once": {
+          "promptSha256": "30346cfb26ad509f34e9a84d385caf9d1ca68d65346c618135d34dfd27425a02",
+          "grammarSha256": "0f1d3dad36ce3ecd71f6d82738f82e6ed69530d4b75bf2ab3534829a4cbfafc9",
+          "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceTokens": 0,
+          "evidenceBytes": 0
+        }
+      }
+    }
+  },
+  "runtime": {
+    "model": "qwen2.5-coder-7b",
+    "provider": "custom/llama.cpp",
+    "threads": 6,
+    "hermesRevision": "903a57c540917cedd30c7d971938f1af7bdf60e2",
+    "maxIterations": 4,
+    "maxOutputTokens": 160,
+    "temperature": 0,
+    "seed": 42,
+    "serverContextTokens": 65536,
+    "runBudgetSeconds": 110,
+    "workerTimeoutSeconds": 135,
+    "tools": [],
+    "freshServerPerSession": true,
+    "modelSha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+    "engineSha256": "523c55e2d680718afd84b0ac980f852531d96fea93a9a9762ab4ae52ce094422",
+    "status": "ready",
+    "grammarTemplateSha256": "f91af2d6d2a1a0fbfccfca15d46cbd939853871a0d709c8bfe69d672b7526ac7",
+    "evidenceTokenLimit": 0
+  },
+  "measurement": {
+    "expectedGroups": 2,
+    "observedGroups": 2,
+    "status": "complete"
+  }
+}

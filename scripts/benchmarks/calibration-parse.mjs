@@ -8,7 +8,7 @@ function extract(format, answer) {
   const lines = answer.replaceAll("\r\n", "\n").replace(/\n$/, "").split("\n");
   if (lines.length !== 2) return null;
   const labels = ["provider:", "caller:"];
-  if (format === "named") {
+  if (format === "named" || format === "once") {
     if (!lines.every((line, i) => line.startsWith(labels[i]))) return null;
     return lines.map((line, i) => line.slice(labels[i].length));
   }
@@ -27,6 +27,9 @@ export function parseCalibration(edits, format, answer) {
   const syntaxValid = formatValid && lines.every((line, i) => allowed(edits[i], line));
   const metrics = { formatValid, syntaxValid, requiredCall: null };
   if (!syntaxValid) return { ...metrics, status: "invalid_answer" };
+  if (format === "once" && (!Object.hasOwn(edits[1].aliases, "result") || !/^[ \t]?[!+-]?result\b/.test(lines[1]))) {
+    return { ...metrics, requiredCall: false, status: "invalid_answer" };
+  }
   // The result alias is checked by validatePair. With an argument-only edit the
   // original call is outside the editable span and has no alias to measure.
   const proposal = validatePair(edits, lines.join("\n"));

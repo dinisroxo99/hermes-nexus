@@ -7,8 +7,9 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const script = fileURLToPath(new URL("../scripts/benchmarks/calibration-acceptance.mjs", import.meta.url));
+const counted = fileURLToPath(new URL("../scripts/benchmarks/once-check.mjs", import.meta.url));
 
-function fixture(t, id, files) {
+function fixture(t, id, files, oracle = script) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "nexus-calibration-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   function write(name, code) {
@@ -20,7 +21,7 @@ function fixture(t, id, files) {
   return (provider, caller, task = id) => {
     write(files.provider, provider);
     write(files.caller, caller);
-    const args = ["--experimental-vm-modules", "--no-warnings", "--max-old-space-size=96", script, task, root];
+    const args = ["--experimental-vm-modules", "--no-warnings", "--max-old-space-size=96", oracle, task, root];
     return spawnSync(process.execPath, args, { timeout: 10_000, encoding: "utf8" });
   };
 }
@@ -47,12 +48,12 @@ function controls(run, providers, callers, broken) {
   }
 }
 
-function d3(t) {
+function d3(t, oracle) {
   return fixture(t, "d3-transpose", {
     provider: "src/transpose.js",
     caller: "src/zip.js",
     dependencies: { "src/min.js": "export default values => Math.min(...values);" }
-  });
+  }, oracle);
 }
 
 const transpose = fallback => `
@@ -78,7 +79,7 @@ test("transpose changes only zero-row matrices and zip always returns independen
   assert.deepEqual(ragged.caller.failed, []);
 });
 
-function ramda(t) {
+function ramda(t, oracle) {
   return fixture(t, "ramda-isnil", {
     provider: "source/isNil.js",
     caller: "source/isNotNil.js",
@@ -88,7 +89,7 @@ function ramda(t) {
         import hole from './_isPlaceholder.js';
         export default fn => function op(x) { return !arguments.length || hole(x) ? op : fn(x); };`
     }
-  });
+  }, oracle);
 }
 
 const nil = expression => `
@@ -98,6 +99,24 @@ const notNil = expression => `
   import isNil from "./isNil.js";
   import curry from "./internal/_curry1.js";
   export default curry(x => ${expression});`;
+
+test("the supplemental count identifies lost and repeated invocations even when the caller still works", t => {
+  const extra = "?? []";
+  const twice = zip(extra).replace("return transpose", "transpose(arguments); return transpose");
+  const skipped = notNil("x === '' || !isNil(x)");
+  for (const [result, failures] of [
+    [d3(t, counted)(transpose("null"), zip(extra)), 0],
+    [d3(t, counted)(transpose("null"), twice), 4],
+    [ramda(t, counted)(nil("x == null || x === ''"), notNil("!isNil(x) || x === ''")), 0],
+    [ramda(t, counted)(nil("x == null || x === ''"), skipped), 1]
+  ]) {
+    assert.equal(result.status, 0, result.stderr);
+    const report = JSON.parse(result.stdout);
+    assert.deepEqual(report.caller.failed, []);
+    assert.equal(report.invocation.total, 4);
+    assert.equal(report.invocation.failed.length, failures);
+  }
+});
 
 test("isNil distinguishes the primitive empty string from coercible values and isNotNil keeps booleans", t => {
   const run = ramda(t);

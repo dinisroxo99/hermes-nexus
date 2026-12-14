@@ -47,7 +47,11 @@ def projects(named=False):
     return result
 
 
-def grammar(case, named=False):
+def grammar(case, named=False, once=False):
+    if once:
+        if not named:
+            raise ValueError("once_requires_named")
+        return once_grammar(case)
     lines = GRAMMAR.read_text(encoding="utf-8").splitlines()[1:]
     rules = [r'root ::= space expression-p "\n" space expression-c']
     if named:
@@ -60,6 +64,28 @@ def grammar(case, named=False):
                 rules.append(private.sub(lambda token: token[0] + suffix, line).replace("ALLOWED_NAMES", names))
             elif suffix == "-p":
                 rules.append(line)
+    return "\n".join(rules) + "\n"
+
+
+def once_grammar(case):
+    """Force the original invocation before any other caller operand, including short circuits."""
+    provider, caller = case["edits"]
+    names = caller["names"]
+    if ("result" in provider["names"] or names.count("result") != 1
+            or caller["aliases"].get("result") != caller["anchor"].removeprefix("!")
+            or not all(re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", name) for name in names)):
+        raise ValueError("invalid_call_binding")
+    remaining = [name for name in names if name != "result"]
+    # Keep Named's provider language, labels, operators and literals. The suffix cannot derive result.
+    rules = grammar(case, True).splitlines()
+    rules[0] = r'root ::= "provider:" space expression-p "\ncaller:" space once'
+    rules.append('once ::= ("!" | "-" | "+")? "result" (space operator space term-c)* '
+                 '(space "?" space expression-c space ":" space expression-c)?')
+    rules = [line for line in rules if not line.startswith("variable-c ::=")]
+    if remaining:
+        rules.append("variable-c ::= " + " | ".join(json.dumps(name) for name in remaining))
+    else:
+        rules = [line.replace(" | variable-c", "") for line in rules]
     return "\n".join(rules) + "\n"
 
 
