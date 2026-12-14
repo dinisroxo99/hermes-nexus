@@ -411,6 +411,17 @@ untrusted repository/tool text
 
 See `31_THREAT_MODEL_AND_TRUST_BOUNDARIES.md`.
 
+## Adaptive evidence for localized edits
+
+The opt-in [behavior brief](../development/paired-behavior.md) selects prior examples, edge cases
+and restricted signatures for a named JavaScript or TypeScript module. It binds a separate bounded
+snapshot to the registered project, revision and target. A matching assertion is a heuristic about
+existing behavior. Each item retains a path, line, content hash and reason. Missing coverage remains
+explicit. The original task controls which behavior should change and the operator controls the grant.
+
+The edit comparison uses the internal producer directly. Default Context Pack sections, HTTP
+contracts, provider preferences and runtime permissions remain unchanged.
+
 ## Cache/invalidation
 
 Context Pack reuse follows `35_CACHE_AND_DERIVED_STATE.md`, including dirty-worktree handling.
