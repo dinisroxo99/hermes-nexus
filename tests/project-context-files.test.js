@@ -63,6 +63,29 @@ test("a dangling nested Git marker remains a context boundary", async (t) => {
   assert.equal(collectContextSources({ absolutePath: f.root }).files.length, 0);
 });
 
+test("targeted reads retain traversal and byte budgets, exclusions and the ordinary scan result", async (t) => {
+  const { collectContextSources } = await api();
+  const f = fixture(t);
+  f.write("a.ts", "1234");
+  f.write("nested/b.ts", "B");
+  f.write("test/b.ts", "4567");
+  f.write("z.ts", "XYZ");
+  const project = { absolutePath: f.root };
+  const options = { excludedPaths: ["nested"] };
+  const standard = collectContextSources(project, options);
+  assert.deepEqual(collectContextSources(project, options, () => true), standard);
+  const visible = [];
+  const result = collectContextSources(project, { ...options, maxTotalBytes: 6 }, (file) => {
+    visible.push(file);
+    return file !== "a.ts";
+  });
+  assert.deepEqual(visible, ["a.ts", "test/b.ts", "z.ts"]);
+  assert.deepEqual(result.files.map((file) => file.path), ["test/b.ts"]);
+  assert.deepEqual(result.diagnostics, [{ code: "source_byte_limit", path: "z.ts" }]);
+  const limited = collectContextSources(project, { ...options, maxEntries: 1 }, () => false);
+  assert.deepEqual(limited.diagnostics, [{ code: "source_scan_limit" }]);
+});
+
 test("opened files are verified before reading across an intermediate symlink swap", async (t) => {
   const { collectContextSources } = await api();
   const f = fixture(t); const outside = fixture(t);
