@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "hermes-nexus",
+      "source": "https://github.com/dinisroxo99/hermes-nexus.git",
+      "revision": "e6e65acbf14324a2f62e0999983fb49a379ddfdc",
+      "cases": [
+        {
+          "id": "nexus-brief-renderer-consumers",
+          "title": "Trace the compact task brief to the service entry point",
+          "target": "src/lib/task-brief-renderer.js",
+          "question": "Which other production JavaScript modules under src/ import src/lib/task-brief-renderer.js directly or transitively through static local imports? Return repository-relative paths.",
+          "kind": "production",
+          "expected": [
+            "src/lib/task-brief.js",
+            "src/routes/intelligence.routes.js",
+            "src/routes/task-brief.routes.js",
+            "src/server.js"
+          ],
+          "oracle": "The server imports the intelligence router, which imports the task brief route. The route imports buildTaskBrief, which imports the renderer. These are the only reverse static import edges reachable under src/."
+        },
+        {
+          "id": "nexus-operation-tree-consumers",
+          "title": "Identify consumers of directory observation evidence",
+          "target": "src/lib/operation-tree-evidence.js",
+          "question": "Which other production JavaScript modules under src/ import src/lib/operation-tree-evidence.js directly or transitively through static local imports? Return repository-relative paths.",
+          "kind": "production",
+          "expected": [
+            "src/lib/directory-transfer-evidence.js",
+            "src/lib/project-operation-observation.js",
+            "src/routes/intelligence.routes.js",
+            "src/routes/project-operation.routes.js",
+            "src/server.js"
+          ],
+          "oracle": "Directory transfer and project operation observation import the target directly. Project operation observation also imports directory transfer. Its public route reaches the server through the intelligence router."
+        },
+        {
+          "id": "nexus-registry-readiness-tests",
+          "title": "Select tests linked to registry readiness",
+          "target": "src/lib/registry-readiness.js",
+          "question": "Which JavaScript test files under tests/ import src/lib/registry-readiness.js directly or transitively through static local imports? Exclude subprocess invocations and textual path mentions. Return repository-relative paths.",
+          "kind": "tests",
+          "expected": [
+            "tests/nexus-readiness.test.js",
+            "tests/server-startup.test.js"
+          ],
+          "oracle": "The readiness test imports the readiness route, which imports validateRegistryState from the target. The startup test imports the server entry point, which imports that same route."
+        }
+      ]
+    },
+    {
+      "id": "p-limit",
+      "source": "https://github.com/sindresorhus/p-limit.git",
+      "revision": "7d14b3f04aa990f621a853e24e2a4b796baf1ec9",
+      "cases": [
+        {
+          "id": "p-limit-runtime-tests",
+          "title": "Select runtime tests for the concurrency limiter",
+          "target": "index.js",
+          "question": "Which runtime JavaScript test files import index.js directly or transitively through static local imports? Exclude TypeScript declaration checks. Return repository-relative paths.",
+          "kind": "tests",
+          "expected": ["test.js"],
+          "oracle": "The root AVA test statically imports pLimit and limitFunction from ./index.js. The only other tracked test source is the TypeScript declaration check."
+        },
+        {
+          "id": "p-limit-type-contract-tests",
+          "title": "Select declaration tests for the published types",
+          "target": "index.d.ts",
+          "question": "Which TypeScript test files consume the public declarations in index.d.ts through direct or transitive static local imports and TypeScript module resolution? Exclude runtime JavaScript tests. Return repository-relative paths.",
+          "kind": "tests",
+          "expected": ["index.test-d.ts"],
+          "oracle": "The root tsd test imports ./index.js in TypeScript, whose extension substitution resolves index.d.ts. The package exports this file for types and runs tsd as part of its test script."
+        }
+      ]
+    }
+  ]
+}

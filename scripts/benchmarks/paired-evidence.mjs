@@ -3,15 +3,21 @@ import fs from "node:fs";
 import path from "node:path";
 import { buildProjectTaskContext } from "../../src/lib/task-context.js";
 import { buildProjectImpact } from "../../src/lib/project-impact-service.js";
+import { buildStaticImportBrief } from "../../src/lib/static-import-brief.js";
 
-const { root, revision, cases } = JSON.parse(fs.readFileSync(0, "utf8"));
+const job = JSON.parse(fs.readFileSync(0, "utf8"));
+const { root, revision, cases, projectId = "PrJ_Bench", diagnostics = false } = job;
 const registry = { roots: [{ id: "bench", path: root }], manualProjectsFile: path.join(root, "projects.json"),
   discoveredProjectsFile: path.join(root, "discovered-projects.json") };
-for (const example of cases) {
+function observe(example) {
   const task = { id: example.id, title: example.title, paths: [example.target] };
-  const pack = buildProjectTaskContext({ projectId: "PrJ_Bench", task }, { registry });
-  const impact = buildProjectImpact("PrJ_Bench", { paths: task.paths, includeTests: true }, { registry });
-  if ([pack, impact].some((result) => result.revision.commitSha !== revision || result.revision.dirty !== false)) {
+  const start = performance.now();
+  const pack = buildProjectTaskContext({ projectId, task }, { registry });
+  const impact = buildProjectImpact(projectId, { paths: task.paths, includeTests: true }, { registry });
+  const standardMs = performance.now() - start;
+  if (pack.analysis.snapshotToken !== impact.snapshotToken ||
+      [pack, impact].some((result) => result.revision.commitSha !== revision || result.revision.dirty !== false
+      || result.projectId !== projectId)) {
     throw new Error("benchmark_revision_mismatch");
   }
   const evidence = {
@@ -22,5 +28,35 @@ for (const example of cases) {
     finding: impact.findingState, status: impact.status,
     sourceIncomplete: pack.observation.incomplete || impact.observation.incomplete
   };
-  process.stdout.write(JSON.stringify({ id: example.id, evidence }) + "\n");
+  const coverage = diagnostics ? {
+    impact: impact.completeness, tests: impact.affectedTests.status, testsFinding: impact.affectedTests.findingState,
+    targetObserved: Boolean(impact.observation.targetSource), analysis: pack.analysis.status,
+    diagnostics: pack.sections.diagnostics.items.map(({ code }) => code), sourceDigest: pack.observation.sourceDigest
+  } : undefined;
+  const result = { id: example.id, evidence, coverage };
+  if (diagnostics) result.generationMs = { standard: standardMs };
+  if (job.adaptive && diagnostics) {
+    const request = { target: example.target, kind: example.kind };
+    const before = performance.now();
+    const adaptive = buildStaticImportBrief(projectId, request, { registry });
+    if (adaptive.revision.commitSha !== revision || adaptive.revision.dirty !== false
+        || adaptive.snapshotToken !== impact.snapshotToken
+        || adaptive.projectId !== projectId || adaptive.target.hash !== impact.observation.targetSource?.hash) {
+      throw new Error("adaptive_revision_mismatch");
+    }
+    result.adaptive = adaptive;
+    result.generationMs.adaptive = performance.now() - before;
+  }
+  return result;
+}
+
+for (const example of cases) {
+  try {
+    process.stdout.write(JSON.stringify(observe(example)) + "\n");
+  } catch (error) {
+    if (!diagnostics) throw error;
+    const reason = ["benchmark_revision_mismatch", "adaptive_revision_mismatch", "static_import_evidence_unavailable"]
+      .includes(error.message) ? error.message : "evidence_producer_failed";
+    process.stdout.write(JSON.stringify({ id: example.id, error: reason }) + "\n");
+  }
 }
