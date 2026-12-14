@@ -5,8 +5,8 @@ from pathlib import Path
 import sqlite3
 import subprocess
 
-from calibration_sessions import ARMS, FORMAT, ORACLE, bindings, calibration_runtime, prepare, schedule, tasks
-from calibration_sessions import ONCE_ARMS, ONCE_FORMAT, ONCE_ORACLE
+from calibration_sessions import ARMS, ORACLE, bindings, calibration_runtime, prepare, schedule, tasks
+from calibration_sessions import CHECK_ORACLE, ONCE_ARMS, ONCE_ORACLE, options, study_format
 from calibration_summary import once_pairs, summarize
 from check_edit_upstream import verify_tools
 from edit_study import MODELS
@@ -24,12 +24,12 @@ ONCE_REFERENCES = {"d3-deviation": "2 * sigma\nresult / 2",
                    "ramda-filter": "array && size === 0 ? null : filtered\nresult ?? empty"}
 
 
-def verify_schedule(raw, once=False):
+def verify_schedule(raw, once=False, check=False):
     size = raw["cohort"]
-    require(raw["format"] == (ONCE_FORMAT if once else FORMAT) and size in MODELS, "wrong_calibration")
-    require(all(raw[k] == v for k, v in bindings(once).items()), "changed_calibration_contract")
+    require(raw["format"] == study_format(once, check) and size in MODELS, "wrong_calibration")
+    require(all(raw[k] == v for k, v in bindings(once, check).items()), "changed_calibration_contract")
     rows = raw["rows"]
-    expected = schedule(size, once)
+    expected = schedule(size, once, check)
     require(isinstance(rows, list) and len(rows) == len(expected), "wrong_row_count")
     for row, planned in zip(rows, expected, strict=True):
         for key in planned.keys() - {"execution"}:
@@ -37,7 +37,8 @@ def verify_schedule(raw, once=False):
         require(row["execution"] in {"completed", "trial_error", "unavailable", "agent_error", "timeout",
                                      "worker_error"}, "unfinished_collection")
         verify_activity(row)
-    require(identical(raw["measurement"], measurement(rows, ONCE_ARMS if once else ARMS)), "invalid_measurement")
+    arms = ONCE_ARMS if once or check else ARMS
+    require(identical(raw["measurement"], measurement(rows, arms)), "invalid_measurement")
     if any(row["execution"] != "unavailable" for row in rows):
         require(identical(raw["runtime"], calibration_runtime(size)), "wrong_runtime")
 
@@ -71,25 +72,26 @@ def grade_row(evaluator, case, raw, size):
 def grade(args):
     contents = args.proposals.read_bytes()
     raw = json.loads(contents, object_pairs_hook=unique_fields)
-    once = args.once
-    verify_schedule(raw, once)
+    once, check = args.once, args.once_check
+    verify_schedule(raw, once, check)
     cases = {case["id"]: case for case in tasks(once)}
-    observations = {task: prepare(args.projects, case, once) for task, case in cases.items()}
+    observations = {task: prepare(args.projects, case, once or check) for task, case in cases.items()}
     verify_inputs(raw, observations)
     for task, case in cases.items():
         case["sourceSha256"] = observations[task]["sourceSha256"]
     args.output.mkdir(mode=0o700)
     for directory in ("patches", "references"):
         (args.output / directory).mkdir()
-    name = "nexus-once-outcomes-v1" if once else "nexus-calibration-outcomes-v1"
+    name = raw["format"].replace("-proposals-", "-outcomes-")
     result = dict(format=name, cohort=raw["cohort"], proposalsSha256=sha(contents))
     if args.tools:
         result["upstreamTools"] = verify_tools(args.tools)
-    evaluator = PairEvaluator(args, ONCE_ORACLE, ONCE_REFERENCES) if once else PairEvaluator(args, ORACLE, REFERENCES)
+    oracle = CHECK_ORACLE if check else ONCE_ORACLE if once else ORACLE
+    evaluator = PairEvaluator(args, oracle, ONCE_REFERENCES if once else REFERENCES)
     result["controls"] = {task: evaluator.controls(case) for task, case in cases.items()}
     result["rows"] = [grade_row(evaluator, cases[r["task"]], r, raw["cohort"]) for r in raw["rows"]]
-    result["summary"] = summarize(result["rows"], ONCE_ARMS if once else ARMS)
-    if once:
+    result["summary"] = summarize(result["rows"], ONCE_ARMS if once or check else ARMS)
+    if once or check:
         result["onceMinusNamed"] = once_pairs(result["rows"])
     result["complete"] = (raw["measurement"]["status"] == "complete"
                           and all(r["execution"] == "completed" for r in result["rows"]))
@@ -99,7 +101,7 @@ def grade(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--once", action="store_true", help="grade the Named vs Once rotation")
+    options(parser)
     for name in ("proposals", "projects", "output", "sessions", "tools"):
         parser.add_argument("--" + name, type=Path, required=name not in {"sessions", "tools"})
     args = parser.parse_args()
