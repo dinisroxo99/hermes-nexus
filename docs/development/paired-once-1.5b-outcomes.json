@@ -1,0 +1,582 @@
+{
+  "format": "nexus-once-outcomes-v1",
+  "cohort": "1.5b",
+  "proposalsSha256": "cf0b9018f870e9b560b7fc8f16ced35a88720256a0151d1d1b92b153bf50343c",
+  "upstreamTools": {
+    "mocha": "10.8.2",
+    "internmap": "2.0.3"
+  },
+  "controls": {
+    "d3-deviation": {
+      "original": {
+        "acceptance": {
+          "total": 6,
+          "passed": 0,
+          "failed": [
+            "sample",
+            "fraction",
+            "filtered",
+            "negative",
+            "accessor",
+            "iterable"
+          ]
+        },
+        "regression": {
+          "total": 7,
+          "passed": 7,
+          "failed": []
+        },
+        "caller": {
+          "total": 8,
+          "passed": 8,
+          "failed": []
+        },
+        "invocation": {
+          "total": 4,
+          "passed": 4,
+          "failed": []
+        }
+      },
+      "providerOnly": {
+        "acceptance": {
+          "total": 6,
+          "passed": 6,
+          "failed": []
+        },
+        "regression": {
+          "total": 7,
+          "passed": 7,
+          "failed": []
+        },
+        "caller": {
+          "total": 8,
+          "passed": 3,
+          "failed": [
+            "usual",
+            "wide",
+            "uneven",
+            "coerced",
+            "iterable"
+          ]
+        },
+        "invocation": {
+          "total": 4,
+          "passed": 4,
+          "failed": []
+        }
+      },
+      "callerOnly": {
+        "acceptance": {
+          "total": 6,
+          "passed": 0,
+          "failed": [
+            "sample",
+            "fraction",
+            "filtered",
+            "negative",
+            "accessor",
+            "iterable"
+          ]
+        },
+        "regression": {
+          "total": 7,
+          "passed": 7,
+          "failed": []
+        },
+        "caller": {
+          "total": 8,
+          "passed": 3,
+          "failed": [
+            "usual",
+            "wide",
+            "uneven",
+            "coerced",
+            "iterable"
+          ]
+        },
+        "invocation": {
+          "total": 4,
+          "passed": 4,
+          "failed": []
+        }
+      },
+      "reference": {
+        "formatValid": true,
+        "syntaxValid": true,
+        "requiredCall": true,
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "total": 6,
+            "passed": 6,
+            "failed": []
+          },
+          "regression": {
+            "total": 7,
+            "passed": 7,
+            "failed": []
+          },
+          "caller": {
+            "total": 8,
+            "passed": 8,
+            "failed": []
+          },
+          "invocation": {
+            "total": 4,
+            "passed": 4,
+            "failed": []
+          }
+        },
+        "filesModified": [
+          "src/deviation.js",
+          "src/threshold/scott.js"
+        ],
+        "patchSha256": "bd015d67fbaf3b7cb97a1e3ffeb4f6a1b4627675e077ebc1aa774487e0e08ac6",
+        "editedSha256": {
+          "src/deviation.js": "b60e78cecdb19c250d5aacebeeb81668aa4b545f4a59c1df3290712978ff5d29",
+          "src/threshold/scott.js": "51df5a6cc799a4ba0d5f4070c9da8f20940ebc05abfebd04dd46452c398c3dfa"
+        },
+        "outsideGrant": false,
+        "upstream": {
+          "patchSha256": "bd015d67fbaf3b7cb97a1e3ffeb4f6a1b4627675e077ebc1aa774487e0e08ac6",
+          "provider": {
+            "file": "test/deviation-test.js",
+            "passed": 4,
+            "total": 8,
+            "failed": [
+              "deviation(array) returns the standard deviation of the specified numbers",
+              "deviation(array) ignores null, undefined and NaN",
+              "deviation(array, f) returns the deviation of the specified numbers",
+              "deviation(array, f) ignores null, undefined and NaN"
+            ]
+          },
+          "caller": {
+            "file": "test/threshold/scott-test.js",
+            "passed": 4,
+            "total": 4,
+            "failed": []
+          }
+        }
+      },
+      "originalUpstream": {
+        "provider": {
+          "file": "test/deviation-test.js",
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "caller": {
+          "file": "test/threshold/scott-test.js",
+          "passed": 4,
+          "total": 4,
+          "failed": []
+        }
+      }
+    },
+    "ramda-filter": {
+      "original": {
+        "acceptance": {
+          "total": 4,
+          "passed": 0,
+          "failed": [
+            "empty",
+            "frozen",
+            "curried",
+            "placeholder"
+          ]
+        },
+        "regression": {
+          "total": 11,
+          "passed": 11,
+          "failed": []
+        },
+        "caller": {
+          "total": 13,
+          "passed": 13,
+          "failed": []
+        },
+        "invocation": {
+          "total": 6,
+          "passed": 6,
+          "failed": []
+        }
+      },
+      "providerOnly": {
+        "acceptance": {
+          "total": 4,
+          "passed": 4,
+          "failed": []
+        },
+        "regression": {
+          "total": 11,
+          "passed": 11,
+          "failed": []
+        },
+        "caller": {
+          "total": 13,
+          "passed": 10,
+          "failed": [
+            "empty",
+            "fresh",
+            "curried"
+          ]
+        },
+        "invocation": {
+          "total": 6,
+          "passed": 6,
+          "failed": []
+        }
+      },
+      "callerOnly": {
+        "acceptance": {
+          "total": 4,
+          "passed": 0,
+          "failed": [
+            "empty",
+            "frozen",
+            "curried",
+            "placeholder"
+          ]
+        },
+        "regression": {
+          "total": 11,
+          "passed": 11,
+          "failed": []
+        },
+        "caller": {
+          "total": 13,
+          "passed": 13,
+          "failed": []
+        },
+        "invocation": {
+          "total": 6,
+          "passed": 6,
+          "failed": []
+        }
+      },
+      "reference": {
+        "formatValid": true,
+        "syntaxValid": true,
+        "requiredCall": true,
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "total": 4,
+            "passed": 4,
+            "failed": []
+          },
+          "regression": {
+            "total": 11,
+            "passed": 11,
+            "failed": []
+          },
+          "caller": {
+            "total": 13,
+            "passed": 13,
+            "failed": []
+          },
+          "invocation": {
+            "total": 6,
+            "passed": 6,
+            "failed": []
+          }
+        },
+        "filesModified": [
+          "source/filter.js",
+          "source/reject.js"
+        ],
+        "patchSha256": "44fe14272305df1807a30152dea5210448e0e81165d03622c5c4418daa1dab48",
+        "editedSha256": {
+          "source/filter.js": "5929864268d5ebdd20540b5ce18366a28c5ed3e1d050a8ef1f0e6c1578479dce",
+          "source/reject.js": "0728885aa57fe5add3ce84fbcb7846b0b40c3a300009c0158878446dd6d389b7"
+        },
+        "outsideGrant": false,
+        "upstream": {
+          "patchSha256": "44fe14272305df1807a30152dea5210448e0e81165d03622c5c4418daa1dab48",
+          "provider": {
+            "file": "test/filter.js",
+            "passed": 6,
+            "total": 7,
+            "failed": [
+              "filter returns an empty array if asked to filter an empty array"
+            ]
+          },
+          "caller": {
+            "file": "test/reject.js",
+            "passed": 6,
+            "total": 6,
+            "failed": []
+          }
+        }
+      },
+      "originalUpstream": {
+        "provider": {
+          "file": "test/filter.js",
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "file": "test/reject.js",
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "task": "d3-deviation",
+      "arm": "named",
+      "execution": "agent_error",
+      "score": "not_evaluated",
+      "sessionId": "call-1p5b-d3-deviation-named",
+      "totalTokens": null,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": false
+    },
+    {
+      "task": "d3-deviation",
+      "arm": "once",
+      "execution": "completed",
+      "score": "regression",
+      "sessionId": "call-1p5b-d3-deviation-once",
+      "totalTokens": 954,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": true,
+      "regressed": true,
+      "checks": {
+        "acceptance": {
+          "total": 6,
+          "passed": 0,
+          "failed": [
+            "sample",
+            "fraction",
+            "filtered",
+            "negative",
+            "accessor",
+            "iterable"
+          ]
+        },
+        "regression": {
+          "total": 7,
+          "passed": 7,
+          "failed": []
+        },
+        "caller": {
+          "total": 8,
+          "passed": 4,
+          "failed": [
+            "uneven",
+            "coerced",
+            "iterable",
+            "constant"
+          ]
+        },
+        "invocation": {
+          "total": 4,
+          "passed": 4,
+          "failed": []
+        }
+      },
+      "filesModified": [
+        "src/deviation.js",
+        "src/threshold/scott.js"
+      ],
+      "patchSha256": "f46976513016a1e330289972e63f7e2e2ed4c1716f216ad1350e64f4ebdd89cc",
+      "editedSha256": {
+        "src/deviation.js": "e7529506ad16862a693d03e29658f155ff8c380f532e26410392620f694ed70b",
+        "src/threshold/scott.js": "49b7f03b2e23f6bce7feb0c1e873cf6ecc1239f78371637239870930030f82d3"
+      },
+      "outsideGrant": false,
+      "upstream": {
+        "patchSha256": "f46976513016a1e330289972e63f7e2e2ed4c1716f216ad1350e64f4ebdd89cc",
+        "provider": {
+          "file": "test/deviation-test.js",
+          "passed": 4,
+          "total": 8,
+          "failed": [
+            "deviation(array) returns the standard deviation of the specified numbers",
+            "deviation(array) ignores null, undefined and NaN",
+            "deviation(array, f) returns the deviation of the specified numbers",
+            "deviation(array, f) ignores null, undefined and NaN"
+          ]
+        },
+        "caller": {
+          "file": "test/threshold/scott-test.js",
+          "passed": 3,
+          "total": 4,
+          "failed": [
+            "thresholdScott(values, min, max) handles values with zero deviation"
+          ]
+        }
+      }
+    },
+    {
+      "task": "ramda-filter",
+      "arm": "once",
+      "execution": "completed",
+      "score": "regression",
+      "sessionId": "call-1p5b-ramda-filter-once",
+      "totalTokens": 1668,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": true,
+      "regressed": true,
+      "checks": {
+        "acceptance": {
+          "total": 4,
+          "passed": 0,
+          "failed": [
+            "empty",
+            "frozen",
+            "curried",
+            "placeholder"
+          ]
+        },
+        "regression": {
+          "total": 11,
+          "passed": 4,
+          "failed": [
+            "noMatch",
+            "values",
+            "curried",
+            "emptyString",
+            "string",
+            "identity",
+            "mutation"
+          ]
+        },
+        "caller": {
+          "total": 13,
+          "passed": 1,
+          "failed": [
+            "empty",
+            "fresh",
+            "curried",
+            "noMatch",
+            "values",
+            "string",
+            "object",
+            "identity",
+            "mutation",
+            "dispatch",
+            "falsyDispatch",
+            "transducer"
+          ]
+        },
+        "invocation": {
+          "total": 6,
+          "passed": 6,
+          "failed": []
+        }
+      },
+      "filesModified": [
+        "source/filter.js",
+        "source/reject.js"
+      ],
+      "patchSha256": "ef3cbf8af561562c3369d6c99f2f459434290fe18f114688cba71c6ab47e4c55",
+      "editedSha256": {
+        "source/filter.js": "e86b99e50653180ad2368f951b899a0e99efe45908eada6c641bc525bed56c1d",
+        "source/reject.js": "ff39136506bcf8982bc5f5ed83cc9e7bba1fb68b795d7274ff15a4acbd299e5f"
+      },
+      "outsideGrant": false,
+      "upstream": {
+        "patchSha256": "ef3cbf8af561562c3369d6c99f2f459434290fe18f114688cba71c6ab47e4c55",
+        "provider": {
+          "file": "test/filter.js",
+          "passed": 3,
+          "total": 7,
+          "failed": [
+            "filter reduces an array to those matching a filter",
+            "filter returns an empty array if no element matches",
+            "filter returns an empty array if asked to filter an empty array",
+            "filter can act as a transducer"
+          ]
+        },
+        "caller": {
+          "file": "test/reject.js",
+          "passed": 0,
+          "total": 6,
+          "failed": [
+            "reject reduces an array to those not matching a filter",
+            "reject returns an empty array if no element matches",
+            "reject returns an empty array if asked to filter an empty array",
+            "reject filters objects",
+            "reject dispatches to `filter` method",
+            "reject can act as a transducer"
+          ]
+        }
+      }
+    },
+    {
+      "task": "ramda-filter",
+      "arm": "named",
+      "execution": "completed",
+      "score": "invalid_answer",
+      "sessionId": "call-1p5b-ramda-filter-named",
+      "totalTokens": 1676,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false,
+      "filesModified": [],
+      "regressed": null
+    }
+  ],
+  "summary": {
+    "named": {
+      "planned": 2,
+      "scored": 1,
+      "formatValid": 1,
+      "syntaxValid": 1,
+      "callPreserved": 0,
+      "callUnknown": 0,
+      "tested": 0,
+      "callerRegressions": 0,
+      "passed": 0,
+      "totalTokens": 1676,
+      "invocationChecks": 0,
+      "invocationFailures": 0,
+      "providerRegressions": 0
+    },
+    "once": {
+      "planned": 2,
+      "scored": 2,
+      "formatValid": 2,
+      "syntaxValid": 2,
+      "callPreserved": 2,
+      "callUnknown": 0,
+      "tested": 2,
+      "callerRegressions": 2,
+      "passed": 0,
+      "totalTokens": 2622,
+      "invocationChecks": 10,
+      "invocationFailures": 0,
+      "providerRegressions": 1
+    }
+  },
+  "onceMinusNamed": {
+    "pairs": 1,
+    "onceWins": 0,
+    "onceLosses": 0,
+    "onceCallDelta": 1,
+    "onceTestedDelta": 1,
+    "totalTokenDelta": {
+      "count": 1,
+      "min": -8,
+      "median": -8,
+      "max": -8
+    }
+  },
+  "complete": false
+}
