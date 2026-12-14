@@ -19,6 +19,21 @@ def edit_summary(rows):
     return summary
 
 
+def response_table(responses):
+    tasks = ", ".join(responses["matchedTasks"]) or "none"
+    lines = ["", "Common tasks with measured usage in all four arms are " + tasks + ".",
+             "Format, syntax and call counts cover all scored replies. Fixed calls have no editable alias.", "",
+             "| Arm | Format | Syntax | Alias retained | Alias unknown | Fixed calls | Matched passes | Matched tokens |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for arm, values in responses["arms"].items():
+        counts = [f"{values[k]}/{values['scored']}" for k in ("formatValid", "syntaxValid")]
+        counts.append(f"{values['aliasKept']}/{values['aliasTrials']}" if values["aliasTrials"] else "n/a")
+        for key in ("aliasUnknown", "fixedCallTrials", "matchedPasses", "matchedTokens"):
+            counts.append(str(values[key]) if values[key] is not None else "unknown")
+        lines.append("| " + arm + " | " + " | ".join(counts) + " |")
+    return lines
+
+
 def markdown(report):
     lines = ["# Paired code changes", "", f"Source record SHA-256 `{report['proposalsSha256']}`", "",
              "| Task | Baseline | Full | Compact | Adaptive |", "|---|---|---|---|---|"]
@@ -41,6 +56,8 @@ def markdown(report):
         for arm, group in report["contracts"].items():
             failures = [group[key]["patchesFailed"] for key in ("acceptance", "regression", "caller")]
             lines.append(f"| {arm} | {group['tested']} | " + " | ".join(map(str, failures)) + " |")
+    if "responses" in report:
+        lines += response_table(report["responses"])
     lines += ["", "| Difference | Scored pairs | Wins | Losses | Median total token delta (n) |",
               "|---|---:|---:|---:|---:|"]
     for key, result in report["summary"]["pairedOutcomes"].items():
@@ -61,6 +78,8 @@ def save_report(report, directory):
     (directory / "report.md").write_text(markdown(report), encoding="utf-8")
     fields = ["project", "task", "repeat", "arm", "execution", "score", "regressed", "outsideGrant",
               "patchSha256", "validationSeconds", "turnApiCalls"]
+    if "responses" in report:
+        fields.extend(["formatValid", "syntaxValid", "callBinding", "requiredCall", "evidenceTokens"])
     with (directory / "edits.csv").open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=[*fields, *METRICS, "total_tokens"])
         writer.writeheader()

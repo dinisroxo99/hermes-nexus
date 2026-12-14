@@ -22,3 +22,4 @@ docs/development/paired-named-protocol.md text eol=lf
 docs/development/paired-named-*proposals.json text eol=lf
 scripts/benchmarks/named-cases.json text eol=lf
 scripts/benchmarks/named-acceptance.mjs text eol=lf
+scripts/benchmarks/named-boundaries.mjs text eol=lf
