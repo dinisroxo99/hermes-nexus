@@ -26,8 +26,11 @@ REFERENCES = {
 
 
 def environment():
-    return {"PATH": os.environ["PATH"], "LC_ALL": "C.UTF-8", "GIT_CONFIG_NOSYSTEM": "1",
-            "GIT_CONFIG_GLOBAL": os.devnull, "GIT_TERMINAL_PROMPT": "0"}
+    env = {"PATH": os.environ["PATH"], "LC_ALL": "C.UTF-8", "GIT_CONFIG_NOSYSTEM": "1",
+           "GIT_CONFIG_GLOBAL": os.devnull, "GIT_TERMINAL_PROMPT": "0"}
+    if os.name == "nt":
+        env["SystemRoot"] = os.environ["SystemRoot"]
+    return env
 
 
 def parse_expression(task, answer):
