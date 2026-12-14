@@ -1,0 +1,1684 @@
+{
+  "format": "nexus-behavior-proposals-v1",
+  "manifestSha256": "133d746c8f36580e7eb7ece9129cb64cc6d45f66c67c3866b5f2baecc84cacfa",
+  "acceptanceSha256": "985fbfa417616d1364657d1f686bc23d5641f2cf47dfbe3070fde63bdbc5482e",
+  "protocolSha256": "c04e4726c7abd0a31118b78eca39596cf5412742af38c58261caaddf3febecc8",
+  "nexusBaseRevision": "cc1a608edb5d34cbe24f064bc4774f3e46e86f37",
+  "implementationSha256": "9270979d2d7ed375c9f844edde672d7f6c49386972aecbc12c492af826053856",
+  "rows": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-variance",
+      "repeat": 1,
+      "arm": "baseline",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-d3-variance-baseline",
+      "promptSha256": "41643c15705efecc184363d96ae598d56c1736198867b3a7c7442756bb4d1880",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceBytes": 0,
+      "grammarSha256": "e21ece0f025b37f18d1371a10c3967e9305fdff42ea283f1915d0e4b514bda23",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "count > 1 ? sum / (count - 1) : sum / count",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 30.737,
+      "usage": {
+        "sessionId": "behavior-7b-1-d3-variance-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 941,
+          "output_tokens": 18,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "748660cd589d5096e32a74ac3c1b1edb78e37d6762c3b74b6fc396938aa33b2a",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 959,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-d3-variance-baseline.sqlite",
+        "sha256": "d6f9be02c76f36dfb7ef8ac032d3c829033f0eb13f69d6db08bfe8c7d1ae0fe9"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-variance",
+      "repeat": 1,
+      "arm": "nexus",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-d3-variance-nexus",
+      "promptSha256": "41643c15705efecc184363d96ae598d56c1736198867b3a7c7442756bb4d1880",
+      "evidenceSha256": "e5877f6106d7d78613e36dec70c348e02458b96ce4a6ba87b97cfe6bc62ddb53",
+      "evidenceBytes": 2691,
+      "grammarSha256": "e21ece0f025b37f18d1371a10c3967e9305fdff42ea283f1915d0e4b514bda23",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "sum / count",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 53.113,
+      "usage": {
+        "sessionId": "behavior-7b-1-d3-variance-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1653,
+          "output_tokens": 4,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "0d2bde2dbc54bd5c044898c391749c5d1ba7fa0f28abc61fa10d1341e368bc8f",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1657,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-d3-variance-nexus.sqlite",
+        "sha256": "a7ec9a494b1498574a992d355dedf36ad92905b1e8e0599823153441d7c499b6"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-variance",
+      "repeat": 1,
+      "arm": "compact",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-d3-variance-compact",
+      "promptSha256": "41643c15705efecc184363d96ae598d56c1736198867b3a7c7442756bb4d1880",
+      "evidenceSha256": "814e9d5ec517e658bd621e9a445076738f23471d93e45cee0277d5e23cd771d8",
+      "evidenceBytes": 2014,
+      "grammarSha256": "e21ece0f025b37f18d1371a10c3967e9305fdff42ea283f1915d0e4b514bda23",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "sum / count",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 48.104,
+      "usage": {
+        "sessionId": "behavior-7b-1-d3-variance-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1500,
+          "output_tokens": 4,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "2e8d8af7d3cf8852471c01e9488a8beafceeca9737b6b3fcc1bb92b9f27cb66b",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1504,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-d3-variance-compact.sqlite",
+        "sha256": "7ae251e514d85617175d590e95e6fe2c3106680d97d19a17b2f5a9d820cbe79b"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-variance",
+      "repeat": 1,
+      "arm": "adaptive",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-d3-variance-adaptive",
+      "promptSha256": "41643c15705efecc184363d96ae598d56c1736198867b3a7c7442756bb4d1880",
+      "evidenceSha256": "cc9788aa085670d8b5d36995045795e25416ed102a9aa39d9d5974245315cc4b",
+      "evidenceBytes": 306,
+      "grammarSha256": "e21ece0f025b37f18d1371a10c3967e9305fdff42ea283f1915d0e4b514bda23",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "sum / count",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 36.456,
+      "usage": {
+        "sessionId": "behavior-7b-1-d3-variance-adaptive",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1064,
+          "output_tokens": 4,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "d2f4453a9e93e16450158b200bc144efabe2323cfa431b03e0c73d82dcec6e0b",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1068,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-d3-variance-adaptive.sqlite",
+        "sha256": "7c35df0e510eaab515557dee3efa0fc45ca6d0f6955297e971cad994624b0c04"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-maxindex",
+      "repeat": 1,
+      "arm": "nexus",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-d3-maxindex-nexus",
+      "promptSha256": "514e302f5f8f1272ade9cbd6146188f65443ebb4d035da5822b0100968086968",
+      "evidenceSha256": "39d4b710cfb3f5b1fafad715be2dad7e475d71a63892f5b1993afd0d30171352",
+      "evidenceBytes": 2894,
+      "grammarSha256": "ab182d1a8edbe8314dd923a983dd95c0e9ea4ce6ea23505ea50f3d192d727916",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(maxIndex === -1) ? null : maxIndex",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 49.546,
+      "usage": {
+        "sessionId": "behavior-7b-1-d3-maxindex-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1679,
+          "output_tokens": 12,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "9e4fe497ba38a1aba2a63495b35547f9dd3d48146378497168f457e957636b07",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1691,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-d3-maxindex-nexus.sqlite",
+        "sha256": "d1fb6fabfb3b5b178eb48b3a08c8457b42818dbe96015d0235b6dd1acffba96b"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-maxindex",
+      "repeat": 1,
+      "arm": "compact",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-d3-maxindex-compact",
+      "promptSha256": "514e302f5f8f1272ade9cbd6146188f65443ebb4d035da5822b0100968086968",
+      "evidenceSha256": "dba118ff832d52e42671b4a30f8aa767f8e65f17f469d1c1af26e111f007f3ee",
+      "evidenceBytes": 2158,
+      "grammarSha256": "ab182d1a8edbe8314dd923a983dd95c0e9ea4ce6ea23505ea50f3d192d727916",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(maxIndex === -1) ? null : maxIndex",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 48.413,
+      "usage": {
+        "sessionId": "behavior-7b-1-d3-maxindex-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1511,
+          "output_tokens": 12,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "403e4697f7e1fac6db4a97dac77365e38c85a8070a7313f6a35933f78e6df1ea",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1523,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-d3-maxindex-compact.sqlite",
+        "sha256": "cf84d358344464e90ee07315790e1bbf8ead46ebd68f8d94b29164954d002788"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-maxindex",
+      "repeat": 1,
+      "arm": "adaptive",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-d3-maxindex-adaptive",
+      "promptSha256": "514e302f5f8f1272ade9cbd6146188f65443ebb4d035da5822b0100968086968",
+      "evidenceSha256": "ee635eed0f9e4a3280fb067d68fd31eb511989d7a0dbdabc6bdd0510d5093886",
+      "evidenceBytes": 284,
+      "grammarSha256": "ab182d1a8edbe8314dd923a983dd95c0e9ea4ce6ea23505ea50f3d192d727916",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(maxIndex === -1) ? null : maxIndex",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 34.119,
+      "usage": {
+        "sessionId": "behavior-7b-1-d3-maxindex-adaptive",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1026,
+          "output_tokens": 12,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "ecf3288c148858259fda7030dbd3d5e4aef45fd9f6afcf750f20ed3f9cd8ae9a",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1038,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-d3-maxindex-adaptive.sqlite",
+        "sha256": "a2835dbfc34783f6ded5a42e4f288cf4e17e91e59f134341f9f9939d05ee7012"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-maxindex",
+      "repeat": 1,
+      "arm": "baseline",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-d3-maxindex-baseline",
+      "promptSha256": "514e302f5f8f1272ade9cbd6146188f65443ebb4d035da5822b0100968086968",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceBytes": 0,
+      "grammarSha256": "ab182d1a8edbe8314dd923a983dd95c0e9ea4ce6ea23505ea50f3d192d727916",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(maxIndex === -1) ? null : maxIndex",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 25.767,
+      "usage": {
+        "sessionId": "behavior-7b-1-d3-maxindex-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 912,
+          "output_tokens": 12,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "f02481bb33b88977f0de60c8a9ab3a6b9091976ee0d888fbd3d1f6b961c8d291",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 924,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-d3-maxindex-baseline.sqlite",
+        "sha256": "9c2286ae2081dd5d9a70d530838361e88aca25fd46842e792cdbdfd747d5c4c9"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-divide",
+      "repeat": 1,
+      "arm": "compact",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-ramda-divide-compact",
+      "promptSha256": "a44f65bc1f5beb92832e89deb419447fbc61c28771965aff1f21687a2f82f989",
+      "evidenceSha256": "f869f4cb52527bfc79db0d14738dd7eb2ad078126b3fdc89c81b4a475e45c1ea",
+      "evidenceBytes": 169,
+      "grammarSha256": "a2f6f3f0c9cdb1dc5f2c132ddea71c85ba29eca929a7c02dc9b881193e869ed7",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(a === 0 || b === 0) ? null : a / b",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 35.822,
+      "usage": {
+        "sessionId": "behavior-7b-1-ramda-divide-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1003,
+          "output_tokens": 17,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "d634d860019f225f7a6fcb3d2a18230972855b16c92a4b2ce551c6ceb0f17ddc",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1020,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-ramda-divide-compact.sqlite",
+        "sha256": "391b13c58e42737fc3c5820798abaea42b33be6eb169f269366846b91a30441b"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-divide",
+      "repeat": 1,
+      "arm": "adaptive",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-ramda-divide-adaptive",
+      "promptSha256": "a44f65bc1f5beb92832e89deb419447fbc61c28771965aff1f21687a2f82f989",
+      "evidenceSha256": "2e571e81c0c29ac238ca6c96d8250f7b4f6bb3c00bf610d9fc82f841400c0c2e",
+      "evidenceBytes": 148,
+      "grammarSha256": "a2f6f3f0c9cdb1dc5f2c132ddea71c85ba29eca929a7c02dc9b881193e869ed7",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(a === 0 || b === 0) ? null : a / b",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 30.878,
+      "usage": {
+        "sessionId": "behavior-7b-1-ramda-divide-adaptive",
+        "status": "present",
+        "counters": {
+          "input_tokens": 998,
+          "output_tokens": 17,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "4fe7588c8f7e7b534f3f0ac88fc37d0a7c65ca0e4634d8e0ee9dbd168872740e",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1015,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-ramda-divide-adaptive.sqlite",
+        "sha256": "a6e3e96272415333849e9ed25eccbdbe369712d4202c6372bff7904dac30df0d"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-divide",
+      "repeat": 1,
+      "arm": "baseline",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-ramda-divide-baseline",
+      "promptSha256": "a44f65bc1f5beb92832e89deb419447fbc61c28771965aff1f21687a2f82f989",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceBytes": 0,
+      "grammarSha256": "a2f6f3f0c9cdb1dc5f2c132ddea71c85ba29eca929a7c02dc9b881193e869ed7",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(a === 0 || b === 0) ? null : a / b",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 30.133,
+      "usage": {
+        "sessionId": "behavior-7b-1-ramda-divide-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 952,
+          "output_tokens": 17,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "d5338dd411bce103aa2167b69e5dca8ee7c156fe718c348601da8ec165887359",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 969,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-ramda-divide-baseline.sqlite",
+        "sha256": "aee9d00ef7f9e88c1a3e284321806ed6e15bdfb699f48be9a446e463e99183b4"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-divide",
+      "repeat": 1,
+      "arm": "nexus",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-ramda-divide-nexus",
+      "promptSha256": "a44f65bc1f5beb92832e89deb419447fbc61c28771965aff1f21687a2f82f989",
+      "evidenceSha256": "eb409dbc81828d202a17c1df9f3779b546b3156e529228e6d7b17c7ee259d52d",
+      "evidenceBytes": 723,
+      "grammarSha256": "a2f6f3f0c9cdb1dc5f2c132ddea71c85ba29eca929a7c02dc9b881193e869ed7",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(a === 0 || b === 0) ? null : a / b",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 38.579,
+      "usage": {
+        "sessionId": "behavior-7b-1-ramda-divide-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1136,
+          "output_tokens": 17,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "1f9a963d0fe8ddb3d193ba79c0dec91706167967fc46966bcbf6fa32e63aadbc",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1153,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-ramda-divide-nexus.sqlite",
+        "sha256": "fa38f19086d3bf505b650d1a79ffbb6c4d2d32fb88d6811dac24e0bceef3215b"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-or",
+      "repeat": 1,
+      "arm": "adaptive",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-ramda-or-adaptive",
+      "promptSha256": "d9b74e56bcaff8bd4f77b1e18f28c03b02b105f107ae0bba2f36dd778a613eea",
+      "evidenceSha256": "d50fa842a8618718e4463fa2641e0578b6a4ff3e55be962fc10c60a71e5a8c8b",
+      "evidenceBytes": 211,
+      "grammarSha256": "a2f6f3f0c9cdb1dc5f2c132ddea71c85ba29eca929a7c02dc9b881193e869ed7",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(a === null || a === undefined) ? b : a",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 34.287,
+      "usage": {
+        "sessionId": "behavior-7b-1-ramda-or-adaptive",
+        "status": "present",
+        "counters": {
+          "input_tokens": 999,
+          "output_tokens": 13,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "f3771c70d17a82cf7d31548669c138b1a0cd4cdbcd72937cf6a3f1159200baf5",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1012,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-ramda-or-adaptive.sqlite",
+        "sha256": "f5581c70c6871b0e139ecfbe19d9989fb37ff594efaeccf53cfd2484fb516425"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-or",
+      "repeat": 1,
+      "arm": "baseline",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-ramda-or-baseline",
+      "promptSha256": "d9b74e56bcaff8bd4f77b1e18f28c03b02b105f107ae0bba2f36dd778a613eea",
+      "evidenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidenceBytes": 0,
+      "grammarSha256": "a2f6f3f0c9cdb1dc5f2c132ddea71c85ba29eca929a7c02dc9b881193e869ed7",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(a === null || a === undefined) ? b : a",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 28.317,
+      "usage": {
+        "sessionId": "behavior-7b-1-ramda-or-baseline",
+        "status": "present",
+        "counters": {
+          "input_tokens": 947,
+          "output_tokens": 13,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "e188bb8325d7c996ada4463389081e6a179217d09e4b20fb981fb757626c927b",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 960,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-ramda-or-baseline.sqlite",
+        "sha256": "d650a7207dd0f5231209e35da6df3559b3691e743d51085570174e73d39d4337"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-or",
+      "repeat": 1,
+      "arm": "nexus",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-ramda-or-nexus",
+      "promptSha256": "d9b74e56bcaff8bd4f77b1e18f28c03b02b105f107ae0bba2f36dd778a613eea",
+      "evidenceSha256": "56356a57a61ddfb312dd4d57382fd5c50bc9b37f068f0f1af83eb847703d406f",
+      "evidenceBytes": 778,
+      "grammarSha256": "a2f6f3f0c9cdb1dc5f2c132ddea71c85ba29eca929a7c02dc9b881193e869ed7",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(a === null || a === undefined) ? b : a",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 40.022,
+      "usage": {
+        "sessionId": "behavior-7b-1-ramda-or-nexus",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1133,
+          "output_tokens": 13,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "aff9a9e23ed480046554d14cd4bbc648f157ad93a16ea267ce6a1ab470a2357e",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1146,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-ramda-or-nexus.sqlite",
+        "sha256": "520e1768177dbf2336f37e1bde6fba12a5855931705a92d70f3ed5b2aa02e754"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-or",
+      "repeat": 1,
+      "arm": "compact",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "sessionId": "behavior-7b-1-ramda-or-compact",
+      "promptSha256": "d9b74e56bcaff8bd4f77b1e18f28c03b02b105f107ae0bba2f36dd778a613eea",
+      "evidenceSha256": "cd7e1666c4e6e551cf56fcb6effc774ed4be366cecf8658b1f6613937a694fab",
+      "evidenceBytes": 204,
+      "grammarSha256": "a2f6f3f0c9cdb1dc5f2c132ddea71c85ba29eca929a7c02dc9b881193e869ed7",
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "(a === null || a === undefined) ? b : a",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 28.189,
+      "usage": {
+        "sessionId": "behavior-7b-1-ramda-or-compact",
+        "status": "present",
+        "counters": {
+          "input_tokens": 993,
+          "output_tokens": 13,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "b1948b252089be33a86550cc182f538fbb580c7e108d908ee2bc7d092b66ed8f",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1006,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "behavior-7b-1-ramda-or-compact.sqlite",
+        "sha256": "e78abc301fe4003a8725a2bfa77fece31a111bac46423435c68a0e81ac394e40"
+      }
+    }
+  ],
+  "observations": {
+    "d3-variance": {
+      "id": "d3-variance",
+      "evidence": {
+        "projectId": "PrJ_Bench_d3_array",
+        "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+        "provider": {
+          "id": "native.typescript",
+          "version": "5",
+          "kind": "native",
+          "priority": 190,
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "capabilities": {
+            "boundedSourceAnalysis": "structural",
+            "definitions": "unsupported",
+            "dependencies": "structural",
+            "detection": "structural",
+            "diagnostics": "unsupported",
+            "implementations": "unsupported",
+            "references": "structural",
+            "symbols": "structural"
+          }
+        },
+        "symbols": [
+          {
+            "name": "variance",
+            "path": "src/variance.js"
+          },
+          {
+            "name": "deviation",
+            "path": "src/deviation.js"
+          },
+          {
+            "name": "box",
+            "path": "test/variance-test.js"
+          },
+          {
+            "name": "unbox",
+            "path": "test/variance-test.js"
+          }
+        ],
+        "affected": [
+          "src/deviation.js",
+          "src/index.js",
+          "test/variance-test.js",
+          "src/threshold/scott.js",
+          "test/ascending-test.js",
+          "test/bin-test.js",
+          "test/bisect-test.js",
+          "test/bisector-test.js",
+          "test/blur-test.js",
+          "test/count-test.js",
+          "test/cross-test.js",
+          "test/cumsum-test.js",
+          "test/descending-test.js",
+          "test/deviation-test.js",
+          "test/difference-test.js",
+          "test/disjoint-test.js",
+          "test/every-test.js",
+          "test/extent-test.js",
+          "test/fcumsum-test.js",
+          "test/filter-test.js",
+          "test/flatGroup-test.js",
+          "test/flatRollup-test.js",
+          "test/fsum-test.js",
+          "test/greatest-test.js",
+          "test/greatestIndex-test.js",
+          "test/group-test.js",
+          "test/groupSort-test.js",
+          "test/groups-test.js",
+          "test/index-test.js",
+          "test/intersection-test.js",
+          "test/least-test.js",
+          "test/leastIndex-test.js",
+          "test/map-test.js",
+          "test/max-test.js",
+          "test/maxIndex-test.js",
+          "test/mean-test.js",
+          "test/median-test.js",
+          "test/merge-test.js",
+          "test/min-test.js",
+          "test/minIndex-test.js",
+          "test/mode-test.js",
+          "test/nice-test.js",
+          "test/pairs-test.js",
+          "test/permute-test.js",
+          "test/quantile-test.js",
+          "test/quickselect-test.js",
+          "test/range-test.js",
+          "test/reduce-test.js",
+          "test/reverse-test.js",
+          "test/rollup-test.js",
+          "test/rollups-test.js",
+          "test/scan-test.js",
+          "test/shuffle-test.js",
+          "test/some-test.js",
+          "test/sort-test.js",
+          "test/subset-test.js",
+          "test/sum-test.js",
+          "test/superset-test.js",
+          "test/threshold/freedmanDiaconic-test.js",
+          "test/threshold/scott-test.js",
+          "test/threshold/sturges-test.js",
+          "test/tickIncrement-test.js",
+          "test/tickStep-test.js",
+          "test/ticks-test.js",
+          "test/transpose-test.js",
+          "test/union-test.js",
+          "test/zip-test.js"
+        ],
+        "testCandidates": [
+          "test/variance-test.js",
+          "test/ascending-test.js",
+          "test/bin-test.js",
+          "test/bisect-test.js",
+          "test/bisector-test.js",
+          "test/blur-test.js",
+          "test/count-test.js",
+          "test/cross-test.js",
+          "test/cumsum-test.js",
+          "test/descending-test.js",
+          "test/deviation-test.js",
+          "test/difference-test.js",
+          "test/disjoint-test.js",
+          "test/every-test.js",
+          "test/extent-test.js",
+          "test/fcumsum-test.js"
+        ],
+        "finding": "evidence_found",
+        "status": "partial",
+        "sourceIncomplete": true
+      },
+      "coverage": {
+        "impact": {
+          "source": [],
+          "provider": [
+            "provider_partial"
+          ],
+          "traversal": [],
+          "output": [
+            "origin_limit"
+          ]
+        },
+        "tests": "partial",
+        "testsFinding": "evidence_found",
+        "targetObserved": true,
+        "analysis": "partial",
+        "diagnostics": [
+          "analysis_partial"
+        ],
+        "sourceDigest": "7f4910ab899f4cddeb8d8ee843bc554ee220996b907c297eee2445399a8149c2"
+      },
+      "generationMs": {
+        "standard": 479.5633419999999,
+        "adaptive": 54.101543999999876
+      },
+      "adaptive": {
+        "projectId": "PrJ_Bench_d3_array",
+        "revision": {
+          "status": "available",
+          "commitSha": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+          "branch": null,
+          "repositoryId": "450b2c4314e3e0f5f2ae5d8ff1f088fa21d2b8a1faa8d7b9a855b6e1bb6a82bd",
+          "worktreeId": "92d34565dd650ec36a5b2e1aaf4f9da6cd984fddf589190da95a3dff47905e29",
+          "dirty": false,
+          "isGit": null,
+          "isLinkedWorktree": false
+        },
+        "target": {
+          "path": "src/variance.js",
+          "hash": "79c0e4ef379299b44cbc9a5c7d559c5846815377fc38ad89d759cb44c62459a9"
+        },
+        "snapshotToken": "ee3133e6c88e29918bb8a4d01788b3e231d7fb4ff0b6e3e1c37c36efd52bc7a0",
+        "kind": "behavior",
+        "symbol": "variance",
+        "items": [
+          {
+            "line": 5,
+            "example": "variance([5, 1, 2, 3, 4]) => 2.5",
+            "kind": "example",
+            "origin": {
+              "path": "test/variance-test.js",
+              "sha256": "4a19102dcc4b17caa4344d081895f28ec06eda9cea08af6a2821ea90ad92e32e"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 11,
+            "example": "variance([NaN, 1, 2, 3, 4, 5]) => 2.5",
+            "kind": "edge",
+            "origin": {
+              "path": "test/variance-test.js",
+              "sha256": "4a19102dcc4b17caa4344d081895f28ec06eda9cea08af6a2821ea90ad92e32e"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 13,
+            "example": "variance([10, null, 3, undefined, 5, NaN]) => 13",
+            "kind": "edge",
+            "origin": {
+              "path": "test/variance-test.js",
+              "sha256": "4a19102dcc4b17caa4344d081895f28ec06eda9cea08af6a2821ea90ad92e32e"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 22,
+            "example": "variance([1]) => undefined",
+            "kind": "edge",
+            "origin": {
+              "path": "test/variance-test.js",
+              "sha256": "4a19102dcc4b17caa4344d081895f28ec06eda9cea08af6a2821ea90ad92e32e"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 12,
+            "example": "variance([1, 2, 3, 4, 5, NaN]) => 2.5",
+            "kind": "edge",
+            "origin": {
+              "path": "test/variance-test.js",
+              "sha256": "4a19102dcc4b17caa4344d081895f28ec06eda9cea08af6a2821ea90ad92e32e"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 23,
+            "example": "variance([]) => undefined",
+            "kind": "edge",
+            "origin": {
+              "path": "test/variance-test.js",
+              "sha256": "4a19102dcc4b17caa4344d081895f28ec06eda9cea08af6a2821ea90ad92e32e"
+            },
+            "reason": "matching_test_name_and_call"
+          }
+        ],
+        "text": "Prior test behavior (partial, inferred). Follow the requested change over conflicting examples.\nvariance([5, 1, 2, 3, 4]) => 2.5\nvariance([NaN, 1, 2, 3, 4, 5]) => 2.5\nvariance([10, null, 3, undefined, 5, NaN]) => 13\nvariance([1]) => undefined\nvariance([1, 2, 3, 4, 5, NaN]) => 2.5\nvariance([]) => undefined",
+        "coverage": {
+          "incomplete": true,
+          "basis": "static_same_stem_tests",
+          "maxBytes": 768,
+          "matchedTestFiles": 1,
+          "sourceLimited": false,
+          "omitted": 6,
+          "truncated": true,
+          "selectionLimit": 6,
+          "unsupported": [
+            "dynamic_assertions",
+            "other_file_names",
+            "runtime_results"
+          ]
+        }
+      },
+      "sourceSha256": "79c0e4ef379299b44cbc9a5c7d559c5846815377fc38ad89d759cb44c62459a9",
+      "promptSha256": "41643c15705efecc184363d96ae598d56c1736198867b3a7c7442756bb4d1880"
+    },
+    "d3-maxindex": {
+      "id": "d3-maxindex",
+      "evidence": {
+        "projectId": "PrJ_Bench_d3_array",
+        "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+        "provider": {
+          "id": "native.typescript",
+          "version": "5",
+          "kind": "native",
+          "priority": 190,
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "capabilities": {
+            "boundedSourceAnalysis": "structural",
+            "definitions": "unsupported",
+            "dependencies": "structural",
+            "detection": "structural",
+            "diagnostics": "unsupported",
+            "implementations": "unsupported",
+            "references": "structural",
+            "symbols": "structural"
+          }
+        },
+        "symbols": [
+          {
+            "name": "maxIndex",
+            "path": "src/maxIndex.js"
+          },
+          {
+            "name": "greatestIndex",
+            "path": "src/greatestIndex.js"
+          },
+          {
+            "name": "quantile",
+            "path": "src/quantile.js"
+          },
+          {
+            "name": "quantileIndex",
+            "path": "src/quantile.js"
+          },
+          {
+            "name": "quantileSorted",
+            "path": "src/quantile.js"
+          },
+          {
+            "name": "box",
+            "path": "test/maxIndex-test.js"
+          },
+          {
+            "name": "unbox",
+            "path": "test/maxIndex-test.js"
+          }
+        ],
+        "affected": [
+          "src/greatestIndex.js",
+          "src/index.js",
+          "src/quantile.js",
+          "test/maxIndex-test.js",
+          "src/median.js",
+          "src/threshold/freedmanDiaconis.js",
+          "test/ascending-test.js",
+          "test/bin-test.js",
+          "test/bisect-test.js",
+          "test/bisector-test.js",
+          "test/blur-test.js",
+          "test/count-test.js",
+          "test/cross-test.js",
+          "test/cumsum-test.js",
+          "test/descending-test.js",
+          "test/deviation-test.js",
+          "test/difference-test.js",
+          "test/disjoint-test.js",
+          "test/every-test.js",
+          "test/extent-test.js",
+          "test/fcumsum-test.js",
+          "test/filter-test.js",
+          "test/flatGroup-test.js",
+          "test/flatRollup-test.js",
+          "test/fsum-test.js",
+          "test/greatest-test.js",
+          "test/greatestIndex-test.js",
+          "test/group-test.js",
+          "test/groupSort-test.js",
+          "test/groups-test.js",
+          "test/index-test.js",
+          "test/intersection-test.js",
+          "test/least-test.js",
+          "test/leastIndex-test.js",
+          "test/map-test.js",
+          "test/max-test.js",
+          "test/mean-test.js",
+          "test/median-test.js",
+          "test/merge-test.js",
+          "test/min-test.js",
+          "test/minIndex-test.js",
+          "test/mode-test.js",
+          "test/nice-test.js",
+          "test/pairs-test.js",
+          "test/permute-test.js",
+          "test/quantile-test.js",
+          "test/quickselect-test.js",
+          "test/range-test.js",
+          "test/reduce-test.js",
+          "test/reverse-test.js",
+          "test/rollup-test.js",
+          "test/rollups-test.js",
+          "test/scan-test.js",
+          "test/shuffle-test.js",
+          "test/some-test.js",
+          "test/sort-test.js",
+          "test/subset-test.js",
+          "test/sum-test.js",
+          "test/superset-test.js",
+          "test/threshold/freedmanDiaconic-test.js",
+          "test/threshold/scott-test.js",
+          "test/threshold/sturges-test.js",
+          "test/tickIncrement-test.js",
+          "test/tickStep-test.js",
+          "test/ticks-test.js",
+          "test/transpose-test.js",
+          "test/union-test.js",
+          "test/variance-test.js",
+          "test/zip-test.js"
+        ],
+        "testCandidates": [
+          "test/maxIndex-test.js",
+          "test/ascending-test.js",
+          "test/bin-test.js",
+          "test/bisect-test.js",
+          "test/bisector-test.js",
+          "test/blur-test.js",
+          "test/count-test.js",
+          "test/cross-test.js",
+          "test/cumsum-test.js",
+          "test/descending-test.js",
+          "test/deviation-test.js",
+          "test/difference-test.js",
+          "test/disjoint-test.js",
+          "test/every-test.js",
+          "test/extent-test.js",
+          "test/fcumsum-test.js"
+        ],
+        "finding": "evidence_found",
+        "status": "partial",
+        "sourceIncomplete": true
+      },
+      "coverage": {
+        "impact": {
+          "source": [],
+          "provider": [
+            "provider_partial"
+          ],
+          "traversal": [],
+          "output": [
+            "origin_limit"
+          ]
+        },
+        "tests": "partial",
+        "testsFinding": "evidence_found",
+        "targetObserved": true,
+        "analysis": "partial",
+        "diagnostics": [
+          "analysis_partial"
+        ],
+        "sourceDigest": "7f4910ab899f4cddeb8d8ee843bc554ee220996b907c297eee2445399a8149c2"
+      },
+      "generationMs": {
+        "standard": 290.3943179999999,
+        "adaptive": 44.91329800000017
+      },
+      "adaptive": {
+        "projectId": "PrJ_Bench_d3_array",
+        "revision": {
+          "status": "available",
+          "commitSha": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+          "branch": null,
+          "repositoryId": "450b2c4314e3e0f5f2ae5d8ff1f088fa21d2b8a1faa8d7b9a855b6e1bb6a82bd",
+          "worktreeId": "92d34565dd650ec36a5b2e1aaf4f9da6cd984fddf589190da95a3dff47905e29",
+          "dirty": false,
+          "isGit": null,
+          "isLinkedWorktree": false
+        },
+        "target": {
+          "path": "src/maxIndex.js",
+          "hash": "dd937d4684808226d626c658346c585addc0aae6125eb04a6152485f2d99ba8c"
+        },
+        "snapshotToken": "68187f58a5df8d277b3054c67d2673833164b67962162faf1592e37976a9e024",
+        "kind": "behavior",
+        "symbol": "maxIndex",
+        "items": [
+          {
+            "line": 6,
+            "example": "maxIndex([5, 1, 2, 3, 4]) => 0",
+            "kind": "example",
+            "origin": {
+              "path": "test/maxIndex-test.js",
+              "sha256": "3c596c20fe5c10fc7e24fe8aac00554e4dcd1761a3d44994ea57fb7a8c8af8af"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 5,
+            "example": "maxIndex([1]) => 0",
+            "kind": "edge",
+            "origin": {
+              "path": "test/maxIndex-test.js",
+              "sha256": "3c596c20fe5c10fc7e24fe8aac00554e4dcd1761a3d44994ea57fb7a8c8af8af"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 19,
+            "example": "maxIndex([NaN, 1, 2, 3, 4, 5]) => 5",
+            "kind": "edge",
+            "origin": {
+              "path": "test/maxIndex-test.js",
+              "sha256": "3c596c20fe5c10fc7e24fe8aac00554e4dcd1761a3d44994ea57fb7a8c8af8af"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 21,
+            "example": "maxIndex([1, 2, 3, 4, 5, NaN]) => 4",
+            "kind": "edge",
+            "origin": {
+              "path": "test/maxIndex-test.js",
+              "sha256": "3c596c20fe5c10fc7e24fe8aac00554e4dcd1761a3d44994ea57fb7a8c8af8af"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 35,
+            "example": "maxIndex([]) => -1",
+            "kind": "edge",
+            "origin": {
+              "path": "test/maxIndex-test.js",
+              "sha256": "3c596c20fe5c10fc7e24fe8aac00554e4dcd1761a3d44994ea57fb7a8c8af8af"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 23,
+            "example": "maxIndex([10, null, 3, undefined, 5, NaN]) => 0",
+            "kind": "edge",
+            "origin": {
+              "path": "test/maxIndex-test.js",
+              "sha256": "3c596c20fe5c10fc7e24fe8aac00554e4dcd1761a3d44994ea57fb7a8c8af8af"
+            },
+            "reason": "matching_test_name_and_call"
+          }
+        ],
+        "text": "Prior test behavior (partial, inferred). Follow the requested change over conflicting examples.\nmaxIndex([5, 1, 2, 3, 4]) => 0\nmaxIndex([1]) => 0\nmaxIndex([NaN, 1, 2, 3, 4, 5]) => 5\nmaxIndex([1, 2, 3, 4, 5, NaN]) => 4\nmaxIndex([]) => -1\nmaxIndex([10, null, 3, undefined, 5, NaN]) => 0",
+        "coverage": {
+          "incomplete": true,
+          "basis": "static_same_stem_tests",
+          "maxBytes": 768,
+          "matchedTestFiles": 1,
+          "sourceLimited": false,
+          "omitted": 14,
+          "truncated": true,
+          "selectionLimit": 6,
+          "unsupported": [
+            "dynamic_assertions",
+            "other_file_names",
+            "runtime_results"
+          ]
+        }
+      },
+      "sourceSha256": "dd937d4684808226d626c658346c585addc0aae6125eb04a6152485f2d99ba8c",
+      "promptSha256": "514e302f5f8f1272ade9cbd6146188f65443ebb4d035da5822b0100968086968"
+    },
+    "ramda-divide": {
+      "id": "ramda-divide",
+      "evidence": {
+        "projectId": "PrJ_Bench_ramda",
+        "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+        "provider": {
+          "id": "native.typescript",
+          "version": "5",
+          "kind": "native",
+          "priority": 190,
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "capabilities": {
+            "boundedSourceAnalysis": "structural",
+            "definitions": "unsupported",
+            "dependencies": "structural",
+            "detection": "structural",
+            "diagnostics": "unsupported",
+            "implementations": "unsupported",
+            "references": "structural",
+            "symbols": "structural"
+          }
+        },
+        "symbols": [
+          {
+            "name": "Divide",
+            "path": "source/divide.js"
+          },
+          {
+            "name": "_curry2",
+            "path": "source/internal/_curry2.js"
+          }
+        ],
+        "affected": [
+          "mod.ts",
+          "source/index.js"
+        ],
+        "testCandidates": [],
+        "finding": "evidence_found",
+        "status": "partial",
+        "sourceIncomplete": true
+      },
+      "coverage": {
+        "impact": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "tests": "partial",
+        "testsFinding": "not_evaluated",
+        "targetObserved": true,
+        "analysis": "partial",
+        "diagnostics": [
+          "analysis_partial",
+          "source_byte_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit"
+        ],
+        "sourceDigest": "94c5d9de0b23df008351a624a29c89c3b51c31eb6c22ab05a5e42ff3fd5e11b7"
+      },
+      "generationMs": {
+        "standard": 1014.960456,
+        "adaptive": 68.14673000000016
+      },
+      "adaptive": {
+        "projectId": "PrJ_Bench_ramda",
+        "revision": {
+          "status": "available",
+          "commitSha": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+          "branch": null,
+          "repositoryId": "cf40dad34bd12383adad304632555e71730f8f46f8def4ecd8050cb921c71a06",
+          "worktreeId": "940f6bb1c435c5409a4cfe2cae5c026fb7aacb4c1aa3718c18fed2ba3c606ccd",
+          "dirty": false,
+          "isGit": null,
+          "isLinkedWorktree": false
+        },
+        "target": {
+          "path": "source/divide.js",
+          "hash": "6e0bfcfd2b18877a0fe1e4ae98ae53349ac1f48c7b5fc35c3ca57364504943ef"
+        },
+        "snapshotToken": "28437be1f57ffb38099af5a754d3d2a682b17f41d177a998f9f538ee69398434",
+        "kind": "behavior",
+        "symbol": "divide",
+        "items": [
+          {
+            "line": 11,
+            "example": "divide Number -> Number -> Number",
+            "kind": "contract",
+            "reason": "declared_signature",
+            "origin": {
+              "path": "source/divide.js",
+              "sha256": "6e0bfcfd2b18877a0fe1e4ae98ae53349ac1f48c7b5fc35c3ca57364504943ef"
+            }
+          },
+          {
+            "line": 7,
+            "example": "divide(28, 7) => 4",
+            "kind": "example",
+            "origin": {
+              "path": "test/divide.js",
+              "sha256": "93eabdc91b4d75da3ab2d5e81cee0e9e79117922b2c3ee051a946ac96a8e6553"
+            },
+            "reason": "matching_test_name_and_call"
+          }
+        ],
+        "text": "Prior test behavior (partial, inferred). Follow the requested change over conflicting examples.\ndivide Number -> Number -> Number\ndivide(28, 7) => 4",
+        "coverage": {
+          "incomplete": true,
+          "basis": "static_same_stem_tests",
+          "maxBytes": 768,
+          "matchedTestFiles": 1,
+          "sourceLimited": false,
+          "omitted": 0,
+          "truncated": false,
+          "selectionLimit": 6,
+          "unsupported": [
+            "dynamic_assertions",
+            "other_file_names",
+            "runtime_results"
+          ]
+        }
+      },
+      "sourceSha256": "6e0bfcfd2b18877a0fe1e4ae98ae53349ac1f48c7b5fc35c3ca57364504943ef",
+      "promptSha256": "a44f65bc1f5beb92832e89deb419447fbc61c28771965aff1f21687a2f82f989"
+    },
+    "ramda-or": {
+      "id": "ramda-or",
+      "evidence": {
+        "projectId": "PrJ_Bench_ramda",
+        "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+        "provider": {
+          "id": "native.typescript",
+          "version": "5",
+          "kind": "native",
+          "priority": 190,
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "capabilities": {
+            "boundedSourceAnalysis": "structural",
+            "definitions": "unsupported",
+            "dependencies": "structural",
+            "detection": "structural",
+            "diagnostics": "unsupported",
+            "implementations": "unsupported",
+            "references": "structural",
+            "symbols": "structural"
+          }
+        },
+        "symbols": [
+          {
+            "name": "Or",
+            "path": "source/or.js"
+          },
+          {
+            "name": "Either",
+            "path": "source/either.js"
+          },
+          {
+            "name": "_curry2",
+            "path": "source/internal/_curry2.js"
+          }
+        ],
+        "affected": [
+          "mod.ts",
+          "source/either.js",
+          "source/index.js"
+        ],
+        "testCandidates": [],
+        "finding": "evidence_found",
+        "status": "partial",
+        "sourceIncomplete": true
+      },
+      "coverage": {
+        "impact": {
+          "source": [
+            "source_limit"
+          ],
+          "provider": [
+            "provider_partial"
+          ],
+          "traversal": [],
+          "output": []
+        },
+        "tests": "partial",
+        "testsFinding": "not_evaluated",
+        "targetObserved": true,
+        "analysis": "partial",
+        "diagnostics": [
+          "analysis_partial",
+          "source_byte_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit",
+          "source_file_limit"
+        ],
+        "sourceDigest": "94c5d9de0b23df008351a624a29c89c3b51c31eb6c22ab05a5e42ff3fd5e11b7"
+      },
+      "generationMs": {
+        "standard": 760.9979310000001,
+        "adaptive": 79.55776100000003
+      },
+      "adaptive": {
+        "projectId": "PrJ_Bench_ramda",
+        "revision": {
+          "status": "available",
+          "commitSha": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+          "branch": null,
+          "repositoryId": "cf40dad34bd12383adad304632555e71730f8f46f8def4ecd8050cb921c71a06",
+          "worktreeId": "940f6bb1c435c5409a4cfe2cae5c026fb7aacb4c1aa3718c18fed2ba3c606ccd",
+          "dirty": false,
+          "isGit": null,
+          "isLinkedWorktree": false
+        },
+        "target": {
+          "path": "source/or.js",
+          "hash": "d7ce3d2304ca1ba091cae45e7c5b9c9b049c2becedc78b0be7e9ea6a5565ad6e"
+        },
+        "snapshotToken": "d521c19b8a64fb6ef76e0cd7e6e8d780e8913942a3527174f2d876bc29bb46f2",
+        "kind": "behavior",
+        "symbol": "or",
+        "items": [
+          {
+            "line": 12,
+            "example": "or a -> b -> a | b",
+            "kind": "contract",
+            "reason": "declared_signature",
+            "origin": {
+              "path": "source/or.js",
+              "sha256": "d7ce3d2304ca1ba091cae45e7c5b9c9b049c2becedc78b0be7e9ea6a5565ad6e"
+            }
+          },
+          {
+            "line": 7,
+            "example": "or(true, true) => true",
+            "kind": "example",
+            "origin": {
+              "path": "test/or.js",
+              "sha256": "6fc2a0886fdc0a7566509800ab3c34b22a971fc1b8ff326851648b275c1b1482"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 8,
+            "example": "or(true, false) => true",
+            "kind": "edge",
+            "origin": {
+              "path": "test/or.js",
+              "sha256": "6fc2a0886fdc0a7566509800ab3c34b22a971fc1b8ff326851648b275c1b1482"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 10,
+            "example": "or(false, false) => false",
+            "kind": "edge",
+            "origin": {
+              "path": "test/or.js",
+              "sha256": "6fc2a0886fdc0a7566509800ab3c34b22a971fc1b8ff326851648b275c1b1482"
+            },
+            "reason": "matching_test_name_and_call"
+          },
+          {
+            "line": 9,
+            "example": "or(false, true) => true",
+            "kind": "edge",
+            "origin": {
+              "path": "test/or.js",
+              "sha256": "6fc2a0886fdc0a7566509800ab3c34b22a971fc1b8ff326851648b275c1b1482"
+            },
+            "reason": "matching_test_name_and_call"
+          }
+        ],
+        "text": "Prior test behavior (partial, inferred). Follow the requested change over conflicting examples.\nor a -> b -> a | b\nor(true, true) => true\nor(true, false) => true\nor(false, false) => false\nor(false, true) => true",
+        "coverage": {
+          "incomplete": true,
+          "basis": "static_same_stem_tests",
+          "maxBytes": 768,
+          "matchedTestFiles": 1,
+          "sourceLimited": false,
+          "omitted": 0,
+          "truncated": false,
+          "selectionLimit": 6,
+          "unsupported": [
+            "dynamic_assertions",
+            "other_file_names",
+            "runtime_results"
+          ]
+        }
+      },
+      "sourceSha256": "d7ce3d2304ca1ba091cae45e7c5b9c9b049c2becedc78b0be7e9ea6a5565ad6e",
+      "promptSha256": "d9b74e56bcaff8bd4f77b1e18f28c03b02b105f107ae0bba2f36dd778a613eea"
+    }
+  },
+  "runtime": {
+    "model": "qwen2.5-coder-7b",
+    "provider": "custom/llama.cpp",
+    "threads": 6,
+    "hermesRevision": "903a57c540917cedd30c7d971938f1af7bdf60e2",
+    "maxIterations": 4,
+    "maxOutputTokens": 160,
+    "temperature": 0,
+    "seed": 42,
+    "serverContextTokens": 65536,
+    "runBudgetSeconds": 110,
+    "workerTimeoutSeconds": 135,
+    "tools": [],
+    "freshServerPerSession": true,
+    "modelSha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+    "engineSha256": "523c55e2d680718afd84b0ac980f852531d96fea93a9a9762ab4ae52ce094422",
+    "status": "ready",
+    "grammarSha256": "f91af2d6d2a1a0fbfccfca15d46cbd939853871a0d709c8bfe69d672b7526ac7"
+  },
+  "cohort": "7b",
+  "measurement": {
+    "expectedGroups": 4,
+    "observedGroups": 4,
+    "status": "complete"
+  }
+}

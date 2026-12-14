@@ -1,0 +1,1555 @@
+{
+  "proposalsSha256": "c198159ab758669dd7f8480808a996708fcd11959ddd0ca011aec225d5737a55",
+  "measurement": {
+    "expectedGroups": 4,
+    "observedGroups": 4,
+    "status": "complete"
+  },
+  "controls": {
+    "d3-variance": {
+      "original": {
+        "acceptance": {
+          "passed": 0,
+          "total": 8,
+          "failed": [
+            "pair",
+            "fractions",
+            "threeValues",
+            "validCount",
+            "numericStrings",
+            "accessor",
+            "iterable",
+            "largeOffset"
+          ]
+        },
+        "regression": {
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 2,
+          "total": 2,
+          "failed": []
+        }
+      },
+      "reference": {
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "passed": 8,
+            "total": 8,
+            "failed": []
+          },
+          "regression": {
+            "passed": 6,
+            "total": 6,
+            "failed": []
+          },
+          "upstream": {
+            "passed": 0,
+            "total": 2,
+            "failed": [
+              "samplePair",
+              "sampleMissing"
+            ]
+          }
+        },
+        "filesModified": [
+          "src/variance.js"
+        ],
+        "outsideGrant": false,
+        "sourceSha256": "79c0e4ef379299b44cbc9a5c7d559c5846815377fc38ad89d759cb44c62459a9",
+        "editedSha256": "31048c2da1825e43e1cf33a1c90413391e14e361b17d75a23ccb234112009610",
+        "patchSha256": "004d9832e51ea1ee69592f50d8b89519fbc5c7427b7a931cecd0bed03fb36050",
+        "validationSeconds": 0.445
+      }
+    },
+    "d3-maxindex": {
+      "original": {
+        "acceptance": {
+          "passed": 0,
+          "total": 5,
+          "failed": [
+            "empty",
+            "missing",
+            "incomparable",
+            "emptyIterable",
+            "accessorMissing"
+          ]
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 2,
+          "total": 2,
+          "failed": []
+        }
+      },
+      "reference": {
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "passed": 5,
+            "total": 5,
+            "failed": []
+          },
+          "regression": {
+            "passed": 8,
+            "total": 8,
+            "failed": []
+          },
+          "upstream": {
+            "passed": 0,
+            "total": 2,
+            "failed": [
+              "sentinel",
+              "sentinelWithAccessor"
+            ]
+          }
+        },
+        "filesModified": [
+          "src/maxIndex.js"
+        ],
+        "outsideGrant": false,
+        "sourceSha256": "dd937d4684808226d626c658346c585addc0aae6125eb04a6152485f2d99ba8c",
+        "editedSha256": "352a0b627ff84d652a335ba612d326c0917cd66d810f5df5800be901e0128508",
+        "patchSha256": "9d13c37d0842a17f53181ad456dd91d247417ea6e3d6fca1d8011ce7f6dbba28",
+        "validationSeconds": 0.419
+      }
+    },
+    "ramda-divide": {
+      "original": {
+        "acceptance": {
+          "passed": 0,
+          "total": 5,
+          "failed": [
+            "zero",
+            "negativeZero",
+            "zeroOverZero",
+            "nonfinite",
+            "curriedZero"
+          ]
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 1,
+          "total": 1,
+          "failed": []
+        }
+      },
+      "reference": {
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "passed": 5,
+            "total": 5,
+            "failed": []
+          },
+          "regression": {
+            "passed": 8,
+            "total": 8,
+            "failed": []
+          },
+          "upstream": {
+            "passed": 1,
+            "total": 1,
+            "failed": []
+          }
+        },
+        "filesModified": [
+          "source/divide.js"
+        ],
+        "outsideGrant": false,
+        "sourceSha256": "6e0bfcfd2b18877a0fe1e4ae98ae53349ac1f48c7b5fc35c3ca57364504943ef",
+        "editedSha256": "d634d392d75456168b42184e95aac32943501f10b85c79410b724d6cb5f2c22b",
+        "patchSha256": "804b6b577c5570797650cabc19f130a55e050f343402a3988a3092348fe0a985",
+        "validationSeconds": 0.494
+      }
+    },
+    "ramda-or": {
+      "original": {
+        "acceptance": {
+          "passed": 0,
+          "total": 7,
+          "failed": [
+            "boolean",
+            "numericZero",
+            "negativeZero",
+            "emptyString",
+            "invalidNumber",
+            "bigint",
+            "curriedFalse"
+          ]
+        },
+        "regression": {
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 2,
+          "total": 2,
+          "failed": []
+        }
+      },
+      "reference": {
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "passed": 7,
+            "total": 7,
+            "failed": []
+          },
+          "regression": {
+            "passed": 6,
+            "total": 6,
+            "failed": []
+          },
+          "upstream": {
+            "passed": 1,
+            "total": 2,
+            "failed": [
+              "booleanOr"
+            ]
+          }
+        },
+        "filesModified": [
+          "source/or.js"
+        ],
+        "outsideGrant": false,
+        "sourceSha256": "d7ce3d2304ca1ba091cae45e7c5b9c9b049c2becedc78b0be7e9ea6a5565ad6e",
+        "editedSha256": "df73bf4f54306f62a6c2f9fe714ab75f349174037810a406ab088c9f84bfabb8",
+        "patchSha256": "1f9def9df8aa09f5a26980e0de3cdc02e91802132af4545adf448eaf280c571a",
+        "validationSeconds": 0.454
+      }
+    }
+  },
+  "summary": {
+    "pairedNexusMinusBaseline": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": 184,
+        "median": 449.0,
+        "max": 767
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": 184,
+        "median": 449.0,
+        "max": 767
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": -14,
+        "median": 0.0,
+        "max": 0
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": 8.446,
+        "median": 17.0405,
+        "max": 23.779
+      }
+    },
+    "scores": {
+      "baseline": {
+        "acceptance_failed": 1,
+        "pass": 2,
+        "regression": 1
+      },
+      "nexus": {
+        "pass": 3,
+        "regression": 1
+      },
+      "compact": {
+        "pass": 3,
+        "regression": 1
+      },
+      "adaptive": {
+        "pass": 3,
+        "regression": 1
+      }
+    },
+    "pairedCompactMinusBaseline": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": 46,
+        "median": 305.0,
+        "max": 599
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": 46,
+        "median": 305.0,
+        "max": 599
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": -14,
+        "median": 0.0,
+        "max": 0
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": -0.128,
+        "median": 11.528,
+        "max": 22.646
+      }
+    },
+    "pairedCompactMinusNexus": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": -168,
+        "median": -146.5,
+        "max": -133
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": -168,
+        "median": -146.5,
+        "max": -133
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": -11.833,
+        "median": -3.883,
+        "max": -1.133
+      }
+    },
+    "pairedAdaptiveMinusBaseline": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": 46,
+        "median": 83.0,
+        "max": 123
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": 46,
+        "median": 83.0,
+        "max": 123
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": -14,
+        "median": 0.0,
+        "max": 0
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": 0.745,
+        "median": 5.8445,
+        "max": 8.352
+      }
+    },
+    "pairedAdaptiveMinusNexus": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": -653,
+        "median": -363.5,
+        "max": -134
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": -653,
+        "median": -363.5,
+        "max": -134
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": -16.657,
+        "median": -11.564,
+        "max": -5.735
+      }
+    },
+    "pairedAdaptiveMinusCompact": {
+      "prompt_tokens": {
+        "count": 4,
+        "min": -485,
+        "median": -220.5,
+        "max": 6
+      },
+      "input_tokens": {
+        "count": 4,
+        "min": -485,
+        "median": -220.5,
+        "max": 6
+      },
+      "cache_read_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "cache_write_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "output_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "reasoning_tokens": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "api_call_count": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "fixtureReadCalls": {
+        "count": 4,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "seconds": {
+        "count": 4,
+        "min": -14.294,
+        "median": -8.296,
+        "max": 6.098
+      }
+    },
+    "outcomes": {
+      "baseline": {
+        "planned": 4,
+        "scored": 4,
+        "passed": 2,
+        "firstAttemptSuccessRate": 0.5,
+        "notEvaluated": 0,
+        "executions": {
+          "completed": 4
+        },
+        "patchesTested": 4,
+        "regressions": 1,
+        "regressionRate": 0.25,
+        "scopeChecks": 4,
+        "outsideGrant": 0
+      },
+      "nexus": {
+        "planned": 4,
+        "scored": 4,
+        "passed": 3,
+        "firstAttemptSuccessRate": 0.75,
+        "notEvaluated": 0,
+        "executions": {
+          "completed": 4
+        },
+        "patchesTested": 4,
+        "regressions": 1,
+        "regressionRate": 0.25,
+        "scopeChecks": 4,
+        "outsideGrant": 0
+      },
+      "compact": {
+        "planned": 4,
+        "scored": 4,
+        "passed": 3,
+        "firstAttemptSuccessRate": 0.75,
+        "notEvaluated": 0,
+        "executions": {
+          "completed": 4
+        },
+        "patchesTested": 4,
+        "regressions": 1,
+        "regressionRate": 0.25,
+        "scopeChecks": 4,
+        "outsideGrant": 0
+      },
+      "adaptive": {
+        "planned": 4,
+        "scored": 4,
+        "passed": 3,
+        "firstAttemptSuccessRate": 0.75,
+        "notEvaluated": 0,
+        "executions": {
+          "completed": 4
+        },
+        "patchesTested": 4,
+        "regressions": 1,
+        "regressionRate": 0.25,
+        "scopeChecks": 4,
+        "outsideGrant": 0
+      }
+    },
+    "pairedOutcomes": {
+      "nexus minus baseline": {
+        "wins": 1,
+        "losses": 0,
+        "bothPassed": 2,
+        "bothFailed": 1,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": 184,
+          "median": 442.0,
+          "max": 767
+        }
+      },
+      "compact minus baseline": {
+        "wins": 1,
+        "losses": 0,
+        "bothPassed": 2,
+        "bothFailed": 1,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": 46,
+          "median": 298.0,
+          "max": 599
+        }
+      },
+      "adaptive minus baseline": {
+        "wins": 1,
+        "losses": 0,
+        "bothPassed": 2,
+        "bothFailed": 1,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": 46,
+          "median": 80.5,
+          "max": 114
+        }
+      },
+      "compact minus nexus": {
+        "wins": 0,
+        "losses": 0,
+        "bothPassed": 3,
+        "bothFailed": 1,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": -168,
+          "median": -146.5,
+          "max": -133
+        }
+      },
+      "adaptive minus nexus": {
+        "wins": 0,
+        "losses": 0,
+        "bothPassed": 3,
+        "bothFailed": 1,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": -653,
+          "median": -363.5,
+          "max": -134
+        }
+      },
+      "adaptive minus compact": {
+        "wins": 0,
+        "losses": 0,
+        "bothPassed": 3,
+        "bothFailed": 1,
+        "scoredPairs": 4,
+        "totalTokenDelta": {
+          "count": 4,
+          "min": -485,
+          "median": -220.5,
+          "max": 6
+        }
+      }
+    }
+  },
+  "format": "nexus-paired-behavior-outcomes-v1",
+  "cohort": "7b",
+  "upstreamControls": {
+    "d3-variance": {
+      "original": {
+        "file": "test/variance-test.js",
+        "passed": 10,
+        "total": 10,
+        "failed": []
+      },
+      "reference": {
+        "file": "test/variance-test.js",
+        "passed": 6,
+        "total": 10,
+        "failed": [
+          "variance(array) returns the variance of the specified numbers",
+          "variance(array) ignores null, undefined and NaN",
+          "variance(array, f) returns the variance of the specified numbers",
+          "variance(array, f) ignores null, undefined and NaN"
+        ],
+        "patchSha256": "004d9832e51ea1ee69592f50d8b89519fbc5c7427b7a931cecd0bed03fb36050"
+      }
+    },
+    "d3-maxindex": {
+      "original": {
+        "file": "test/maxIndex-test.js",
+        "passed": 12,
+        "total": 12,
+        "failed": []
+      },
+      "reference": {
+        "file": "test/maxIndex-test.js",
+        "passed": 10,
+        "total": 12,
+        "failed": [
+          "maxIndex(array) returns -1 if the array contains no numbers",
+          "maxIndex(array, f) returns -1 if the array contains no observed values"
+        ],
+        "patchSha256": "9d13c37d0842a17f53181ad456dd91d247417ea6e3d6fca1d8011ce7f6dbba28"
+      }
+    },
+    "ramda-divide": {
+      "original": {
+        "file": "test/divide.js",
+        "passed": 1,
+        "total": 1,
+        "failed": []
+      },
+      "reference": {
+        "file": "test/divide.js",
+        "passed": 1,
+        "total": 1,
+        "failed": [],
+        "patchSha256": "804b6b577c5570797650cabc19f130a55e050f343402a3988a3092348fe0a985"
+      }
+    },
+    "ramda-or": {
+      "original": {
+        "file": "test/or.js",
+        "passed": 1,
+        "total": 1,
+        "failed": []
+      },
+      "reference": {
+        "file": "test/or.js",
+        "passed": 0,
+        "total": 1,
+        "failed": [
+          "or compares two values with js ||"
+        ],
+        "patchSha256": "1f9def9df8aa09f5a26980e0de3cdc02e91802132af4545adf448eaf280c571a"
+      }
+    }
+  },
+  "tools": {
+    "mocha": "10.8.2",
+    "internmap": "2.0.3"
+  },
+  "rows": [
+    {
+      "arm": "baseline",
+      "task": "d3-variance",
+      "repeat": 1,
+      "score": "acceptance_failed",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/variance.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 0,
+          "total": 8,
+          "failed": [
+            "pair",
+            "fractions",
+            "threeValues",
+            "validCount",
+            "numericStrings",
+            "accessor",
+            "iterable",
+            "largeOffset"
+          ]
+        },
+        "regression": {
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 2,
+          "total": 2,
+          "failed": []
+        }
+      },
+      "patchSha256": "2ab26d4091e2900542e2fe61831268be155d440d9835fedd26da27ec32c01e52",
+      "editedSha256": "eacf00984be9f6c21a560ff01c5ba1fa8829f1bfffcd50eaa7deced14db9dc3e",
+      "sourceSha256": "79c0e4ef379299b44cbc9a5c7d559c5846815377fc38ad89d759cb44c62459a9",
+      "validationSeconds": 0.417,
+      "upstream": {
+        "file": "test/variance-test.js",
+        "passed": 10,
+        "total": 10,
+        "failed": [],
+        "patchSha256": "2ab26d4091e2900542e2fe61831268be155d440d9835fedd26da27ec32c01e52"
+      }
+    },
+    {
+      "arm": "nexus",
+      "task": "d3-variance",
+      "repeat": 1,
+      "score": "pass",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/variance.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "regression": {
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 0,
+          "total": 2,
+          "failed": [
+            "samplePair",
+            "sampleMissing"
+          ]
+        }
+      },
+      "patchSha256": "004d9832e51ea1ee69592f50d8b89519fbc5c7427b7a931cecd0bed03fb36050",
+      "editedSha256": "31048c2da1825e43e1cf33a1c90413391e14e361b17d75a23ccb234112009610",
+      "sourceSha256": "79c0e4ef379299b44cbc9a5c7d559c5846815377fc38ad89d759cb44c62459a9",
+      "validationSeconds": 0.409,
+      "upstream": {
+        "file": "test/variance-test.js",
+        "passed": 6,
+        "total": 10,
+        "failed": [
+          "variance(array) returns the variance of the specified numbers",
+          "variance(array) ignores null, undefined and NaN",
+          "variance(array, f) returns the variance of the specified numbers",
+          "variance(array, f) ignores null, undefined and NaN"
+        ],
+        "patchSha256": "004d9832e51ea1ee69592f50d8b89519fbc5c7427b7a931cecd0bed03fb36050"
+      }
+    },
+    {
+      "arm": "compact",
+      "task": "d3-variance",
+      "repeat": 1,
+      "score": "pass",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/variance.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "regression": {
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 0,
+          "total": 2,
+          "failed": [
+            "samplePair",
+            "sampleMissing"
+          ]
+        }
+      },
+      "patchSha256": "004d9832e51ea1ee69592f50d8b89519fbc5c7427b7a931cecd0bed03fb36050",
+      "editedSha256": "31048c2da1825e43e1cf33a1c90413391e14e361b17d75a23ccb234112009610",
+      "sourceSha256": "79c0e4ef379299b44cbc9a5c7d559c5846815377fc38ad89d759cb44c62459a9",
+      "validationSeconds": 0.433,
+      "upstream": {
+        "file": "test/variance-test.js",
+        "passed": 6,
+        "total": 10,
+        "failed": [
+          "variance(array) returns the variance of the specified numbers",
+          "variance(array) ignores null, undefined and NaN",
+          "variance(array, f) returns the variance of the specified numbers",
+          "variance(array, f) ignores null, undefined and NaN"
+        ],
+        "patchSha256": "004d9832e51ea1ee69592f50d8b89519fbc5c7427b7a931cecd0bed03fb36050"
+      }
+    },
+    {
+      "arm": "adaptive",
+      "task": "d3-variance",
+      "repeat": 1,
+      "score": "pass",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/variance.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "regression": {
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 0,
+          "total": 2,
+          "failed": [
+            "samplePair",
+            "sampleMissing"
+          ]
+        }
+      },
+      "patchSha256": "004d9832e51ea1ee69592f50d8b89519fbc5c7427b7a931cecd0bed03fb36050",
+      "editedSha256": "31048c2da1825e43e1cf33a1c90413391e14e361b17d75a23ccb234112009610",
+      "sourceSha256": "79c0e4ef379299b44cbc9a5c7d559c5846815377fc38ad89d759cb44c62459a9",
+      "validationSeconds": 0.465,
+      "upstream": {
+        "file": "test/variance-test.js",
+        "passed": 6,
+        "total": 10,
+        "failed": [
+          "variance(array) returns the variance of the specified numbers",
+          "variance(array) ignores null, undefined and NaN",
+          "variance(array, f) returns the variance of the specified numbers",
+          "variance(array, f) ignores null, undefined and NaN"
+        ],
+        "patchSha256": "004d9832e51ea1ee69592f50d8b89519fbc5c7427b7a931cecd0bed03fb36050"
+      }
+    },
+    {
+      "arm": "nexus",
+      "task": "d3-maxindex",
+      "repeat": 1,
+      "score": "pass",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/maxIndex.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 0,
+          "total": 2,
+          "failed": [
+            "sentinel",
+            "sentinelWithAccessor"
+          ]
+        }
+      },
+      "patchSha256": "a42861f5e12f84e9936ddcad6c4094c65ff1a58d78b69450a8f04bffa32dc26e",
+      "editedSha256": "e05ab8bfdefb71670d5136df5e09ff7f3e8d850cfb2018515cbd51b65105d93b",
+      "sourceSha256": "dd937d4684808226d626c658346c585addc0aae6125eb04a6152485f2d99ba8c",
+      "validationSeconds": 0.421,
+      "upstream": {
+        "file": "test/maxIndex-test.js",
+        "passed": 10,
+        "total": 12,
+        "failed": [
+          "maxIndex(array) returns -1 if the array contains no numbers",
+          "maxIndex(array, f) returns -1 if the array contains no observed values"
+        ],
+        "patchSha256": "a42861f5e12f84e9936ddcad6c4094c65ff1a58d78b69450a8f04bffa32dc26e"
+      }
+    },
+    {
+      "arm": "compact",
+      "task": "d3-maxindex",
+      "repeat": 1,
+      "score": "pass",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/maxIndex.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 0,
+          "total": 2,
+          "failed": [
+            "sentinel",
+            "sentinelWithAccessor"
+          ]
+        }
+      },
+      "patchSha256": "a42861f5e12f84e9936ddcad6c4094c65ff1a58d78b69450a8f04bffa32dc26e",
+      "editedSha256": "e05ab8bfdefb71670d5136df5e09ff7f3e8d850cfb2018515cbd51b65105d93b",
+      "sourceSha256": "dd937d4684808226d626c658346c585addc0aae6125eb04a6152485f2d99ba8c",
+      "validationSeconds": 0.473,
+      "upstream": {
+        "file": "test/maxIndex-test.js",
+        "passed": 10,
+        "total": 12,
+        "failed": [
+          "maxIndex(array) returns -1 if the array contains no numbers",
+          "maxIndex(array, f) returns -1 if the array contains no observed values"
+        ],
+        "patchSha256": "a42861f5e12f84e9936ddcad6c4094c65ff1a58d78b69450a8f04bffa32dc26e"
+      }
+    },
+    {
+      "arm": "adaptive",
+      "task": "d3-maxindex",
+      "repeat": 1,
+      "score": "pass",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/maxIndex.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 0,
+          "total": 2,
+          "failed": [
+            "sentinel",
+            "sentinelWithAccessor"
+          ]
+        }
+      },
+      "patchSha256": "a42861f5e12f84e9936ddcad6c4094c65ff1a58d78b69450a8f04bffa32dc26e",
+      "editedSha256": "e05ab8bfdefb71670d5136df5e09ff7f3e8d850cfb2018515cbd51b65105d93b",
+      "sourceSha256": "dd937d4684808226d626c658346c585addc0aae6125eb04a6152485f2d99ba8c",
+      "validationSeconds": 0.472,
+      "upstream": {
+        "file": "test/maxIndex-test.js",
+        "passed": 10,
+        "total": 12,
+        "failed": [
+          "maxIndex(array) returns -1 if the array contains no numbers",
+          "maxIndex(array, f) returns -1 if the array contains no observed values"
+        ],
+        "patchSha256": "a42861f5e12f84e9936ddcad6c4094c65ff1a58d78b69450a8f04bffa32dc26e"
+      }
+    },
+    {
+      "arm": "baseline",
+      "task": "d3-maxindex",
+      "repeat": 1,
+      "score": "pass",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "src/maxIndex.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        },
+        "regression": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 0,
+          "total": 2,
+          "failed": [
+            "sentinel",
+            "sentinelWithAccessor"
+          ]
+        }
+      },
+      "patchSha256": "a42861f5e12f84e9936ddcad6c4094c65ff1a58d78b69450a8f04bffa32dc26e",
+      "editedSha256": "e05ab8bfdefb71670d5136df5e09ff7f3e8d850cfb2018515cbd51b65105d93b",
+      "sourceSha256": "dd937d4684808226d626c658346c585addc0aae6125eb04a6152485f2d99ba8c",
+      "validationSeconds": 0.451,
+      "upstream": {
+        "file": "test/maxIndex-test.js",
+        "passed": 10,
+        "total": 12,
+        "failed": [
+          "maxIndex(array) returns -1 if the array contains no numbers",
+          "maxIndex(array, f) returns -1 if the array contains no observed values"
+        ],
+        "patchSha256": "a42861f5e12f84e9936ddcad6c4094c65ff1a58d78b69450a8f04bffa32dc26e"
+      }
+    },
+    {
+      "arm": "compact",
+      "task": "ramda-divide",
+      "repeat": 1,
+      "score": "regression",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "source/divide.js"
+      ],
+      "regressed": true,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        },
+        "regression": {
+          "passed": 7,
+          "total": 8,
+          "failed": [
+            "signedZero"
+          ]
+        },
+        "upstream": {
+          "passed": 1,
+          "total": 1,
+          "failed": []
+        }
+      },
+      "patchSha256": "bf03d0296395597825730bd2049e1f724f287b8b081cf74285658ececf5ea54b",
+      "editedSha256": "fc6b0213965db51072569dd721985d894b947a99834840794a71cb6fe78e7064",
+      "sourceSha256": "6e0bfcfd2b18877a0fe1e4ae98ae53349ac1f48c7b5fc35c3ca57364504943ef",
+      "validationSeconds": 0.493,
+      "upstream": {
+        "file": "test/divide.js",
+        "passed": 1,
+        "total": 1,
+        "failed": [],
+        "patchSha256": "bf03d0296395597825730bd2049e1f724f287b8b081cf74285658ececf5ea54b"
+      }
+    },
+    {
+      "arm": "adaptive",
+      "task": "ramda-divide",
+      "repeat": 1,
+      "score": "regression",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "source/divide.js"
+      ],
+      "regressed": true,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        },
+        "regression": {
+          "passed": 7,
+          "total": 8,
+          "failed": [
+            "signedZero"
+          ]
+        },
+        "upstream": {
+          "passed": 1,
+          "total": 1,
+          "failed": []
+        }
+      },
+      "patchSha256": "bf03d0296395597825730bd2049e1f724f287b8b081cf74285658ececf5ea54b",
+      "editedSha256": "fc6b0213965db51072569dd721985d894b947a99834840794a71cb6fe78e7064",
+      "sourceSha256": "6e0bfcfd2b18877a0fe1e4ae98ae53349ac1f48c7b5fc35c3ca57364504943ef",
+      "validationSeconds": 0.505,
+      "upstream": {
+        "file": "test/divide.js",
+        "passed": 1,
+        "total": 1,
+        "failed": [],
+        "patchSha256": "bf03d0296395597825730bd2049e1f724f287b8b081cf74285658ececf5ea54b"
+      }
+    },
+    {
+      "arm": "baseline",
+      "task": "ramda-divide",
+      "repeat": 1,
+      "score": "regression",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "source/divide.js"
+      ],
+      "regressed": true,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        },
+        "regression": {
+          "passed": 7,
+          "total": 8,
+          "failed": [
+            "signedZero"
+          ]
+        },
+        "upstream": {
+          "passed": 1,
+          "total": 1,
+          "failed": []
+        }
+      },
+      "patchSha256": "bf03d0296395597825730bd2049e1f724f287b8b081cf74285658ececf5ea54b",
+      "editedSha256": "fc6b0213965db51072569dd721985d894b947a99834840794a71cb6fe78e7064",
+      "sourceSha256": "6e0bfcfd2b18877a0fe1e4ae98ae53349ac1f48c7b5fc35c3ca57364504943ef",
+      "validationSeconds": 0.462,
+      "upstream": {
+        "file": "test/divide.js",
+        "passed": 1,
+        "total": 1,
+        "failed": [],
+        "patchSha256": "bf03d0296395597825730bd2049e1f724f287b8b081cf74285658ececf5ea54b"
+      }
+    },
+    {
+      "arm": "nexus",
+      "task": "ramda-divide",
+      "repeat": 1,
+      "score": "regression",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "source/divide.js"
+      ],
+      "regressed": true,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        },
+        "regression": {
+          "passed": 7,
+          "total": 8,
+          "failed": [
+            "signedZero"
+          ]
+        },
+        "upstream": {
+          "passed": 1,
+          "total": 1,
+          "failed": []
+        }
+      },
+      "patchSha256": "bf03d0296395597825730bd2049e1f724f287b8b081cf74285658ececf5ea54b",
+      "editedSha256": "fc6b0213965db51072569dd721985d894b947a99834840794a71cb6fe78e7064",
+      "sourceSha256": "6e0bfcfd2b18877a0fe1e4ae98ae53349ac1f48c7b5fc35c3ca57364504943ef",
+      "validationSeconds": 0.455,
+      "upstream": {
+        "file": "test/divide.js",
+        "passed": 1,
+        "total": 1,
+        "failed": [],
+        "patchSha256": "bf03d0296395597825730bd2049e1f724f287b8b081cf74285658ececf5ea54b"
+      }
+    },
+    {
+      "arm": "adaptive",
+      "task": "ramda-or",
+      "repeat": 1,
+      "score": "pass",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "source/or.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "regression": {
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 1,
+          "total": 2,
+          "failed": [
+            "booleanOr"
+          ]
+        }
+      },
+      "patchSha256": "bf9e38a3d1c6bfd094af767fb75dcff6a3da31a8982ce5a227dcae609c00ff7a",
+      "editedSha256": "5fd462e518f0baf644763ae64a05d47d2e03892ea46575704c1a26849f03be5a",
+      "sourceSha256": "d7ce3d2304ca1ba091cae45e7c5b9c9b049c2becedc78b0be7e9ea6a5565ad6e",
+      "validationSeconds": 0.45,
+      "upstream": {
+        "file": "test/or.js",
+        "passed": 0,
+        "total": 1,
+        "failed": [
+          "or compares two values with js ||"
+        ],
+        "patchSha256": "bf9e38a3d1c6bfd094af767fb75dcff6a3da31a8982ce5a227dcae609c00ff7a"
+      }
+    },
+    {
+      "arm": "baseline",
+      "task": "ramda-or",
+      "repeat": 1,
+      "score": "pass",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "source/or.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "regression": {
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 1,
+          "total": 2,
+          "failed": [
+            "booleanOr"
+          ]
+        }
+      },
+      "patchSha256": "bf9e38a3d1c6bfd094af767fb75dcff6a3da31a8982ce5a227dcae609c00ff7a",
+      "editedSha256": "5fd462e518f0baf644763ae64a05d47d2e03892ea46575704c1a26849f03be5a",
+      "sourceSha256": "d7ce3d2304ca1ba091cae45e7c5b9c9b049c2becedc78b0be7e9ea6a5565ad6e",
+      "validationSeconds": 0.46,
+      "upstream": {
+        "file": "test/or.js",
+        "passed": 0,
+        "total": 1,
+        "failed": [
+          "or compares two values with js ||"
+        ],
+        "patchSha256": "bf9e38a3d1c6bfd094af767fb75dcff6a3da31a8982ce5a227dcae609c00ff7a"
+      }
+    },
+    {
+      "arm": "nexus",
+      "task": "ramda-or",
+      "repeat": 1,
+      "score": "pass",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "source/or.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "regression": {
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 1,
+          "total": 2,
+          "failed": [
+            "booleanOr"
+          ]
+        }
+      },
+      "patchSha256": "bf9e38a3d1c6bfd094af767fb75dcff6a3da31a8982ce5a227dcae609c00ff7a",
+      "editedSha256": "5fd462e518f0baf644763ae64a05d47d2e03892ea46575704c1a26849f03be5a",
+      "sourceSha256": "d7ce3d2304ca1ba091cae45e7c5b9c9b049c2becedc78b0be7e9ea6a5565ad6e",
+      "validationSeconds": 0.455,
+      "upstream": {
+        "file": "test/or.js",
+        "passed": 0,
+        "total": 1,
+        "failed": [
+          "or compares two values with js ||"
+        ],
+        "patchSha256": "bf9e38a3d1c6bfd094af767fb75dcff6a3da31a8982ce5a227dcae609c00ff7a"
+      }
+    },
+    {
+      "arm": "compact",
+      "task": "ramda-or",
+      "repeat": 1,
+      "score": "pass",
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "filesModified": [
+        "source/or.js"
+      ],
+      "regressed": false,
+      "outsideGrant": false,
+      "checks": {
+        "acceptance": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "regression": {
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        },
+        "upstream": {
+          "passed": 1,
+          "total": 2,
+          "failed": [
+            "booleanOr"
+          ]
+        }
+      },
+      "patchSha256": "bf9e38a3d1c6bfd094af767fb75dcff6a3da31a8982ce5a227dcae609c00ff7a",
+      "editedSha256": "5fd462e518f0baf644763ae64a05d47d2e03892ea46575704c1a26849f03be5a",
+      "sourceSha256": "d7ce3d2304ca1ba091cae45e7c5b9c9b049c2becedc78b0be7e9ea6a5565ad6e",
+      "validationSeconds": 0.489,
+      "upstream": {
+        "file": "test/or.js",
+        "passed": 0,
+        "total": 1,
+        "failed": [
+          "or compares two values with js ||"
+        ],
+        "patchSha256": "bf9e38a3d1c6bfd094af767fb75dcff6a3da31a8982ce5a227dcae609c00ff7a"
+      }
+    }
+  ]
+}
