@@ -29,8 +29,8 @@ def parse_pair(trial, answer):
     return json.loads(result.stdout)
 
 
-def measure_pair(work, task):
-    args = ["node", "--no-warnings", "--experimental-vm-modules", "--max-old-space-size=96", str(ORACLE), task, work]
+def measure_pair(work, task, oracle=ORACLE):
+    args = ["node", "--no-warnings", "--experimental-vm-modules", "--max-old-space-size=96", str(oracle), task, work]
     result = subprocess.run(args, cwd=work, env=environment(), capture_output=True, timeout=12, check=True)
     checks = json.loads(result.stdout)
     for name in ("acceptance", "regression", "caller"):
@@ -153,12 +153,12 @@ def evaluate_pair(projects, trial, answer, directory):
             "patchSha256": record_patch(directory, patch), "validationSeconds": round(time.monotonic() - start, 3)}
 
 
-def partial_control(projects, trial, expressions):
+def partial_control(projects, trial, expressions, oracle=ORACLE):
     with tempfile.TemporaryDirectory(prefix="cross-control-") as tmp:
         work = Path(tmp) / "workspace"
         checkout(projects / trial["project"], work, trial["revision"])
         expected, _ = _apply_subset(work, trial, expressions)
-        checks = measure_pair(work, trial["id"])
+        checks = measure_pair(work, trial["id"], oracle)
         check_scope(work, trial, expected)
     return checks
 

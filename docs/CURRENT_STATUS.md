@@ -35,6 +35,12 @@ still count.
 
 ## Development checkpoint 2026-12-14
 
+The [response format calibration](development/paired-format-results.md) measured eight additional
+sessions with no supplementary evidence. Named fields produced one accepted two-file edit
+at 7B. All four unlabelled answers omitted the required call. The declared rule selects Named
+for a fresh comparison. One paired win cannot establish a general benefit or a context effect.
+The new grader also reproduced all 32 earlier results under their original protocol.
+
 The [change contract producer](development/paired-cross.md) and two-module evaluation landed
 in `fc8bd3d8a870958837ef522c8620cd7b0d8edefc` (PR #85). They associate an observed direct
 import with public examples of requested and preserved behavior. The [four new tasks](development/paired-cross-results.md)
@@ -65,7 +71,7 @@ The stock guarded worker could not start on this host because Bubblewrap was una
 
 | Area | Evidence on this branch | Remaining gap |
 |---|---|---|
-| Two-module edits | Provider-only controls broke 12 caller checks. Most model answers omitted a required call. | Calibrate the response format before drawing conclusions about the context strategy. |
+| Two-module edits | Provider-only controls broke 12 caller checks. Most model answers omitted a required call. | Compare the four evidence strategies under the calibrated format on unseen cases. |
 | Adaptive behavior | On the 7B model, all three Nexus arms solved variance where Baseline failed. All four failed divide. | Only one paired win per Nexus arm. No separate evidence of a behavior-specific gain. Preserve the current defaults. |
 | Initial code changes | One of 16 primary proposals produced a patch. Nine of 16 did so with constrained generation and no tools. The tests caught one regression in the first cohort and five in the second. | No demonstrated acceptance gain on those four tasks. The later study used fresh functions. |
 | Evaluation | The historical Coder comparison rescored at 2/6 for each arm. A new 18-session replay scored 3/6 baseline and 2/6 for full and compact. The median prompt deltas reproduced. | Small repeated fixture, no reads, unexplained absolute prompt shift. |

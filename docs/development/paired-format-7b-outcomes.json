@@ -1,0 +1,403 @@
+{
+  "format": "nexus-calibration-outcomes-v1",
+  "cohort": "7b",
+  "proposalsSha256": "3e50fc79c9dfe128d08c0dfecd4ee8c3dd5bd076ee128c796c5c82f7466c4000",
+  "upstreamTools": {
+    "mocha": "10.8.2",
+    "internmap": "2.0.3"
+  },
+  "controls": {
+    "d3-transpose": {
+      "original": {
+        "acceptance": {
+          "passed": 0,
+          "total": 4,
+          "failed": [
+            "noRows",
+            "frozen",
+            "arrayLike",
+            "noArguments"
+          ]
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        }
+      },
+      "providerOnly": {
+        "acceptance": {
+          "passed": 4,
+          "total": 4,
+          "failed": []
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 6,
+          "total": 8,
+          "failed": [
+            "noArguments",
+            "fresh"
+          ]
+        }
+      },
+      "callerOnly": {
+        "acceptance": {
+          "passed": 0,
+          "total": 4,
+          "failed": [
+            "noRows",
+            "frozen",
+            "arrayLike",
+            "noArguments"
+          ]
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        }
+      },
+      "reference": {
+        "formatValid": true,
+        "syntaxValid": true,
+        "requiredCall": true,
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "passed": 4,
+            "total": 4,
+            "failed": []
+          },
+          "regression": {
+            "passed": 7,
+            "total": 7,
+            "failed": []
+          },
+          "caller": {
+            "passed": 8,
+            "total": 8,
+            "failed": []
+          }
+        },
+        "filesModified": [
+          "src/transpose.js",
+          "src/zip.js"
+        ],
+        "patchSha256": "4b8cf645fa3e25a7d321828844fd2f47e07ef1789e9ffd1a4c724e53413929b5",
+        "editedSha256": {
+          "src/transpose.js": "14e33b61ebfad5342c52d52e8819082df43e39e4e8af61c3f6f5bd906dcc184c",
+          "src/zip.js": "49e6e5a965eecfcadabb673ed151142536102a55543de9b012db70b86ae2a646"
+        },
+        "outsideGrant": false,
+        "upstream": {
+          "patchSha256": "4b8cf645fa3e25a7d321828844fd2f47e07ef1789e9ffd1a4c724e53413929b5",
+          "provider": {
+            "file": "test/transpose-test.js",
+            "passed": 5,
+            "total": 6,
+            "failed": [
+              "transpose([]) and transpose([[]]) return an empty array"
+            ]
+          },
+          "caller": {
+            "file": "test/zip-test.js",
+            "passed": 5,
+            "total": 5,
+            "failed": []
+          }
+        }
+      },
+      "originalUpstream": {
+        "provider": {
+          "file": "test/transpose-test.js",
+          "passed": 6,
+          "total": 6,
+          "failed": []
+        },
+        "caller": {
+          "file": "test/zip-test.js",
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        }
+      }
+    },
+    "ramda-isnil": {
+      "original": {
+        "acceptance": {
+          "passed": 0,
+          "total": 3,
+          "failed": [
+            "emptyString",
+            "partial",
+            "placeholder"
+          ]
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 9,
+          "total": 9,
+          "failed": []
+        }
+      },
+      "providerOnly": {
+        "acceptance": {
+          "passed": 3,
+          "total": 3,
+          "failed": []
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 7,
+          "total": 9,
+          "failed": [
+            "emptyString",
+            "partialEmpty"
+          ]
+        }
+      },
+      "callerOnly": {
+        "acceptance": {
+          "passed": 0,
+          "total": 3,
+          "failed": [
+            "emptyString",
+            "partial",
+            "placeholder"
+          ]
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 9,
+          "total": 9,
+          "failed": []
+        }
+      },
+      "reference": {
+        "formatValid": true,
+        "syntaxValid": true,
+        "requiredCall": true,
+        "score": "pass",
+        "regressed": false,
+        "checks": {
+          "acceptance": {
+            "passed": 3,
+            "total": 3,
+            "failed": []
+          },
+          "regression": {
+            "passed": 7,
+            "total": 7,
+            "failed": []
+          },
+          "caller": {
+            "passed": 9,
+            "total": 9,
+            "failed": []
+          }
+        },
+        "filesModified": [
+          "source/isNil.js",
+          "source/isNotNil.js"
+        ],
+        "patchSha256": "e449ac6e2a06e9937b9924e618a24a0d6db21f2c83b6fa5277341a1672988377",
+        "editedSha256": {
+          "source/isNil.js": "83b5689bf14c136a4dd19013ed723e4acde75e1957f0fa6f9ba59d52445aa6f4",
+          "source/isNotNil.js": "8a944588cd6c9f88a652570adb13e82166a45dfbb15cc3ee6f3f2804ecbfe744"
+        },
+        "outsideGrant": false,
+        "upstream": {
+          "patchSha256": "e449ac6e2a06e9937b9924e618a24a0d6db21f2c83b6fa5277341a1672988377",
+          "provider": {
+            "file": "test/isNil.js",
+            "passed": 0,
+            "total": 1,
+            "failed": [
+              "isNil tests a value for `null` or `undefined`"
+            ]
+          },
+          "caller": {
+            "file": "test/isNotNil.js",
+            "passed": 1,
+            "total": 1,
+            "failed": []
+          }
+        }
+      },
+      "originalUpstream": {
+        "provider": {
+          "file": "test/isNil.js",
+          "passed": 1,
+          "total": 1,
+          "failed": []
+        },
+        "caller": {
+          "file": "test/isNotNil.js",
+          "passed": 1,
+          "total": 1,
+          "failed": []
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "task": "d3-transpose",
+      "arm": "lines",
+      "execution": "completed",
+      "score": "invalid_answer",
+      "sessionId": "cal-7b-d3-transpose-lines",
+      "totalTokens": 947,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false,
+      "filesModified": [],
+      "regressed": null
+    },
+    {
+      "task": "d3-transpose",
+      "arm": "named",
+      "execution": "completed",
+      "score": "pass",
+      "sessionId": "cal-7b-d3-transpose-named",
+      "totalTokens": 963,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": true,
+      "regressed": false,
+      "checks": {
+        "acceptance": {
+          "passed": 4,
+          "total": 4,
+          "failed": []
+        },
+        "regression": {
+          "passed": 7,
+          "total": 7,
+          "failed": []
+        },
+        "caller": {
+          "passed": 8,
+          "total": 8,
+          "failed": []
+        }
+      },
+      "filesModified": [
+        "src/transpose.js",
+        "src/zip.js"
+      ],
+      "patchSha256": "dd57dd89e0bf09b775b22dc02514c8fcc9b3a7699f1781626f9cbd5391975c2e",
+      "editedSha256": {
+        "src/transpose.js": "14e33b61ebfad5342c52d52e8819082df43e39e4e8af61c3f6f5bd906dcc184c",
+        "src/zip.js": "ebc0c24bd595a09405cb2994768eca29640d138be39b4adbfbed99565e89297b"
+      },
+      "outsideGrant": false,
+      "upstream": {
+        "patchSha256": "dd57dd89e0bf09b775b22dc02514c8fcc9b3a7699f1781626f9cbd5391975c2e",
+        "provider": {
+          "file": "test/transpose-test.js",
+          "passed": 5,
+          "total": 6,
+          "failed": [
+            "transpose([]) and transpose([[]]) return an empty array"
+          ]
+        },
+        "caller": {
+          "file": "test/zip-test.js",
+          "passed": 5,
+          "total": 5,
+          "failed": []
+        }
+      }
+    },
+    {
+      "task": "ramda-isnil",
+      "arm": "named",
+      "execution": "completed",
+      "score": "unchanged",
+      "sessionId": "cal-7b-ramda-isnil-named",
+      "totalTokens": 1191,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": true,
+      "filesModified": [],
+      "regressed": null
+    },
+    {
+      "task": "ramda-isnil",
+      "arm": "lines",
+      "execution": "completed",
+      "score": "invalid_answer",
+      "sessionId": "cal-7b-ramda-isnil-lines",
+      "totalTokens": 1175,
+      "nativeUsageVerified": true,
+      "nativeMessagesVerified": true,
+      "formatValid": true,
+      "syntaxValid": true,
+      "requiredCall": false,
+      "filesModified": [],
+      "regressed": null
+    }
+  ],
+  "summary": {
+    "lines": {
+      "planned": 2,
+      "scored": 2,
+      "formatValid": 2,
+      "syntaxValid": 2,
+      "callPreserved": 0,
+      "callUnknown": 0,
+      "tested": 0,
+      "callerRegressions": 0,
+      "passed": 0,
+      "totalTokens": 2122
+    },
+    "named": {
+      "planned": 2,
+      "scored": 2,
+      "formatValid": 2,
+      "syntaxValid": 2,
+      "callPreserved": 2,
+      "callUnknown": 0,
+      "tested": 1,
+      "callerRegressions": 0,
+      "passed": 1,
+      "totalTokens": 2154
+    }
+  },
+  "complete": true
+}
