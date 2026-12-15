@@ -149,12 +149,18 @@ and 10 of 48 above. Remembering an overflow halved failed attempts
 and beat retrying in 36 of 48 overflow rounds. Neither listing policy
 consistently beat individual queries beyond the caps. Keep it offline.
 
-Next, compare bounded Git queries for explicit paths from the original
-module graph against recursive listings and individual lookups. Include
-the cost of discovering candidate paths, oversized unrelated directories,
-changed imports and missing or stale candidates. Fall back to an exact
-lookup for uncovered modules. Preserve clone and tree isolation, fresh
-VMs, independent verdicts, the textual oracle, scheduling and grants.
+The [explicit path experiment](../../docs/development/explicit-path-evaluation.md)
+included fresh discovery. It consistently beat individual reads in five
+of six Ramda cases and none on d3-array. Against both alternatives it
+won four Ramda cases above the caps. Uncovered imports and stale hints
+used exact lookups. Keep this experiment offline.
+
+Next, measure the cost of discovering original paths once across distinct
+task batches on a common base. Bind hints to the project, clone, original
+revision, tree and entry paths. Measure invalidation, changed imports,
+lookup and storage costs. Recheck each requested tree and fall back to
+individual reads on incomplete evidence. Never share bytes, VMs or
+verdicts between batches. Preserve the textual oracle, scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

@@ -190,6 +190,13 @@ the second listing attempt for the same clone, tree and source directory
 in that batch. The reader still checks each requested path in Git.
 All observed failures survived the split into independent check groups.
 
+The [explicit path comparison](explicit-path-evaluation.md) used the
+original module names as hints for each tree. New dependencies and
+missing paths triggered exact queries. Stale candidates disabled the
+whole listing. Including discovery, this beat both alternatives in four
+of six Ramda scenarios and none on d3-array. Conflict alerts, contract
+selection and worker grants remain unchanged.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,
