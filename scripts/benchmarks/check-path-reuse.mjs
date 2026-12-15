@@ -11,14 +11,7 @@ function count(n, min = 0) {
   assert.ok(Number.isSafeInteger(n) && n >= min);
 }
 
-export function checkSample(s, arm, base, graph, index, added, expectedHit) {
-  const hints = arm !== "individual";
-  const hit = expectedHit ?? (arm === "reuse" && [1, 2, 4].includes(index));
-  const names = graph.paths;
-  const extra = added ? (graph.project === "ramda" ?
-    ["source/identity.js", "source/internal/_identity.js"] : ["src/identity.js"]) : [];
-  const fallback = extra.length * 3;
-  const requested = names.length * 5 + fallback;
+export function checkReads(s, arm, base, requested, queries) {
   assert.equal(s.arm, arm);
   assert.match(s.evidence, /^[0-9a-f]{64}$/);
   for (const k of ["entries", "bytes", "hits", "evidence"]) assert.equal(s[k], base[k]);
@@ -31,20 +24,33 @@ export function checkSample(s, arm, base, graph, index, added, expectedHit) {
   assert.equal(s.entries + s.hits, requested);
   assert.equal(s["rev-parse"].calls, 3);
   assert.equal(s["write-tree"].calls, 2);
-  assert.equal(s["ls-tree"].calls, hints ? fallback : requested);
-  const { ns, ...listing } = s.listings;
-  const calls = hints ? 5 : 0;
-  assert.deepEqual(listing, { calls, invalid: 0, entries: names.length * calls,
-    bytes: calls * sum(names.map((p) => Buffer.byteLength(p) + 54)),
-    served: names.length * calls, missing: hints ? fallback : 0 });
-  assert.deepEqual(s.overflow, { entries: 0, bytes: 0, skipped: 0 });
+  assert.equal(s["ls-tree"].calls, queries);
   const work = [s.listings, s.blob, s["ls-tree"], s["rev-parse"], s["write-tree"]];
   for (const op of work) {
     count(op.calls);
     count(op.ns);
     assert.equal(op.calls > 0, op.ns > 0);
   }
-  let git = sum(work.map((op) => op.calls));
+  count(s.total, 1);
+  assert.ok(s.total > sum(work.map((op) => op.ns)) + (s.discovery ?? 0));
+  return sum(work.map((op) => op.calls));
+}
+
+export function checkSample(s, arm, base, graph, index, added, expectedHit) {
+  const hints = arm !== "individual";
+  const hit = expectedHit ?? (arm === "reuse" && [1, 2, 4].includes(index));
+  const names = graph.paths;
+  const extra = added ? (graph.project === "ramda" ?
+    ["source/identity.js", "source/internal/_identity.js"] : ["src/identity.js"]) : [];
+  const fallback = extra.length * 3;
+  const requested = names.length * 5 + fallback;
+  let git = checkReads(s, arm, base, requested, hints ? fallback : requested);
+  const { ns, ...listing } = s.listings;
+  const calls = hints ? 5 : 0;
+  assert.deepEqual(listing, { calls, invalid: 0, entries: names.length * calls,
+    bytes: calls * sum(names.map((p) => Buffer.byteLength(p) + 54)),
+    served: names.length * calls, missing: hints ? fallback : 0 });
+  assert.deepEqual(s.overflow, { entries: 0, bytes: 0, skipped: 0 });
   if (hints) {
     assert.equal(s.hit, hit);
     assert.deepEqual(s.fallback, extra);
@@ -56,8 +62,6 @@ export function checkSample(s, arm, base, graph, index, added, expectedHit) {
   } else {
     for (const key of ["hit", "size", "discovery", "discoveryCalls", "fallback"]) assert.equal(s[key], undefined);
   }
-  count(s.total, 1);
-  assert.ok(s.total > sum(work.map((op) => op.ns)) + (s.discovery ?? 0));
   return git;
 }
 

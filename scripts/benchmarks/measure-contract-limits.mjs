@@ -12,14 +12,14 @@ import { runContracts } from "./merge-contract-runner.mjs";
 const now = process.hrtime.bigint;
 
 // Only the untimed fixture oracle may read beyond the experimental cap.
-function shape(f, dir, tree, prefix) {
+export function shape(f, dir, tree, prefix) {
   const raw = f.git(["ls-tree", "-rz", "--full-tree", tree, "--", prefix + "/"], dir);
   assert.ok(raw.endsWith("\0"));
   return { entries: raw.split("\0").length - 1, bytes: Buffer.byteLength(raw) };
 }
 
-export async function prepareLimitCase(f, spec) {
-  const { prefix, fixture, pair, suite } = spec;
+export function padBase(f, spec) {
+  const { prefix, fixture } = spec;
   const original = shape(f, f.repo, fixture.revision, prefix);
   const { paths } = padding(spec, original);
   f.git(["switch", "codex/base"]);
@@ -29,6 +29,12 @@ export async function prepareLimitCase(f, spec) {
   assert.equal(parent, fixture.revision);
   assert.deepEqual(f.git(["diff", "--name-only", parent, revision]).split("\n"), paths);
   assert.deepEqual(f.git(["diff", "--diff-filter=A", "--name-only", parent, revision]).split("\n"), paths);
+  return { revision, parent, original, added: paths.length };
+}
+
+export async function prepareLimitCase(f, spec) {
+  const { prefix, fixture, pair, suite } = spec;
+  const { revision, parent, original, added } = padBase(f, spec);
   const [change] = prepareCases(f, {
     edits: fixture.edits, pairs: [[pair.id, "direct-import", [pair.left], [pair.right]]]
   });
@@ -39,7 +45,7 @@ export async function prepareLimitCase(f, spec) {
   const runs = await runContracts(f, row, drafts, { revision, suite });
   const dirs = [f.repo, drafts.other, drafts.dir, drafts.other, drafts.dir];
   const shapes = Object.values(runs).map(({ tree }, i) => shape(f, dirs[i], tree, prefix));
-  const reference = { parent, revision, original, added: paths.length, shapes, git, observed, runs };
+  const reference = { parent, revision, original, added, shapes, git, observed, runs };
   return { reference, drafts, row };
 }
 

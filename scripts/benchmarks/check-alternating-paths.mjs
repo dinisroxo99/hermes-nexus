@@ -31,7 +31,7 @@ function controls(spec, prior, cloneBytes) {
   });
 }
 
-function checkSequence(arm, samples, expected) {
+export function checkSequence(arm, samples, expected) {
   assert.equal(samples.length, 5);
   const individual = arm === "individual";
   const two = arm === "two";

@@ -35,6 +35,12 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+In the [directory comparison](development/tree-policy-evaluation.md),
+recursive listing beat two path lists in 22 of 24 paired rounds on
+the original directories. Above the limits two lists won 47 of 48.
+Every measured batch preserved the reference outcomes. This remains
+an offline experiment with no change to the installed service.
+
 In [alternating tasks](development/alternating-path-evaluation.md), two
 path lists under one 2,048-byte limit beat one list in both libraries.
 Only Ramda consistently beat individual reads, saving 40.4–41.3%.

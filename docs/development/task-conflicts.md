@@ -207,6 +207,12 @@ one slot evicted four times per sequence. Two slots served three hits
 and still used exact queries for new imports. The shared byte limit
 covers both the serialized identities and the original paths.
 
+The [directory comparison](tree-policy-evaluation.md) verified the same
+edits after adding unrelated files. Recursive listing won most rounds
+when the directory fit. Above either limit all 25 attempts per sequence
+fell back to individual queries. Two path lists avoided those failed
+attempts while preserving exact reads for new imports.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

@@ -165,13 +165,17 @@ gave both readers the same 2,048-byte budget. Two slots beat one in
 both projects. Ramda saved 40.4–41.3% over individual reads. The
 d3-array comparison missed the threshold. Keep the reader offline.
 
-Next, compare two bounded path lists with recursive listings and exact
-queries on the same alternating tasks. Test the original directories
-and the same edits with unrelated paths just above the listing limits.
-Include all discovery and failed listing costs. Require project, clone,
-revision, tree and ordered entry identity. Preserve exact fallback for
-new imports, independent task reads, VMs and verdicts, the textual
-oracle, scheduling and grants.
+The [directory comparison](../../docs/development/tree-policy-evaluation.md)
+found that Recursive beat Two in 22 of 24 rounds on original directories.
+Two beat Recursive in 47 of 48 above the limits. Its advantage over
+individual reads on d3-array did not repeat. Keep this study offline.
+
+Next, measure a switch from recursive listing to two path lists after
+the first confirmed overflow. Charge the failed attempt and subsequent
+discovery. Compare with fixed strategies on both directory sizes and
+include a change of base. Do not treat malformed replies or transient
+Git errors as evidence of overflow. Preserve exact fallback, independent
+task reads, VMs and verdicts, the textual oracle, scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
