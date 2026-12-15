@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "edits": {
+        "allocate": ["src/filter.js","const array = [];","const array = new Array();"],
+        "counter": ["src/filter.js","let index = -1;","let index = 0;"],
+        "map-index": ["src/map.js","mapper(value, index, values)","mapper(value, index + 1, values)"],
+        "map-args": ["src/map.js","mapper(value, index, values)","mapper(value, index)"],
+        "reduce-error": ["src/reduce.js","reducer is not a function","expected a function"],
+        "reduce-default": ["src/reduce.js","return value;","return value ?? null;"],
+        "every-index": ["src/every.js","let index = -1;","let index = 0;"],
+        "max-fallback": ["src/maxIndex.js","return maxIndex;","return maxIndex ?? -1;"],
+        "mode-start": ["src/mode.js","let modeCount = 0;","let modeCount = -1;"],
+        "mode-end": ["src/mode.js","return modeValue;","return modeValue ?? null;"],
+        "extent-tuple": ["src/extent.js","return [min, max];","return [min ?? null, max ?? null];"],
+        "extent-record": ["src/extent.js","return [min, max];","return {min, max};"]
+      },
+      "pairs": [
+        ["contiguous","competing",["allocate"],["counter"]],
+        ["rounding","competing",["map-index"],["map-args"]],
+        ["distant","separate-hunks",["reduce-error"],["reduce-default"]],
+        ["equivalent","identical",["every-index"],["every-index","max-fallback"]],
+        ["boundaries","separate-hunks",["mode-start"],["mode-end"]],
+        ["absent","competing",["extent-tuple"],["extent-record"]],
+        ["outdated","separate-hunks",["reduce-error","max-fallback"],["reduce-default"]],
+        ["partial","separate-hunks",["mode-start","max-fallback"],["mode-end"]],
+        ["undisclosed","competing",["map-index","max-fallback"],["map-args"]],
+        ["diverged","identical",["allocate"],["allocate","max-fallback"]]
+      ],
+      "conditions": {
+        "absent": "absent",
+        "outdated": "stale",
+        "partial": "missing_file",
+        "undisclosed": "undeclared",
+        "diverged": "distinct_parent"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "edits": {
+        "null-example": ["test/defaultTo.js","eq(42, defaultTo42(null));","eq(0, R.defaultTo(0, null));"],
+        "missing-example": ["test/defaultTo.js","eq(42, defaultTo42(undefined));","eq(1, R.defaultTo(1, undefined));"],
+        "round-down": ["source/drop.js","Math.max(0, n)","Math.max(0, Math.floor(n))"],
+        "round-up": ["source/drop.js","Math.max(0, n)","Math.max(0, Math.ceil(n))"],
+        "all-positive": ["test/all.js","eq(R.all(even, [2, 4, 6, 8, 10, 12]), true);","eq(R.all(even, [0, 2, 4]), true);"],
+        "all-empty": ["test/all.js","eq(R.all(T, []), true);","eq(R.all(even, []), true);"],
+        "odd-example": ["test/any.js","eq(R.any(odd, [2, 4, 6, 8, 10, 12]), false);","eq(R.any(odd, [0, 4]), false);"],
+        "append-twice": ["source/append.js","return _concat(list, [el]);","return _concat(list, [el, el]);"],
+        "adjust-length": ["source/adjust.js","var len = list.length;","const len = list.length;"],
+        "adjust-copy": ["source/adjust.js","return _list;","return _list.slice();"],
+        "all-first": ["source/all.js","var idx = 0;","var idx = 1;"],
+        "all-last": ["source/all.js","var idx = 0;","var idx = list.length - 1;"]
+      },
+      "pairs": [
+        ["contiguous","competing",["null-example"],["missing-example"]],
+        ["rounding","competing",["round-down"],["round-up"]],
+        ["distant","separate-hunks",["all-positive"],["all-empty"]],
+        ["equivalent","identical",["odd-example"],["odd-example","append-twice"]],
+        ["boundaries","separate-hunks",["adjust-length"],["adjust-copy"]],
+        ["absent","competing",["all-first"],["all-last"]],
+        ["outdated","separate-hunks",["all-positive","append-twice"],["all-empty"]],
+        ["partial","separate-hunks",["adjust-length","append-twice"],["adjust-copy"]],
+        ["undisclosed","competing",["round-down","append-twice"],["round-up"]],
+        ["diverged","identical",["null-example"],["null-example","append-twice"]]
+      ],
+      "conditions": {
+        "absent": "absent",
+        "outdated": "stale",
+        "partial": "missing_file",
+        "undisclosed": "undeclared",
+        "diverged": "distinct_parent"
+      }
+    }
+  ]
+}

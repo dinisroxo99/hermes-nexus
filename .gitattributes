@@ -49,3 +49,5 @@ docs/development/task-conflict-d3-128k.json text eol=lf
 docs/development/task-conflict-summary.json text eol=lf
 scripts/benchmarks/shared-path-holdouts.json text eol=lf
 docs/development/shared-path-results.json text eol=lf
+scripts/benchmarks/edit-range-cases.json text eol=lf
+docs/development/edit-range-results.json text eol=lf

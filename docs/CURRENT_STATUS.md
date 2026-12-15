@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [offline range experiment](development/edit-range-evaluation.md)
+compared 68 pairs with 136 actual Git merges. Given both proposed edits,
+lowering priority for identical or separated changes reduced false alarms
+from eight to four and six to one on the two earlier groups. On 20 fresh
+pairs the count fell from 12 to nine. Both methods missed two conflicts
+involving undeclared writes. The experiment preserved every serialization
+recommendation. It leaves the public API, live alerts and permissions intact.
+
 The [shared-path advisory](development/shared-path-advisory.md) flagged all
 five missed Git conflicts on the 32 previous pairs and five more on 16
 fresh pairs. Counting these hints alongside serialization added four and

@@ -131,6 +131,12 @@ The result stays `not_evaluated` with `severity: null`, empty overlaps and
 nor a Git conflict. It never grants access or directs Hermes to serialize
 tasks. Its absence cannot establish safety. See the [merge evaluation](shared-path-advisory.md).
 
+An [offline edit comparison](edit-range-evaluation.md) tested whether two
+complete drafts could lower the priority of a subset of these advisories.
+The endpoint accepts the same task intents as before. Keep proposed file
+contents out of the request. The experiment leaves all runtime decisions
+and serialization recommendations unchanged.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

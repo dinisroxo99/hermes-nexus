@@ -7,14 +7,18 @@ import { createTaskConflictsHandler } from "../../src/routes/task-conflicts.rout
 
 const projectId = "PrJ_Conflicts";
 
-function checkout(f, name, registry) {
+function checkout(f, name, registry, parent) {
   const dir = f.worktree(name);
+  if (parent) {
+    assert.match(parent, /^[a-f0-9]{40}$/);
+    f.git(["switch", "--detach", parent], dir);
+  }
   const worktree = { rootId: "study", relativePath: name };
   const task = { title: "Observe starting revision" };
   const { revision } = buildProjectTaskContext({ projectId, worktree, task }, { registry });
   const { status, commitSha, branch, dirty, isLinkedWorktree, repositoryIdentity, worktreeId } = revision;
   assert.equal(status, "available");
-  assert.equal(commitSha, f.git(["rev-parse", "HEAD"]));
+  assert.equal(commitSha, parent ?? f.git(["rev-parse", "HEAD"]));
   assert.equal(isLinkedWorktree, true);
   assert.equal(dirty, false);
   assert.equal(f.git(["status", "--porcelain"], dir), "");
@@ -56,13 +60,13 @@ async function predict(handler, left, right, includeAdvisory) {
     ...(includeAdvisory && data.sharedPathAdvisory ? { sharedPathAdvisory: data.sharedPathAdvisory } : {}) };
 }
 
-export function taskRequests(f) {
+export function taskRequests(f, rightParent) {
   const manualProjectsFile = join(f.root, "projects.json");
   const registry = { roots: [{ id: "study", path: f.root }], manualProjectsFile,
     discoveredProjectsFile: join(f.root, "discovered-projects.json") };
   f.write("projects.json", JSON.stringify([{ name: "study", rootId: "study", relativePath: "main", projectId }]), f.root);
   const a = checkout(f, "left", registry);
-  const b = checkout(f, "right", registry);
+  const b = checkout(f, "right", registry, rightParent);
   assert.notEqual(a.expectedRevision.worktreeId, b.expectedRevision.worktreeId);
   const dependencies = {
     getProjectConfig: () => ({ dataDir: f.root }), getConfiguredProjectRoots: () => registry.roots
@@ -74,8 +78,8 @@ export function taskRequests(f) {
   return { projectId, dependencies, intents };
 }
 
-export function observePairs(f, compactBytes, includeAdvisory = false) {
-  const { dependencies, intents } = taskRequests(f);
+export function observePairs(f, compactBytes, includeAdvisory = false, rightParent) {
+  const { dependencies, intents } = taskRequests(f, rightParent);
   const handler = createTaskConflictsHandler(dependencies);
   return async (pair) => {
     const [left, right] = intents(pair);

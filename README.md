@@ -77,7 +77,8 @@ For a registered project, the service can:
 - Compare proposed tasks across revisions and report corroborated dependencies and declaration overlaps.
   [Task conflicts](docs/development/task-conflicts.md) ·
   [Comparison with 64 Git merges](docs/development/task-conflict-evaluation.md) ·
-  [Shared paths when scope analysis is inconclusive](docs/development/shared-path-advisory.md)
+  [Shared paths when scope analysis is inconclusive](docs/development/shared-path-advisory.md) ·
+  [Proposed edits and review priority](docs/development/edit-range-evaluation.md)
 - Produce a reviewable patch in an isolated Hermes worker using explicit operator grants intersected with
   fresh scope results. An independent oracle verified a real locally selected edit.
   [Guarded worker](docs/development/hermes-guarded-worker.md)
