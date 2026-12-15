@@ -143,6 +143,12 @@ Rechecking the final commits recovered conflicts that an earlier draft
 could not reveal. This is a local benchmark. The endpoint does not receive
 drafts or inspect other tasks' branches.
 
+The [final interval study](final-range-evaluation.md) compared a single
+enclosing interval with separate edits read from the exact final Git
+objects. Both simulations preserve serialization and keep priority when
+evidence is incomplete or ambiguous. They run in disposable benchmark
+fixtures. They add no API fields, live scheduling behavior or permissions.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

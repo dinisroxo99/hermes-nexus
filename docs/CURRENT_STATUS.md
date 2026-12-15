@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [final interval comparison](development/final-range-evaluation.md)
+preserved all 30 detected Git conflicts in 68 pairs. Clean merges flagged
+for review fell from 31 to 22 using a single enclosing interval and to 19
+using separate intervals. The latter rule reduced false alarms from 12 to
+three in 24 fresh pairs. Twelve of the 19 remaining clean reviews were
+serialization recommendations. Keep these decisions unchanged pending
+evidence about behavioral compatibility. The experiment is offline.
+
 The [draft drift experiment](development/draft-drift-evaluation.md)
 recovered both previously missed conflicts without adding clean reviews to
 the initial range comparison on those 20 pairs. On 24 new pairs the
