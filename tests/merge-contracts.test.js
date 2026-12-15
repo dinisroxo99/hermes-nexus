@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { classify, draftProject, manifest, score } from "../scripts/benchmarks/check-merge-contracts.mjs";
 import { scanChecks, scanResult } from "../scripts/benchmarks/check-merge-scan.mjs";
+import { calibratedSummary, calibrationChecks } from "../scripts/benchmarks/verify-merge-contracts.mjs";
 
 const read = (file) => JSON.parse(readFileSync(new URL("../docs/development/" + file, import.meta.url)));
 const primary = read("merge-contract-results.json");
@@ -136,4 +137,32 @@ test("the separate scan sweep agrees with an independent index calculation on al
     copy.contracts.left.tree = copy.contracts.base.tree;
     assert.throws(() => scanResult(copy, base));
   }
+});
+
+test("calibration is bound to the missed primary observation and preserves matched controls", () => {
+  const { primarySha256, inputs, extra, ...result } = read("merge-calibration-results.json");
+  const digest = createHash("sha256").update(JSON.stringify(primary, null, 2) + "\n").digest("hex");
+  assert.equal(primarySha256, digest);
+  const names = Object.keys(calibrationChecks());
+  assert.equal(inputs, 81);
+  assert.equal(names.length, 81);
+  const expected = names.filter((name) => {
+    const values = JSON.parse(name);
+    const shifted = values.map((value, i) => value - i);
+    return values.indexOf(Math.min(...values)) !== shifted.indexOf(Math.min(...shifted));
+  });
+  assert.equal(expected.length, 59);
+  assert.deepEqual(extra[0].failures.forward, expected);
+  assert.deepEqual(extra[1].failures.forward, []);
+  const calibrated = calibratedSummary(primary, extra);
+  assert.deepEqual(result, { version: 1, ...calibrated });
+  assert.equal(calibrated.controlsPass, true);
+  assert.equal(calibrated.summary.interactions, 8);
+  assert.equal(primary.summary.interactions, 7);
+  assert.equal(primary.controlsPass, false);
+  const broken = structuredClone(extra);
+  broken[0].failures.left = [names[0]];
+  assert.equal(calibratedSummary(primary, broken).controlsPass, false);
+  broken[0].failures.forward = [];
+  assert.throws(() => calibratedSummary(primary, broken));
 });
