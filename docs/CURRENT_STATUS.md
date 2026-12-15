@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [within-task path study](development/task-paths-evaluation.md)
+reused module names from exact base reads after an interrupted probe.
+At 73,729 bytes it beat the previous fallback in 30 of 32 rounds and
+reduced Ramda Git calls from 834 to 462 per five tasks. Its advantage
+over two reusable lists missed the threshold. All 86,400 contract
+outcomes matched. The study leaves the installed plugin unchanged.
+
 The [single-task fallback](development/task-fallback-evaluation.md)
 avoided 20 Git calls per five tasks above 72 KiB. It saved 9.0–9.8%
 over repeated listings on d3-array. Ramda missed the threshold and
