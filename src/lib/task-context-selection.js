@@ -7,6 +7,7 @@ import { AGENT_MANIFEST_LIMITS } from "./agent-manifest.js";
 import { isTestPath } from "./test-path.js";
 import { checkStageInputs } from "./workflow-stage-inputs.js";
 import { checkStageReferences } from "./workflow-stage-references.js";
+import { checkStageDependencies } from "./workflow-stage-dependencies.js";
 
 const within = (file, directory) => directory === "." || file === directory || file.startsWith(`${directory}/`);
 const stem = (file) => path.posix.basename(file).replace(/\.[^.]+$/, "").replace(/(?:\.(?:test|spec)|_test|Tests?)$/i, "").replace(/^test_/i, "").toLowerCase();
@@ -172,14 +173,21 @@ function describeStage(section, stage, selected, { indexed, byPath }) {
   const sourceStatus = observed ? "indexed" : ambiguous ? "ambiguous" : "unavailable";
   section.workflowStage = { id, contextPath, declaredOnly: true, trust: "untrusted_request_text", sourceStatus };
   if (!observed || !section.items.length || section.items[0].excerpt?.truncated) section.status = "partial";
-  if (!stage.suppliedInputs) return;
-  section.workflowStage.suppliedInputs = stage.suppliedInputs;
+  if (stage.suppliedInputs) section.workflowStage.suppliedInputs = stage.suppliedInputs;
   if (stage.inputReferences) {
     section.workflowStage.inputReferencesSha256 = contextDigest(JSON.stringify(stage.inputReferences));
+  }
+  if (stage.dependencyStages) {
+    section.workflowStage.dependencyStagesSha256 = contextDigest(JSON.stringify(stage.dependencyStages));
   }
   if (!observed || !section.items.length) return;
   // Keep the result with its evidence so pack trimming cannot strand a positive check.
   const item = section.items[0];
+  if (stage.dependencyStages) {
+    item.dependencyCheck = checkStageDependencies(stage, { indexed, byPath }, item.excerpt);
+    if (item.dependencyCheck.status !== "acyclic") section.status = "partial";
+  }
+  if (!stage.suppliedInputs) return;
   item.inputCheck = checkStageInputs(stage, byPath.get(contextPath).text, item.excerpt);
   if (item.inputCheck.status !== "covered") section.status = "partial";
   if (stage.inputReferences && item.inputCheck.required) {
