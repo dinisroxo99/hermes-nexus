@@ -42,3 +42,5 @@ scripts/benchmarks/stage-reference-cases.json text eol=lf
 docs/development/stage-reference-results.json text eol=lf
 docs/development/stage-dependency-results.json text eol=lf
 docs/development/stage-transition-results.json text eol=lf
+scripts/benchmarks/conflict-cases.json text eol=lf
+docs/development/task-conflict-results.json text eol=lf

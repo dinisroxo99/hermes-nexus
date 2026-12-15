@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "edits": {
+        "null-index": ["src/leastIndex.js","return min;","return min < 0 ? null : min;"],
+        "undefined-index": ["src/leastIndex.js","return min;","return min < 0 ? undefined : min;"],
+        "keep-last-tie": ["src/leastIndex.js","compare(value, minValue) < 0","compare(value, minValue) <= 0"],
+        "reuse-accessor": ["src/leastIndex.js","compare.length === 1","compare.length < 2"],
+        "scan-empty": ["src/scan.js","index < 0 ? undefined","index < 0 ? null"],
+        "scan-guard": ["src/scan.js","index < 0 ? undefined","index == null || index < 0 ? undefined"],
+        "copy-input": ["src/scan.js","leastIndex(values, compare)","leastIndex(Array.from(values), compare)"],
+        "equal-null": ["src/ascending.js","a == null || b == null ? NaN","a == null || b == null ? 0"],
+        "sort-null": ["src/ascending.js","a == null || b == null ? NaN","a == null ? 1 : b == null ? -1"],
+        "sample-floor": ["src/variance.js","if (count > 1)","if (count > 2)"],
+        "population": ["src/variance.js","sum / (count - 1)","sum / count"],
+        "clamp": ["src/deviation.js","Math.sqrt(v)","Math.sqrt(Math.max(0, v))"],
+        "explicit-accumulator": ["src/variance.js","let delta;","let delta = 0;"],
+        "nonnegative-count": ["src/count.js","return count;","return Math.max(0, count);"],
+        "finite-sum": ["src/sum.js","return sum;","return Number.isFinite(sum) ? sum : NaN;"],
+        "skip-nan": ["src/sum.js","if (value = +value)","if (Number.isFinite(value = +value))"],
+        "lower-median": ["src/median.js","return quantile(values, 0.5, valueof);","return quantile(values, 0.25, valueof);"],
+        "upper-index": ["src/median.js","return quantileIndex(values, 0.5, valueof);","return quantileIndex(values, 0.75, valueof);"],
+        "zero-empty": ["src/mean.js","if (count) return sum / count;","return count ? sum / count : 0;"],
+        "skip-empty": [
+          "src/quantile.js",
+          "|| isNaN(p = +p)) return;\n  if (p <= 0 || n < 2) return min(values);",
+          "|| isNaN(p = +p)) return null;\n  if (p <= 0 || n < 2) return min(values);"
+        ],
+        "negative-test": ["test/scan-test.js","scan([0, 1]), 0","scan([-1, 0]), 0"],
+        "tie-test": ["test/scan-test.js","scan([0, 1]), 0","scan([0, 0]), 0"]
+      },
+      "pairs": [
+        ["sentinel","competing",["null-index"],["undefined-index"]],
+        ["adjacent","competing",["copy-input"],["scan-guard"]],
+        ["normalization","competing",["equal-null"],["sort-null"]],
+        ["two-files","competing",["sample-floor","clamp"],["population"]],
+        ["test-change","competing",["negative-test"],["tie-test"]],
+        ["function-ends","separate-hunks",["reuse-accessor"],["null-index"]],
+        ["exports","separate-hunks",["lower-median"],["upper-index"]],
+        ["accumulator","separate-hunks",["explicit-accumulator"],["population"]],
+        ["same-fix","identical",["skip-nan"],["skip-nan","nonnegative-count"]],
+        ["index-scan","direct-import",["keep-last-tie"],["scan-guard"]],
+        ["order-index","direct-import",["equal-null"],["reuse-accessor"]],
+        ["variance-root","direct-import",["population"],["clamp"]],
+        ["quantile-median","direct-import",["skip-empty"],["lower-median"]],
+        ["mean-count","different",["zero-empty"],["nonnegative-count"]],
+        ["sum-variance","different",["finite-sum"],["explicit-accumulator"]],
+        ["scan-count","different",["scan-empty"],["nonnegative-count"]]
+      ]
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "edits": {
+        "mean-null": ["source/mean.js","return sum(list) / list.length;","return list.length ? sum(list) / list.length : null;"],
+        "mean-zero": ["source/mean.js","return sum(list) / list.length;","return list.length ? sum(list) / list.length : 0;"],
+        "empty-null": ["source/median.js","return NaN;","return null;"],
+        "empty-zero": ["source/median.js","return NaN;","return 0;"],
+        "numeric-sort": ["source/median.js","return a < b ? -1 : a > b ? 1 : 0;","return Number(a) - Number(b);"],
+        "copy-list": ["source/median.js","Array.prototype.slice.call(list, 0)","Array.from(list)"],
+        "strict-add": ["source/add.js","Number(a) + Number(b)","a + b"],
+        "int-add": ["source/add.js","Number(a) + Number(b)","Math.trunc(a) + Math.trunc(b)"],
+        "next-even": ["source/inc.js","add(1)","add(2)"],
+        "next-ten": ["source/inc.js","add(1)","add(10)"],
+        "previous-even": ["source/dec.js","add(-1)","add(-2)"],
+        "safe-divide": ["source/divide.js","return a / b;","return b === 0 ? NaN : a / b;"],
+        "finite-product": ["source/multiply.js","return a * b;","return Number(a) * Number(b);"],
+        "sum-cast": ["source/sum.js","reduce(add, 0)","reduce(function(total, x) { return add(total, Number(x)); }, 0)"],
+        "max-tie": ["source/max.js","if (a === b) { return b; }","if (a === b) { return a; }"],
+        "max-text": ["source/max.js","var stringA = toString(a);","var stringA = String(a);"],
+        "min-tie": ["source/min.js","if (a === b) { return a; }","if (a === b) { return b; }"],
+        "min-text": ["source/min.js","var stringA = toString(a);","var stringA = String(a);"],
+        "negative-test": ["test/mean.js","eq(R.mean([2]), 2);","eq(R.mean([-2]), -2);"],
+        "zero-test": ["test/mean.js","eq(R.mean([2]), 2);","eq(R.mean([0]), 0);"]
+      },
+      "pairs": [
+        ["mean-empty","competing",["mean-null"],["mean-zero"]],
+        ["median-empty","competing",["empty-zero"],["empty-null"]],
+        ["coercion","competing",["strict-add"],["int-add"]],
+        ["two-files","competing",["next-even","previous-even"],["next-ten"]],
+        ["test-change","competing",["negative-test"],["zero-test"]],
+        ["median-branches","separate-hunks",["empty-null"],["numeric-sort"]],
+        ["maximum","separate-hunks",["max-tie"],["max-text"]],
+        ["minimum","separate-hunks",["min-tie"],["min-text"]],
+        ["same-fix","identical",["safe-divide"],["safe-divide","finite-product"]],
+        ["mean-median","direct-import",["mean-zero"],["copy-list"]],
+        ["add-inc","direct-import",["strict-add"],["next-even"]],
+        ["add-dec","direct-import",["int-add"],["previous-even"]],
+        ["sum-mean","direct-import",["sum-cast"],["mean-null"]],
+        ["multiply-divide","different",["finite-product"],["safe-divide"]],
+        ["max-min","different",["max-tie"],["min-text"]],
+        ["inc-dec","different",["next-ten"],["previous-even"]]
+      ]
+    }
+  ]
+}
