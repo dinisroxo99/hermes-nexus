@@ -63,3 +63,5 @@ scripts/benchmarks/selection-cases.json text eol=lf
 docs/development/selection-results.json text eol=lf
 scripts/benchmarks/fallback-cases.json text eol=lf
 docs/development/fallback-results.json text eol=lf
+scripts/benchmarks/timing-cases.json text eol=lf
+docs/development/timing-results.json text eol=lf
