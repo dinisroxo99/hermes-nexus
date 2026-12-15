@@ -191,13 +191,19 @@ the threshold. When four smaller trees followed a large base, skipping
 their usable listings cost 68 extra calls on Ramda. All 86,400 timed
 contract outcomes matched.
 
-Next, collect bounded module names from the exact base reads after
-the buffer fills. Measure resolving these paths in each subsequent
-tree, charging all collection, validation, literal calls and exact
-fallback for new imports. Compare uniform and mixed tree sizes.
-Discard all new hints at task end. Preserve independent reads, VMs
-and verdicts, the textual oracle, scheduling and grants. Keep the
-experiment offline.
+The [path collection study](../../docs/development/task-paths-evaluation.md)
+used exact base reads to supply paths for the rest of each task.
+At 73,729 bytes it beat the previous fallback in 30 of 32 rounds and
+recovered the 68 calls lost in the mixed Ramda control. The comparison
+with two reusable lists missed the threshold. All 86,400 timed contract
+outcomes matched.
+
+Next, compare collecting paths during the first exact base visit after
+a complete validated overflow with paying for separate discovery.
+Measure cold and alternating tasks, including changed imports. Keep
+interrupted probes inconclusive. Charge all validation, discovery and
+exact fallback. Preserve independent reads, VMs and verdicts, the
+textual oracle, scheduling and grants. Keep the experiment offline.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

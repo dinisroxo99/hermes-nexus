@@ -29,7 +29,7 @@ function treeVisits(f, item, drafts, git) {
   });
 }
 
-async function probe(f, item, base, edited) {
+async function probe(f, item, base, edited, arms) {
   f.git(["switch", "--detach", item.revision]);
   const { project } = item.spec;
   const suite = item.limit.suite;
@@ -37,13 +37,14 @@ async function probe(f, item, base, edited) {
   const binding = { project, revision: item.revision, tree: visits[0].tree };
   const observations = {};
   let evidence;
-  for (const arm of ["individual", "wide", "task"]) {
+  for (const arm of arms) {
+    const collecting = arm === "collect" && item.padded;
     const plan = arm === "individual" ? null :
       createSwitch({ arm, recordTransport: true }).select(f, binding, suite);
     const input = plan ? plan.recursive : treeReader(f, { reuse: true, indexed: false });
     if (plan) {
       assert.equal(plan.reason, null);
-      assert.equal(plan.mode, arm === "task" && item.padded ? "exact" : "recursive");
+      assert.equal(plan.mode, collecting ? "collect" : arm === "task" && item.padded ? "exact" : "recursive");
       assert.equal(plan.probe.transport.failure, item.padded ? "buffer" : null);
     }
     for (const { cwd, tree, expected } of visits) {
@@ -65,11 +66,20 @@ async function probe(f, item, base, edited) {
     assert.equal(served, (calls - failed) * modules);
     assert.equal(exact + served, 5 * modules);
     observations[arm] = { calls, invalid, skipped, served, exact, blobs: stats.blob.calls };
+    if (collecting) {
+      const { ns, ...collection } = stats.collection;
+      assert.ok(ns > 0);
+      assert.deepEqual(collection.names, item.reference.graphs[2].paths);
+      assert.equal(collection.literalCalls, 4);
+      assert.equal(collection.baseReads, modules);
+      assert.equal(collection.laterExact, 0);
+      observations[arm].collection = collection;
+    } else assert.equal(stats.collection, undefined);
   }
   return { project, base: item.id, visits: visits.map(({ stage, tree }) => ({ stage, tree })), observations };
 }
 
-async function mixed(f, small, large) {
+async function mixed(f, small, large, arms) {
   const { fixture, pair } = small.limit;
   const [change] = prepareCases(f, {
     edits: fixture.edits, pairs: [[pair.id, "direct-import", [pair.left], [pair.right]]]
@@ -79,15 +89,19 @@ async function mixed(f, small, large) {
   const padded = await prepareLimitCase(f, large.limit);
   assert.deepEqual(padded.reference, large.control);
   const expanded = treeVisits(f, large, padded.drafts, padded.reference.git);
-  return [await probe(f, large, expanded, compact), await probe(f, small, compact, expanded)];
+  return [await probe(f, large, expanded, compact, arms), await probe(f, small, compact, expanded, arms)];
 }
 
-if (process.argv[1] === import.meta.filename) {
+export async function mixedVisits(directory, arms = ["individual", "wide", "task"]) {
   const cases = confirmationCases();
   const observations = [];
   for (const small of cases.filter((item) => !item.padded)) {
     const large = cases.find((item) => item.id === small.spec.project + "-73729");
-    observations.push(...await inRepository(resolve(process.argv[2]), small.spec, (f) => mixed(f, small, large)));
+    observations.push(...await inRepository(resolve(directory), small.spec, (f) => mixed(f, small, large, arms)));
   }
-  console.log(JSON.stringify(observations, null, 1));
+  return observations;
+}
+
+if (process.argv[1] === import.meta.filename) {
+  console.log(JSON.stringify(await mixedVisits(process.argv[2]), null, 1));
 }

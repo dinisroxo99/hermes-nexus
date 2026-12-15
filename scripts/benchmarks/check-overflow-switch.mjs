@@ -21,15 +21,17 @@ function normalized(item, arm, samples, budget) {
   const interrupted = budget !== undefined && bytes > budget;
   const confirmed = item.padded && !interrupted;
   const exactOnly = arm === "task" && interrupted;
+  const collecting = arm === "collect" && interrupted;
   const mode = confirmed ? "two" : "recursive";
   return samples.map((s, i) => {
     assert.equal(s.arm, arm);
-    if (arm !== "switch" && arm !== "wide" && arm !== "task") {
+    if (!collecting) assert.equal(s.collection, undefined);
+    if (!["switch", "wide", "task", "collect"].includes(arm)) {
       assert.equal(s.decision, undefined);
       return s;
     }
     const { ns, probeNs, probe, reason } = s.decision;
-    assert.equal(s.decision.mode, exactOnly ? "exact" : mode);
+    assert.equal(s.decision.mode, collecting ? "collect" : exactOnly ? "exact" : mode);
     assert.equal(reason, confirmed && !i ? item.kind : null);
     assert.ok(Number.isSafeInteger(ns) && ns > 0 && ns < s.total);
     assert.ok(Number.isSafeInteger(probeNs) && probeNs >= 0 && ns > probeNs);
@@ -71,7 +73,7 @@ export function summarizeSwitch(item, session, prior, study) {
   const metrics = {}, times = {}, results = {};
   for (const arm of [...study.comparators, study.candidate]) {
     const budget = study.budgets?.[arm];
-    const totals = [], decisions = [], probes = [], discovery = [];
+    const totals = [], decisions = [], probes = [], discovery = [], collection = [];
     let counts;
     for (const round of session.rounds) {
       const tasks = round.find((seq) => seq[0].arm === arm);
@@ -79,7 +81,8 @@ export function summarizeSwitch(item, session, prior, study) {
       const mode = samples[0].arm;
       const interrupted = budget !== undefined && item.expectedShape.bytes > budget;
       const exactOnly = arm === "task" && interrupted;
-      const stats = mode === "recursive" ? checkRecursive(item, samples, expected, { interrupted, exactOnly }) :
+      const stats = arm === "collect" && interrupted ? study.checkCollected(samples, expected) :
+        mode === "recursive" ? checkRecursive(item, samples, expected, { interrupted, exactOnly }) :
         checkSequence(mode, samples, expected);
       // The recursive reader already includes its own successful probe.
       // Only a discarded reader has separate listing work.
@@ -98,7 +101,17 @@ export function summarizeSwitch(item, session, prior, study) {
         observed.interrupted = probes.filter((p) => p.transport.failure === "buffer").length;
         observed.completeBytes = sum(probes.map((p) => p.transport.received ?? 0));
       }
-      if (study.candidate === "task") observed.skipped = sum(samples.map((s) => s.overflow.skipped));
+      if (study.candidate === "task" || study.candidate === "collect") {
+        observed.skipped = sum(samples.map((s) => s.overflow.skipped));
+      }
+      if (arm === "collect") {
+        const traces = samples.flatMap((s) => s.collection ? [s.collection] : []);
+        for (const key of ["literalCalls", "baseReads", "laterExact"]) {
+          observed[key] = sum(traces.map((s) => s[key]));
+        }
+        observed.peakPayload = Math.max(0, ...traces.map((s) => s.bytes));
+        collection.push(sum(traces.map((s) => s.ns)));
+      }
       counts ??= observed;
       assert.deepEqual(observed, counts);
       totals.push(sum(tasks.map((s) => s.total)));
@@ -109,6 +122,7 @@ export function summarizeSwitch(item, session, prior, study) {
     times[arm] = totals;
     metrics[arm] = { ...counts, total: distribution(totals), decision: distribution(decisions),
       probe: distribution(probes), discovery: distribution(discovery) };
+    if (arm === "collect") metrics[arm].collection = distribution(collection);
   }
   for (const arm of study.comparators) results[arm] = comparison(times[arm], times[study.candidate]);
   return { metrics, results };

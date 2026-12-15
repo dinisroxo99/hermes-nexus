@@ -233,6 +233,12 @@ buffer. The next task probed again. It saved 20 calls in five tasks
 when every tree exceeded the limit. In the mixed control, skipping
 four usable listings added 68 calls on Ramda. This remains offline.
 
+The [path collection study](task-paths-evaluation.md) resolved names
+from the initial exact reads in each later Git tree. In the same
+mixed control it recovered those 68 calls. Each task discarded the
+list after use. New imports still required exact queries. No change
+was made to conflict scoring or scheduling.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

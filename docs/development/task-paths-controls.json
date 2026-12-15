@@ -1,0 +1,280 @@
+[
+ {
+  "project": "d3-array",
+  "base": "d3-array-73729",
+  "visits": [
+   {
+    "stage": "base",
+    "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40"
+   },
+   {
+    "stage": "left",
+    "tree": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a"
+   },
+   {
+    "stage": "right",
+    "tree": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b"
+   },
+   {
+    "stage": "forward",
+    "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b"
+   },
+   {
+    "stage": "reverse",
+    "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b"
+   }
+  ],
+  "observations": {
+   "individual": {
+    "calls": 0,
+    "invalid": 0,
+    "skipped": 0,
+    "served": 0,
+    "exact": 10,
+    "blobs": 8
+   },
+   "wide": {
+    "calls": 5,
+    "invalid": 1,
+    "skipped": 0,
+    "served": 8,
+    "exact": 2,
+    "blobs": 8
+   },
+   "task": {
+    "calls": 1,
+    "invalid": 1,
+    "skipped": 4,
+    "served": 0,
+    "exact": 10,
+    "blobs": 8
+   },
+   "collect": {
+    "calls": 5,
+    "invalid": 1,
+    "skipped": 0,
+    "served": 8,
+    "exact": 2,
+    "blobs": 8,
+    "collection": {
+     "baseReads": 2,
+     "laterExact": 0,
+     "literalCalls": 4,
+     "names": [
+      "src/subset.js",
+      "src/superset.js"
+     ],
+     "bytes": 30,
+     "rejected": false
+    }
+   }
+  }
+ },
+ {
+  "project": "d3-array",
+  "base": "d3-array-original",
+  "visits": [
+   {
+    "stage": "base",
+    "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7"
+   },
+   {
+    "stage": "left",
+    "tree": "1803ae6d12a9ab756df5fa435e5b01191a80eead"
+   },
+   {
+    "stage": "right",
+    "tree": "7f35d96f266633d6ff2bb6920530ac0e48b21b35"
+   },
+   {
+    "stage": "forward",
+    "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058"
+   },
+   {
+    "stage": "reverse",
+    "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058"
+   }
+  ],
+  "observations": {
+   "individual": {
+    "calls": 0,
+    "invalid": 0,
+    "skipped": 0,
+    "served": 0,
+    "exact": 10,
+    "blobs": 8
+   },
+   "wide": {
+    "calls": 5,
+    "invalid": 4,
+    "skipped": 0,
+    "served": 2,
+    "exact": 8,
+    "blobs": 8
+   },
+   "task": {
+    "calls": 5,
+    "invalid": 4,
+    "skipped": 0,
+    "served": 2,
+    "exact": 8,
+    "blobs": 8
+   },
+   "collect": {
+    "calls": 5,
+    "invalid": 4,
+    "skipped": 0,
+    "served": 2,
+    "exact": 8,
+    "blobs": 8
+   }
+  }
+ },
+ {
+  "project": "ramda",
+  "base": "ramda-73729",
+  "visits": [
+   {
+    "stage": "base",
+    "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4"
+   },
+   {
+    "stage": "left",
+    "tree": "0082a0f8edc134c9fc5c03ffda7d7663b5365893"
+   },
+   {
+    "stage": "right",
+    "tree": "127917f232652e5e3288b53be9c141116890207e"
+   },
+   {
+    "stage": "forward",
+    "tree": "02b4d24a833ad4cc968738bb54425de5a692b201"
+   },
+   {
+    "stage": "reverse",
+    "tree": "02b4d24a833ad4cc968738bb54425de5a692b201"
+   }
+  ],
+  "observations": {
+   "individual": {
+    "calls": 0,
+    "invalid": 0,
+    "skipped": 0,
+    "served": 0,
+    "exact": 90,
+    "blobs": 56
+   },
+   "wide": {
+    "calls": 5,
+    "invalid": 1,
+    "skipped": 0,
+    "served": 72,
+    "exact": 18,
+    "blobs": 56
+   },
+   "task": {
+    "calls": 1,
+    "invalid": 1,
+    "skipped": 4,
+    "served": 0,
+    "exact": 90,
+    "blobs": 56
+   },
+   "collect": {
+    "calls": 5,
+    "invalid": 1,
+    "skipped": 0,
+    "served": 72,
+    "exact": 18,
+    "blobs": 56,
+    "collection": {
+     "baseReads": 18,
+     "laterExact": 0,
+     "literalCalls": 4,
+     "names": [
+      "source/add.js",
+      "source/bind.js",
+      "source/internal/_arity.js",
+      "source/internal/_createReduce.js",
+      "source/internal/_curry1.js",
+      "source/internal/_curry2.js",
+      "source/internal/_curry3.js",
+      "source/internal/_isArray.js",
+      "source/internal/_isArrayLike.js",
+      "source/internal/_isPlaceholder.js",
+      "source/internal/_isString.js",
+      "source/internal/_xArrayReduce.js",
+      "source/internal/_xReduce.js",
+      "source/internal/_xwrap.js",
+      "source/mean.js",
+      "source/median.js",
+      "source/reduce.js",
+      "source/sum.js"
+     ],
+     "bytes": 442,
+     "rejected": false
+    }
+   }
+  }
+ },
+ {
+  "project": "ramda",
+  "base": "ramda-original",
+  "visits": [
+   {
+    "stage": "base",
+    "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e"
+   },
+   {
+    "stage": "left",
+    "tree": "f87a3b5b56bc8f6db386399c2800b6882075128d"
+   },
+   {
+    "stage": "right",
+    "tree": "0fb4e4a5cf3fa4f0dea934090925d492ea416df7"
+   },
+   {
+    "stage": "forward",
+    "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf"
+   },
+   {
+    "stage": "reverse",
+    "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf"
+   }
+  ],
+  "observations": {
+   "individual": {
+    "calls": 0,
+    "invalid": 0,
+    "skipped": 0,
+    "served": 0,
+    "exact": 90,
+    "blobs": 56
+   },
+   "wide": {
+    "calls": 5,
+    "invalid": 4,
+    "skipped": 0,
+    "served": 18,
+    "exact": 72,
+    "blobs": 56
+   },
+   "task": {
+    "calls": 5,
+    "invalid": 4,
+    "skipped": 0,
+    "served": 18,
+    "exact": 72,
+    "blobs": 56
+   },
+   "collect": {
+    "calls": 5,
+    "invalid": 4,
+    "skipped": 0,
+    "served": 18,
+    "exact": 72,
+    "blobs": 56
+   }
+  }
+ }
+]

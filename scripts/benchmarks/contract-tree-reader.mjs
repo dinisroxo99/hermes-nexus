@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { relative } from "node:path";
 import { listingBudget, treeListingBytes } from "../../tests/helpers/git-fixture.js";
 import { batchReader } from "./contract-blob-reader.mjs";
+import { taskPaths } from "./contract-task-paths.mjs";
 
 export const treeEntryLimit = 512;
 const now = process.hrtime.bigint;
@@ -49,7 +50,8 @@ export function parseListing(bytes, prefix, onEntryLimit, onByteLimit, wide = fa
   return entries;
 }
 
-export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths, skipAfterBuffer = false }) {
+export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths,
+  skipAfterBuffer = false, collectAfterBuffer = false }) {
   const { reader, stats } = batchReader(f, reuse);
   const individual = reader.git;
   const evidence = createHash("sha256");
@@ -59,12 +61,14 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths,
   const oversized = new Set();
   let active;
   let exactOnly = false;
+  let collected;
 
   function load(dir, tree, prefix, probe = false, transport) {
     // A hint can only suppress an optional listing. The original individual
     // lookup and all source checks still run for every requested module.
     const key = rememberOverflow && JSON.stringify([dir, tree, prefix]);
-    if (exactOnly || (key && oversized.has(key))) {
+    const candidates = collected ? collected.forVisit(prefix) : paths;
+    if (exactOnly || (collected && !candidates) || (key && oversized.has(key))) {
       overflow.skipped++;
       return null;
     }
@@ -76,7 +80,8 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths,
     const start = now();
     let bytes;
     try {
-      bytes = paths ? f.listPaths(tree, paths, dir) : f.listTree(tree, prefix, dir, probe);
+      if (collected) collected.stats.literalCalls++;
+      bytes = candidates ? f.listPaths(tree, candidates, dir) : f.listTree(tree, prefix, dir, probe);
       if (transport && Buffer.isBuffer(bytes)) transport.received = bytes.length;
     } catch (error) {
       if (transport) transport.failure = error.code === "ENOBUFS" ? "buffer" : "git";
@@ -92,7 +97,7 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths,
     }
     const entries = parseListing(bytes, prefix, () => exceeded("entries"),
       probe ? () => exceeded("bytes") : undefined, probe === "wide");
-    if (!entries || (paths && [...entries.keys()].some((path) => !paths.includes(path)))) {
+    if (!entries || (candidates && [...entries.keys()].some((path) => !candidates.includes(path)))) {
       listings.invalid++;
       return null;
     }
@@ -118,7 +123,10 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths,
       if (entry) listings.served++;
       else if (active.entries) listings.missing++;
     }
-    entry ??= individual(args, dir);
+    if (entry === undefined) {
+      entry = individual(args, dir);
+      collected?.record(name);
+    }
     // Relative clone names stay stable across disposable fixture roots.
     evidence.update(JSON.stringify([relative(f.root, dir), tree, name, entry]) + "\n");
     return entry;
@@ -130,6 +138,10 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths,
     const probe = wide ? "wide" : true;
     if (transport) transport.budget = listingBudget(probe);
     active = { dir: f.repo, tree, prefix, entries: load(f.repo, tree, prefix, probe, transport) };
+    if (collectAfterBuffer && transport?.failure === "buffer") {
+      collected = taskPaths(prefix);
+      stats.collection = collected.stats;
+    }
     return overflow.bytes ? "bytes" : overflow.entries ? "entries" : null;
   }
   return { reader, stats, overflow, prime, finish() { stats.evidence = evidence.digest("hex"); } };
