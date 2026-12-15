@@ -53,3 +53,5 @@ scripts/benchmarks/edit-range-cases.json text eol=lf
 docs/development/edit-range-results.json text eol=lf
 scripts/benchmarks/draft-drift-cases.json text eol=lf
 docs/development/draft-drift-results.json text eol=lf
+scripts/benchmarks/final-range-cases.json text eol=lf
+docs/development/final-range-results.json text eol=lf
