@@ -1,0 +1,5102 @@
+{
+  "version": 1,
+  "baselineRevision": "871da0d78dec2bba717fdf4e332a56bc7d912213",
+  "baselineSha256": "ae43ede85a377c794fc76d095b00ae8b5102b6e935292d57bf3478decf330687",
+  "environment": {
+    "git": "git version 2.43.0",
+    "node": "v22.22.2",
+    "v8": "12.4.254.21-node.39",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "unit": "ns",
+  "results": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109",
+      "samples": [
+        {
+          "setup": {
+            "total": 122257405,
+            "hits": 0,
+            "entries": 0,
+            "bytes": 0,
+            "bypass": 0,
+            "blob": {
+              "calls": 8,
+              "ns": 18160206
+            },
+            "ls-tree": {
+              "calls": 8,
+              "ns": 21573059
+            },
+            "rev-parse": {
+              "calls": 2,
+              "ns": 5501129
+            },
+            "write-tree": {
+              "calls": 0,
+              "ns": 0
+            }
+          },
+          "rounds": [
+            [
+              {
+                "arm": "individual",
+                "total": 395166978,
+                "planning": 23756,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 118619332
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 128208835
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37894844
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 28790125
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 350202550,
+                "planning": 16694,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 131754998
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 40426648
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22423962
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 69544572,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 291451026,
+                "planning": 17205,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 84763906
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39989013
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24276747
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 65255129,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 302276394,
+                "planning": 18201,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 70226261
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 107927765
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33238518
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21326520
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "listed",
+                "total": 274865368,
+                "planning": 15374,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 101116492
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31642200
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21047749
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 51010047,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 310036225,
+                "planning": 16897,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 72646079
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 109804106
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32615271
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20557667
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 321849707,
+                "planning": 16906,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 94624292
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 105640729
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31579529
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19803852
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 280257535,
+                "planning": 16515,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 82956516
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36730283
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26341679
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 61095174,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "individualReuse",
+                "total": 301923373,
+                "planning": 16235,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 71922575
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 106968109
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31472534
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19758876
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 260458982,
+                "planning": 22251,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 73012325
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33652160
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23455948
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 56948592,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 315355309,
+                "planning": 19544,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 106765381
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 44981739
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24949005
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 63305649,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 394397620,
+                "planning": 17848,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 119179326
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 127192523
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 38996831
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25673093
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "listedReuse",
+                "total": 264578088,
+                "planning": 22915,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 74808782
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37924531
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22759193
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 55717145,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 343011979,
+                "planning": 17081,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 100018780
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 112506628
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34803745
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22676940
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 299995137,
+                "planning": 16627,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 69183486
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 113132160
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 30337192
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19556332
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 278141365,
+                "planning": 16172,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 97009838
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33350777
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21494439
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 56070581,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "listedReuse",
+                "total": 247100359,
+                "planning": 17961,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 66269036
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32438806
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22239569
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 56285738,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 344641804,
+                "planning": 19250,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 98587241
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 113686286
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34185510
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25679451
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 297540858,
+                "planning": 16923,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 67214223
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 105110692
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32396158
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21419634
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 337506722,
+                "planning": 16914,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 126831970
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37970924
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25111046
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 63816526,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "individualReuse",
+                "total": 330782653,
+                "planning": 16799,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 75828695
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 116679517
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 38346063
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24043176
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 281857631,
+                "planning": 17355,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 79985337
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37318219
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25094330
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 61243707,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 283329692,
+                "planning": 21121,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 102737050
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32630961
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21758863
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 55786645,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 329905855,
+                "planning": 16941,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 97738535
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 107962149
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33644890
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19624285
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "listed",
+                "total": 416992207,
+                "planning": 18283,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 143199707
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 45015750
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26942111
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 78966439,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 355277666,
+                "planning": 23350,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 80957594
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 124826715
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 40364230
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27433605
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 313518978,
+                "planning": 17121,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 92177816
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 101187718
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 30832961
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20717965
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 230618012,
+                "planning": 15988,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 65855623
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 29914100
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19168977
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 51200060,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "individual",
+                "total": 342857616,
+                "planning": 16462,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 102556209
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 112501802
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31601517
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20716330
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 298839867,
+                "planning": 19481,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 111614446
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32619525
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23798840
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 55668504,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 260792492,
+                "planning": 18901,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 75078598
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34353495
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22739956
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 54967367,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 311699542,
+                "planning": 15590,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 69216774
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 111317700
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31968859
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19893991
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ]
+          ]
+        },
+        {
+          "setup": {
+            "total": 537718059,
+            "hits": 0,
+            "entries": 0,
+            "bytes": 0,
+            "bypass": 0,
+            "blob": {
+              "calls": 8,
+              "ns": 26773167
+            },
+            "ls-tree": {
+              "calls": 8,
+              "ns": 30389203
+            },
+            "rev-parse": {
+              "calls": 2,
+              "ns": 9857761
+            },
+            "write-tree": {
+              "calls": 0,
+              "ns": 0
+            }
+          },
+          "rounds": [
+            [
+              {
+                "arm": "individual",
+                "total": 326717881,
+                "planning": 21139,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 94374944
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 103425158
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35661213
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24735409
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 275604188,
+                "planning": 14827,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 98866857
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34440850
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19639837
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 57023703,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 324182639,
+                "planning": 17363,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 93902659
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 46842268
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 29680222
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 72884633,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 376441386,
+                "planning": 16996,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 91834803
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 144443719
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 38977945
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25509942
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "listed",
+                "total": 309641646,
+                "planning": 16505,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 114122413
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36900728
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24046288
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 60257964,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 338890273,
+                "planning": 16818,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 78410785
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 126437694
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39600101
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21919901
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 353818167,
+                "planning": 22942,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 105080999
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 118095250
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36781519
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23179482
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 253498524,
+                "planning": 19926,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 71701569
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33606426
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24058102
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 56296605,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "individualReuse",
+                "total": 300138086,
+                "planning": 16333,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 69934368
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 109409771
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33035960
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21038485
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 261811243,
+                "planning": 15806,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 75239544
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 38131161
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25455670
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 57213133,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 320943504,
+                "planning": 17166,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 119931820
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37121076
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25066607
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 64148482,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 326709523,
+                "planning": 16663,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 96553530
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 105280076
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36133334
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21278146
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "listedReuse",
+                "total": 299667087,
+                "planning": 16875,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 91954899
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 42444396
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24630961
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 67370610,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 389680248,
+                "planning": 19318,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 117804615
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 129589343
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37437754
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 30928562
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 347910803,
+                "planning": 18274,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 84200185
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 121452580
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 41937989
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22562144
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 295874987,
+                "planning": 17298,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 106803096
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35248736
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23660067
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 58313502,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "listedReuse",
+                "total": 253774087,
+                "planning": 17667,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 72716632
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33994584
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23336699
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 56562981,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 366333293,
+                "planning": 18670,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 114318288
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 119725823
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37338486
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24784718
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 322096808,
+                "planning": 16487,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 76367095
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 114654323
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34123422
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25643752
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 294199376,
+                "planning": 18860,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 108179814
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32011824
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22570121
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 57716062,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "individualReuse",
+                "total": 303481803,
+                "planning": 18858,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 70798405
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 109992005
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 30906321
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22199440
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 263654035,
+                "planning": 16318,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 77493994
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33277471
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23422801
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 59390074,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 330344565,
+                "planning": 17163,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 121553295
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37985834
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25676800
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 69480862,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 385672592,
+                "planning": 20682,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 116519101
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 129114465
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39603644
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26550582
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "listed",
+                "total": 304106779,
+                "planning": 18526,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 107046455
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39385077
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23927245
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 59763829,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 307632743,
+                "planning": 18040,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 70271014
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 110648891
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33371901
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21653863
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individual",
+                "total": 468976593,
+                "planning": 18707,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 144136014
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 155503335
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 48291631
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 31918476
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 266217884,
+                "planning": 22382,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 76044588
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36253196
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25806035
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 58169061,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ],
+            [
+              {
+                "arm": "individual",
+                "total": 417868575,
+                "planning": 17742,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 125730668
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 145586978
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 43797802
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24692143
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listed",
+                "total": 381528244,
+                "planning": 20697,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 140162689
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 45715372
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27408165
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 79879062,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 295998204,
+                "planning": 18492,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 86405200
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39211042
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26635922
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 65496896,
+                  "invalid": 0,
+                  "bytes": 82880,
+                  "entries": 1220,
+                  "served": 40,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 346575782,
+                "planning": 17516,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 81862927
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 124784901
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36103173
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26351035
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "c5e9b9469e1a47d0e7ca89810abf4b2c5bcac21b7ac7e83965d265cc3f269109"
+              }
+            ]
+          ]
+        }
+      ],
+      "summaries": [
+        {
+          "summary": {
+            "individual": {
+              "total": {
+                "median": 342934797.5,
+                "p95": 395166978
+              },
+              "lookup": {
+                "median": 112504215,
+                "p95": 128208835
+              },
+              "physical": {
+                "median": 40,
+                "p95": 40
+              },
+              "blobs": 40,
+              "fallbacks": 0
+            },
+            "listed": {
+              "total": {
+                "median": 307097588,
+                "p95": 416992207
+              },
+              "lookup": {
+                "median": 59688115,
+                "p95": 78966439
+              },
+              "physical": {
+                "median": 20,
+                "p95": 20
+              },
+              "blobs": 40,
+              "fallbacks": 0
+            },
+            "individualReuse": {
+              "total": {
+                "median": 306156309.5,
+                "p95": 355277666
+              },
+              "lookup": {
+                "median": 110560903,
+                "p95": 124826715
+              },
+              "physical": {
+                "median": 40,
+                "p95": 40
+              },
+              "blobs": 28,
+              "fallbacks": 0
+            },
+            "listedReuse": {
+              "total": {
+                "median": 262685290,
+                "p95": 291451026
+              },
+              "lookup": {
+                "median": 56617165,
+                "p95": 65255129
+              },
+              "physical": {
+                "median": 20,
+                "p95": 20
+              },
+              "blobs": 28,
+              "fallbacks": 0
+            }
+          },
+          "comparisons": {
+            "fresh": {
+              "wins": 7,
+              "medianSaving": 45770295.5,
+              "cumulative": [
+                44964428,
+                91948767,
+                170991078,
+                235861692,
+                242996774,
+                289572937,
+                186099708,
+                230117457
+              ],
+              "fraction": 0.08261705445801848,
+              "passes": true
+            },
+            "reuse": {
+              "wins": 8,
+              "medianSaving": 45194706.5,
+              "cumulative": [
+                10825368,
+                40604058,
+                82068449,
+                117485498,
+                167925997,
+                216851019,
+                341510673,
+                392417723
+              ],
+              "fraction": 0.156370887786398,
+              "passes": true
+            }
+          }
+        },
+        {
+          "summary": {
+            "individual": {
+              "total": {
+                "median": 376002942.5,
+                "p95": 468976593
+              },
+              "lookup": {
+                "median": 124420144,
+                "p95": 155503335
+              },
+              "physical": {
+                "median": 40,
+                "p95": 40
+              },
+              "blobs": 40,
+              "fallbacks": 0
+            },
+            "listed": {
+              "total": {
+                "median": 306874212.5,
+                "p95": 381528244
+              },
+              "lookup": {
+                "median": 60010896.5,
+                "p95": 79879062
+              },
+              "physical": {
+                "median": 20,
+                "p95": 20
+              },
+              "blobs": 40,
+              "fallbacks": 0
+            },
+            "individualReuse": {
+              "total": {
+                "median": 330493540.5,
+                "p95": 376441386
+              },
+              "lookup": {
+                "median": 118053451.5,
+                "p95": 144443719
+              },
+              "physical": {
+                "median": 40,
+                "p95": 40
+              },
+              "blobs": 28,
+              "fallbacks": 0
+            },
+            "listedReuse": {
+              "total": {
+                "median": 264935959.5,
+                "p95": 324182639
+              },
+              "lookup": {
+                "median": 58779567.5,
+                "p95": 72884633
+              },
+              "physical": {
+                "median": 20,
+                "p95": 20
+              },
+              "blobs": 28,
+              "fallbacks": 0
+            }
+          },
+          "comparisons": {
+            "fresh": {
+              "wins": 8,
+              "medianSaving": 53220860,
+              "cumulative": [
+                51113693,
+                95290214,
+                101056233,
+                194861494,
+                266995411,
+                322323438,
+                487193252,
+                523533583
+              ],
+              "fraction": 0.17245456602187328,
+              "passes": true
+            },
+            "reuse": {
+              "wins": 8,
+              "medianSaving": 49410647,
+              "cumulative": [
+                52258747,
+                137650496,
+                175977339,
+                224221055,
+                292543776,
+                332371544,
+                373786403,
+                424363981
+              ],
+              "fraction": 0.1605512898666326,
+              "passes": true
+            }
+          }
+        }
+      ],
+      "repeatable": {
+        "fresh": true,
+        "reuse": true
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01",
+      "samples": [
+        {
+          "setup": {
+            "total": 454579117,
+            "hits": 0,
+            "entries": 0,
+            "bytes": 0,
+            "bypass": 0,
+            "blob": {
+              "calls": 44,
+              "ns": 111708693
+            },
+            "ls-tree": {
+              "calls": 44,
+              "ns": 122284128
+            },
+            "rev-parse": {
+              "calls": 2,
+              "ns": 7882095
+            },
+            "write-tree": {
+              "calls": 0,
+              "ns": 0
+            }
+          },
+          "rounds": [
+            [
+              {
+                "arm": "individual",
+                "total": 2525149295,
+                "planning": 15797,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1099590480
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1160709589
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36955237
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24807069
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1404063469,
+                "planning": 17784,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1092839971
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35500254
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25655928
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 64314460,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 900530820,
+                "planning": 17194,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 591001392
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37940015
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25350887
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 69498238,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 1981222601,
+                "planning": 17748,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 532835433
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1164229134
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35522291
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27365405
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "listed",
+                "total": 1473721146,
+                "planning": 18164,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1128623207
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34534200
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25076242
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 61487567,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 2238540497,
+                "planning": 19890,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 619222207
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1288936100
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 41412691
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 28495937
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2667168285,
+                "planning": 16251,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1132017314
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1214414465
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39195761
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25528145
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 845543769,
+                "planning": 16638,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 533933965
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33907636
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23820876
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 61690917,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "individualReuse",
+                "total": 2045461232,
+                "planning": 18823,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 551676721
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1172169162
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37396368
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23435078
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 851369776,
+                "planning": 17071,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 529687821
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35156165
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24860718
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 63356809,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1644049364,
+                "planning": 15908,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1235205852
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37984245
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26761739
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 69352933,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2544712206,
+                "planning": 16007,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1060653148
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1143202421
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37409856
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23250947
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "listedReuse",
+                "total": 982190431,
+                "planning": 16258,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 622441431
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 40641690
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26123272
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 65263489,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2716030838,
+                "planning": 15596,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1133331428
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1207843386
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 40255012
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27815758
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 2123527619,
+                "planning": 18407,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 550576736
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1199338326
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 40290968
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 29077097
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1506232460,
+                "planning": 15881,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1105089003
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33131464
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24667239
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 63345818,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "listedReuse",
+                "total": 1004527943,
+                "planning": 16978,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 619096478
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 38132713
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 28917710
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 68665755,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2883215177,
+                "planning": 18076,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1189069854
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1266481234
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37280360
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 32016533
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 2233818726,
+                "planning": 21288,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 557197740
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1247304142
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37734476
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27235968
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1782993498,
+                "planning": 18453,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1265644286
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 40787546
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 33481613
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 73872571,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "individualReuse",
+                "total": 2254445990,
+                "planning": 35458,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 586200820
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1243925392
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36582784
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26922866
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 980394026,
+                "planning": 20299,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 572407821
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35797683
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27703495
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 63161016,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1674693194,
+                "planning": 15366,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1188264966
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35294784
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25592169
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 65437818,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2837176807,
+                "planning": 19314,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1127707776
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1235884054
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39247605
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27685034
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "listed",
+                "total": 1810324630,
+                "planning": 18896,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1266796535
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 41280045
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25778391
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 69907907,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 2382597347,
+                "planning": 17736,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 617741041
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1283849564
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 40330201
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27339714
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2836496081,
+                "planning": 16201,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1114816969
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1224430957
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33917810
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23989233
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 1023649647,
+                "planning": 19944,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 566838975
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39119175
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 28648424
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 66150507,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "individual",
+                "total": 2906401783,
+                "planning": 17271,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1144812964
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1240892384
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37083252
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26371438
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1845717439,
+                "planning": 16304,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1250706078
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 42832938
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23774021
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 76364506,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 1215603757,
+                "planning": 18608,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 672401766
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 45717096
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 28363288
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 75582114,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 2291830193,
+                "planning": 19678,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 545552018
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1231207684
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36298966
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25642221
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ]
+          ]
+        },
+        {
+          "setup": {
+            "total": 318686650,
+            "hits": 0,
+            "entries": 0,
+            "bytes": 0,
+            "bypass": 0,
+            "blob": {
+              "calls": 44,
+              "ns": 105604980
+            },
+            "ls-tree": {
+              "calls": 44,
+              "ns": 115498268
+            },
+            "rev-parse": {
+              "calls": 2,
+              "ns": 5132418
+            },
+            "write-tree": {
+              "calls": 0,
+              "ns": 0
+            }
+          },
+          "rounds": [
+            [
+              {
+                "arm": "individual",
+                "total": 2414787212,
+                "planning": 16579,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1034267657
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1103974351
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34899325
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22719884
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1428674443,
+                "planning": 17952,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1098062416
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36545636
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22408628
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 61191209,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 836765349,
+                "planning": 17784,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 541480255
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37417303
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26041175
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 61778613,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 2122756255,
+                "planning": 16908,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 548697934
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1265922754
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37248603
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24350560
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "listed",
+                "total": 1329659004,
+                "planning": 24736,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1005712656
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35558941
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27808891
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 60532205,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 1936697493,
+                "planning": 16101,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 536061758
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1113515950
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34712617
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22103792
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2375244198,
+                "planning": 18815,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1004285553
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1068716759
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34105193
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24403791
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 862022712,
+                "planning": 19116,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 540422583
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36243753
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26932456
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 63707871,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "individualReuse",
+                "total": 1912083976,
+                "planning": 25303,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 515494666
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1079818928
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35644240
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22368876
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 872037750,
+                "planning": 17202,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 535372309
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39059563
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27341917
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 63516750,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1474066078,
+                "planning": 18159,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1091570412
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36121331
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25277843
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 63170068,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2461492632,
+                "planning": 18598,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1019880750
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1105683962
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33264127
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21743375
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "listedReuse",
+                "total": 936563640,
+                "planning": 20088,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 577446820
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39562040
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26224049
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 64961892,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2363892148,
+                "planning": 16170,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 968243907
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1052378110
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31902714
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21948464
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 2008337467,
+                "planning": 20369,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 514200785
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1129441766
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33913418
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26946670
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1640461849,
+                "planning": 17922,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1202136832
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34157404
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21232400
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 63124585,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "listedReuse",
+                "total": 940653782,
+                "planning": 20119,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 560153823
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36482351
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25776916
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 60257896,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2470161652,
+                "planning": 17702,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 989864147
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1091057173
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32040065
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22854357
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 1981632370,
+                "planning": 24526,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 499848475
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1096739972
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35621967
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22763043
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1487542639,
+                "planning": 20901,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1053187741
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32229547
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22638637
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 58808464,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "individualReuse",
+                "total": 1925749403,
+                "planning": 17192,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 481373151
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1057922182
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32688459
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24042723
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 1244909790,
+                "planning": 18324,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 738682346
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 44288490
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 31197103
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 74466085,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1430907983,
+                "planning": 16058,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 995435264
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31110708
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20939614
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 54509122,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2571022093,
+                "planning": 17781,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1006504699
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1113792092
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34075359
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25145400
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "listed",
+                "total": 1628939673,
+                "planning": 17287,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1125085147
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36495949
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25134841
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 62740636,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 1933806895,
+                "planning": 22630,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 475728636
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1033336811
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32256269
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22457079
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individual",
+                "total": 2704685197,
+                "planning": 17519,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1046369447
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1165248812
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 38755774
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22291417
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 1072121411,
+                "planning": 18274,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 594583914
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36676705
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27653441
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 66014922,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ],
+            [
+              {
+                "arm": "individual",
+                "total": 2615667655,
+                "planning": 16536,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 999689331
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1112888377
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34699854
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22588545
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listed",
+                "total": 1543490308,
+                "planning": 19303,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1041157320
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31889589
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22531542
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 55304256,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "listedReuse",
+                "total": 1037692252,
+                "planning": 17547,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 544045759
+                },
+                "ls-tree": {
+                  "calls": 0,
+                  "ns": 0
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 38998382
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27078908
+                },
+                "listings": {
+                  "calls": 20,
+                  "ns": 63351532,
+                  "invalid": 0,
+                  "bytes": 527360,
+                  "entries": 7160,
+                  "served": 400,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              },
+              {
+                "arm": "individualReuse",
+                "total": 2186885295,
+                "planning": 17403,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 521378042
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1146450916
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37134623
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20803263
+                },
+                "listings": {
+                  "calls": 0,
+                  "ns": 0,
+                  "invalid": 0,
+                  "bytes": 0,
+                  "entries": 0,
+                  "served": 0,
+                  "missing": 0
+                },
+                "evidence": "2e717c6d9a9b79bed8f0e367474e58aaa49435d0c5c8e69ea0f6a3a0afdcbe01"
+              }
+            ]
+          ]
+        }
+      ],
+      "summaries": [
+        {
+          "summary": {
+            "individual": {
+              "total": {
+                "median": 2776263459.5,
+                "p95": 2906401783
+              },
+              "lookup": {
+                "median": 1219422711,
+                "p95": 1266481234
+              },
+              "physical": {
+                "median": 400,
+                "p95": 400
+              },
+              "blobs": 400,
+              "fallbacks": 0
+            },
+            "listed": {
+              "total": {
+                "median": 1659371279,
+                "p95": 1845717439
+              },
+              "lookup": {
+                "median": 67395375.5,
+                "p95": 76364506
+              },
+              "physical": {
+                "median": 20,
+                "p95": 20
+              },
+              "blobs": 400,
+              "fallbacks": 0
+            },
+            "individualReuse": {
+              "total": {
+                "median": 2236179611.5,
+                "p95": 2382597347
+              },
+              "lookup": {
+                "median": 1237566538,
+                "p95": 1288936100
+              },
+              "physical": {
+                "median": 400,
+                "p95": 400
+              },
+              "blobs": 202,
+              "fallbacks": 0
+            },
+            "listedReuse": {
+              "total": {
+                "median": 981292228.5,
+                "p95": 1215603757
+              },
+              "lookup": {
+                "median": 65706998,
+                "p95": 75582114
+              },
+              "physical": {
+                "median": 20,
+                "p95": 20
+              },
+              "blobs": 202,
+              "fallbacks": 0
+            }
+          },
+          "comparisons": {
+            "fresh": {
+              "wins": 8,
+              "medianSaving": 1110653752.5,
+              "cumulative": [
+                1121085826,
+                2314532965,
+                3215195807,
+                4424994185,
+                5525215864,
+                6687699477,
+                7713870928,
+                8774555272
+              ],
+              "fraction": 0.40036571249443376,
+              "passes": true
+            },
+            "reuse": {
+              "wins": 8,
+              "medianSaving": 1211691119.5,
+              "cumulative": [
+                1080691781,
+                2473688509,
+                3667779965,
+                4809117153,
+                6038407936,
+                7312459900,
+                8671407600,
+                9747634036
+              ],
+              "fraction": 0.5553750404894388,
+              "passes": true
+            }
+          }
+        },
+        {
+          "summary": {
+            "individual": {
+              "total": {
+                "median": 2465827142,
+                "p95": 2704685197
+              },
+              "lookup": {
+                "median": 1104829156.5,
+                "p95": 1165248812
+              },
+              "physical": {
+                "median": 400,
+                "p95": 400
+              },
+              "blobs": 400,
+              "fallbacks": 0
+            },
+            "listed": {
+              "total": {
+                "median": 1480804358.5,
+                "p95": 1640461849
+              },
+              "lookup": {
+                "median": 60861707,
+                "p95": 63170068
+              },
+              "physical": {
+                "median": 20,
+                "p95": 20
+              },
+              "blobs": 400,
+              "fallbacks": 0
+            },
+            "individualReuse": {
+              "total": {
+                "median": 1959164931.5,
+                "p95": 2186885295
+              },
+              "lookup": {
+                "median": 1105127961,
+                "p95": 1265922754
+              },
+              "physical": {
+                "median": 400,
+                "p95": 400
+              },
+              "blobs": 202,
+              "fallbacks": 0
+            },
+            "listedReuse": {
+              "total": {
+                "median": 938608711,
+                "p95": 1244909790
+              },
+              "lookup": {
+                "median": 63612310.5,
+                "p95": 74466085
+              },
+              "physical": {
+                "median": 20,
+                "p95": 20
+              },
+              "blobs": 202,
+              "fallbacks": 0
+            }
+          },
+          "comparisons": {
+            "fresh": {
+              "wins": 8,
+              "medianSaving": 1016505874,
+              "cumulative": [
+                986112769,
+                2031697963,
+                3019124517,
+                3742554816,
+                4725173829,
+                5865287939,
+                6941033463,
+                8013210810
+              ],
+              "fraction": 0.4011227786058841,
+              "passes": true
+            },
+            "reuse": {
+              "wins": 8,
+              "medianSaving": 1056376207.5,
+              "cumulative": [
+                1285990906,
+                2360665687,
+                3400711913,
+                4472485740,
+                5513464328,
+                6194303941,
+                7055989425,
+                8205182468
+              ],
+              "fraction": 0.5125692485067472,
+              "passes": true
+            }
+          }
+        }
+      ],
+      "repeatable": {
+        "fresh": true,
+        "reuse": true
+      }
+    }
+  ],
+  "controlsPass": true
+}

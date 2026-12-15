@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { gitFixture } from "./git-fixture.js";
 import { batchReader } from "../../scripts/benchmarks/contract-blob-reader.mjs";
+import { treeReader } from "../../scripts/benchmarks/contract-tree-reader.mjs";
 import { checkTree } from "../../scripts/benchmarks/merge-contract-runner.mjs";
 
 const cleanup = [];
@@ -12,7 +13,8 @@ try {
   f.write(caller, "import counter from './counter.js'; export default () => counter();");
   f.commit();
   const original = f.git(["rev-parse", "HEAD^{tree}"]);
-  const { reader, stats } = batchReader(f, true);
+  const listed = process.argv[2] === "--listed";
+  const { reader, stats } = listed ? treeReader(f, { indexed: true, reuse: true }) : batchReader(f, true);
   const check = (tree, value) => checkTree(reader, f.repo, tree, {
     entries: [provider, caller],
     expressions: {
@@ -44,7 +46,12 @@ try {
   await assert.rejects(check(f.git(["write-tree"]), 3), /regular module/);
   f.git(["update-index", "--force-remove", provider]);
   await assert.rejects(check(f.git(["write-tree"]), 3), /regular module/);
-  assert.equal(stats["ls-tree"].calls, 12);
+  assert.equal(stats["ls-tree"].calls, listed ? 2 : 12);
+  if (listed) {
+    assert.equal(stats.listings.served, 10);
+    assert.equal(stats.listings.invalid, 1);
+    assert.equal(stats.listings.missing, 1);
+  }
   assert.equal(stats.hits, 7);
 } finally {
   for (const fn of cleanup) fn();
