@@ -168,3 +168,16 @@ test("all three-stage graphs agree with independent transitive closure from the 
     }
   }
 });
+
+test("competing cycles choose the same first witness regardless of declaration order", () => {
+  const edges = ["test", "plan", "absent"];
+  const graph = { review: edges, test: ["review"], plan: ["plan"] };
+  const expected = inspect(graph);
+  assert.deepEqual(expected.cycle, ["plan", "plan"]);
+  assert.deepEqual(expected.issues, [{ id: "absent", reason: "missing_binding" }]);
+  assert.deepEqual(expected.evidence.map(({ id }) => id), ["plan", "review", "test"]);
+  const reversed = inspect({ ...graph, review: [...edges].reverse() });
+  assert.deepEqual(reversed.cycle, expected.cycle);
+  assert.deepEqual(reversed.issues, expected.issues);
+  assert.notEqual(reversed.evidence[1].sha256, expected.evidence[1].sha256);
+});
