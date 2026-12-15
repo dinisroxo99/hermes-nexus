@@ -1,17 +1,17 @@
 from __future__ import annotations
 
 import asyncio
-import ast
 import importlib
 import importlib.util
 import json
-import logging
+import os
 import sys
+import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Callable, cast
+from unittest.mock import patch
 
 import httpx
 
@@ -487,6 +487,8 @@ class RegistrationTests(unittest.TestCase):
 
     def test_successful_registration_is_confined_to_architect_merged_scope(self):
         hermes_root = Path.home() / ".hermes" / "hermes-agent"
+        home = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.dict(os.environ, {"HERMES_HOME": home}))
         registry_module = None
         original_registry = None
         sys.path.insert(0, str(hermes_root))
@@ -496,73 +498,21 @@ class RegistrationTests(unittest.TestCase):
             registry = registry_module.ToolRegistry()
             setattr(registry_module, "registry", registry)
 
-            tree = ast.parse((hermes_root / "hermes_cli/plugins.py").read_text())
-            context_class = next(
-                node for node in tree.body
-                if isinstance(node, ast.ClassDef) and node.name == "PluginContext"
-            )
-            register_method = next(
-                node for node in context_class.body
-                if isinstance(node, ast.FunctionDef) and node.name == "register_tool"
-            )
-            register_method.decorator_list = []
-            isolated_module = ast.Module(
-                body=[
-                    ast.ImportFrom(
-                        module="__future__",
-                        names=[ast.alias(name="annotations")],
-                        level=0,
-                    ),
-                    register_method,
-                ],
-                type_ignores=[],
-            )
-            namespace = {"logger": logging.getLogger("hermes-nexus-registry-test")}
-            exec(
-                compile(
-                    ast.fix_missing_locations(isolated_module),
-                    "isolated_actual_register_tool",
-                    "exec",
-                ),
-                namespace,
-            )
-            actual_register_tool = cast(Callable[..., object], namespace["register_tool"])
+            # Use Hermes' public facade. PluginContext can live in another
+            # module and its registration decorators are part of the contract.
+            plugins = importlib.import_module("hermes_cli.plugins")
 
-            class Manager:
+            class ActualRegistryContext(plugins.PluginContext):
                 def __init__(self, scope):
-                    self.scope_key = scope
-                    self._plugin_tool_names = set()
-
-                def _remove_tool_name_if_unowned(self, name):
-                    self._plugin_tool_names.discard(name)
-
-                def _track_scoped_registration(
-                    self, _manifest, _kind, name, owner, current, previous, finalize
-                ):
-                    scope = self.scope_key
-
-                    class RegistrationHandle:
-                        def dispose(self):
-                            owner.restore_registration(
-                                name, current, previous, scope=scope
-                            )
-                            finalize()
-
-                    return RegistrationHandle()
-
-            class ActualRegistryContext:
-                register_tool = actual_register_tool
-                manifest = SimpleNamespace(name="hermes-nexus")
-
-                def __init__(self, scope):
-                    self._manager = Manager(scope)
+                    super().__init__(
+                        plugins.PluginManifest(name="hermes-nexus"),
+                        plugins.PluginManager(scope_key=scope),
+                    )
 
                 def get_config(self, key, default=None):
                     if key == "base_url":
                         return "http://127.0.0.1:8770"
-                    if key == "scope_enabled":
-                        return default if default is not None else False
-                    return "http://127.0.0.1:8770"
+                    return default
 
             architect_scope = "/isolated/architect"
             sentinel = lambda _args: "legacy"

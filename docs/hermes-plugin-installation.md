@@ -47,6 +47,29 @@ The [architect pilot runbook](hermes-nexus-architect-pilot.md) is retained as
 historical evidence, not a requirement to repeat the pilot. Hermes owns profiles,
 models/providers, dispatch, worktrees and execution; Nexus owns project evidence.
 
+## Verify local registration before installation
+
+On a Linux host with Hermes Agent in `~/.hermes/hermes-agent`, run
+these checks from the Nexus repository root using the Hermes interpreter.
+They use temporary copies and isolated registries. No live profile needs
+to be enabled or restarted.
+
+```bash
+set -eu
+python_bin="$HOME/.hermes/hermes-agent/venv/bin/python"
+for suite in test_plugin_install_copy.py test_tools.py
+do
+  "$python_bin" -B -m unittest discover -s tests/hermes_nexus_plugin -p "$suite"
+done
+```
+
+The host checks use the public `hermes_cli.plugins` API to verify that
+`project_task_context` and `project_impact` register only in the selected
+test scope, preserve a legacy tool and roll back if the second registration
+fails. CI Lite excludes the two checks that need a local Hermes checkout.
+Passing these checks does not establish that a running Hermes process
+has loaded the plugin or connected to a Nexus service.
+
 ## Revision-pinned installation and configuration
 
 This is the retained revision-pinned adoption procedure, **not a record
