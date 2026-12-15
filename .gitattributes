@@ -61,3 +61,5 @@ docs/development/merge-scan-results.json text eol=lf
 docs/development/merge-calibration-results.json text eol=lf
 scripts/benchmarks/selection-cases.json text eol=lf
 docs/development/selection-results.json text eol=lf
+scripts/benchmarks/fallback-cases.json text eol=lf
+docs/development/fallback-results.json text eol=lf
