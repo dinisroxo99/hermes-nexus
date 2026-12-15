@@ -96,8 +96,8 @@ inputs, a process and inspectable outputs. Nexus selects the requested contract.
 The caller decides whether the inputs are satisfied and the workflow may advance.
 
 The optional top-level `workflowStage` selects one indexed `CONTEXT.md`
-independently of workspace ancestry. Supply `id` and `contextPath`. The only
-optional stage field is `suppliedInputs`, described below.
+independently of workspace ancestry. Supply `id` and `contextPath`. The optional
+fields `suppliedInputs` and `inputReferences` enable the checks described below.
 The ID is a caller-provided label matching `^[a-z][a-z0-9-]{0,63}$`. The path
 must be a canonical project-relative path ending in the exact filename
 `CONTEXT.md` and pass the same source-boundary checks as other context paths.
@@ -183,9 +183,75 @@ Removing the document for a count or byte limit also removes its check.
 Other sections may independently make the pack incomplete.
 
 The result inherits the stage document's path and SHA-256. It compares two
-untrusted declarations. The caller still verifies artifact existence, freshness,
-contents, permissions and whether work may proceed. See the
-[pinned comparison](../development/stage-inputs.md).
+untrusted declarations. A name match alone says nothing about the artifact's
+contents. See the [pinned comparison](../development/stage-inputs.md).
+
+### Optional stage reference check
+
+Pass `inputReferences` alongside `suppliedInputs` to compare SHA-256 digests with
+files already in the selected project's bounded working tree observation.
+For example, the following stage object uses a digest from d3-array v3.0.0.
+It assumes a review declaration with `requiredInputs: [first]`.
+
+```json
+{
+  "id": "review",
+  "contextPath": "00-review/CONTEXT.md",
+  "suppliedInputs": ["first"],
+  "inputReferences": [
+    {
+      "name": "first",
+      "path": "src/ascending.js",
+      "sha256": "0ffaba50734cb6bb27ed1d515a2afa6c136d5235a19a97b1996c973f1b51b5f9"
+    }
+  ]
+}
+```
+
+Each entry must contain exactly these three fields. Use at most one entry
+per supplied name, a canonical allowed project-relative source path of at most
+1,024 characters, and 64 lowercase hex digits. The digest covers the original
+file bytes, including line endings. Invalid paths, paths requiring redaction,
+unknown names, duplicate bindings and malformed digests give HTTP 400. A valid
+reference never adds a task path, expands the observation or causes a file read.
+Neither declaration changes grants, runtime profile selection or transitions.
+
+On v3.2.4 the above request adds the following result under the retained
+stage document's `inputCheck.references`.
+
+```json
+[{ "name": "first", "status": "mismatch" }]
+```
+
+`inputCheck.status` still reports name coverage. Check each reference before
+relying on a handoff. A covered name can have a mismatching digest. Results
+are ordered by required name. Extra supplied names do not trigger comparisons.
+Omit `inputReferences` for the previous behavior. An explicit empty array
+requests a comparison without any bindings.
+
+| Reference status | Interpretation |
+|---|---|
+| `match` | Exact path and equal digest in the observation. |
+| `mismatch` | Exact path and different digest. This establishes a content difference, with no inference about which version is newer. |
+| `unknown` | Evidence is insufficient. Read the row's `reason`. |
+
+Unknown reasons include `not_supplied`, `no_reference`, `not_observed`,
+`ambiguous_stage` and `ambiguous_path`. The two existing Nexus name comparison
+keys detect competing spellings of a leaf or ancestor among observed paths.
+Matching always requires the exact path. Absent, skipped, excluded and
+over-budget files all produce `not_observed`. The check cannot distinguish
+absence from exclusion or rule out an unseen alias. If the stage itself is
+unavailable, omitted or has an unknown declaration, there is no reference list.
+
+Any mismatch or unknown row makes the document section partial and the
+observation incomplete. The list is removed with its stage item during budget
+trimming. The request metadata carries `inputReferencesSha256`, the SHA-256 of
+the compact JSON array sorted by name with each object in `name`, `path`,
+`sha256` order. This binds the request without echoing paths, digests or file
+contents in the reference results. Existing source selection and provenance
+rules still apply to independently selected files. The caller retains
+responsibility for artifact identity, relevance, permissions and execution.
+See the [comparison across four revisions](../development/stage-references.md).
 
 ### Versioned output and provenance
 

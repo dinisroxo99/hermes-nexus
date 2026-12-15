@@ -38,3 +38,5 @@ docs/development/paired-feedback-protocol.md text eol=lf
 docs/development/paired-feedback-*proposals.json text eol=lf
 scripts/benchmarks/feedback-probe.mjs text eol=lf
 docs/development/paired-feedback-startup-protocol.md text eol=lf
+scripts/benchmarks/stage-reference-cases.json text eol=lf
+docs/development/stage-reference-results.json text eol=lf

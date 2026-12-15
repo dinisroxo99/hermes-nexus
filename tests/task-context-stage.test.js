@@ -138,4 +138,11 @@ test("pack byte trimming preserves stage identity and reports document omission"
   assert.equal(trimmed.sections.documents.status, "omitted");
   assert.equal(trimmed.observation.incomplete, true);
   assert.doesNotMatch(JSON.stringify(trimmed), /"inputCheck"/);
+  const reference = { name: "design", path: "src/one.ts", sha256: "0".repeat(64) };
+  const bound = { ...checked, workflowStage: { ...checked.workflowStage, inputReferences: [reference] } };
+  const retained = buildProjectTaskContext(bound, f.options);
+  assert.equal(retained.sections.documents.items[0].inputCheck.references[0].status, "mismatch");
+  const omitted = buildProjectTaskContext({ ...bound, limits: { maxBytes: 16_384, diagnostics: 0 } }, f.options);
+  assert.equal(omitted.sections.documents.status, "omitted");
+  assert.doesNotMatch(JSON.stringify(omitted), /"inputCheck"|"mismatch"/);
 });

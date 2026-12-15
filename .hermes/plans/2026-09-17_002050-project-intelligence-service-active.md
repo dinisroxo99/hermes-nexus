@@ -58,10 +58,16 @@ missing names, with no false positives or omissions. Twelve cases lacked suffici
 evidence. All 22 opt-out packs matched the previous revision. A name match alone
 cannot establish that the referenced artifact is current.
 
-Next, validate stale input references against known revisions. Compare caller-supplied
-digests with already observed project artifacts. Include changed, absent, ambiguous and
-excluded sources. Keep unknown evidence distinct from a proven mismatch. Preserve the
-source boundary, existing defaults and runtime ownership of grants and transitions.
+The [reference comparison](../../docs/development/stage-references.md) compared both
+directions between two releases of each project. The optional digest check reported
+20 matches, eight mismatches and four unobserved files. Eight additional controls
+remained unknown. It reused the existing snapshot and preserved the name-only behavior.
+
+Next, validate explicit dependencies between ICM stage contracts against a bounded
+set of observed documents. Measure missing declarations and cycles using known
+acyclic, cyclic, ambiguous and incomplete cases. Keep an unobserved dependency
+distinct from a proven cycle. Preserve the source boundary, opt-in behavior and
+runtime ownership of execution, grants and transitions.
 Semantic provider improvements and cross-task conflict accuracy still need separate ground truth.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).

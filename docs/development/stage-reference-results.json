@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "casesSha256": "b334914b3a6bd7c97cb7e5932b5053467582e86d5c3c4881d3d45f6d73fbad84",
+  "results": [
+    {
+      "project": "d3-array",
+      "versions": [
+        {
+          "revision": "8e32738209fa2dd8a9903a23186e9d1205c4ede6",
+          "inputs": {
+            "first": {
+              "name": "first",
+              "path": "src/ascending.js",
+              "sha256": "0ffaba50734cb6bb27ed1d515a2afa6c136d5235a19a97b1996c973f1b51b5f9"
+            },
+            "second": {
+              "name": "second",
+              "path": "src/median.js",
+              "sha256": "c33bb6df3859b281af0076367e5ff175522e2385893784056004e2fcb522854e"
+            },
+            "stable": {
+              "name": "stable",
+              "path": "src/leastIndex.js",
+              "sha256": "7657e7e08db054a405df2f3e8d7770781b544c23aeabe4d42e5cc2efa83ab29f"
+            },
+            "exclusive": {
+              "name": "exclusive",
+              "path": "src/set.js",
+              "sha256": "f1f55b97705006e213d5cc688988305bbf14d9df0344a620d5414dde5efc0811"
+            }
+          }
+        },
+        {
+          "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+          "inputs": {
+            "first": {
+              "name": "first",
+              "path": "src/ascending.js",
+              "sha256": "cb830a957d172fa6f6f52c67ef09a264986c3e795156930d342ed74edcea5e6b"
+            },
+            "second": {
+              "name": "second",
+              "path": "src/median.js",
+              "sha256": "dea2e0003e4da6da87308f9668550e1797e1dbdec499f25bc1b2b7e285f33e7f"
+            },
+            "stable": {
+              "name": "stable",
+              "path": "src/leastIndex.js",
+              "sha256": "7657e7e08db054a405df2f3e8d7770781b544c23aeabe4d42e5cc2efa83ab29f"
+            },
+            "exclusive": {
+              "name": "exclusive",
+              "path": "src/rank.js",
+              "sha256": "2211244cd1acd6100b0f60d9d16decc3c3dd3de01e0ad6b61fa8bc3fb0b313c8"
+            }
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "checkout": "8e32738209fa2dd8a9903a23186e9d1205c4ede6",
+          "supplied": "8e32738209fa2dd8a9903a23186e9d1205c4ede6",
+          "checks": [
+            {
+              "name": "exclusive",
+              "status": "match"
+            },
+            {
+              "name": "first",
+              "status": "match"
+            },
+            {
+              "name": "second",
+              "status": "match"
+            },
+            {
+              "name": "stable",
+              "status": "match"
+            }
+          ]
+        },
+        {
+          "checkout": "8e32738209fa2dd8a9903a23186e9d1205c4ede6",
+          "supplied": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+          "checks": [
+            {
+              "name": "exclusive",
+              "status": "unknown",
+              "reason": "not_observed"
+            },
+            {
+              "name": "first",
+              "status": "mismatch"
+            },
+            {
+              "name": "second",
+              "status": "mismatch"
+            },
+            {
+              "name": "stable",
+              "status": "match"
+            }
+          ]
+        },
+        {
+          "checkout": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+          "supplied": "8e32738209fa2dd8a9903a23186e9d1205c4ede6",
+          "checks": [
+            {
+              "name": "exclusive",
+              "status": "unknown",
+              "reason": "not_observed"
+            },
+            {
+              "name": "first",
+              "status": "mismatch"
+            },
+            {
+              "name": "second",
+              "status": "mismatch"
+            },
+            {
+              "name": "stable",
+              "status": "match"
+            }
+          ]
+        },
+        {
+          "checkout": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+          "supplied": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+          "checks": [
+            {
+              "name": "exclusive",
+              "status": "match"
+            },
+            {
+              "name": "first",
+              "status": "match"
+            },
+            {
+              "name": "second",
+              "status": "match"
+            },
+            {
+              "name": "stable",
+              "status": "match"
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "name": "alias",
+          "status": "unknown",
+          "reason": "ambiguous_path"
+        },
+        {
+          "name": "nested",
+          "status": "unknown",
+          "reason": "not_observed"
+        },
+        {
+          "name": "symlink",
+          "status": "unknown",
+          "reason": "not_observed"
+        },
+        {
+          "name": "byte-limit",
+          "status": "unknown",
+          "reason": "not_observed"
+        }
+      ]
+    },
+    {
+      "project": "ramda",
+      "versions": [
+        {
+          "revision": "1a5d40bb143738d7366aa26e5e2957e42ecd7ce6",
+          "inputs": {
+            "first": {
+              "name": "first",
+              "path": "source/mean.js",
+              "sha256": "15b1caae09ffbbd637357e490c5825e3b40b5a9b053077426ff91e3a165ed609"
+            },
+            "second": {
+              "name": "second",
+              "path": "source/median.js",
+              "sha256": "45ea8608a3821f4e43572b883850b6d8c5656944bfcc7c4446996ef9f3dd4d43"
+            },
+            "stable": {
+              "name": "stable",
+              "path": "source/T.js",
+              "sha256": "f96ac2cdaeedf374fb932a4ec368f0566143f0c2d028919976c41c6ee53c0515"
+            },
+            "exclusive": {
+              "name": "exclusive",
+              "path": "source/composeK.js",
+              "sha256": "64d09b4bf2fa05fc7019d69812e8d7ec35b04ee0286a446f0fa30fcf9942abc2"
+            }
+          }
+        },
+        {
+          "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+          "inputs": {
+            "first": {
+              "name": "first",
+              "path": "source/mean.js",
+              "sha256": "a62cf4f665061ebcd42c5987ed14bbf2af1debfb1cc460b2023ee19a6684933c"
+            },
+            "second": {
+              "name": "second",
+              "path": "source/median.js",
+              "sha256": "8a6f6f22319da6e6d57f09e1b5c2f0744b3087142d7af1b780461f2f2be1ef09"
+            },
+            "stable": {
+              "name": "stable",
+              "path": "source/T.js",
+              "sha256": "f96ac2cdaeedf374fb932a4ec368f0566143f0c2d028919976c41c6ee53c0515"
+            },
+            "exclusive": {
+              "name": "exclusive",
+              "path": "source/addIndexRight.js",
+              "sha256": "3e2faa1138a83d3bde446ad0de3c5addac4537b05202a0063eb869535807a124"
+            }
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "checkout": "1a5d40bb143738d7366aa26e5e2957e42ecd7ce6",
+          "supplied": "1a5d40bb143738d7366aa26e5e2957e42ecd7ce6",
+          "checks": [
+            {
+              "name": "exclusive",
+              "status": "match"
+            },
+            {
+              "name": "first",
+              "status": "match"
+            },
+            {
+              "name": "second",
+              "status": "match"
+            },
+            {
+              "name": "stable",
+              "status": "match"
+            }
+          ]
+        },
+        {
+          "checkout": "1a5d40bb143738d7366aa26e5e2957e42ecd7ce6",
+          "supplied": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+          "checks": [
+            {
+              "name": "exclusive",
+              "status": "unknown",
+              "reason": "not_observed"
+            },
+            {
+              "name": "first",
+              "status": "mismatch"
+            },
+            {
+              "name": "second",
+              "status": "mismatch"
+            },
+            {
+              "name": "stable",
+              "status": "match"
+            }
+          ]
+        },
+        {
+          "checkout": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+          "supplied": "1a5d40bb143738d7366aa26e5e2957e42ecd7ce6",
+          "checks": [
+            {
+              "name": "exclusive",
+              "status": "unknown",
+              "reason": "not_observed"
+            },
+            {
+              "name": "first",
+              "status": "mismatch"
+            },
+            {
+              "name": "second",
+              "status": "mismatch"
+            },
+            {
+              "name": "stable",
+              "status": "match"
+            }
+          ]
+        },
+        {
+          "checkout": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+          "supplied": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+          "checks": [
+            {
+              "name": "exclusive",
+              "status": "match"
+            },
+            {
+              "name": "first",
+              "status": "match"
+            },
+            {
+              "name": "second",
+              "status": "match"
+            },
+            {
+              "name": "stable",
+              "status": "match"
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "name": "alias",
+          "status": "unknown",
+          "reason": "ambiguous_path"
+        },
+        {
+          "name": "nested",
+          "status": "unknown",
+          "reason": "not_observed"
+        },
+        {
+          "name": "symlink",
+          "status": "unknown",
+          "reason": "not_observed"
+        },
+        {
+          "name": "byte-limit",
+          "status": "unknown",
+          "reason": "not_observed"
+        }
+      ]
+    }
+  ]
+}
