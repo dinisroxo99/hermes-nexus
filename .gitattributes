@@ -71,3 +71,4 @@ docs/development/tree-results.json text eol=lf
 docs/development/limit-results.json text eol=lf
 docs/development/explicit-path-results.json text eol=lf
 docs/development/explicit-path-initial.json text eol=lf
+docs/development/path-reuse-results.json text eol=lf

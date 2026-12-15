@@ -155,12 +155,16 @@ of six Ramda cases and none on d3-array. Against both alternatives it
 won four Ramda cases above the caps. Uncovered imports and stale hints
 used exact lookups. Keep this experiment offline.
 
-Next, measure the cost of discovering original paths once across distinct
-task batches on a common base. Bind hints to the project, clone, original
-revision, tree and entry paths. Measure invalidation, changed imports,
-lookup and storage costs. Recheck each requested tree and fall back to
-individual reads on incomplete evidence. Never share bytes, VMs or
-verdicts between batches. Preserve the textual oracle, scheduling and grants.
+The [cross-task experiment](../../docs/development/path-reuse-evaluation.md)
+retained only original paths and their identity across five tasks.
+Ramda saved 18.3–21.5% over fresh discovery and 38.0–40.2% over
+individual reads. Neither gain repeated on d3-array. Keep reuse offline.
+
+Next, alternate the two module entry sets. Compare one slot, two bounded
+slots and individual reads with a shared byte limit. Check eviction,
+changed imports, base changes and fallback. Require project, clone,
+revision, tree and ordered entry identity. Preserve independent reads,
+VMs and verdicts per task, the textual oracle, scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
