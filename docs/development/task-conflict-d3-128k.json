@@ -1,0 +1,1034 @@
+{
+  "version": 1,
+  "casesSha256": "951006e6021d4be2506924f5789c689974972931c5a32111bdb577b9995674ed",
+  "compactBytes": 131072,
+  "results": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "rows": [
+        {
+          "id": "sentinel",
+          "kind": "competing",
+          "paths": [
+            [
+              "src/leastIndex.js"
+            ],
+            [
+              "src/leastIndex.js"
+            ]
+          ],
+          "shared": [
+            "src/leastIndex.js"
+          ],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "incomplete",
+              "findingState": "overlap_observed",
+              "recommendedAction": "serialize",
+              "severity": "high",
+              "reasons": [
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_write_evidence_only"
+              ],
+              "truncated": false,
+              "totalOverlaps": 1,
+              "overlaps": [
+                {
+                  "path": "src/leastIndex.js",
+                  "categories": [
+                    "write",
+                    "write"
+                  ],
+                  "severity": "high",
+                  "sourceHash": "7657e7e08db054a405df2f3e8d7770781b544c23aeabe4d42e5cc2efa83ab29f"
+                }
+              ]
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "f5cc751ba0f52f94b01ec40cb88e672d96831bf6",
+            "right": "bd517181595ce4805ee11840d5552831ce39ae07",
+            "forward": {
+              "exit": 1,
+              "conflicts": [
+                "src/leastIndex.js"
+              ],
+              "tree": null
+            },
+            "reverse": {
+              "exit": 1,
+              "conflicts": [
+                "src/leastIndex.js"
+              ],
+              "tree": null
+            }
+          }
+        },
+        {
+          "id": "adjacent",
+          "kind": "competing",
+          "paths": [
+            [
+              "src/scan.js"
+            ],
+            [
+              "src/scan.js"
+            ]
+          ],
+          "shared": [
+            "src/scan.js"
+          ],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "incomplete",
+              "findingState": "overlap_observed",
+              "recommendedAction": "serialize",
+              "severity": "high",
+              "reasons": [
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_write_evidence_only"
+              ],
+              "truncated": false,
+              "totalOverlaps": 1,
+              "overlaps": [
+                {
+                  "path": "src/scan.js",
+                  "categories": [
+                    "write",
+                    "write"
+                  ],
+                  "severity": "high",
+                  "sourceHash": "65b776b9d7f643a9f99e16638a504a41e2c0ba9b90d5cfe5e71a558b9885ae7b"
+                }
+              ]
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "87b0f77f278610f95354fd049204c05a258a4c5d",
+            "right": "916f7a948c78c68e17a387f19483a043f53bf25b",
+            "forward": {
+              "exit": 1,
+              "conflicts": [
+                "src/scan.js"
+              ],
+              "tree": null
+            },
+            "reverse": {
+              "exit": 1,
+              "conflicts": [
+                "src/scan.js"
+              ],
+              "tree": null
+            }
+          }
+        },
+        {
+          "id": "normalization",
+          "kind": "competing",
+          "paths": [
+            [
+              "src/ascending.js"
+            ],
+            [
+              "src/ascending.js"
+            ]
+          ],
+          "shared": [
+            "src/ascending.js"
+          ],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "incomplete",
+              "findingState": "overlap_observed",
+              "recommendedAction": "serialize",
+              "severity": "high",
+              "reasons": [
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_write_evidence_only"
+              ],
+              "truncated": false,
+              "totalOverlaps": 1,
+              "overlaps": [
+                {
+                  "path": "src/ascending.js",
+                  "categories": [
+                    "write",
+                    "write"
+                  ],
+                  "severity": "high",
+                  "sourceHash": "cb830a957d172fa6f6f52c67ef09a264986c3e795156930d342ed74edcea5e6b"
+                }
+              ]
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "dfc8f77f7ec04d9b0c00c7e5ceeb8eb52c145880",
+            "right": "9068cd018091c2f348d3c04aec910b91b1c72891",
+            "forward": {
+              "exit": 1,
+              "conflicts": [
+                "src/ascending.js"
+              ],
+              "tree": null
+            },
+            "reverse": {
+              "exit": 1,
+              "conflicts": [
+                "src/ascending.js"
+              ],
+              "tree": null
+            }
+          }
+        },
+        {
+          "id": "two-files",
+          "kind": "competing",
+          "paths": [
+            [
+              "src/deviation.js",
+              "src/variance.js"
+            ],
+            [
+              "src/variance.js"
+            ]
+          ],
+          "shared": [
+            "src/variance.js"
+          ],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "not_evaluated",
+              "findingState": "not_evaluated",
+              "recommendedAction": "reobserve",
+              "severity": null,
+              "reasons": [
+                "scope_rejected"
+              ],
+              "truncated": false,
+              "totalOverlaps": 0,
+              "overlaps": []
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "497a1bd931a1554d19ce7812e795457da332ec89",
+            "right": "e52e344784f3f0dbe0afbe52db8244ffe5c41088",
+            "forward": {
+              "exit": 1,
+              "conflicts": [
+                "src/variance.js"
+              ],
+              "tree": null
+            },
+            "reverse": {
+              "exit": 1,
+              "conflicts": [
+                "src/variance.js"
+              ],
+              "tree": null
+            }
+          }
+        },
+        {
+          "id": "test-change",
+          "kind": "competing",
+          "paths": [
+            [
+              "test/scan-test.js"
+            ],
+            [
+              "test/scan-test.js"
+            ]
+          ],
+          "shared": [
+            "test/scan-test.js"
+          ],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "incomplete",
+              "findingState": "overlap_observed",
+              "recommendedAction": "serialize",
+              "severity": "high",
+              "reasons": [
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_write_evidence_only"
+              ],
+              "truncated": false,
+              "totalOverlaps": 1,
+              "overlaps": [
+                {
+                  "path": "test/scan-test.js",
+                  "categories": [
+                    "write",
+                    "write"
+                  ],
+                  "severity": "high",
+                  "sourceHash": "127bfe753ae44c891fe699e8cc3155cf79fa63d770b7971571c75dde045f5aa0"
+                }
+              ]
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "8e7de61a57301db3df053438f9e8509593db47a7",
+            "right": "d9bbb8755ccb98b984ff8ebf47ec887a90317f15",
+            "forward": {
+              "exit": 1,
+              "conflicts": [
+                "test/scan-test.js"
+              ],
+              "tree": null
+            },
+            "reverse": {
+              "exit": 1,
+              "conflicts": [
+                "test/scan-test.js"
+              ],
+              "tree": null
+            }
+          }
+        },
+        {
+          "id": "function-ends",
+          "kind": "separate-hunks",
+          "paths": [
+            [
+              "src/leastIndex.js"
+            ],
+            [
+              "src/leastIndex.js"
+            ]
+          ],
+          "shared": [
+            "src/leastIndex.js"
+          ],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "incomplete",
+              "findingState": "overlap_observed",
+              "recommendedAction": "serialize",
+              "severity": "high",
+              "reasons": [
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_write_evidence_only"
+              ],
+              "truncated": false,
+              "totalOverlaps": 1,
+              "overlaps": [
+                {
+                  "path": "src/leastIndex.js",
+                  "categories": [
+                    "write",
+                    "write"
+                  ],
+                  "severity": "high",
+                  "sourceHash": "7657e7e08db054a405df2f3e8d7770781b544c23aeabe4d42e5cc2efa83ab29f"
+                }
+              ]
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "248aa350a86cb204780fb1f00de332f51db56e09",
+            "right": "f5cc751ba0f52f94b01ec40cb88e672d96831bf6",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "6b570817a2c30ff7aefe287c9fd5cd0139696b28"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "6b570817a2c30ff7aefe287c9fd5cd0139696b28"
+            }
+          }
+        },
+        {
+          "id": "exports",
+          "kind": "separate-hunks",
+          "paths": [
+            [
+              "src/median.js"
+            ],
+            [
+              "src/median.js"
+            ]
+          ],
+          "shared": [
+            "src/median.js"
+          ],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "incomplete",
+              "findingState": "overlap_observed",
+              "recommendedAction": "serialize",
+              "severity": "high",
+              "reasons": [
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_write_evidence_only"
+              ],
+              "truncated": false,
+              "totalOverlaps": 1,
+              "overlaps": [
+                {
+                  "path": "src/median.js",
+                  "categories": [
+                    "write",
+                    "write"
+                  ],
+                  "severity": "high",
+                  "sourceHash": "dea2e0003e4da6da87308f9668550e1797e1dbdec499f25bc1b2b7e285f33e7f"
+                }
+              ]
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "a704d39080f8709b42f6ee2fcc45acde15eea982",
+            "right": "55effd95057f58fd5a29af732ef387489d7942b1",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "98e2306c0bff6515379e06e66ca9069e7ee23512"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "98e2306c0bff6515379e06e66ca9069e7ee23512"
+            }
+          }
+        },
+        {
+          "id": "accumulator",
+          "kind": "separate-hunks",
+          "paths": [
+            [
+              "src/variance.js"
+            ],
+            [
+              "src/variance.js"
+            ]
+          ],
+          "shared": [
+            "src/variance.js"
+          ],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "incomplete",
+              "findingState": "overlap_observed",
+              "recommendedAction": "serialize",
+              "severity": "high",
+              "reasons": [
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_write_evidence_only"
+              ],
+              "truncated": false,
+              "totalOverlaps": 1,
+              "overlaps": [
+                {
+                  "path": "src/variance.js",
+                  "categories": [
+                    "write",
+                    "write"
+                  ],
+                  "severity": "high",
+                  "sourceHash": "79c0e4ef379299b44cbc9a5c7d559c5846815377fc38ad89d759cb44c62459a9"
+                }
+              ]
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "fca46207f684c7a0386c912dd30b56051b6ffb26",
+            "right": "e52e344784f3f0dbe0afbe52db8244ffe5c41088",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "0b02a858894e5a0df3332d0d9b6a1c940962801a"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "0b02a858894e5a0df3332d0d9b6a1c940962801a"
+            }
+          }
+        },
+        {
+          "id": "same-fix",
+          "kind": "identical",
+          "paths": [
+            [
+              "src/sum.js"
+            ],
+            [
+              "src/count.js",
+              "src/sum.js"
+            ]
+          ],
+          "shared": [
+            "src/sum.js"
+          ],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "not_evaluated",
+              "findingState": "not_evaluated",
+              "recommendedAction": "reobserve",
+              "severity": null,
+              "reasons": [
+                "scope_rejected"
+              ],
+              "truncated": false,
+              "totalOverlaps": 0,
+              "overlaps": []
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "e8ea1b701643e24fb2b482ef16fea05583984dbf",
+            "right": "b330273fde29dab6e636ef25809f08a623b879da",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "11c5f81c6ec3fe2268603761be36efcf68a0a7c7"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "11c5f81c6ec3fe2268603761be36efcf68a0a7c7"
+            }
+          }
+        },
+        {
+          "id": "index-scan",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "src/leastIndex.js"
+            ],
+            [
+              "src/scan.js"
+            ]
+          ],
+          "shared": [],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "incomplete",
+              "findingState": "overlap_observed",
+              "recommendedAction": "revalidate",
+              "severity": "warning",
+              "reasons": [
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_dependency_evidence_bounded"
+              ],
+              "truncated": false,
+              "totalOverlaps": 1,
+              "overlaps": [
+                {
+                  "path": "src/scan.js",
+                  "categories": [
+                    "watch",
+                    "write"
+                  ],
+                  "severity": "warning",
+                  "dependency": {
+                    "originPath": "src/leastIndex.js",
+                    "citations": [
+                      {
+                        "minimumDistance": 1,
+                        "basis": "structural"
+                      },
+                      {
+                        "minimumDistance": 1,
+                        "basis": "structural"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "5fbcc78e059eb51ce4a9c7ef6a47b4a5e580bf75",
+            "right": "916f7a948c78c68e17a387f19483a043f53bf25b",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "cac07b163cd69b8d7d14c93c769ead652af51808"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "cac07b163cd69b8d7d14c93c769ead652af51808"
+            }
+          }
+        },
+        {
+          "id": "order-index",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "src/ascending.js"
+            ],
+            [
+              "src/leastIndex.js"
+            ]
+          ],
+          "shared": [],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "incomplete",
+              "findingState": "overlap_observed",
+              "recommendedAction": "revalidate",
+              "severity": "warning",
+              "reasons": [
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_dependency_evidence_bounded"
+              ],
+              "truncated": false,
+              "totalOverlaps": 1,
+              "overlaps": [
+                {
+                  "path": "src/leastIndex.js",
+                  "categories": [
+                    "watch",
+                    "write"
+                  ],
+                  "severity": "warning",
+                  "dependency": {
+                    "originPath": "src/ascending.js",
+                    "citations": [
+                      {
+                        "minimumDistance": 1,
+                        "basis": "structural"
+                      },
+                      {
+                        "minimumDistance": 1,
+                        "basis": "structural"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "dfc8f77f7ec04d9b0c00c7e5ceeb8eb52c145880",
+            "right": "248aa350a86cb204780fb1f00de332f51db56e09",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "18a684dbd46d3e542d9b3cbb11c4c4c91fd5e0de"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "18a684dbd46d3e542d9b3cbb11c4c4c91fd5e0de"
+            }
+          }
+        },
+        {
+          "id": "variance-root",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "src/variance.js"
+            ],
+            [
+              "src/deviation.js"
+            ]
+          ],
+          "shared": [],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "incomplete",
+              "findingState": "overlap_observed",
+              "recommendedAction": "revalidate",
+              "severity": "warning",
+              "reasons": [
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_dependency_evidence_bounded"
+              ],
+              "truncated": false,
+              "totalOverlaps": 1,
+              "overlaps": [
+                {
+                  "path": "src/deviation.js",
+                  "categories": [
+                    "watch",
+                    "write"
+                  ],
+                  "severity": "warning",
+                  "dependency": {
+                    "originPath": "src/variance.js",
+                    "citations": [
+                      {
+                        "minimumDistance": 1,
+                        "basis": "structural"
+                      },
+                      {
+                        "minimumDistance": 1,
+                        "basis": "structural"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "e52e344784f3f0dbe0afbe52db8244ffe5c41088",
+            "right": "668b6ef035cfe613f6f8be200cc1c17760a7ff22",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "565596820e50ce99ec00234af83d100e1e356a72"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "565596820e50ce99ec00234af83d100e1e356a72"
+            }
+          }
+        },
+        {
+          "id": "quantile-median",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "src/quantile.js"
+            ],
+            [
+              "src/median.js"
+            ]
+          ],
+          "shared": [],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "incomplete",
+              "findingState": "overlap_observed",
+              "recommendedAction": "revalidate",
+              "severity": "warning",
+              "reasons": [
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_dependency_evidence_bounded"
+              ],
+              "truncated": false,
+              "totalOverlaps": 1,
+              "overlaps": [
+                {
+                  "path": "src/median.js",
+                  "categories": [
+                    "watch",
+                    "write"
+                  ],
+                  "severity": "warning",
+                  "dependency": {
+                    "originPath": "src/quantile.js",
+                    "citations": [
+                      {
+                        "minimumDistance": 1,
+                        "basis": "structural"
+                      },
+                      {
+                        "minimumDistance": 1,
+                        "basis": "structural"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "24fbb187eabe2986e995a0e3da79742ab038e739",
+            "right": "a704d39080f8709b42f6ee2fcc45acde15eea982",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "d838abe600418f737e78fcadf106c5ea13fa4a75"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "d838abe600418f737e78fcadf106c5ea13fa4a75"
+            }
+          }
+        },
+        {
+          "id": "mean-count",
+          "kind": "different",
+          "paths": [
+            [
+              "src/mean.js"
+            ],
+            [
+              "src/count.js"
+            ]
+          ],
+          "shared": [],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "not_evaluated",
+              "findingState": "not_evaluated",
+              "recommendedAction": "reobserve",
+              "severity": null,
+              "reasons": [
+                "no_verified_shared_write",
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_write_evidence_only"
+              ],
+              "truncated": false,
+              "totalOverlaps": 0,
+              "overlaps": []
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "667d998278aefec6657b591a8761db9ebcc35942",
+            "right": "b370546af9976af9788edc126a525dad0ee5ca07",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "d58c9f4baa7a1c468141dadd9e1a8a4fc1cd928f"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "d58c9f4baa7a1c468141dadd9e1a8a4fc1cd928f"
+            }
+          }
+        },
+        {
+          "id": "sum-variance",
+          "kind": "different",
+          "paths": [
+            [
+              "src/sum.js"
+            ],
+            [
+              "src/variance.js"
+            ]
+          ],
+          "shared": [],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "not_evaluated",
+              "findingState": "not_evaluated",
+              "recommendedAction": "reobserve",
+              "severity": null,
+              "reasons": [
+                "no_verified_shared_write",
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_write_evidence_only"
+              ],
+              "truncated": false,
+              "totalOverlaps": 0,
+              "overlaps": []
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "be4c75a25bb0507b38139ddc2357bd9f1c8114d5",
+            "right": "fca46207f684c7a0386c912dd30b56051b6ffb26",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "e3d051a5eb7793621d36e94c306a9826721bb4b5"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "e3d051a5eb7793621d36e94c306a9826721bb4b5"
+            }
+          }
+        },
+        {
+          "id": "scan-count",
+          "kind": "different",
+          "paths": [
+            [
+              "src/scan.js"
+            ],
+            [
+              "src/count.js"
+            ]
+          ],
+          "shared": [],
+          "prediction": {
+            "forward": {
+              "http": 200,
+              "status": "not_evaluated",
+              "findingState": "not_evaluated",
+              "recommendedAction": "reobserve",
+              "severity": null,
+              "reasons": [
+                "no_verified_shared_write",
+                "reserved_incomplete",
+                "scope_incomplete",
+                "sibling_write_evidence_only"
+              ],
+              "truncated": false,
+              "totalOverlaps": 0,
+              "overlaps": []
+            },
+            "reverse": "same"
+          },
+          "git": {
+            "left": "23f16cffcdb38454ffdcc760ccf69e5153e7f9db",
+            "right": "b370546af9976af9788edc126a525dad0ee5ca07",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "60fc4215a9932fa023c0fb4946e1884fad0c5104"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "60fc4215a9932fa023c0fb4946e1884fad0c5104"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "forward": {
+      "pairs": 16,
+      "conflicts": 5,
+      "httpErrors": 0,
+      "incomplete": 11,
+      "notEvaluated": 5,
+      "abstentions": 5,
+      "conflictsAmongAbstentions": 1,
+      "directImports": 4,
+      "corroborated": 4,
+      "serializeVsMerge": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 1,
+        "tn": 8,
+        "precision": 0.5714285714285714,
+        "recall": 0.8,
+        "f1": 0.6666666666666666,
+        "accuracy": 0.75
+      },
+      "inclusiveVsMerge": {
+        "tp": 4,
+        "fp": 7,
+        "fn": 1,
+        "tn": 4,
+        "precision": 0.36363636363636365,
+        "recall": 0.8,
+        "f1": 0.5,
+        "accuracy": 0.5
+      },
+      "sharedPathsVsMerge": {
+        "tp": 5,
+        "fp": 4,
+        "fn": 0,
+        "tn": 7,
+        "precision": 0.5555555555555556,
+        "recall": 1,
+        "f1": 0.7142857142857143,
+        "accuracy": 0.75
+      },
+      "serializeVsSharedPaths": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "tn": 7,
+        "precision": 1,
+        "recall": 0.7777777777777778,
+        "f1": 0.875,
+        "accuracy": 0.875
+      }
+    },
+    "reverse": {
+      "pairs": 16,
+      "conflicts": 5,
+      "httpErrors": 0,
+      "incomplete": 11,
+      "notEvaluated": 5,
+      "abstentions": 5,
+      "conflictsAmongAbstentions": 1,
+      "directImports": 4,
+      "corroborated": 4,
+      "serializeVsMerge": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 1,
+        "tn": 8,
+        "precision": 0.5714285714285714,
+        "recall": 0.8,
+        "f1": 0.6666666666666666,
+        "accuracy": 0.75
+      },
+      "inclusiveVsMerge": {
+        "tp": 4,
+        "fp": 7,
+        "fn": 1,
+        "tn": 4,
+        "precision": 0.36363636363636365,
+        "recall": 0.8,
+        "f1": 0.5,
+        "accuracy": 0.5
+      },
+      "sharedPathsVsMerge": {
+        "tp": 5,
+        "fp": 4,
+        "fn": 0,
+        "tn": 7,
+        "precision": 0.5555555555555556,
+        "recall": 1,
+        "f1": 0.7142857142857143,
+        "accuracy": 0.75
+      },
+      "serializeVsSharedPaths": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "tn": 7,
+        "precision": 1,
+        "recall": 0.7777777777777778,
+        "f1": 0.875,
+        "accuracy": 0.875
+      }
+    }
+  }
+}
