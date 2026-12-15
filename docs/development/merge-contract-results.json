@@ -1,0 +1,2664 @@
+{
+  "version": 1,
+  "baselineRevision": "e7bca4f72d781f0adb97229d947672508a24067c",
+  "casesSha256": "e4325ef92f3962011a1778164d9afbe8f8c468965d3836ddf82ab3a8c7581a0d",
+  "results": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "rows": [
+        {
+          "id": "range-pair",
+          "kind": "separate-hunks",
+          "suite": "range",
+          "paths": [
+            [
+              "src/pairs.js"
+            ],
+            [
+              "src/range.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "paths_changed",
+              "added": [
+                "src/range.js"
+              ],
+              "omitted": [
+                "src/pairs.js"
+              ]
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "recheck",
+            "newShared": [
+              "src/range.js"
+            ]
+          },
+          "rangeState": "verified",
+          "intervals": [
+            {
+              "path": "src/range.js",
+              "relation": "separated",
+              "left": [
+                [
+                  5,
+                  6
+                ]
+              ],
+              "right": [
+                [
+                  7,
+                  8
+                ]
+              ]
+            }
+          ],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "dbdf9a430df6ab34eeb1b6f755293b62415d54c2",
+            "right": "dcccae16c3de7a40ddd1835632046fd94a7c2f07",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "97e410082f1c2c1a6eba1470ed9626911ee39f03"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "97e410082f1c2c1a6eba1470ed9626911ee39f03"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "implicit-stop": true,
+                "descending": true,
+                "empty": true
+              }
+            },
+            "left": {
+              "tree": "600fa135ac6552de7fe4e9be74ba1885b9f437d2",
+              "results": {
+                "implicit-stop": true,
+                "descending": true,
+                "empty": true
+              }
+            },
+            "right": {
+              "tree": "0e60ce23443f6f808efff2b98abfd8dcbecd703f",
+              "results": {
+                "implicit-stop": true,
+                "descending": true,
+                "empty": true
+              }
+            },
+            "forward": {
+              "tree": "97e410082f1c2c1a6eba1470ed9626911ee39f03",
+              "results": {
+                "implicit-stop": false,
+                "descending": false,
+                "empty": true
+              }
+            },
+            "reverse": {
+              "tree": "97e410082f1c2c1a6eba1470ed9626911ee39f03",
+              "results": {
+                "implicit-stop": false,
+                "descending": false,
+                "empty": true
+              }
+            }
+          },
+          "outcome": "interaction"
+        },
+        {
+          "id": "range-control",
+          "kind": "separate-hunks",
+          "suite": "range",
+          "paths": [
+            [
+              "src/pairs.js"
+            ],
+            [
+              "src/range.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "paths_changed",
+              "added": [
+                "src/range.js"
+              ],
+              "omitted": [
+                "src/pairs.js"
+              ]
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "recheck",
+            "newShared": [
+              "src/range.js"
+            ]
+          },
+          "rangeState": "verified",
+          "intervals": [
+            {
+              "path": "src/range.js",
+              "relation": "separated",
+              "left": [
+                [
+                  5,
+                  6
+                ]
+              ],
+              "right": [
+                [
+                  7,
+                  8
+                ]
+              ]
+            }
+          ],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "dbdf9a430df6ab34eeb1b6f755293b62415d54c2",
+            "right": "18824fe58baa896e3245ee8e0c88c42c17d109ad",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "e464513b3c2b97611ea3f8696425b001b36e5a47"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "e464513b3c2b97611ea3f8696425b001b36e5a47"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "implicit-stop": true,
+                "descending": true,
+                "empty": true
+              }
+            },
+            "left": {
+              "tree": "600fa135ac6552de7fe4e9be74ba1885b9f437d2",
+              "results": {
+                "implicit-stop": true,
+                "descending": true,
+                "empty": true
+              }
+            },
+            "right": {
+              "tree": "df8e754fd37b2d7d8c57e1b8d2902511c4848123",
+              "results": {
+                "implicit-stop": true,
+                "descending": true,
+                "empty": true
+              }
+            },
+            "forward": {
+              "tree": "e464513b3c2b97611ea3f8696425b001b36e5a47",
+              "results": {
+                "implicit-stop": true,
+                "descending": true,
+                "empty": true
+              }
+            },
+            "reverse": {
+              "tree": "e464513b3c2b97611ea3f8696425b001b36e5a47",
+              "results": {
+                "implicit-stop": true,
+                "descending": true,
+                "empty": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "range-right",
+          "kind": "separate-hunks",
+          "suite": "range",
+          "paths": [
+            [
+              "src/pairs.js"
+            ],
+            [
+              "src/range.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "paths_changed",
+              "added": [
+                "src/range.js"
+              ],
+              "omitted": [
+                "src/pairs.js"
+              ]
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "recheck",
+            "newShared": [
+              "src/range.js"
+            ]
+          },
+          "rangeState": "verified",
+          "intervals": [
+            {
+              "path": "src/range.js",
+              "relation": "separated",
+              "left": [
+                [
+                  5,
+                  6
+                ]
+              ],
+              "right": [
+                [
+                  7,
+                  8
+                ]
+              ]
+            }
+          ],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "dbdf9a430df6ab34eeb1b6f755293b62415d54c2",
+            "right": "86e5bcb8c76664d0a63ec9e2b53883999b7ca49b",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "0cc0234dce74b16f63ae3637913bdc2920350f1a"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "0cc0234dce74b16f63ae3637913bdc2920350f1a"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "implicit-stop": true,
+                "descending": true,
+                "empty": true
+              }
+            },
+            "left": {
+              "tree": "600fa135ac6552de7fe4e9be74ba1885b9f437d2",
+              "results": {
+                "implicit-stop": true,
+                "descending": true,
+                "empty": true
+              }
+            },
+            "right": {
+              "tree": "e8a33c583353076cc5f31c08f0938ff99a2ea953",
+              "results": {
+                "implicit-stop": false,
+                "descending": false,
+                "empty": false
+              }
+            },
+            "forward": {
+              "tree": "0cc0234dce74b16f63ae3637913bdc2920350f1a",
+              "results": {
+                "implicit-stop": false,
+                "descending": false,
+                "empty": false
+              }
+            },
+            "reverse": {
+              "tree": "0cc0234dce74b16f63ae3637913bdc2920350f1a",
+              "results": {
+                "implicit-stop": false,
+                "descending": false,
+                "empty": false
+              }
+            }
+          },
+          "outcome": "right"
+        },
+        {
+          "id": "range-text",
+          "kind": "competing",
+          "suite": "range",
+          "paths": [
+            [
+              "src/pairs.js"
+            ],
+            [
+              "src/range.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "paths_changed",
+              "added": [
+                "src/range.js"
+              ],
+              "omitted": [
+                "src/pairs.js"
+              ]
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "recheck",
+            "newShared": [
+              "src/range.js"
+            ]
+          },
+          "rangeState": "verified",
+          "intervals": [
+            {
+              "path": "src/range.js",
+              "relation": "contact",
+              "left": [
+                [
+                  5,
+                  6
+                ]
+              ],
+              "right": [
+                [
+                  5,
+                  6
+                ]
+              ]
+            }
+          ],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": true,
+            "inclusive": true
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": true,
+            "inclusive": true
+          },
+          "git": {
+            "left": "dbdf9a430df6ab34eeb1b6f755293b62415d54c2",
+            "right": "c89c3913d1de31714b1970033a792f6601da42f1",
+            "forward": {
+              "exit": 1,
+              "conflicts": [
+                "src/range.js"
+              ],
+              "tree": null
+            },
+            "reverse": {
+              "exit": 1,
+              "conflicts": [
+                "src/range.js"
+              ],
+              "tree": null
+            }
+          },
+          "contracts": null,
+          "outcome": "textual"
+        },
+        {
+          "id": "pairs-pair",
+          "kind": "separate-hunks",
+          "suite": "pairs",
+          "paths": [
+            [
+              "src/pairs.js"
+            ],
+            [
+              "src/pairs.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": true,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": true,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "79cd4fe97c1544f5b93dc934a6a77b8700cda0e2",
+            "right": "201cf3c81bf9c436b9ca871ab8d61b4be5e78562",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "1f873ff9f34e73d073b682487912abb5b16e73cd"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "1f873ff9f34e73d073b682487912abb5b16e73cd"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "single": true,
+                "adjacent": true,
+                "callback": true
+              }
+            },
+            "left": {
+              "tree": "533cfedc84651aacf948dc4929777b1b884d6de4",
+              "results": {
+                "single": true,
+                "adjacent": true,
+                "callback": true
+              }
+            },
+            "right": {
+              "tree": "53131c1ee88b9a4b4aa8d086f49a0066b441a33f",
+              "results": {
+                "single": true,
+                "adjacent": true,
+                "callback": true
+              }
+            },
+            "forward": {
+              "tree": "1f873ff9f34e73d073b682487912abb5b16e73cd",
+              "results": {
+                "single": false,
+                "adjacent": false,
+                "callback": false
+              }
+            },
+            "reverse": {
+              "tree": "1f873ff9f34e73d073b682487912abb5b16e73cd",
+              "results": {
+                "single": false,
+                "adjacent": false,
+                "callback": false
+              }
+            }
+          },
+          "outcome": "interaction"
+        },
+        {
+          "id": "pairs-control",
+          "kind": "separate-hunks",
+          "suite": "pairs",
+          "paths": [
+            [
+              "src/pairs.js"
+            ],
+            [
+              "src/pairs.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": true,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": true,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "79cd4fe97c1544f5b93dc934a6a77b8700cda0e2",
+            "right": "7000675cc8ae8d33c5da480f5673fbfc683fcdf0",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "675a0aad266e4637559c88071af949832b62f21b"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "675a0aad266e4637559c88071af949832b62f21b"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "single": true,
+                "adjacent": true,
+                "callback": true
+              }
+            },
+            "left": {
+              "tree": "533cfedc84651aacf948dc4929777b1b884d6de4",
+              "results": {
+                "single": true,
+                "adjacent": true,
+                "callback": true
+              }
+            },
+            "right": {
+              "tree": "fffd546b992ee0d9f1dc6867efbb377c02d3e14e",
+              "results": {
+                "single": true,
+                "adjacent": true,
+                "callback": true
+              }
+            },
+            "forward": {
+              "tree": "675a0aad266e4637559c88071af949832b62f21b",
+              "results": {
+                "single": true,
+                "adjacent": true,
+                "callback": true
+              }
+            },
+            "reverse": {
+              "tree": "675a0aad266e4637559c88071af949832b62f21b",
+              "results": {
+                "single": true,
+                "adjacent": true,
+                "callback": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "order-pair",
+          "kind": "direct-import",
+          "suite": "order",
+          "paths": [
+            [
+              "src/ascending.js"
+            ],
+            [
+              "src/least.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "4ce93ae3e8d3378d2e9408b80519e570ede16484",
+            "right": "cf51afb7b91a3b385c2a7e7b8803c37136ddb504",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "4898785a222876a93f857fa8c346142159003c34"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "4898785a222876a93f857fa8c346142159003c34"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": true,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "left": {
+              "tree": "135f2a8a77950590662600fda6f3a50dea2ab5d4",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": true,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "right": {
+              "tree": "b5205a791fd0954976d6df8a97c573ec389c0c59",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": true,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "forward": {
+              "tree": "4898785a222876a93f857fa8c346142159003c34",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": false,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "reverse": {
+              "tree": "4898785a222876a93f857fa8c346142159003c34",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": false,
+                "tie": true,
+                "empty": true
+              }
+            }
+          },
+          "outcome": "interaction"
+        },
+        {
+          "id": "order-control",
+          "kind": "direct-import",
+          "suite": "order",
+          "paths": [
+            [
+              "src/ascending.js"
+            ],
+            [
+              "src/least.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "4ce93ae3e8d3378d2e9408b80519e570ede16484",
+            "right": "c85ab6319c66518aaa62a09d33162a0897e1daf9",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "df26fc3326389e86ce0e3bf53ac10354e688cb36"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "df26fc3326389e86ce0e3bf53ac10354e688cb36"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": true,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "left": {
+              "tree": "135f2a8a77950590662600fda6f3a50dea2ab5d4",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": true,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "right": {
+              "tree": "80abdbb078ea0fc86756f5226345723701f52a76",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": true,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "forward": {
+              "tree": "df26fc3326389e86ce0e3bf53ac10354e688cb36",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": true,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "reverse": {
+              "tree": "df26fc3326389e86ce0e3bf53ac10354e688cb36",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": true,
+                "tie": true,
+                "empty": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "order-left",
+          "kind": "direct-import",
+          "suite": "order",
+          "paths": [
+            [
+              "src/ascending.js"
+            ],
+            [
+              "src/least.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "dc93f570ecc5998a5bdc227c2cecf5c6295a8e21",
+            "right": "cf51afb7b91a3b385c2a7e7b8803c37136ddb504",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "c4ea1d1c3fe86ad990dac77e7387d7c3bafc554b"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "c4ea1d1c3fe86ad990dac77e7387d7c3bafc554b"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": true,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "left": {
+              "tree": "5b229f051e96cffad48a8c0f5058b09fab096628",
+              "results": {
+                "sign": false,
+                "unordered": true,
+                "minimum": false,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "right": {
+              "tree": "b5205a791fd0954976d6df8a97c573ec389c0c59",
+              "results": {
+                "sign": true,
+                "unordered": true,
+                "minimum": true,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "forward": {
+              "tree": "c4ea1d1c3fe86ad990dac77e7387d7c3bafc554b",
+              "results": {
+                "sign": false,
+                "unordered": true,
+                "minimum": false,
+                "tie": true,
+                "empty": true
+              }
+            },
+            "reverse": {
+              "tree": "c4ea1d1c3fe86ad990dac77e7387d7c3bafc554b",
+              "results": {
+                "sign": false,
+                "unordered": true,
+                "minimum": false,
+                "tie": true,
+                "empty": true
+              }
+            }
+          },
+          "outcome": "left"
+        },
+        {
+          "id": "scan-pair",
+          "kind": "direct-import",
+          "suite": "scan",
+          "paths": [
+            [
+              "src/leastIndex.js"
+            ],
+            [
+              "src/scan.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "1179ae4e7bad973759d86e6bdbf4914fc52b4c00",
+            "right": "9da4b85198bf1e63843cfea90be6ee5d8f8d12fe",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "5b58407ce592ca138b21e0d44b4b023b7c857392"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "5b58407ce592ca138b21e0d44b4b023b7c857392"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "index": true,
+                "accessor": true,
+                "default": true,
+                "custom": true,
+                "empty": true
+              }
+            },
+            "left": {
+              "tree": "5e5f089f158c901a8850d38282fa3ba17f77588d",
+              "results": {
+                "index": true,
+                "accessor": true,
+                "default": true,
+                "custom": true,
+                "empty": true
+              }
+            },
+            "right": {
+              "tree": "fde197c86b73b293cf92dbd80963bf476311c2d4",
+              "results": {
+                "index": true,
+                "accessor": true,
+                "default": true,
+                "custom": true,
+                "empty": true
+              }
+            },
+            "forward": {
+              "tree": "5b58407ce592ca138b21e0d44b4b023b7c857392",
+              "results": {
+                "index": true,
+                "accessor": true,
+                "default": true,
+                "custom": true,
+                "empty": true
+              }
+            },
+            "reverse": {
+              "tree": "5b58407ce592ca138b21e0d44b4b023b7c857392",
+              "results": {
+                "index": true,
+                "accessor": true,
+                "default": true,
+                "custom": true,
+                "empty": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "scan-control",
+          "kind": "direct-import",
+          "suite": "scan",
+          "paths": [
+            [
+              "src/leastIndex.js"
+            ],
+            [
+              "src/scan.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "1179ae4e7bad973759d86e6bdbf4914fc52b4c00",
+            "right": "ab8f046233009807d1b0fba53ac82c5cee854434",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a5f15d642358567c4a1279597a8e2a69aeaf3a5b"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a5f15d642358567c4a1279597a8e2a69aeaf3a5b"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "index": true,
+                "accessor": true,
+                "default": true,
+                "custom": true,
+                "empty": true
+              }
+            },
+            "left": {
+              "tree": "5e5f089f158c901a8850d38282fa3ba17f77588d",
+              "results": {
+                "index": true,
+                "accessor": true,
+                "default": true,
+                "custom": true,
+                "empty": true
+              }
+            },
+            "right": {
+              "tree": "b8737f3ed4f91e7785b44cbaab9525baab4bfc7c",
+              "results": {
+                "index": true,
+                "accessor": true,
+                "default": true,
+                "custom": true,
+                "empty": true
+              }
+            },
+            "forward": {
+              "tree": "a5f15d642358567c4a1279597a8e2a69aeaf3a5b",
+              "results": {
+                "index": true,
+                "accessor": true,
+                "default": true,
+                "custom": true,
+                "empty": true
+              }
+            },
+            "reverse": {
+              "tree": "a5f15d642358567c4a1279597a8e2a69aeaf3a5b",
+              "results": {
+                "index": true,
+                "accessor": true,
+                "default": true,
+                "custom": true,
+                "empty": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        }
+      ],
+      "summary": {
+        "pairs": 11,
+        "textual": 1,
+        "left": 1,
+        "right": 1,
+        "both": 0,
+        "eligible": 8,
+        "interactions": 3,
+        "compatible": 5,
+        "gitOnly": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 5,
+          "precision": null,
+          "recall": 0,
+          "f1": 0,
+          "accuracy": 0.625
+        },
+        "control": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2,
+          "tn": 4,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4,
+          "accuracy": 0.625
+        },
+        "hunks": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 5,
+          "precision": null,
+          "recall": 0,
+          "f1": 0,
+          "accuracy": 0.625
+        },
+        "inclusive": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 5,
+          "precision": null,
+          "recall": 0,
+          "f1": 0,
+          "accuracy": 0.625
+        },
+        "lost": 1
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "rows": [
+        {
+          "id": "range-pair",
+          "kind": "separate-hunks",
+          "suite": "range",
+          "paths": [
+            [
+              "source/swap.js"
+            ],
+            [
+              "source/range.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "paths_changed",
+              "added": [
+                "source/range.js"
+              ],
+              "omitted": [
+                "source/swap.js"
+              ]
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "recheck",
+            "newShared": [
+              "source/range.js"
+            ]
+          },
+          "rangeState": "verified",
+          "intervals": [
+            {
+              "path": "source/range.js",
+              "relation": "separated",
+              "left": [
+                [
+                  24,
+                  25
+                ]
+              ],
+              "right": [
+                [
+                  27,
+                  28
+                ]
+              ]
+            }
+          ],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "d9577feae35274ba038788913c1abb8b3ef59289",
+            "right": "20159acda74232bea7a3733445b891c81e7ca8f5",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "0ea4ac001462f0fc5ac6462ec81cc69aa9f67a2c"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "0ea4ac001462f0fc5ac6462ec81cc69aa9f67a2c"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "ascending": true,
+                "curried": true,
+                "empty": true
+              }
+            },
+            "left": {
+              "tree": "a47b40ab1ea416dbbed993d29a3e571747451a4d",
+              "results": {
+                "ascending": true,
+                "curried": true,
+                "empty": true
+              }
+            },
+            "right": {
+              "tree": "4be90c40cef02135a2592c08ecb91b11b578fbf7",
+              "results": {
+                "ascending": true,
+                "curried": true,
+                "empty": true
+              }
+            },
+            "forward": {
+              "tree": "0ea4ac001462f0fc5ac6462ec81cc69aa9f67a2c",
+              "results": {
+                "ascending": false,
+                "curried": false,
+                "empty": true
+              }
+            },
+            "reverse": {
+              "tree": "0ea4ac001462f0fc5ac6462ec81cc69aa9f67a2c",
+              "results": {
+                "ascending": false,
+                "curried": false,
+                "empty": true
+              }
+            }
+          },
+          "outcome": "interaction"
+        },
+        {
+          "id": "range-control",
+          "kind": "separate-hunks",
+          "suite": "range",
+          "paths": [
+            [
+              "source/swap.js"
+            ],
+            [
+              "source/range.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "paths_changed",
+              "added": [
+                "source/range.js"
+              ],
+              "omitted": [
+                "source/swap.js"
+              ]
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "recheck",
+            "newShared": [
+              "source/range.js"
+            ]
+          },
+          "rangeState": "verified",
+          "intervals": [
+            {
+              "path": "source/range.js",
+              "relation": "separated",
+              "left": [
+                [
+                  24,
+                  25
+                ]
+              ],
+              "right": [
+                [
+                  27,
+                  28
+                ]
+              ]
+            }
+          ],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "d9577feae35274ba038788913c1abb8b3ef59289",
+            "right": "2f20b127be5edf58c3dc08676345173ab56769b1",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "55e8b9a1d71d8b362eaa281a43d0d03d25f87b49"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "55e8b9a1d71d8b362eaa281a43d0d03d25f87b49"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "ascending": true,
+                "curried": true,
+                "empty": true
+              }
+            },
+            "left": {
+              "tree": "a47b40ab1ea416dbbed993d29a3e571747451a4d",
+              "results": {
+                "ascending": true,
+                "curried": true,
+                "empty": true
+              }
+            },
+            "right": {
+              "tree": "65abffb41253a77448e55b332a10c7ef665b6b2b",
+              "results": {
+                "ascending": true,
+                "curried": true,
+                "empty": true
+              }
+            },
+            "forward": {
+              "tree": "55e8b9a1d71d8b362eaa281a43d0d03d25f87b49",
+              "results": {
+                "ascending": true,
+                "curried": true,
+                "empty": true
+              }
+            },
+            "reverse": {
+              "tree": "55e8b9a1d71d8b362eaa281a43d0d03d25f87b49",
+              "results": {
+                "ascending": true,
+                "curried": true,
+                "empty": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "range-right",
+          "kind": "separate-hunks",
+          "suite": "range",
+          "paths": [
+            [
+              "source/swap.js"
+            ],
+            [
+              "source/range.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "paths_changed",
+              "added": [
+                "source/range.js"
+              ],
+              "omitted": [
+                "source/swap.js"
+              ]
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "recheck",
+            "newShared": [
+              "source/range.js"
+            ]
+          },
+          "rangeState": "verified",
+          "intervals": [
+            {
+              "path": "source/range.js",
+              "relation": "separated",
+              "left": [
+                [
+                  24,
+                  25
+                ]
+              ],
+              "right": [
+                [
+                  27,
+                  28
+                ]
+              ]
+            }
+          ],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": false,
+            "inclusive": false
+          },
+          "git": {
+            "left": "d9577feae35274ba038788913c1abb8b3ef59289",
+            "right": "87b31a43e729f2a7141b27127b0a31f7763cfff5",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "e90d668a4b1ab62490ac1c94069f550f8f2719e6"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "e90d668a4b1ab62490ac1c94069f550f8f2719e6"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "ascending": true,
+                "curried": true,
+                "empty": true
+              }
+            },
+            "left": {
+              "tree": "a47b40ab1ea416dbbed993d29a3e571747451a4d",
+              "results": {
+                "ascending": true,
+                "curried": true,
+                "empty": true
+              }
+            },
+            "right": {
+              "tree": "d3d704ac84dd3c0ebe0fea06b1d4798c7c2677c9",
+              "results": {
+                "ascending": false,
+                "curried": false,
+                "empty": false
+              }
+            },
+            "forward": {
+              "tree": "e90d668a4b1ab62490ac1c94069f550f8f2719e6",
+              "results": {
+                "ascending": false,
+                "curried": false,
+                "empty": false
+              }
+            },
+            "reverse": {
+              "tree": "e90d668a4b1ab62490ac1c94069f550f8f2719e6",
+              "results": {
+                "ascending": false,
+                "curried": false,
+                "empty": false
+              }
+            }
+          },
+          "outcome": "right"
+        },
+        {
+          "id": "range-text",
+          "kind": "competing",
+          "suite": "range",
+          "paths": [
+            [
+              "source/swap.js"
+            ],
+            [
+              "source/range.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "paths_changed",
+              "added": [
+                "source/range.js"
+              ],
+              "omitted": [
+                "source/swap.js"
+              ]
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "recheck",
+            "newShared": [
+              "source/range.js"
+            ]
+          },
+          "rangeState": "verified",
+          "intervals": [
+            {
+              "path": "source/range.js",
+              "relation": "contact",
+              "left": [
+                [
+                  24,
+                  25
+                ]
+              ],
+              "right": [
+                [
+                  24,
+                  25
+                ]
+              ]
+            }
+          ],
+          "forward": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": true,
+            "inclusive": true
+          },
+          "reverse": {
+            "status": "not_evaluated",
+            "action": "reobserve",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": true,
+            "inclusive": true
+          },
+          "git": {
+            "left": "d9577feae35274ba038788913c1abb8b3ef59289",
+            "right": "25312cf24ecf861c01fa8e11cef5d1ead6d08db9",
+            "forward": {
+              "exit": 1,
+              "conflicts": [
+                "source/range.js"
+              ],
+              "tree": null
+            },
+            "reverse": {
+              "exit": 1,
+              "conflicts": [
+                "source/range.js"
+              ],
+              "tree": null
+            }
+          },
+          "contracts": null,
+          "outcome": "textual"
+        },
+        {
+          "id": "swap-pair",
+          "kind": "separate-hunks",
+          "suite": "swap",
+          "paths": [
+            [
+              "source/swap.js"
+            ],
+            [
+              "source/swap.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "serialization",
+          "intervals": [],
+          "forward": {
+            "status": "incomplete",
+            "action": "serialize",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": true,
+            "inclusive": true
+          },
+          "reverse": {
+            "status": "incomplete",
+            "action": "serialize",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": true,
+            "inclusive": true
+          },
+          "git": {
+            "left": "e8bdec16387ce4149bf34b8f0072b6835cf6ce48",
+            "right": "04a2fd03618891cebaccf7b6cc11a6b5eed4688d",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "d5b879c70727ebd8af260e6e1fe54e5b682a0b7e"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "d5b879c70727ebd8af260e6e1fe54e5b682a0b7e"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "values": true,
+                "negative": true,
+                "preserves-input": true
+              }
+            },
+            "left": {
+              "tree": "b1714b30f6546cda0487eb5ce495b80f9cee6d8c",
+              "results": {
+                "values": true,
+                "negative": true,
+                "preserves-input": true
+              }
+            },
+            "right": {
+              "tree": "eb342f4a4b31dad7b7fe257742c8c8d020e29c42",
+              "results": {
+                "values": true,
+                "negative": true,
+                "preserves-input": true
+              }
+            },
+            "forward": {
+              "tree": "d5b879c70727ebd8af260e6e1fe54e5b682a0b7e",
+              "results": {
+                "values": true,
+                "negative": true,
+                "preserves-input": false
+              }
+            },
+            "reverse": {
+              "tree": "d5b879c70727ebd8af260e6e1fe54e5b682a0b7e",
+              "results": {
+                "values": true,
+                "negative": true,
+                "preserves-input": false
+              }
+            }
+          },
+          "outcome": "interaction"
+        },
+        {
+          "id": "swap-control",
+          "kind": "separate-hunks",
+          "suite": "swap",
+          "paths": [
+            [
+              "source/swap.js"
+            ],
+            [
+              "source/swap.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "serialization",
+          "intervals": [],
+          "forward": {
+            "status": "incomplete",
+            "action": "serialize",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": true,
+            "inclusive": true
+          },
+          "reverse": {
+            "status": "incomplete",
+            "action": "serialize",
+            "sharedPathAdvisory": false,
+            "control": true,
+            "hunks": true,
+            "inclusive": true
+          },
+          "git": {
+            "left": "e8bdec16387ce4149bf34b8f0072b6835cf6ce48",
+            "right": "db9b43c2ab1e5af0d6efe6d691d66cc398ad9086",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "bca898da125ef768b510d421b7bab3b4782e446c"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "bca898da125ef768b510d421b7bab3b4782e446c"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "values": true,
+                "negative": true,
+                "preserves-input": true
+              }
+            },
+            "left": {
+              "tree": "b1714b30f6546cda0487eb5ce495b80f9cee6d8c",
+              "results": {
+                "values": true,
+                "negative": true,
+                "preserves-input": true
+              }
+            },
+            "right": {
+              "tree": "6aaf495f23d06acc9fdcb4a0cc249a8bc8c43164",
+              "results": {
+                "values": true,
+                "negative": true,
+                "preserves-input": true
+              }
+            },
+            "forward": {
+              "tree": "bca898da125ef768b510d421b7bab3b4782e446c",
+              "results": {
+                "values": true,
+                "negative": true,
+                "preserves-input": true
+              }
+            },
+            "reverse": {
+              "tree": "bca898da125ef768b510d421b7bab3b4782e446c",
+              "results": {
+                "values": true,
+                "negative": true,
+                "preserves-input": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "increment-pair",
+          "kind": "direct-import",
+          "suite": "increment",
+          "paths": [
+            [
+              "source/add.js"
+            ],
+            [
+              "source/inc.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "incomplete",
+            "action": "revalidate",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": true
+          },
+          "reverse": {
+            "status": "incomplete",
+            "action": "revalidate",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": true
+          },
+          "git": {
+            "left": "17244be42d182817258abf49c845d5efc298a71a",
+            "right": "380daa6a56a6e6de5dfe6bd6c8c9fe5538192544",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "e723b102785abb8cdb17eba982719a7094b203be"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "e723b102785abb8cdb17eba982719a7094b203be"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": true,
+                "zero": true
+              }
+            },
+            "left": {
+              "tree": "b093db8ae3d2b465d15ca9c9ef2c50b29f740d09",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": true,
+                "zero": true
+              }
+            },
+            "right": {
+              "tree": "d22329cc97d9f0a3501b5a8b857d95066feb2fb7",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": true,
+                "zero": true
+              }
+            },
+            "forward": {
+              "tree": "e723b102785abb8cdb17eba982719a7094b203be",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": false,
+                "zero": true
+              }
+            },
+            "reverse": {
+              "tree": "e723b102785abb8cdb17eba982719a7094b203be",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": false,
+                "zero": true
+              }
+            }
+          },
+          "outcome": "interaction"
+        },
+        {
+          "id": "increment-control",
+          "kind": "direct-import",
+          "suite": "increment",
+          "paths": [
+            [
+              "source/add.js"
+            ],
+            [
+              "source/inc.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "incomplete",
+            "action": "revalidate",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": true
+          },
+          "reverse": {
+            "status": "incomplete",
+            "action": "revalidate",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": true
+          },
+          "git": {
+            "left": "17244be42d182817258abf49c845d5efc298a71a",
+            "right": "846c53047ee12697050fed763a7d4fd06638fccf",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "269e3df29252b88605aaf152dd7c32f164397016"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "269e3df29252b88605aaf152dd7c32f164397016"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": true,
+                "zero": true
+              }
+            },
+            "left": {
+              "tree": "b093db8ae3d2b465d15ca9c9ef2c50b29f740d09",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": true,
+                "zero": true
+              }
+            },
+            "right": {
+              "tree": "2dfea7ce57aa31d9436d9bda7b0b4fa9b0fb5edf",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": true,
+                "zero": true
+              }
+            },
+            "forward": {
+              "tree": "269e3df29252b88605aaf152dd7c32f164397016",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": true,
+                "zero": true
+              }
+            },
+            "reverse": {
+              "tree": "269e3df29252b88605aaf152dd7c32f164397016",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": true,
+                "zero": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "increment-left",
+          "kind": "direct-import",
+          "suite": "increment",
+          "paths": [
+            [
+              "source/add.js"
+            ],
+            [
+              "source/inc.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "incomplete",
+            "action": "revalidate",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": true
+          },
+          "reverse": {
+            "status": "incomplete",
+            "action": "revalidate",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": true
+          },
+          "git": {
+            "left": "488977e350f3597cfd85e73932fb4941dfd9ba09",
+            "right": "380daa6a56a6e6de5dfe6bd6c8c9fe5538192544",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "65672ad8af56ee67120e339747b3aeb0114d9788"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "65672ad8af56ee67120e339747b3aeb0114d9788"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": true,
+                "zero": true
+              }
+            },
+            "left": {
+              "tree": "76a58ef59fc62a16dacbcb866e0aaf6c7741ccdb",
+              "results": {
+                "addition": false,
+                "curried": false,
+                "numeric": false,
+                "coercion": false,
+                "zero": true
+              }
+            },
+            "right": {
+              "tree": "d22329cc97d9f0a3501b5a8b857d95066feb2fb7",
+              "results": {
+                "addition": true,
+                "curried": true,
+                "numeric": true,
+                "coercion": true,
+                "zero": true
+              }
+            },
+            "forward": {
+              "tree": "65672ad8af56ee67120e339747b3aeb0114d9788",
+              "results": {
+                "addition": false,
+                "curried": false,
+                "numeric": false,
+                "coercion": false,
+                "zero": false
+              }
+            },
+            "reverse": {
+              "tree": "65672ad8af56ee67120e339747b3aeb0114d9788",
+              "results": {
+                "addition": false,
+                "curried": false,
+                "numeric": false,
+                "coercion": false,
+                "zero": false
+              }
+            }
+          },
+          "outcome": "left"
+        },
+        {
+          "id": "take-pair",
+          "kind": "direct-import",
+          "suite": "take",
+          "paths": [
+            [
+              "source/slice.js"
+            ],
+            [
+              "source/take.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "incomplete",
+            "action": "revalidate",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": true
+          },
+          "reverse": {
+            "status": "incomplete",
+            "action": "revalidate",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": true
+          },
+          "git": {
+            "left": "9f3979b69ffe6d398689781657715bcc5a582f36",
+            "right": "94b5937e9ef1a785950f0e03627ad529b29900e8",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "c2c5a9015b85b1fc4a7ee0deafbcdca5437626f9"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "c2c5a9015b85b1fc4a7ee0deafbcdca5437626f9"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "slice": true,
+                "overrun": true,
+                "negative": true,
+                "curried": true,
+                "zero": true
+              }
+            },
+            "left": {
+              "tree": "105e3896adb1862cd22e768d16254191292ce92d",
+              "results": {
+                "slice": true,
+                "overrun": true,
+                "negative": true,
+                "curried": true,
+                "zero": true
+              }
+            },
+            "right": {
+              "tree": "c19dcb5c5c4fdfc8025d2dda87e86336fd8242d9",
+              "results": {
+                "slice": true,
+                "overrun": true,
+                "negative": true,
+                "curried": true,
+                "zero": true
+              }
+            },
+            "forward": {
+              "tree": "c2c5a9015b85b1fc4a7ee0deafbcdca5437626f9",
+              "results": {
+                "slice": true,
+                "overrun": true,
+                "negative": false,
+                "curried": true,
+                "zero": true
+              }
+            },
+            "reverse": {
+              "tree": "c2c5a9015b85b1fc4a7ee0deafbcdca5437626f9",
+              "results": {
+                "slice": true,
+                "overrun": true,
+                "negative": false,
+                "curried": true,
+                "zero": true
+              }
+            }
+          },
+          "outcome": "interaction"
+        },
+        {
+          "id": "take-control",
+          "kind": "direct-import",
+          "suite": "take",
+          "paths": [
+            [
+              "source/slice.js"
+            ],
+            [
+              "source/take.js"
+            ]
+          ],
+          "inspection": {
+            "left": {
+              "state": "matched"
+            },
+            "right": {
+              "state": "matched"
+            },
+            "state": "matched",
+            "newShared": []
+          },
+          "rangeState": "no_review",
+          "intervals": [],
+          "forward": {
+            "status": "incomplete",
+            "action": "revalidate",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": true
+          },
+          "reverse": {
+            "status": "incomplete",
+            "action": "revalidate",
+            "sharedPathAdvisory": false,
+            "control": false,
+            "hunks": false,
+            "inclusive": true
+          },
+          "git": {
+            "left": "9f3979b69ffe6d398689781657715bcc5a582f36",
+            "right": "49ee3ba1a1b2073505232a8e044a1688cf15a548",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "5c84d7e91fd3480db3caa3b658c2d5f6ec7c9539"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "5c84d7e91fd3480db3caa3b658c2d5f6ec7c9539"
+            }
+          },
+          "contracts": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "slice": true,
+                "overrun": true,
+                "negative": true,
+                "curried": true,
+                "zero": true
+              }
+            },
+            "left": {
+              "tree": "105e3896adb1862cd22e768d16254191292ce92d",
+              "results": {
+                "slice": true,
+                "overrun": true,
+                "negative": true,
+                "curried": true,
+                "zero": true
+              }
+            },
+            "right": {
+              "tree": "babe653d2ecb085bccc7dfc958092978309f0f0e",
+              "results": {
+                "slice": true,
+                "overrun": true,
+                "negative": true,
+                "curried": true,
+                "zero": true
+              }
+            },
+            "forward": {
+              "tree": "5c84d7e91fd3480db3caa3b658c2d5f6ec7c9539",
+              "results": {
+                "slice": true,
+                "overrun": true,
+                "negative": true,
+                "curried": true,
+                "zero": true
+              }
+            },
+            "reverse": {
+              "tree": "5c84d7e91fd3480db3caa3b658c2d5f6ec7c9539",
+              "results": {
+                "slice": true,
+                "overrun": true,
+                "negative": true,
+                "curried": true,
+                "zero": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        }
+      ],
+      "summary": {
+        "pairs": 11,
+        "textual": 1,
+        "left": 1,
+        "right": 1,
+        "both": 0,
+        "eligible": 8,
+        "interactions": 4,
+        "compatible": 4,
+        "gitOnly": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 4,
+          "precision": null,
+          "recall": 0,
+          "f1": 0,
+          "accuracy": 0.5
+        },
+        "control": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 2,
+          "tn": 2,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "accuracy": 0.5
+        },
+        "hunks": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 3,
+          "tn": 3,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333333333333333,
+          "accuracy": 0.5
+        },
+        "inclusive": {
+          "tp": 3,
+          "fp": 3,
+          "fn": 1,
+          "tn": 1,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6,
+          "accuracy": 0.5
+        },
+        "lost": 1
+      }
+    }
+  ],
+  "summary": {
+    "pairs": 22,
+    "textual": 2,
+    "left": 2,
+    "right": 2,
+    "both": 0,
+    "eligible": 16,
+    "interactions": 7,
+    "compatible": 9,
+    "gitOnly": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 7,
+      "tn": 9,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.5625
+    },
+    "control": {
+      "tp": 3,
+      "fp": 3,
+      "fn": 4,
+      "tn": 6,
+      "precision": 0.5,
+      "recall": 0.42857142857142855,
+      "f1": 0.46153846153846156,
+      "accuracy": 0.5625
+    },
+    "hunks": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 6,
+      "tn": 8,
+      "precision": 0.5,
+      "recall": 0.14285714285714285,
+      "f1": 0.2222222222222222,
+      "accuracy": 0.5625
+    },
+    "inclusive": {
+      "tp": 3,
+      "fp": 3,
+      "fn": 4,
+      "tn": 6,
+      "precision": 0.5,
+      "recall": 0.42857142857142855,
+      "f1": 0.46153846153846156,
+      "accuracy": 0.5625
+    },
+    "lost": 2
+  },
+  "sameFile": {
+    "pairs": 12,
+    "textual": 2,
+    "left": 0,
+    "right": 2,
+    "both": 0,
+    "eligible": 8,
+    "interactions": 4,
+    "compatible": 4,
+    "gitOnly": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "tn": 4,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.5
+    },
+    "control": {
+      "tp": 3,
+      "fp": 3,
+      "fn": 1,
+      "tn": 1,
+      "precision": 0.5,
+      "recall": 0.75,
+      "f1": 0.6,
+      "accuracy": 0.5
+    },
+    "hunks": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 3,
+      "tn": 3,
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.3333333333333333,
+      "accuracy": 0.5
+    },
+    "inclusive": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 3,
+      "tn": 3,
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.3333333333333333,
+      "accuracy": 0.5
+    },
+    "lost": 2
+  },
+  "directImport": {
+    "pairs": 10,
+    "textual": 0,
+    "left": 2,
+    "right": 0,
+    "both": 0,
+    "eligible": 8,
+    "interactions": 3,
+    "compatible": 5,
+    "gitOnly": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "tn": 5,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.625
+    },
+    "control": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "tn": 5,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.625
+    },
+    "hunks": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "tn": 5,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.625
+    },
+    "inclusive": {
+      "tp": 2,
+      "fp": 2,
+      "fn": 1,
+      "tn": 3,
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "f1": 0.5714285714285714,
+      "accuracy": 0.625
+    },
+    "lost": 0
+  },
+  "mismatches": [
+    {
+      "project": "d3-array",
+      "id": "scan-pair",
+      "expected": "interaction"
+    }
+  ],
+  "controlsPass": false
+}

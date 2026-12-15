@@ -57,3 +57,4 @@ scripts/benchmarks/final-range-cases.json text eol=lf
 docs/development/final-range-results.json text eol=lf
 scripts/benchmarks/merge-contract-cases.json text eol=lf
 docs/development/merge-contract-results.json text eol=lf
+docs/development/merge-scan-results.json text eol=lf
