@@ -51,3 +51,5 @@ scripts/benchmarks/shared-path-holdouts.json text eol=lf
 docs/development/shared-path-results.json text eol=lf
 scripts/benchmarks/edit-range-cases.json text eol=lf
 docs/development/edit-range-results.json text eol=lf
+scripts/benchmarks/draft-drift-cases.json text eol=lf
+docs/development/draft-drift-results.json text eol=lf
