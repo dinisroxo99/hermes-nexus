@@ -1,0 +1,3508 @@
+{
+  "version": 1,
+  "baselineRevision": "07beb37452822398989008a782456ebb36f17df6",
+  "casesSha256": "737014c4aa8ea39d338138b9d99d440de3eed4db16f9a72ad1896370e271a9ac",
+  "results": [
+    {
+      "catalogue": {
+        "project": "d3-array",
+        "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+        "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+        "suites": {
+          "greatest": {
+            "sources": {
+              "src/greatest.js": "521f4f5c037e8bbad4a56c2961072c0bb56b1ea2"
+            },
+            "hits": {
+              "empty": {
+                "src/greatest.js": [
+                  4,
+                  5,
+                  6,
+                  19,
+                  27,
+                  28,
+                  29
+                ]
+              },
+              "single": {
+                "src/greatest.js": [
+                  4,
+                  5,
+                  6,
+                  19,
+                  20,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29
+                ]
+              },
+              "largest": {
+                "src/greatest.js": [
+                  4,
+                  5,
+                  6,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29
+                ]
+              },
+              "custom": {
+                "src/greatest.js": [
+                  4,
+                  5,
+                  6,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29
+                ]
+              },
+              "accessor": {
+                "src/greatest.js": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  28,
+                  29
+                ]
+              },
+              "mapped": {
+                "src/greatest.js": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  28,
+                  29
+                ]
+              }
+            }
+          },
+          "greatest-index": {
+            "sources": {
+              "src/maxIndex.js": "87da1a2c48b87096a44883ef7f72b3a8cdd2991a",
+              "src/greatestIndex.js": "2f390e5b42b8e04958a108026eea7bfbb785f74c"
+            },
+            "hits": {
+              "maximum": {
+                "src/maxIndex.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  21,
+                  22
+                ],
+                "src/greatestIndex.js": []
+              },
+              "empty": {
+                "src/maxIndex.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  13,
+                  21,
+                  22
+                ],
+                "src/greatestIndex.js": []
+              },
+              "key": {
+                "src/maxIndex.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22
+                ],
+                "src/greatestIndex.js": []
+              },
+              "default": {
+                "src/maxIndex.js": [],
+                "src/greatestIndex.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19
+                ]
+              },
+              "comparator": {
+                "src/maxIndex.js": [],
+                "src/greatestIndex.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19
+                ]
+              },
+              "missing": {
+                "src/maxIndex.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22
+                ],
+                "src/greatestIndex.js": [
+                  5,
+                  19
+                ]
+              },
+              "tie": {
+                "src/maxIndex.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22
+                ],
+                "src/greatestIndex.js": [
+                  5,
+                  19
+                ]
+              }
+            }
+          },
+          "deviation": {
+            "sources": {
+              "src/variance.js": "2428bf85fbd3a79c2f1558b960171707a0b42386",
+              "src/deviation.js": "d5dbe7a9839485d1f311bf059ec1d828d2d9dfa0"
+            },
+            "hits": {
+              "constant": {
+                "src/variance.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  24,
+                  25
+                ],
+                "src/deviation.js": []
+              },
+              "sparse": {
+                "src/variance.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  24,
+                  25
+                ],
+                "src/deviation.js": []
+              },
+              "key": {
+                "src/variance.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25
+                ],
+                "src/deviation.js": []
+              },
+              "empty": {
+                "src/variance.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  14,
+                  24,
+                  25
+                ],
+                "src/deviation.js": [
+                  4,
+                  5,
+                  6
+                ]
+              },
+              "single": {
+                "src/variance.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  24,
+                  25
+                ],
+                "src/deviation.js": [
+                  4,
+                  5,
+                  6
+                ]
+              },
+              "callback": {
+                "src/variance.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25
+                ],
+                "src/deviation.js": [
+                  4,
+                  5,
+                  6
+                ]
+              },
+              "missing": {
+                "src/variance.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  24,
+                  25
+                ],
+                "src/deviation.js": [
+                  4,
+                  5,
+                  6
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "greatest-pair",
+          "kind": "separate-hunks",
+          "paths": [
+            [
+              "src/greatest.js"
+            ],
+            [
+              "src/greatest.js"
+            ]
+          ],
+          "action": "reobserve",
+          "points": [
+            {
+              "path": "src/greatest.js",
+              "before": "521f4f5c037e8bbad4a56c2961072c0bb56b1ea2",
+              "line": 5
+            },
+            {
+              "path": "src/greatest.js",
+              "before": "521f4f5c037e8bbad4a56c2961072c0bb56b1ea2",
+              "line": 20
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "single",
+                "largest",
+                "custom",
+                "accessor",
+                "mapped"
+              ]
+            },
+            "suite": "greatest",
+            "either": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "single",
+                "largest",
+                "custom",
+                "accessor",
+                "mapped"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "single",
+                "largest",
+                "custom"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "b108d2e65e1e867731a0a900de561d11a6ce16b3",
+            "right": "d0cb0987bf15bb2121961bd07ff77f444942e05b",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "713850fe60ea114a4fdaead6570eaa469cf63bbc"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "713850fe60ea114a4fdaead6570eaa469cf63bbc"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "empty": true,
+                "single": true,
+                "largest": true,
+                "custom": true,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "left": {
+              "tree": "6e62b4497ccea2459824fc6b67c4ccb92767fa6b",
+              "results": {
+                "empty": true,
+                "single": true,
+                "largest": true,
+                "custom": true,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "right": {
+              "tree": "fbbdec258e340a68f16cc663bed290afb8260681",
+              "results": {
+                "empty": true,
+                "single": true,
+                "largest": true,
+                "custom": true,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "forward": {
+              "tree": "713850fe60ea114a4fdaead6570eaa469cf63bbc",
+              "results": {
+                "empty": true,
+                "single": false,
+                "largest": false,
+                "custom": false,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "reverse": {
+              "tree": "713850fe60ea114a4fdaead6570eaa469cf63bbc",
+              "results": {
+                "empty": true,
+                "single": false,
+                "largest": false,
+                "custom": false,
+                "accessor": true,
+                "mapped": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "interaction",
+            "either": "interaction",
+            "both": "interaction"
+          }
+        },
+        {
+          "id": "greatest-control",
+          "kind": "separate-hunks",
+          "paths": [
+            [
+              "src/greatest.js"
+            ],
+            [
+              "src/greatest.js"
+            ]
+          ],
+          "action": "reobserve",
+          "points": [
+            {
+              "path": "src/greatest.js",
+              "before": "521f4f5c037e8bbad4a56c2961072c0bb56b1ea2",
+              "line": 5
+            },
+            {
+              "path": "src/greatest.js",
+              "before": "521f4f5c037e8bbad4a56c2961072c0bb56b1ea2",
+              "line": 20
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "single",
+                "largest",
+                "custom",
+                "accessor",
+                "mapped"
+              ]
+            },
+            "suite": "greatest",
+            "either": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "single",
+                "largest",
+                "custom",
+                "accessor",
+                "mapped"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "single",
+                "largest",
+                "custom"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "b108d2e65e1e867731a0a900de561d11a6ce16b3",
+            "right": "42ec3d029c3980bb2df3d2fb7c4ded424f7dff7f",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "0eff45acd924109a22a3b051edd2d3c4cb24e4d4"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "0eff45acd924109a22a3b051edd2d3c4cb24e4d4"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "empty": true,
+                "single": true,
+                "largest": true,
+                "custom": true,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "left": {
+              "tree": "6e62b4497ccea2459824fc6b67c4ccb92767fa6b",
+              "results": {
+                "empty": true,
+                "single": true,
+                "largest": true,
+                "custom": true,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "right": {
+              "tree": "703e5a1b396e8ba7f912fd23c324648fd9cfde71",
+              "results": {
+                "empty": true,
+                "single": true,
+                "largest": true,
+                "custom": true,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "forward": {
+              "tree": "0eff45acd924109a22a3b051edd2d3c4cb24e4d4",
+              "results": {
+                "empty": true,
+                "single": true,
+                "largest": true,
+                "custom": true,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "reverse": {
+              "tree": "0eff45acd924109a22a3b051edd2d3c4cb24e4d4",
+              "results": {
+                "empty": true,
+                "single": true,
+                "largest": true,
+                "custom": true,
+                "accessor": true,
+                "mapped": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "compatible",
+            "either": "compatible",
+            "both": "compatible"
+          }
+        },
+        {
+          "id": "greatest-single",
+          "kind": "separate-hunks",
+          "paths": [
+            [
+              "src/greatest.js"
+            ],
+            [
+              "src/greatest.js"
+            ]
+          ],
+          "action": "reobserve",
+          "points": [
+            {
+              "path": "src/greatest.js",
+              "before": "521f4f5c037e8bbad4a56c2961072c0bb56b1ea2",
+              "line": 5
+            },
+            {
+              "path": "src/greatest.js",
+              "before": "521f4f5c037e8bbad4a56c2961072c0bb56b1ea2",
+              "line": 20
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "single",
+                "largest",
+                "custom",
+                "accessor",
+                "mapped"
+              ]
+            },
+            "suite": "greatest",
+            "either": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "single",
+                "largest",
+                "custom",
+                "accessor",
+                "mapped"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "single",
+                "largest",
+                "custom"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "b108d2e65e1e867731a0a900de561d11a6ce16b3",
+            "right": "01fccc4461a78990333ac3f9a2a1f13d1ef815b1",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a57ab2c7dfab54d268419502f98cd2a63e30e647"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a57ab2c7dfab54d268419502f98cd2a63e30e647"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "empty": true,
+                "single": true,
+                "largest": true,
+                "custom": true,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "left": {
+              "tree": "6e62b4497ccea2459824fc6b67c4ccb92767fa6b",
+              "results": {
+                "empty": true,
+                "single": true,
+                "largest": true,
+                "custom": true,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "right": {
+              "tree": "3eca371bc39f6b65a046a0392e2fb948392cb18c",
+              "results": {
+                "empty": true,
+                "single": false,
+                "largest": false,
+                "custom": false,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "forward": {
+              "tree": "a57ab2c7dfab54d268419502f98cd2a63e30e647",
+              "results": {
+                "empty": true,
+                "single": false,
+                "largest": false,
+                "custom": false,
+                "accessor": true,
+                "mapped": true
+              }
+            },
+            "reverse": {
+              "tree": "a57ab2c7dfab54d268419502f98cd2a63e30e647",
+              "results": {
+                "empty": true,
+                "single": false,
+                "largest": false,
+                "custom": false,
+                "accessor": true,
+                "mapped": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "right",
+            "either": "right",
+            "both": "right"
+          }
+        },
+        {
+          "id": "greatest-text",
+          "kind": "competing",
+          "paths": [
+            [
+              "src/greatest.js"
+            ],
+            [
+              "src/greatest.js"
+            ]
+          ],
+          "action": "reobserve",
+          "points": [
+            {
+              "path": "src/greatest.js",
+              "before": "521f4f5c037e8bbad4a56c2961072c0bb56b1ea2",
+              "line": 5
+            },
+            {
+              "path": "src/greatest.js",
+              "before": "521f4f5c037e8bbad4a56c2961072c0bb56b1ea2",
+              "line": 5
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "single",
+                "largest",
+                "custom",
+                "accessor",
+                "mapped"
+              ]
+            },
+            "suite": "greatest",
+            "either": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "single",
+                "largest",
+                "custom",
+                "accessor",
+                "mapped"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "single",
+                "largest",
+                "custom",
+                "accessor",
+                "mapped"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "b108d2e65e1e867731a0a900de561d11a6ce16b3",
+            "right": "ba47ba810f2c745ca7d7b927eb003149d56fc978",
+            "forward": {
+              "exit": 1,
+              "conflicts": [
+                "src/greatest.js"
+              ],
+              "tree": null
+            },
+            "reverse": {
+              "exit": 1,
+              "conflicts": [
+                "src/greatest.js"
+              ],
+              "tree": null
+            }
+          },
+          "full": null,
+          "checked": false,
+          "outcomes": {
+            "full": "textual"
+          }
+        },
+        {
+          "id": "greatest-index-pair",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "src/maxIndex.js"
+            ],
+            [
+              "src/greatestIndex.js"
+            ]
+          ],
+          "action": "reobserve",
+          "points": [
+            {
+              "path": "src/maxIndex.js",
+              "before": "87da1a2c48b87096a44883ef7f72b3a8cdd2991a",
+              "line": 15
+            },
+            {
+              "path": "src/greatestIndex.js",
+              "before": "2f390e5b42b8e04958a108026eea7bfbb785f74c",
+              "line": 5
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "maximum",
+                "empty",
+                "key",
+                "default",
+                "comparator",
+                "missing",
+                "tie"
+              ]
+            },
+            "suite": "greatest-index",
+            "either": {
+              "state": "selected",
+              "names": [
+                "key",
+                "default",
+                "comparator",
+                "missing",
+                "tie"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "missing",
+                "tie"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "eb1b69d3bdd77b505cd2d8531a2e63ea963d5972",
+            "right": "441dedea27d2519a4fa6431e436880db785f248f",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "cbf9e9bd06b6c6ff2f3bab63a08d668c5912452f"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "cbf9e9bd06b6c6ff2f3bab63a08d668c5912452f"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": true,
+                "tie": true
+              }
+            },
+            "left": {
+              "tree": "0cb8b48a7035e0a14bfcb1db93fad8ca2a7ec90d",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": true,
+                "tie": true
+              }
+            },
+            "right": {
+              "tree": "f092e7daaf9ce59099edb606a727d199838c50ea",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": true,
+                "tie": true
+              }
+            },
+            "forward": {
+              "tree": "cbf9e9bd06b6c6ff2f3bab63a08d668c5912452f",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": false,
+                "tie": true
+              }
+            },
+            "reverse": {
+              "tree": "cbf9e9bd06b6c6ff2f3bab63a08d668c5912452f",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": false,
+                "tie": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "interaction",
+            "either": "interaction",
+            "both": "interaction"
+          }
+        },
+        {
+          "id": "greatest-index-control",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "src/maxIndex.js"
+            ],
+            [
+              "src/greatestIndex.js"
+            ]
+          ],
+          "action": "reobserve",
+          "points": [
+            {
+              "path": "src/maxIndex.js",
+              "before": "87da1a2c48b87096a44883ef7f72b3a8cdd2991a",
+              "line": 15
+            },
+            {
+              "path": "src/greatestIndex.js",
+              "before": "2f390e5b42b8e04958a108026eea7bfbb785f74c",
+              "line": 5
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "maximum",
+                "empty",
+                "key",
+                "default",
+                "comparator",
+                "missing",
+                "tie"
+              ]
+            },
+            "suite": "greatest-index",
+            "either": {
+              "state": "selected",
+              "names": [
+                "key",
+                "default",
+                "comparator",
+                "missing",
+                "tie"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "missing",
+                "tie"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "eb1b69d3bdd77b505cd2d8531a2e63ea963d5972",
+            "right": "63b07e006bf57631036ef0d794e32547d359ffae",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "93afeb2bb50de02c1d95a79da4312335f94f41e9"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "93afeb2bb50de02c1d95a79da4312335f94f41e9"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": true,
+                "tie": true
+              }
+            },
+            "left": {
+              "tree": "0cb8b48a7035e0a14bfcb1db93fad8ca2a7ec90d",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": true,
+                "tie": true
+              }
+            },
+            "right": {
+              "tree": "f2480b36a1eb56f84bf3ad410602287a31d3dff7",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": true,
+                "tie": true
+              }
+            },
+            "forward": {
+              "tree": "93afeb2bb50de02c1d95a79da4312335f94f41e9",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": true,
+                "tie": true
+              }
+            },
+            "reverse": {
+              "tree": "93afeb2bb50de02c1d95a79da4312335f94f41e9",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": true,
+                "tie": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "compatible",
+            "either": "compatible",
+            "both": "compatible"
+          }
+        },
+        {
+          "id": "greatest-index-single",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "src/maxIndex.js"
+            ],
+            [
+              "src/greatestIndex.js"
+            ]
+          ],
+          "action": "reobserve",
+          "points": [
+            {
+              "path": "src/maxIndex.js",
+              "before": "87da1a2c48b87096a44883ef7f72b3a8cdd2991a",
+              "line": 15
+            },
+            {
+              "path": "src/greatestIndex.js",
+              "before": "2f390e5b42b8e04958a108026eea7bfbb785f74c",
+              "line": 5
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "maximum",
+                "empty",
+                "key",
+                "default",
+                "comparator",
+                "missing",
+                "tie"
+              ]
+            },
+            "suite": "greatest-index",
+            "either": {
+              "state": "selected",
+              "names": [
+                "key",
+                "default",
+                "comparator",
+                "missing",
+                "tie"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "missing",
+                "tie"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "eb1b69d3bdd77b505cd2d8531a2e63ea963d5972",
+            "right": "2554b57b12b86f631b4137a4dfd6c47efa12feb4",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "623a5b44a4c6c54991ee9e3646bbab3794498889"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "623a5b44a4c6c54991ee9e3646bbab3794498889"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": true,
+                "tie": true
+              }
+            },
+            "left": {
+              "tree": "0cb8b48a7035e0a14bfcb1db93fad8ca2a7ec90d",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": true,
+                "tie": true
+              }
+            },
+            "right": {
+              "tree": "172c1e59d384e33a5300d5345e23792c534485f4",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": false,
+                "tie": false
+              }
+            },
+            "forward": {
+              "tree": "623a5b44a4c6c54991ee9e3646bbab3794498889",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": false,
+                "tie": false
+              }
+            },
+            "reverse": {
+              "tree": "623a5b44a4c6c54991ee9e3646bbab3794498889",
+              "results": {
+                "maximum": true,
+                "empty": true,
+                "key": true,
+                "default": true,
+                "comparator": true,
+                "missing": false,
+                "tie": false
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "right",
+            "either": "right",
+            "both": "right"
+          }
+        },
+        {
+          "id": "deviation-pair",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "src/variance.js"
+            ],
+            [
+              "src/deviation.js"
+            ]
+          ],
+          "action": "reobserve",
+          "points": [
+            {
+              "path": "src/variance.js",
+              "before": "2428bf85fbd3a79c2f1558b960171707a0b42386",
+              "line": 17
+            },
+            {
+              "path": "src/deviation.js",
+              "before": "d5dbe7a9839485d1f311bf059ec1d828d2d9dfa0",
+              "line": 4
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "constant",
+                "sparse",
+                "key",
+                "empty",
+                "single",
+                "callback",
+                "missing"
+              ]
+            },
+            "suite": "deviation",
+            "either": {
+              "state": "selected",
+              "names": [
+                "key",
+                "empty",
+                "single",
+                "callback",
+                "missing"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "callback"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "bee40b0581b8a9d1c10a79d75b2a0517e32f97c0",
+            "right": "908fb7da57d873d8010c788472f89fbd48175bbb",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "9cb2aab0e5e938d95c1f2bdbb5bc9d95fcf46433"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "9cb2aab0e5e938d95c1f2bdbb5bc9d95fcf46433"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": true
+              }
+            },
+            "left": {
+              "tree": "8a8db24d54ab5e48eb5720b8e203fffeefb121eb",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": true
+              }
+            },
+            "right": {
+              "tree": "b5add09b2321aba98f83f0b112f199d268987830",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": true
+              }
+            },
+            "forward": {
+              "tree": "9cb2aab0e5e938d95c1f2bdbb5bc9d95fcf46433",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": false
+              }
+            },
+            "reverse": {
+              "tree": "9cb2aab0e5e938d95c1f2bdbb5bc9d95fcf46433",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": false
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "interaction",
+            "either": "interaction",
+            "both": "compatible"
+          }
+        },
+        {
+          "id": "deviation-control",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "src/variance.js"
+            ],
+            [
+              "src/deviation.js"
+            ]
+          ],
+          "action": "reobserve",
+          "points": [
+            {
+              "path": "src/variance.js",
+              "before": "2428bf85fbd3a79c2f1558b960171707a0b42386",
+              "line": 17
+            },
+            {
+              "path": "src/deviation.js",
+              "before": "d5dbe7a9839485d1f311bf059ec1d828d2d9dfa0",
+              "line": 4
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "constant",
+                "sparse",
+                "key",
+                "empty",
+                "single",
+                "callback",
+                "missing"
+              ]
+            },
+            "suite": "deviation",
+            "either": {
+              "state": "selected",
+              "names": [
+                "key",
+                "empty",
+                "single",
+                "callback",
+                "missing"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "callback"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "bee40b0581b8a9d1c10a79d75b2a0517e32f97c0",
+            "right": "2b8ffae34f5f396d6d0182ad507ccf9b047fe0d9",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "7a24aa5819c154fa1d94750bfe653f51659ad4fa"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "7a24aa5819c154fa1d94750bfe653f51659ad4fa"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": true
+              }
+            },
+            "left": {
+              "tree": "8a8db24d54ab5e48eb5720b8e203fffeefb121eb",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": true
+              }
+            },
+            "right": {
+              "tree": "670696d5804d8efdfa5cf28d89633d035123ef50",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": true
+              }
+            },
+            "forward": {
+              "tree": "7a24aa5819c154fa1d94750bfe653f51659ad4fa",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": true
+              }
+            },
+            "reverse": {
+              "tree": "7a24aa5819c154fa1d94750bfe653f51659ad4fa",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "compatible",
+            "either": "compatible",
+            "both": "compatible"
+          }
+        },
+        {
+          "id": "deviation-single",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "src/variance.js"
+            ],
+            [
+              "src/deviation.js"
+            ]
+          ],
+          "action": "reobserve",
+          "points": [
+            {
+              "path": "src/variance.js",
+              "before": "2428bf85fbd3a79c2f1558b960171707a0b42386",
+              "line": 17
+            },
+            {
+              "path": "src/deviation.js",
+              "before": "d5dbe7a9839485d1f311bf059ec1d828d2d9dfa0",
+              "line": 4
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "constant",
+                "sparse",
+                "key",
+                "empty",
+                "single",
+                "callback",
+                "missing"
+              ]
+            },
+            "suite": "deviation",
+            "either": {
+              "state": "selected",
+              "names": [
+                "key",
+                "empty",
+                "single",
+                "callback",
+                "missing"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "callback"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "bee40b0581b8a9d1c10a79d75b2a0517e32f97c0",
+            "right": "0ec017c3722119c4241a79f87d2673e617104906",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "8811b5f65aa2650422c66c313a9929e1fbda9a23"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "8811b5f65aa2650422c66c313a9929e1fbda9a23"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": true
+              }
+            },
+            "left": {
+              "tree": "8a8db24d54ab5e48eb5720b8e203fffeefb121eb",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": true,
+                "single": true,
+                "callback": true,
+                "missing": true
+              }
+            },
+            "right": {
+              "tree": "f1a60f709360f0d386d8b6e16603a0aad7fb8673",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": false,
+                "single": false,
+                "callback": true,
+                "missing": true
+              }
+            },
+            "forward": {
+              "tree": "8811b5f65aa2650422c66c313a9929e1fbda9a23",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": false,
+                "single": false,
+                "callback": true,
+                "missing": true
+              }
+            },
+            "reverse": {
+              "tree": "8811b5f65aa2650422c66c313a9929e1fbda9a23",
+              "results": {
+                "constant": true,
+                "sparse": true,
+                "key": true,
+                "empty": false,
+                "single": false,
+                "callback": true,
+                "missing": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "right",
+            "either": "right",
+            "both": "compatible"
+          }
+        }
+      ],
+      "profiling": 20,
+      "summary": {
+        "pairs": 10,
+        "textual": 1,
+        "clean": 9,
+        "compatible": 3,
+        "structural": {
+          "reviews": 9,
+          "compatibleFlagged": 3
+        },
+        "withheld": {
+          "unknown": 10
+        },
+        "full": {
+          "checks": 60,
+          "executions": 300,
+          "profiling": 0,
+          "total": 300,
+          "interactions": 3,
+          "missed": 0,
+          "falseInteractions": 0,
+          "compatibleFlagged": 0,
+          "isolated": 3,
+          "lostIsolated": 0,
+          "unknown": 0
+        },
+        "either": {
+          "checks": 48,
+          "executions": 240,
+          "profiling": 20,
+          "total": 260,
+          "interactions": 3,
+          "missed": 0,
+          "falseInteractions": 0,
+          "compatibleFlagged": 0,
+          "isolated": 3,
+          "lostIsolated": 0,
+          "unknown": 0,
+          "meetsCriteria": true
+        },
+        "both": {
+          "checks": 18,
+          "executions": 90,
+          "profiling": 20,
+          "total": 110,
+          "interactions": 2,
+          "missed": 1,
+          "falseInteractions": 0,
+          "compatibleFlagged": 0,
+          "isolated": 2,
+          "lostIsolated": 1,
+          "unknown": 0,
+          "meetsCriteria": false
+        }
+      }
+    },
+    {
+      "catalogue": {
+        "project": "ramda",
+        "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+        "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+        "suites": {
+          "zip": {
+            "sources": {
+              "source/zip.js": "a832f232c8c2a5c5a190d7c7746cdc1e9d9ece36"
+            },
+            "hits": {
+              "empty": {
+                "source/zip.js": [
+                  24,
+                  25,
+                  26,
+                  27,
+                  31,
+                  32
+                ]
+              },
+              "shorter": {
+                "source/zip.js": [
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32
+                ]
+              },
+              "curried": {
+                "source/zip.js": [
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32
+                ]
+              },
+              "equal": {
+                "source/zip.js": [
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32
+                ]
+              },
+              "blank": {
+                "source/zip.js": [
+                  24,
+                  25,
+                  26,
+                  27,
+                  31,
+                  32
+                ]
+              },
+              "partial": {
+                "source/zip.js": []
+              }
+            }
+          },
+          "binary": {
+            "sources": {
+              "source/nAry.js": "4b9efdf0be2ff7d066b21a4437a8a6a2b873ae15",
+              "source/binary.js": "4e343c572f71a95c3f14f9cc8aa7042d96cf87ec"
+            },
+            "hits": {
+              "zero": {
+                "source/nAry.js": [
+                  35,
+                  36,
+                  48,
+                  49
+                ],
+                "source/binary.js": []
+              },
+              "unary": {
+                "source/nAry.js": [
+                  35,
+                  37,
+                  48,
+                  49
+                ],
+                "source/binary.js": []
+              },
+              "ternary": {
+                "source/nAry.js": [
+                  35,
+                  39,
+                  48,
+                  49
+                ],
+                "source/binary.js": []
+              },
+              "arity": {
+                "source/nAry.js": [
+                  35,
+                  38,
+                  48,
+                  49
+                ],
+                "source/binary.js": [
+                  34,
+                  35
+                ]
+              },
+              "numeric": {
+                "source/nAry.js": [
+                  35,
+                  38,
+                  48,
+                  49
+                ],
+                "source/binary.js": [
+                  34,
+                  35
+                ]
+              },
+              "context": {
+                "source/nAry.js": [
+                  35,
+                  38,
+                  48,
+                  49
+                ],
+                "source/binary.js": [
+                  34,
+                  35
+                ]
+              },
+              "first": {
+                "source/nAry.js": [
+                  35,
+                  38,
+                  48,
+                  49
+                ],
+                "source/binary.js": [
+                  34,
+                  35
+                ]
+              }
+            }
+          },
+          "last": {
+            "sources": {
+              "source/drop.js": "b6f7fda6e9b0a0c0a37e8b29abfc5a00490fff71",
+              "source/takeLast.js": "b36e245c1ff552f9ac2b0ae21b26bead6d0348cb"
+            },
+            "hits": {
+              "drop": {
+                "source/drop.js": [
+                  32,
+                  33
+                ],
+                "source/takeLast.js": []
+              },
+              "zero": {
+                "source/drop.js": [
+                  32,
+                  33
+                ],
+                "source/takeLast.js": []
+              },
+              "empty": {
+                "source/drop.js": [
+                  32,
+                  33
+                ],
+                "source/takeLast.js": []
+              },
+              "last": {
+                "source/drop.js": [
+                  32,
+                  33
+                ],
+                "source/takeLast.js": [
+                  28,
+                  29
+                ]
+              },
+              "string": {
+                "source/drop.js": [
+                  32,
+                  33
+                ],
+                "source/takeLast.js": [
+                  28,
+                  29
+                ]
+              },
+              "negative": {
+                "source/drop.js": [
+                  32,
+                  33
+                ],
+                "source/takeLast.js": [
+                  28,
+                  29
+                ]
+              },
+              "curried": {
+                "source/drop.js": [
+                  32,
+                  33
+                ],
+                "source/takeLast.js": [
+                  28,
+                  29
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "zip-pair",
+          "kind": "separate-hunks",
+          "paths": [
+            [
+              "source/zip.js"
+            ],
+            [
+              "source/zip.js"
+            ]
+          ],
+          "action": "serialize",
+          "points": [
+            {
+              "path": "source/zip.js",
+              "before": "a832f232c8c2a5c5a190d7c7746cdc1e9d9ece36",
+              "line": 25
+            },
+            {
+              "path": "source/zip.js",
+              "before": "a832f232c8c2a5c5a190d7c7746cdc1e9d9ece36",
+              "line": 27
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank",
+                "partial"
+              ]
+            },
+            "suite": "zip",
+            "either": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "f3ad9ff74097e1895b955cd40e8fd2b9cdac8130",
+            "right": "0edb70a6579a268d7a915b94b8a3cf7b242111a4",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "c12c470c13af2d9658be3d281da487ef73d7dcb4"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "c12c470c13af2d9658be3d281da487ef73d7dcb4"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "empty": true,
+                "shorter": true,
+                "curried": true,
+                "equal": true,
+                "blank": true,
+                "partial": true
+              }
+            },
+            "left": {
+              "tree": "14b3dd80fe53d37b51fd33da058082d123773755",
+              "results": {
+                "empty": true,
+                "shorter": true,
+                "curried": true,
+                "equal": true,
+                "blank": true,
+                "partial": true
+              }
+            },
+            "right": {
+              "tree": "848aa8969b69cbe2ac0fc1ccc7b98399c11aa212",
+              "results": {
+                "empty": true,
+                "shorter": true,
+                "curried": true,
+                "equal": true,
+                "blank": true,
+                "partial": true
+              }
+            },
+            "forward": {
+              "tree": "c12c470c13af2d9658be3d281da487ef73d7dcb4",
+              "results": {
+                "empty": true,
+                "shorter": false,
+                "curried": false,
+                "equal": false,
+                "blank": true,
+                "partial": true
+              }
+            },
+            "reverse": {
+              "tree": "c12c470c13af2d9658be3d281da487ef73d7dcb4",
+              "results": {
+                "empty": true,
+                "shorter": false,
+                "curried": false,
+                "equal": false,
+                "blank": true,
+                "partial": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "interaction",
+            "either": "interaction",
+            "both": "interaction"
+          }
+        },
+        {
+          "id": "zip-control",
+          "kind": "separate-hunks",
+          "paths": [
+            [
+              "source/zip.js"
+            ],
+            [
+              "source/zip.js"
+            ]
+          ],
+          "action": "serialize",
+          "points": [
+            {
+              "path": "source/zip.js",
+              "before": "a832f232c8c2a5c5a190d7c7746cdc1e9d9ece36",
+              "line": 25
+            },
+            {
+              "path": "source/zip.js",
+              "before": "a832f232c8c2a5c5a190d7c7746cdc1e9d9ece36",
+              "line": 27
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank",
+                "partial"
+              ]
+            },
+            "suite": "zip",
+            "either": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "f3ad9ff74097e1895b955cd40e8fd2b9cdac8130",
+            "right": "e09328238d6bfe7051b56bd617d7cb969f5ff76b",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a516ba12fc0502b87c43b0cfd1d2044813250761"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a516ba12fc0502b87c43b0cfd1d2044813250761"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "empty": true,
+                "shorter": true,
+                "curried": true,
+                "equal": true,
+                "blank": true,
+                "partial": true
+              }
+            },
+            "left": {
+              "tree": "14b3dd80fe53d37b51fd33da058082d123773755",
+              "results": {
+                "empty": true,
+                "shorter": true,
+                "curried": true,
+                "equal": true,
+                "blank": true,
+                "partial": true
+              }
+            },
+            "right": {
+              "tree": "5963afbef2909939c5675061080b80db8d01d16d",
+              "results": {
+                "empty": true,
+                "shorter": true,
+                "curried": true,
+                "equal": true,
+                "blank": true,
+                "partial": true
+              }
+            },
+            "forward": {
+              "tree": "a516ba12fc0502b87c43b0cfd1d2044813250761",
+              "results": {
+                "empty": true,
+                "shorter": true,
+                "curried": true,
+                "equal": true,
+                "blank": true,
+                "partial": true
+              }
+            },
+            "reverse": {
+              "tree": "a516ba12fc0502b87c43b0cfd1d2044813250761",
+              "results": {
+                "empty": true,
+                "shorter": true,
+                "curried": true,
+                "equal": true,
+                "blank": true,
+                "partial": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "compatible",
+            "either": "compatible",
+            "both": "compatible"
+          }
+        },
+        {
+          "id": "zip-single",
+          "kind": "separate-hunks",
+          "paths": [
+            [
+              "source/zip.js"
+            ],
+            [
+              "source/zip.js"
+            ]
+          ],
+          "action": "serialize",
+          "points": [
+            {
+              "path": "source/zip.js",
+              "before": "a832f232c8c2a5c5a190d7c7746cdc1e9d9ece36",
+              "line": 25
+            },
+            {
+              "path": "source/zip.js",
+              "before": "a832f232c8c2a5c5a190d7c7746cdc1e9d9ece36",
+              "line": 27
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank",
+                "partial"
+              ]
+            },
+            "suite": "zip",
+            "either": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "f3ad9ff74097e1895b955cd40e8fd2b9cdac8130",
+            "right": "b03d1dfa73fccae27226af7a58f7626dddc1a062",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a4a1c1658e4e3a652bfd8b3dc4f55b0f6c974e64"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a4a1c1658e4e3a652bfd8b3dc4f55b0f6c974e64"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "empty": true,
+                "shorter": true,
+                "curried": true,
+                "equal": true,
+                "blank": true,
+                "partial": true
+              }
+            },
+            "left": {
+              "tree": "14b3dd80fe53d37b51fd33da058082d123773755",
+              "results": {
+                "empty": true,
+                "shorter": true,
+                "curried": true,
+                "equal": true,
+                "blank": true,
+                "partial": true
+              }
+            },
+            "right": {
+              "tree": "63b3b224a54eb59a18d63e08569983cdfc5aa5e5",
+              "results": {
+                "empty": false,
+                "shorter": false,
+                "curried": false,
+                "equal": false,
+                "blank": false,
+                "partial": true
+              }
+            },
+            "forward": {
+              "tree": "a4a1c1658e4e3a652bfd8b3dc4f55b0f6c974e64",
+              "results": {
+                "empty": false,
+                "shorter": false,
+                "curried": false,
+                "equal": false,
+                "blank": false,
+                "partial": true
+              }
+            },
+            "reverse": {
+              "tree": "a4a1c1658e4e3a652bfd8b3dc4f55b0f6c974e64",
+              "results": {
+                "empty": false,
+                "shorter": false,
+                "curried": false,
+                "equal": false,
+                "blank": false,
+                "partial": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "right",
+            "either": "right",
+            "both": "right"
+          }
+        },
+        {
+          "id": "zip-text",
+          "kind": "competing",
+          "paths": [
+            [
+              "source/zip.js"
+            ],
+            [
+              "source/zip.js"
+            ]
+          ],
+          "action": "serialize",
+          "points": [
+            {
+              "path": "source/zip.js",
+              "before": "a832f232c8c2a5c5a190d7c7746cdc1e9d9ece36",
+              "line": 25
+            },
+            {
+              "path": "source/zip.js",
+              "before": "a832f232c8c2a5c5a190d7c7746cdc1e9d9ece36",
+              "line": 25
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank",
+                "partial"
+              ]
+            },
+            "suite": "zip",
+            "either": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "empty",
+                "shorter",
+                "curried",
+                "equal",
+                "blank"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "f3ad9ff74097e1895b955cd40e8fd2b9cdac8130",
+            "right": "39b9ada542398bc93072e37ef0844d9218442f0e",
+            "forward": {
+              "exit": 1,
+              "conflicts": [
+                "source/zip.js"
+              ],
+              "tree": null
+            },
+            "reverse": {
+              "exit": 1,
+              "conflicts": [
+                "source/zip.js"
+              ],
+              "tree": null
+            }
+          },
+          "full": null,
+          "checked": false,
+          "outcomes": {
+            "full": "textual"
+          }
+        },
+        {
+          "id": "binary-pair",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "source/nAry.js"
+            ],
+            [
+              "source/binary.js"
+            ]
+          ],
+          "action": "revalidate",
+          "points": [
+            {
+              "path": "source/nAry.js",
+              "before": "4b9efdf0be2ff7d066b21a4437a8a6a2b873ae15",
+              "line": 38
+            },
+            {
+              "path": "source/binary.js",
+              "before": "4e343c572f71a95c3f14f9cc8aa7042d96cf87ec",
+              "line": 34
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "zero",
+                "unary",
+                "ternary",
+                "arity",
+                "numeric",
+                "context",
+                "first"
+              ]
+            },
+            "suite": "binary",
+            "either": {
+              "state": "selected",
+              "names": [
+                "arity",
+                "numeric",
+                "context",
+                "first"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "arity",
+                "numeric",
+                "context",
+                "first"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "b43da06c8bb253808d2c615a4e9fc501e9010943",
+            "right": "1ecd101df4780f658f5b3eff6c314137cb284e01",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "cdf0229db42cd4f48b24d5a9743402abadfe28c5"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "cdf0229db42cd4f48b24d5a9743402abadfe28c5"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": true,
+                "context": true,
+                "first": true
+              }
+            },
+            "left": {
+              "tree": "6bdba63d799546263c92e2f659e4a67db27c199f",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": true,
+                "context": true,
+                "first": true
+              }
+            },
+            "right": {
+              "tree": "58260085d1d41bb10783dcf4071067c576ffdb69",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": true,
+                "context": true,
+                "first": true
+              }
+            },
+            "forward": {
+              "tree": "cdf0229db42cd4f48b24d5a9743402abadfe28c5",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": false,
+                "context": false,
+                "first": false
+              }
+            },
+            "reverse": {
+              "tree": "cdf0229db42cd4f48b24d5a9743402abadfe28c5",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": false,
+                "context": false,
+                "first": false
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "interaction",
+            "either": "interaction",
+            "both": "interaction"
+          }
+        },
+        {
+          "id": "binary-control",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "source/nAry.js"
+            ],
+            [
+              "source/binary.js"
+            ]
+          ],
+          "action": "revalidate",
+          "points": [
+            {
+              "path": "source/nAry.js",
+              "before": "4b9efdf0be2ff7d066b21a4437a8a6a2b873ae15",
+              "line": 38
+            },
+            {
+              "path": "source/binary.js",
+              "before": "4e343c572f71a95c3f14f9cc8aa7042d96cf87ec",
+              "line": 34
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "zero",
+                "unary",
+                "ternary",
+                "arity",
+                "numeric",
+                "context",
+                "first"
+              ]
+            },
+            "suite": "binary",
+            "either": {
+              "state": "selected",
+              "names": [
+                "arity",
+                "numeric",
+                "context",
+                "first"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "arity",
+                "numeric",
+                "context",
+                "first"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "b43da06c8bb253808d2c615a4e9fc501e9010943",
+            "right": "5f9407d96f8c1d93bda8f6d160eaa6c327c9472b",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "f4fe2c6a13eb874e6c274ba13ecc022aa05098fc"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "f4fe2c6a13eb874e6c274ba13ecc022aa05098fc"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": true,
+                "context": true,
+                "first": true
+              }
+            },
+            "left": {
+              "tree": "6bdba63d799546263c92e2f659e4a67db27c199f",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": true,
+                "context": true,
+                "first": true
+              }
+            },
+            "right": {
+              "tree": "943c35f62f822448f0c3afeb5dea12dfb2d76dbe",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": true,
+                "context": true,
+                "first": true
+              }
+            },
+            "forward": {
+              "tree": "f4fe2c6a13eb874e6c274ba13ecc022aa05098fc",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": true,
+                "context": true,
+                "first": true
+              }
+            },
+            "reverse": {
+              "tree": "f4fe2c6a13eb874e6c274ba13ecc022aa05098fc",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": true,
+                "context": true,
+                "first": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "compatible",
+            "either": "compatible",
+            "both": "compatible"
+          }
+        },
+        {
+          "id": "binary-single",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "source/nAry.js"
+            ],
+            [
+              "source/binary.js"
+            ]
+          ],
+          "action": "revalidate",
+          "points": [
+            {
+              "path": "source/nAry.js",
+              "before": "4b9efdf0be2ff7d066b21a4437a8a6a2b873ae15",
+              "line": 38
+            },
+            {
+              "path": "source/binary.js",
+              "before": "4e343c572f71a95c3f14f9cc8aa7042d96cf87ec",
+              "line": 34
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "zero",
+                "unary",
+                "ternary",
+                "arity",
+                "numeric",
+                "context",
+                "first"
+              ]
+            },
+            "suite": "binary",
+            "either": {
+              "state": "selected",
+              "names": [
+                "arity",
+                "numeric",
+                "context",
+                "first"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "arity",
+                "numeric",
+                "context",
+                "first"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "b43da06c8bb253808d2c615a4e9fc501e9010943",
+            "right": "e581953c38af0065715c86a51cac50770183d0ba",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a80341fabd47c4003b6ba96d24e1b9167cf6fc5c"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a80341fabd47c4003b6ba96d24e1b9167cf6fc5c"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": true,
+                "context": true,
+                "first": true
+              }
+            },
+            "left": {
+              "tree": "6bdba63d799546263c92e2f659e4a67db27c199f",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": true,
+                "numeric": true,
+                "context": true,
+                "first": true
+              }
+            },
+            "right": {
+              "tree": "d2b95ddd3dd1c6632a8c9b55953c0cc99c13fb63",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": false,
+                "numeric": false,
+                "context": false,
+                "first": true
+              }
+            },
+            "forward": {
+              "tree": "a80341fabd47c4003b6ba96d24e1b9167cf6fc5c",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": false,
+                "numeric": false,
+                "context": false,
+                "first": true
+              }
+            },
+            "reverse": {
+              "tree": "a80341fabd47c4003b6ba96d24e1b9167cf6fc5c",
+              "results": {
+                "zero": true,
+                "unary": true,
+                "ternary": true,
+                "arity": false,
+                "numeric": false,
+                "context": false,
+                "first": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "right",
+            "either": "right",
+            "both": "right"
+          }
+        },
+        {
+          "id": "last-pair",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "source/drop.js"
+            ],
+            [
+              "source/takeLast.js"
+            ]
+          ],
+          "action": "revalidate",
+          "points": [
+            {
+              "path": "source/drop.js",
+              "before": "b6f7fda6e9b0a0c0a37e8b29abfc5a00490fff71",
+              "line": 32
+            },
+            {
+              "path": "source/takeLast.js",
+              "before": "b36e245c1ff552f9ac2b0ae21b26bead6d0348cb",
+              "line": 28
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "drop",
+                "zero",
+                "empty",
+                "last",
+                "string",
+                "negative",
+                "curried"
+              ]
+            },
+            "suite": "last",
+            "either": {
+              "state": "selected",
+              "names": [
+                "drop",
+                "zero",
+                "empty",
+                "last",
+                "string",
+                "negative",
+                "curried"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "last",
+                "string",
+                "negative",
+                "curried"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "83d0b497f01b65c6327733accfe375dc3fc0d2d9",
+            "right": "f23892e72d6e3cb94f162ff42e59ff286f8b0390",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "d3a0949c877dbcac6595e12ab94e9183d2d5037e"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "d3a0949c877dbcac6595e12ab94e9183d2d5037e"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": true,
+                "curried": true
+              }
+            },
+            "left": {
+              "tree": "a0519685e11022d9d5dc2f916dc6894fce09393e",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": true,
+                "curried": true
+              }
+            },
+            "right": {
+              "tree": "b3a25477ccbb10d8fa7580a0f793a909d7c086cf",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": true,
+                "curried": true
+              }
+            },
+            "forward": {
+              "tree": "d3a0949c877dbcac6595e12ab94e9183d2d5037e",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": false,
+                "curried": true
+              }
+            },
+            "reverse": {
+              "tree": "d3a0949c877dbcac6595e12ab94e9183d2d5037e",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": false,
+                "curried": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "interaction",
+            "either": "interaction",
+            "both": "interaction"
+          }
+        },
+        {
+          "id": "last-control",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "source/drop.js"
+            ],
+            [
+              "source/takeLast.js"
+            ]
+          ],
+          "action": "revalidate",
+          "points": [
+            {
+              "path": "source/drop.js",
+              "before": "b6f7fda6e9b0a0c0a37e8b29abfc5a00490fff71",
+              "line": 32
+            },
+            {
+              "path": "source/takeLast.js",
+              "before": "b36e245c1ff552f9ac2b0ae21b26bead6d0348cb",
+              "line": 28
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "drop",
+                "zero",
+                "empty",
+                "last",
+                "string",
+                "negative",
+                "curried"
+              ]
+            },
+            "suite": "last",
+            "either": {
+              "state": "selected",
+              "names": [
+                "drop",
+                "zero",
+                "empty",
+                "last",
+                "string",
+                "negative",
+                "curried"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "last",
+                "string",
+                "negative",
+                "curried"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "83d0b497f01b65c6327733accfe375dc3fc0d2d9",
+            "right": "2c5683a18952166c4433420f56e6b82565e2fff2",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "d74eb837ac97fd791b758af53889b7773821901f"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "d74eb837ac97fd791b758af53889b7773821901f"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": true,
+                "curried": true
+              }
+            },
+            "left": {
+              "tree": "a0519685e11022d9d5dc2f916dc6894fce09393e",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": true,
+                "curried": true
+              }
+            },
+            "right": {
+              "tree": "ec71e3e0639b4f7d738060eb34460a29bcfcc83e",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": true,
+                "curried": true
+              }
+            },
+            "forward": {
+              "tree": "d74eb837ac97fd791b758af53889b7773821901f",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": true,
+                "curried": true
+              }
+            },
+            "reverse": {
+              "tree": "d74eb837ac97fd791b758af53889b7773821901f",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": true,
+                "curried": true
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "compatible",
+            "either": "compatible",
+            "both": "compatible"
+          }
+        },
+        {
+          "id": "last-single",
+          "kind": "direct-import",
+          "paths": [
+            [
+              "source/drop.js"
+            ],
+            [
+              "source/takeLast.js"
+            ]
+          ],
+          "action": "revalidate",
+          "points": [
+            {
+              "path": "source/drop.js",
+              "before": "b6f7fda6e9b0a0c0a37e8b29abfc5a00490fff71",
+              "line": 32
+            },
+            {
+              "path": "source/takeLast.js",
+              "before": "b36e245c1ff552f9ac2b0ae21b26bead6d0348cb",
+              "line": 28
+            }
+          ],
+          "choices": {
+            "full": {
+              "state": "selected",
+              "names": [
+                "drop",
+                "zero",
+                "empty",
+                "last",
+                "string",
+                "negative",
+                "curried"
+              ]
+            },
+            "suite": "last",
+            "either": {
+              "state": "selected",
+              "names": [
+                "drop",
+                "zero",
+                "empty",
+                "last",
+                "string",
+                "negative",
+                "curried"
+              ]
+            },
+            "both": {
+              "state": "selected",
+              "names": [
+                "last",
+                "string",
+                "negative",
+                "curried"
+              ]
+            }
+          },
+          "withheld": "unknown",
+          "git": {
+            "left": "83d0b497f01b65c6327733accfe375dc3fc0d2d9",
+            "right": "472d266beb54ee97797756a8c2cdd4bf8b67abe8",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "116109593a96acd461087ea0c328523e41ba763c"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "116109593a96acd461087ea0c328523e41ba763c"
+            }
+          },
+          "full": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": true,
+                "curried": true
+              }
+            },
+            "left": {
+              "tree": "a0519685e11022d9d5dc2f916dc6894fce09393e",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": true,
+                "string": true,
+                "negative": true,
+                "curried": true
+              }
+            },
+            "right": {
+              "tree": "49f3f4b8f96ca2e100109adb38c94fabec5c3e16",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": false,
+                "string": false,
+                "negative": true,
+                "curried": false
+              }
+            },
+            "forward": {
+              "tree": "116109593a96acd461087ea0c328523e41ba763c",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": false,
+                "string": false,
+                "negative": false,
+                "curried": false
+              }
+            },
+            "reverse": {
+              "tree": "116109593a96acd461087ea0c328523e41ba763c",
+              "results": {
+                "drop": true,
+                "zero": true,
+                "empty": true,
+                "last": false,
+                "string": false,
+                "negative": false,
+                "curried": false
+              }
+            }
+          },
+          "checked": true,
+          "outcomes": {
+            "full": "right",
+            "either": "right",
+            "both": "right"
+          }
+        }
+      ],
+      "profiling": 20,
+      "summary": {
+        "pairs": 10,
+        "textual": 1,
+        "clean": 9,
+        "compatible": 3,
+        "structural": {
+          "reviews": 9,
+          "compatibleFlagged": 3
+        },
+        "withheld": {
+          "unknown": 10
+        },
+        "full": {
+          "checks": 60,
+          "executions": 300,
+          "profiling": 0,
+          "total": 300,
+          "interactions": 3,
+          "missed": 0,
+          "falseInteractions": 0,
+          "compatibleFlagged": 0,
+          "isolated": 3,
+          "lostIsolated": 0,
+          "unknown": 0
+        },
+        "either": {
+          "checks": 48,
+          "executions": 240,
+          "profiling": 20,
+          "total": 260,
+          "interactions": 3,
+          "missed": 0,
+          "falseInteractions": 0,
+          "compatibleFlagged": 0,
+          "isolated": 3,
+          "lostIsolated": 0,
+          "unknown": 0,
+          "meetsCriteria": true
+        },
+        "both": {
+          "checks": 39,
+          "executions": 195,
+          "profiling": 20,
+          "total": 215,
+          "interactions": 3,
+          "missed": 0,
+          "falseInteractions": 0,
+          "compatibleFlagged": 0,
+          "isolated": 3,
+          "lostIsolated": 0,
+          "unknown": 0,
+          "meetsCriteria": true
+        }
+      }
+    }
+  ],
+  "summary": {
+    "pairs": 20,
+    "textual": 2,
+    "clean": 18,
+    "compatible": 6,
+    "structural": {
+      "reviews": 18,
+      "compatibleFlagged": 6
+    },
+    "withheld": {
+      "unknown": 20
+    },
+    "full": {
+      "checks": 120,
+      "executions": 600,
+      "profiling": 0,
+      "total": 600,
+      "interactions": 6,
+      "missed": 0,
+      "falseInteractions": 0,
+      "compatibleFlagged": 0,
+      "isolated": 6,
+      "lostIsolated": 0,
+      "unknown": 0
+    },
+    "either": {
+      "checks": 96,
+      "executions": 480,
+      "profiling": 40,
+      "total": 520,
+      "interactions": 6,
+      "missed": 0,
+      "falseInteractions": 0,
+      "compatibleFlagged": 0,
+      "isolated": 6,
+      "lostIsolated": 0,
+      "unknown": 0,
+      "meetsCriteria": true
+    },
+    "both": {
+      "checks": 57,
+      "executions": 285,
+      "profiling": 40,
+      "total": 325,
+      "interactions": 5,
+      "missed": 1,
+      "falseInteractions": 0,
+      "compatibleFlagged": 0,
+      "isolated": 5,
+      "lostIsolated": 1,
+      "unknown": 0,
+      "meetsCriteria": false
+    }
+  },
+  "mismatches": [],
+  "controlsPass": true
+}
