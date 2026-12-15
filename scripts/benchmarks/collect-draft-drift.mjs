@@ -60,7 +60,7 @@ function checkpoint(plan, observed) {
   return { observed, inspection, forward, reverse };
 }
 
-function evaluate(f, plan, change, control) {
+function evaluate(f, plan, change, { control, probe }) {
   const { row, pair } = plan;
   const parent = control === "alternate_right_parent" ? distinctParent(f) : row.rightParent;
   const withhold = control === "unavailable_right";
@@ -70,12 +70,16 @@ function evaluate(f, plan, change, control) {
   const first = checkpoint(plan, readPair(f, firstDrafts, withhold));
   const finalDrafts = late ? createDrafts(f, change.pair, parent) : firstDrafts;
   const final = checkpoint(plan, readPair(f, finalDrafts, withhold));
+  const ranges = probe?.(f, finalDrafts, {
+    expected: plan.inputs.map((input) => input.revision), final,
+    serialize: row.prediction.forward.recommendedAction === "serialize"
+  });
   // No merge has taken place in either direction when the final priority is recorded.
   const git = mergeDrafts(f, finalDrafts);
-  return { ...row, first, final, git };
+  return { ...row, first, final, ...(probe ? { ranges } : {}), git };
 }
 
-async function batch(directory, project, alternate) {
+async function batch(directory, project, alternate, probe) {
   const pairs = project.pairs.filter(([id]) => (project.conditions?.[id] === "distinct_parent") === alternate);
   if (!pairs.length) return [];
   return inRepository(directory, project, async (f) => {
@@ -84,13 +88,15 @@ async function batch(directory, project, alternate) {
     const variants = Object.entries(project.changes ?? {}).map(([id, [, kind, a, b]]) => [id, kind, a, b]);
     const changes = prepareCases(f, { ...project, pairs: variants });
     const revisions = new Map(changes.map((pair) => [pair.id, { pair, stage: project.changes[pair.id][0] }]));
-    return plans.map((plan) => evaluate(f, plan, revisions.get(plan.row.id), project.controls?.[plan.row.id]));
+    return plans.map((plan) => evaluate(f, plan, revisions.get(plan.row.id), {
+      control: project.controls?.[plan.row.id], probe
+    }));
   });
 }
 
-export async function collectDrafts(directory, project) {
-  const normal = await batch(directory, project, false);
-  const alternate = await batch(directory, project, true);
+export async function collectDrafts(directory, project, probe) {
+  const normal = await batch(directory, project, false, probe);
+  const alternate = await batch(directory, project, true, probe);
   const rows = [...normal, ...alternate];
   assert.deepEqual(rows.map(({ id }) => id), project.pairs.map(([id]) => id));
   return { project: project.project, revision: project.revision, rows };
