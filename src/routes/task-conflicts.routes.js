@@ -1,6 +1,7 @@
 import { createEffectiveTaskScopeBuilder } from "../lib/effective-task-scope-service.js";
 import { validateProjectId } from "../lib/project-registry.js";
 import { compareObservedTaskEvidence } from "../lib/compare-observed-tasks.js";
+import { sharedPathAdvisory } from "../lib/shared-path-advisory.js";
 import { readJsonBody } from "../utils/request-body.js";
 import { sendOk, sendError } from "../utils/response.js";
 import { classifyEffectiveTaskScopeError, normalizeScopeBody } from "./effective-task-scope.routes.js";
@@ -23,6 +24,8 @@ export function createTaskConflictsHandler(dependencies = {}) {
       const first = buildEvidence(left);
       const second = buildEvidence(right);
       const result = compareObservedTaskEvidence(first, second);
+      const advisory = sharedPathAdvisory(result, { request: left, evidence: first }, { request: right, evidence: second });
+      if (advisory) result.sharedPathAdvisory = advisory;
       sendOk(res, 200, result, "Task scopes compared.");
     } catch (error) {
       const { status, code } = classifyEffectiveTaskScopeError(error);

@@ -34,7 +34,7 @@ function compactOverlap({ path, categories, severity, dependency, sourceHash }) 
 }
 
 // Run the real request handler in memory, using only the ephemeral registry.
-async function predict(handler, left, right) {
+async function predict(handler, left, right, includeAdvisory) {
   const req = Readable.from([JSON.stringify({ left, right })]);
   req.method = "POST";
   req.headers = { "content-type": "application/json" };
@@ -52,7 +52,8 @@ async function predict(handler, left, right) {
   assert.equal(data.analysisVersion, "task-conflict-comparison-v2");
   const { status, findingState, recommendedAction, severity, reasons, overlaps, totalOverlaps, truncated } = data;
   return { http: 200, status, findingState, recommendedAction, severity, reasons, truncated,
-    totalOverlaps, overlaps: overlaps.map(compactOverlap) };
+    totalOverlaps, overlaps: overlaps.map(compactOverlap),
+    ...(includeAdvisory && data.sharedPathAdvisory ? { sharedPathAdvisory: data.sharedPathAdvisory } : {}) };
 }
 
 export function taskRequests(f) {
@@ -73,7 +74,7 @@ export function taskRequests(f) {
   return { projectId, dependencies, intents };
 }
 
-export function observePairs(f, compactBytes) {
+export function observePairs(f, compactBytes, includeAdvisory = false) {
   const { dependencies, intents } = taskRequests(f);
   const handler = createTaskConflictsHandler(dependencies);
   return async (pair) => {
@@ -82,8 +83,8 @@ export function observePairs(f, compactBytes) {
       left.limits = { compactBytes };
       right.limits = { compactBytes };
     }
-    const forward = await predict(handler, left, right);
-    const reverse = await predict(handler, right, left);
+    const forward = await predict(handler, left, right, includeAdvisory);
+    const reverse = await predict(handler, right, left, includeAdvisory);
     return { forward, reverse: isDeepStrictEqual(forward, reverse) ? "same" : reverse };
   };
 }

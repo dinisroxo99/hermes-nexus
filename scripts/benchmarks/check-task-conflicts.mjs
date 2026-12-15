@@ -15,10 +15,10 @@ export function loadCases() {
   return { casesSha256, projects };
 }
 
-export async function collectProject(directory, project, compactBytes) {
+export async function collectProject(directory, project, compactBytes, includeAdvisory = false) {
   return inRepository(directory, project, async (f) => {
     const cases = prepareCases(f, project);
-    const observe = observePairs(f, compactBytes);
+    const observe = observePairs(f, compactBytes, includeAdvisory);
     const predictions = [];
     // Complete both request orders on the pinned base before constructing any competing commit.
     for (const pair of cases) {

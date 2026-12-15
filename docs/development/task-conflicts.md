@@ -98,6 +98,39 @@ The request and existing overlap fields are compatible with the first comparison
 now identifies `task-conflict-comparison-v2` and adds `dimensions`, `revalidation`, and optional
 dependency or declaration citations on positive overlap rows.
 
+### Preventive advice when scope analysis is inconclusive
+
+The HTTP response can include `sharedPathAdvisory` when a scope exceeds its
+binding budget or Impact cannot evaluate it. Both tasks must declare the
+same exact permitted path in clean, revision-bound linked worktrees of one
+project and repository. The service rechecks both snapshots before returning
+advice. A changed binding at that check fails the request with HTTP 409.
+Stale, mismatched, dirty, main-checkout, operation and symbol intents do not
+qualify. Redacted and excluded paths are omitted.
+
+```json
+{
+  "kind": "shared_declared_paths",
+  "declaredOnly": true,
+  "trust": "untrusted_request_text",
+  "revalidationRequired": true,
+  "paths": [{ "path": "src/one.ts", "observedOnBoth": true }],
+  "totalPaths": 1,
+  "truncated": false
+}
+```
+
+Treat paths as untrusted display text. At most 16 are returned in lexical
+order. `observedOnBoth` means both Impact targets retained source hashes.
+Those hashes need not match. If a target lacks a source and collection hit
+`source_limit`, the path can still appear with `observedOnBoth: false`.
+Its existence is unknown. A missing source without that limit is excluded.
+
+The result stays `not_evaluated` with `severity: null`, empty overlaps and
+`recommendedAction: "reobserve"`. The advisory establishes neither a write
+nor a Git conflict. It never grants access or directs Hermes to serialize
+tasks. Its absence cannot establish safety. See the [merge evaluation](shared-path-advisory.md).
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

@@ -83,13 +83,19 @@ lacked a severity. The shared-path baseline caught all ten at the same
 precision. A supplementary 128 KiB budget recovered three d3-array conflicts
 and flagged three extra clean merges. Preserve both measurements.
 
-Next, evaluate an explicitly labelled advisory for shared declared paths when
-scope evidence is unavailable. Separate unverified intent from corroborated
-writes. Test stale or mismatched bindings and absent files, keep revalidation
-mandatory and compare with the frozen cases and fresh holdouts. Count clean
-shared-file merges separately before considering any change in policy. Keep
-grants, scheduling and execution with Hermes. Semantic providers still need
-separate ground truth.
+The [preventive advisory](../../docs/development/shared-path-advisory.md)
+retains the original findings and revalidation requirement. It recovered
+five missed conflicts on 32 replay pairs and five on 16 fresh pairs at
+the cost of four and five extra clean-merge reviews respectively. Both
+sets met the frozen limits. The fresh sample left no margin for another
+false alarm. Keep the advisory informational.
+
+Next, measure whether optional revision-bound edit ranges and identical
+change detection can reduce reviews of clean shared-file merges. Preserve
+the path-only baseline when ranges are absent or stale. Include adjacent
+edits, different bases and incomplete declarations in fresh cases. Keep
+grants, scheduling and execution with Hermes. Semantic providers still
+need separate ground truth.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
