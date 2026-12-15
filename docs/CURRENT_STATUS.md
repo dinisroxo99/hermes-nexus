@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [contract selection study](development/selection-evaluation.md)
+compared 20 fresh task pairs. Keeping checks that reached either changed
+line retained all six interactions and six isolated regressions. Requests
+fell from 120 to 96. Counting the 40 profiling checks, executions fell
+from 600 to 520. Requiring coverage of both lines missed one interaction
+and one isolated failure. Both rules returned unknown in all 20 controls
+with the catalogue withheld. Keep selection offline.
+
 The [clean merge study](development/merge-contract-evaluation.md) tested
 22 pairs. Two had textual conflicts and four already failed in isolation.
 Seven of the remaining 16 broke a contract only when combined. One

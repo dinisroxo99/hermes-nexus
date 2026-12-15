@@ -113,11 +113,17 @@ found an eighth on the same edits. Both runs showed that separated
 intervals would lose two warnings relative to final draft priority.
 Keep the failed primary expectation and the calibration separate.
 
-Next, compare targeted executable contract selection with reviewing all
-shared files or direct imports. Use fresh paired changes, record missing
-contracts as unknown and measure checks requested, interactions found and
-compatible pairs flagged. Preserve the textual comparison, serialization,
-scheduling and grants. Keep the experiment offline.
+The [contract selection study](../../docs/development/selection-evaluation.md)
+retained all six interactions and six isolated regressions with 96 of
+120 requests by keeping checks that reached either changed line. Requiring
+both lines missed one of each. Both rules returned unknown on all 20
+withheld catalogues. Keep this single-line experiment offline.
+
+Next, test selection on fresh insertions, moved code and changes spanning
+multiple files. Include stale and partial coverage, isolated regressions
+on both sides and changes to control flow. Compare full-suite fallback
+cost and missed interactions. Keep the textual Git comparison separate
+and preserve serialization, scheduling, grants and online behavior.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

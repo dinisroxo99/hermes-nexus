@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { posix } from "node:path";
 import vm from "node:vm";
 
-function source(f, dir, tree, name) {
+export function moduleSource(f, dir, tree, name) {
   assert.match(tree, /^[0-9a-f]{40}$/);
   assert.match(name, /^(?:src|source)\/(?:internal\/)?[a-zA-Z0-9_-]+\.js$/);
   const entry = f.git(["ls-tree", tree, "--", name], dir);
@@ -19,7 +19,7 @@ function source(f, dir, tree, name) {
   return bytes.toString("utf8");
 }
 
-function graph(context, read) {
+function graph(context, read, trace) {
   const modules = new Map();
   function load(name) {
     if (!modules.has(name)) {
@@ -32,6 +32,7 @@ function graph(context, read) {
     assert.match(specifier, /^\.{1,2}\//, "Expected a relative import");
     const name = posix.join(posix.dirname(parent.identifier), specifier);
     assert.equal(name.split("/")[0], parent.identifier.split("/")[0], "Import left the source directory");
+    trace?.edge(parent.identifier, name);
     return load(name);
   }
   return async (name) => {
@@ -45,16 +46,18 @@ function graph(context, read) {
 
 export async function checkTree(f, dir, tree, suite) {
   const context = vm.createContext(Object.create(null), { codeGeneration: { strings: false, wasm: false } });
-  const bind = graph(context, (name) => source(f, dir, tree, name));
+  const bind = graph(context, (name) => moduleSource(f, dir, tree, name), suite.trace);
   const [api, caller] = suite.entries;
   context.api = await bind(api);
   if (caller) context.caller = await bind(caller);
   vm.runInContext("const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)", context);
   const results = {};
+  if (suite.trace) await suite.trace.reset();
   for (const [name, expression] of Object.entries(suite.expressions)) {
     const value = vm.runInContext(expression, context, { timeout: 1000 });
     assert.equal(typeof value, "boolean", "Non-Boolean contract " + name);
     results[name] = value;
+    if (suite.trace) await suite.trace.capture(name);
   }
   return { tree, results };
 }
