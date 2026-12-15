@@ -4,6 +4,12 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 export const treeListingBytes = 64 * 1024;
+export const confirmationBytes = 72 * 1024;
+
+export function listingBudget(probe) {
+  if (probe === "wide") return confirmationBytes;
+  return treeListingBytes + Number(probe === true);
+}
 
 // All repositories/worktrees are disposable fixtures, never registered projects.
 export function gitFixture(t, { committed = true } = {}) {
@@ -25,7 +31,7 @@ export function gitFixture(t, { committed = true } = {}) {
     if (!/^[0-9a-f]{40}$/.test(tree) || !["src", "source"].includes(prefix)) throw Error("Invalid tree lookup");
     return execFileSync("git", ["ls-tree", "-rz", "--full-tree", tree, "--", prefix + "/"], {
       cwd, env, stdio: ["ignore", "pipe", "pipe"], timeout: 10000,
-      maxBuffer: treeListingBytes + (probe === true ? 1 : 0)
+      maxBuffer: listingBudget(probe)
     });
   };
   const listPaths = (tree, names, cwd = repo) => {

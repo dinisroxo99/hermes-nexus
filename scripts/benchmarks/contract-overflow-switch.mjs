@@ -11,7 +11,8 @@ const now = process.hrtime.bigint;
 
 // One serial sequence. Only an overflow on the original tree can
 // change the policy. Edited trees cannot teach the next task anything.
-export function createSwitch() {
+export function createSwitch({ arm = "switch", recordTransport = false } = {}) {
+  assert.ok(arm === "switch" || arm === "wide");
   let key, slot;
   function select(f, binding, suite) {
     const { project, revision, tree } = binding;
@@ -27,9 +28,11 @@ export function createSwitch() {
     }
     if (slot) return { mode: "two", reason: null, probeNs: 0, probe: null, slot };
     const recursive = treeReader(f, { reuse: true, indexed: true });
-    const reason = recursive.prime(tree, prefix);
+    const transport = recordTransport ? { received: null, failure: null } : undefined;
+    const reason = recursive.prime(tree, prefix, { wide: arm === "wide", transport });
     // Snapshot before either reusing the reader or dropping it on overflow.
     const probe = { listings: { ...recursive.stats.listings }, overflow: { ...recursive.overflow } };
+    if (transport) probe.transport = transport;
     const probeNs = probe.listings.ns;
     if (!reason) return { mode: "recursive", reason, probeNs, probe, recursive };
     slot = pathSlot({ capacity: 2, byteLimit });
@@ -37,7 +40,7 @@ export function createSwitch() {
   }
 
   async function run(f, binding, suite, trial, progress, original, start = now()) {
-    progress.arm = "switch";
+    progress.arm = arm;
     const { mode, reason, probeNs, probe, recursive, slot: paths } = select(f, binding, suite);
     const decision = { mode, reason, probeNs, probe, ns: Number(now() - start) };
     progress.decision = decision;
@@ -45,7 +48,7 @@ export function createSwitch() {
     if (mode === "recursive") {
       // The primed reader serves the original visit, including exact fallback
       // if the response was unusable. Its first listing is already counted.
-      sample = await runLimitArm(f, trial, "switch", progress, () => recursive);
+      sample = await runLimitArm(f, trial, arm, progress, () => recursive);
     } else {
       let metadata;
       const result = await explicitBatch(progress, original, async (calls) => {
@@ -53,7 +56,7 @@ export function createSwitch() {
         const { hit, size, storage } = lookup;
         metadata = { hit, size, storage };
         return lookup;
-      }, (candidates) => runLimitArm(f, trial, "switch", progress, () => pathReader(f, binding, candidates)));
+      }, (candidates) => runLimitArm(f, trial, arm, progress, () => pathReader(f, binding, candidates)));
       sample = Object.assign(result.sample, metadata);
     }
     sample.total += decision.ns;
