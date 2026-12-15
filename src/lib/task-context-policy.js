@@ -11,6 +11,27 @@ export const TASK_CONTEXT_LIMITS = Object.freeze({
 export const contextError = (code, message = "Task context request could not be processed.") => Object.assign(new Error(message), { code });
 const record = (value) => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
+export function normalizeStageInputNames(names) {
+  if (!Array.isArray(names) || names.length > 16) return null;
+  const unique = new Set();
+  for (const name of names) {
+    if (typeof name !== "string" || !/^[a-z][a-z0-9-]{0,47}$/.test(name)) return null;
+    if (unique.has(name) || boundedContextText(name) !== name) return null;
+    unique.add(name);
+  }
+  return [...unique].sort();
+}
+
+function normalizeWorkflowStage(stage, invalid) {
+  const { id, contextPath, suppliedInputs } = stage;
+  if (typeof id !== "string" || !/^[a-z][a-z0-9-]{0,63}$/.test(id)) throw invalid();
+  if (!isContextPathAllowed(contextPath) || !/(?:^|\/)CONTEXT\.md$/.test(contextPath)) throw invalid();
+  if (suppliedInputs === undefined) return { id, contextPath };
+  const names = normalizeStageInputNames(suppliedInputs);
+  if (!names) throw invalid();
+  return { id, contextPath, suppliedInputs: names };
+}
+
 export function normalizeTaskContextRequest(input) {
   const invalid = () => contextError("invalid_task_context_request", "Invalid bounded task context request.");
   const fields = (object, allowed) => {
@@ -41,11 +62,8 @@ export function normalizeTaskContextRequest(input) {
   if (input.includeExecutionHints !== undefined && typeof input.includeExecutionHints !== "boolean") throw invalid();
   let workflowStage;
   if (input.workflowStage !== undefined) {
-    fields(input.workflowStage, ["id", "contextPath"]);
-    const { id, contextPath } = input.workflowStage;
-    if (typeof id !== "string" || !/^[a-z][a-z0-9-]{0,63}$/.test(id)) throw invalid();
-    if (!isContextPathAllowed(contextPath) || !/(?:^|\/)CONTEXT\.md$/.test(contextPath)) throw invalid();
-    workflowStage = { id, contextPath };
+    fields(input.workflowStage, ["id", "contextPath", "suppliedInputs"]);
+    workflowStage = normalizeWorkflowStage(input.workflowStage, invalid);
   }
   let worktree;
   if (input.worktree !== undefined) {

@@ -5,6 +5,7 @@ import { boundedContextText as text, contextError } from "./task-context-policy.
 import { isAnalyzerSymbolLabel } from "../analyzers/common/analyzer-provider-contract.js";
 import { AGENT_MANIFEST_LIMITS } from "./agent-manifest.js";
 import { isTestPath } from "./test-path.js";
+import { checkStageInputs } from "./workflow-stage-inputs.js";
 
 const within = (file, directory) => directory === "." || file === directory || file.startsWith(`${directory}/`);
 const stem = (file) => path.posix.basename(file).replace(/\.[^.]+$/, "").replace(/(?:\.(?:test|spec)|_test|Tests?)$/i, "").replace(/^test_/i, "").toLowerCase();
@@ -163,13 +164,20 @@ function selectDocuments(request, documents, { byPath, workspaceItems }, matcher
   }));
 }
 
-function describeStage(section, stage, selected, indexed) {
+function describeStage(section, stage, selected, { indexed, byPath }) {
   const { id, contextPath } = stage;
   const observed = selected[0]?.path === contextPath;
   const ambiguous = indexed.filter((doc) => doc?.path === contextPath).length > 1;
   const sourceStatus = observed ? "indexed" : ambiguous ? "ambiguous" : "unavailable";
   section.workflowStage = { id, contextPath, declaredOnly: true, trust: "untrusted_request_text", sourceStatus };
   if (!observed || !section.items.length || section.items[0].excerpt?.truncated) section.status = "partial";
+  if (!stage.suppliedInputs) return;
+  section.workflowStage.suppliedInputs = stage.suppliedInputs;
+  if (!observed || !section.items.length) return;
+  // Keep the result with its evidence so pack trimming cannot strand a positive check.
+  const item = section.items[0];
+  item.inputCheck = checkStageInputs(stage, byPath.get(contextPath).text, item.excerpt);
+  if (item.inputCheck.status !== "covered") section.status = "partial";
 }
 
 export function selectTaskContext(request, { sourceFiles, graph = { nodes: [], edges: [] }, icm = {} }) {
@@ -195,7 +203,7 @@ export function selectTaskContext(request, { sourceFiles, graph = { nodes: [], e
   });
   const documentSection = section("documents", documentItems, "untrusted_repository_text", "icm-index");
   if (request.workflowStage) {
-    describeStage(documentSection, request.workflowStage, documentItems, icm.documents ?? []);
+    describeStage(documentSection, request.workflowStage, documentItems, { indexed: icm.documents ?? [], byPath });
   }
   return {
     workspaces: section("workspaces", workspaceItems, "derived_analysis", "workspace-scope"),
