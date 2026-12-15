@@ -170,12 +170,19 @@ found that Recursive beat Two in 22 of 24 rounds on original directories.
 Two beat Recursive in 47 of 48 above the limits. Its advantage over
 individual reads on d3-array did not repeat. Keep this study offline.
 
-Next, measure a switch from recursive listing to two path lists after
-the first confirmed overflow. Charge the failed attempt and subsequent
-discovery. Compare with fixed strategies on both directory sizes and
-include a change of base. Do not treat malformed replies or transient
-Git errors as evidence of overflow. Preserve exact fallback, independent
-task reads, VMs and verdicts, the textual oracle, scheduling and grants.
+The [adaptive reader](../../docs/development/overflow-switch-evaluation.md)
+beat fixed path lists in all 32 rounds on original directories and
+recursive listings in 62 of 64 rounds at the overflow boundaries.
+All 86,400 contract outcomes matched. On padded d3-array, gains over
+individual reads missed the threshold. A change of base cleared the
+decision. A listing beyond 65,537 bytes still required exact fallback.
+
+Next, evaluate bounded confirmation for larger byte overflows in
+isolated copies. Include short and long module graphs, charge all
+additional attempts and compare against the current fallback. Reject
+incomplete or malformed evidence and transient Git errors. Preserve
+independent task reads, VMs and verdicts, the textual oracle,
+scheduling and grants. Keep the experiment offline.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

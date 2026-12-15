@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [adaptive Git reader](development/overflow-switch-evaluation.md)
+beat fixed path lists in all 32 paired rounds on original directories
+and recursive listings in 62 of 64 at the overflow boundaries. All
+86,400 contract outcomes matched. Gains over individual reads varied
+on padded d3-array. Responses beyond 65,537 bytes remain inconclusive.
+This comparison runs offline and leaves the installed plugin unchanged.
+
 In the [directory comparison](development/tree-policy-evaluation.md),
 recursive listing beat two path lists in 22 of 24 paired rounds on
 the original directories. Above the limits two lists won 47 of 48.
