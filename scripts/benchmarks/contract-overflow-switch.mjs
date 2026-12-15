@@ -25,19 +25,21 @@ export function createSwitch() {
       key = identity;
       slot = undefined;
     }
-    if (slot) return { mode: "two", reason: null, probeNs: 0, slot };
+    if (slot) return { mode: "two", reason: null, probeNs: 0, probe: null, slot };
     const recursive = treeReader(f, { reuse: true, indexed: true });
     const reason = recursive.prime(tree, prefix);
-    const probeNs = recursive.stats.listings.ns;
-    if (!reason) return { mode: "recursive", reason, probeNs, recursive };
+    // Snapshot before either reusing the reader or dropping it on overflow.
+    const probe = { listings: { ...recursive.stats.listings }, overflow: { ...recursive.overflow } };
+    const probeNs = probe.listings.ns;
+    if (!reason) return { mode: "recursive", reason, probeNs, probe, recursive };
     slot = pathSlot({ capacity: 2, byteLimit });
-    return { mode: "two", reason, probeNs, slot };
+    return { mode: "two", reason, probeNs, probe, slot };
   }
 
   async function run(f, binding, suite, trial, progress, original, start = now()) {
     progress.arm = "switch";
-    const { mode, reason, probeNs, recursive, slot: paths } = select(f, binding, suite);
-    const decision = { mode, reason, probeNs, ns: Number(now() - start) };
+    const { mode, reason, probeNs, probe, recursive, slot: paths } = select(f, binding, suite);
+    const decision = { mode, reason, probeNs, probe, ns: Number(now() - start) };
     progress.decision = decision;
     let sample;
     if (mode === "recursive") {

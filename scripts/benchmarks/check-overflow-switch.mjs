@@ -24,12 +24,20 @@ function normalized(item, arm, samples) {
       assert.equal(s.decision, undefined);
       return s;
     }
-    const { ns, probeNs, reason } = s.decision;
+    const { ns, probeNs, probe, reason } = s.decision;
     assert.equal(s.decision.mode, mode);
     assert.equal(reason, item.padded && !i ? item.kind : null);
     assert.ok(Number.isSafeInteger(ns) && ns > 0 && ns < s.total);
     assert.ok(Number.isSafeInteger(probeNs) && probeNs >= 0 && ns > probeNs);
     assert.equal(probeNs > 0, !item.padded || !i);
+    if (probeNs > 0) {
+      const { entries, bytes } = item.expectedShape;
+      assert.deepEqual(probe, {
+        listings: { calls: 1, ns: probeNs, invalid: Number(item.padded),
+          bytes: item.padded ? 0 : bytes, entries: item.padded ? 0 : entries, served: 0, missing: 0 },
+        overflow: { entries: Number(reason === "entries"), bytes: Number(reason === "bytes"), skipped: 0 }
+      }, "Missing or inconsistent probe counters");
+    } else assert.equal(probe, null);
     if (mode === "recursive") assert.ok(s.listings.ns > probeNs);
     // Verify that the remaining time still covers the fixed reader's
     // Git and discovery work. A successful probe is one of its listings.
@@ -62,10 +70,14 @@ function summarize(item, session, prior) {
       const mode = samples[0].arm;
       const stats = mode === "recursive" ? checkRecursive(item, samples, expected) :
         checkSequence(mode, samples, expected);
-      const extra = Number(arm === "switch" && item.padded);
+      // The recursive reader already includes its own successful probe.
+      // Only a discarded reader has separate listing work.
+      const discarded = tasks.flatMap(({ decision }) =>
+        decision?.mode === "two" && decision.probe ? [decision.probe.listings] : []);
+      const extra = sum(discarded.map((listing) => listing.calls));
       const observed = {
         calls: stats.totalCalls + extra, attempts: sum(samples.map((s) => s.listings.calls)) + extra,
-        rejected: sum(samples.map((s) => s.listings.invalid)) + extra,
+        rejected: sum(samples.map((s) => s.listings.invalid)) + sum(discarded.map((listing) => listing.invalid)),
         exact: sum(samples.map((s) => s["ls-tree"].calls)), hits: stats.hits ?? 0,
         peakBytes: stats.peakBytes ?? 0
       };
@@ -98,7 +110,7 @@ export function switchReport(forward, reverse) {
     return { id: item.id, summaries, repeatable };
   });
   const sessionSha256 = [forward, reverse].map((s) => hash(JSON.stringify(s)));
-  return { version: 1, unit: "ns", referenceSha256, sessionSha256,
+  return { version: 2, unit: "ns", referenceSha256, sessionSha256,
     environment: forward.environment, byteLimit: schedule.policies.two.byteLimit, results, controlsPass: true };
 }
 
