@@ -31,7 +31,7 @@ export function pathCases() {
   return result;
 }
 
-function addImport(f, spec) {
+export function addImport(f, spec) {
   const { fixture, pair } = spec;
   const [name, anchor] = fixture.edits[pair.right];
   const before = readFileSync(join(f.repo, name), "utf8");
