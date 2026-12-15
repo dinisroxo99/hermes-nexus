@@ -54,6 +54,29 @@ test("task context POST returns declared executor hints on explicit request", {
   assert.equal((await dispatch(f, { ...body, includeExecutionHints: "true" })).status, 400);
 });
 
+test("task context POST checks the selected stage without changing scope or execution hints", {
+  skip: process.platform !== "linux" && "Source observations require Linux descriptor verification"
+}, async (t) => {
+  const f = taskContextFixture(t);
+  const stage = { id: "review", contextPath: "icm/review/CONTEXT.md" };
+  f.write(stage.contextPath, "---\nstage: review\nrequiredInputs: [design, tests]\n---\n# Review\n");
+  f.commit();
+  const body = { task: f.request.task, workflowStage: stage, includeExecutionHints: true, limits: { diagnostics: 0 } };
+  const check = (suppliedInputs) => dispatch(f, { ...body, workflowStage: { ...stage, suppliedInputs } });
+  const legacy = (await dispatch(f, body)).payload.data;
+  const missing = (await check(["tests"])).payload.data;
+  assert.equal(missing.observation.incomplete, true);
+  assert.deepEqual(missing.sections.documents.items[0].inputCheck.missing, ["design"]);
+  assert.notEqual(missing.contextPackId, legacy.contextPackId);
+  for (const key of ["task", "files", "tests", "symbols", "workspaces", "constraints", "policy"]) {
+    assert.deepEqual(missing.sections[key], legacy.sections[key]);
+  }
+  const complete = (await check(["design", "tests"])).payload.data;
+  assert.equal(complete.sections.documents.items[0].inputCheck.status, "covered");
+  assert.deepEqual((await check(["tests", "design"])).payload.data, complete);
+  assert.equal((await check(["bad/path"])).status, 400);
+});
+
 test("task context route rejects malformed, oversized and identity-spoofing requests", async (t) => {
   const f = taskContextFixture(t);
   for (const body of ["{bad", [], { task: { title: "task", paths: ["../other"] } }, { task: f.request.task, projectId: "PrJ_Other" }, { task: f.request.task, provider: "forbidden" }]) {

@@ -128,4 +128,14 @@ test("pack byte trimming preserves stage identity and reports document omission"
   assert.equal(pack.sections.documents.truncated, true);
   assert.deepEqual(pack.sections.documents.items, []);
   assert.equal(pack.observation.incomplete, true);
+  f.write(workflowStage.contextPath, "---\nstage: implementation\nrequiredInputs: [design]\n---\n" + stageText);
+  f.commit();
+  const checked = { ...request, workflowStage: { ...workflowStage, suppliedInputs: ["design"] },
+    includeExecutionHints: true };
+  const full = buildProjectTaskContext(checked, f.options);
+  assert.equal(full.sections.documents.items[0].inputCheck.status, "covered");
+  const trimmed = buildProjectTaskContext({ ...checked, limits: { maxBytes: 16_384, diagnostics: 0 } }, f.options);
+  assert.equal(trimmed.sections.documents.status, "omitted");
+  assert.equal(trimmed.observation.incomplete, true);
+  assert.doesNotMatch(JSON.stringify(trimmed), /"inputCheck"/);
 });
