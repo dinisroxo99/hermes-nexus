@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "casesSha256": "a167114f657d828c939909e47239f051021a972f26e7af7d9efa42877bf211a2",
+  "results": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "inputs": {
+        "target": {
+          "path": "src/leastIndex.js",
+          "sha256": "7657e7e08db054a405df2f3e8d7770781b544c23aeabe4d42e5cc2efa83ab29f"
+        },
+        "caller": {
+          "path": "src/scan.js",
+          "sha256": "65b776b9d7f643a9f99e16638a504a41e2c0ba9b90d5cfe5e71a558b9885ae7b"
+        },
+        "target-test": {
+          "path": "test/leastIndex-test.js",
+          "sha256": "db7e2c086077a1e94982bdde083d1368396d461a0978bc2338667fef60ea6484"
+        },
+        "caller-test": {
+          "path": "test/scan-test.js",
+          "sha256": "127bfe753ae44c891fe699e8cc3155cf79fa63d770b7971571c75dde045f5aa0"
+        }
+      },
+      "control": {
+        "cases": 11,
+        "expectedMissing": 7,
+        "falsePositives": 0,
+        "omissions": 7,
+        "abstentions": 11
+      },
+      "summary": {
+        "cases": 11,
+        "expectedMissing": 7,
+        "falsePositives": 0,
+        "omissions": 0,
+        "abstentions": 6
+      },
+      "rows": [
+        {
+          "id": "absent",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "unavailable",
+          "addedBytes": 20
+        },
+        {
+          "id": "none",
+          "supplied": [],
+          "expected": [
+            "caller",
+            "caller-test",
+            "target",
+            "target-test"
+          ],
+          "status": "missing",
+          "missing": [
+            "caller",
+            "caller-test",
+            "target",
+            "target-test"
+          ],
+          "addedBytes": 169
+        },
+        {
+          "id": "sources",
+          "supplied": [
+            "target",
+            "caller"
+          ],
+          "expected": [
+            "caller-test",
+            "target-test"
+          ],
+          "status": "missing",
+          "missing": [
+            "caller-test",
+            "target-test"
+          ],
+          "addedBytes": 168
+        },
+        {
+          "id": "one-test",
+          "supplied": [
+            "target-test",
+            "target",
+            "caller"
+          ],
+          "expected": [
+            "caller-test"
+          ],
+          "status": "missing",
+          "missing": [
+            "caller-test"
+          ],
+          "addedBytes": 168
+        },
+        {
+          "id": "all",
+          "supplied": [
+            "caller-test",
+            "target-test",
+            "target",
+            "caller"
+          ],
+          "expected": [],
+          "status": "covered",
+          "missing": [],
+          "addedBytes": 171
+        },
+        {
+          "id": "empty",
+          "supplied": [],
+          "expected": [],
+          "status": "covered",
+          "missing": [],
+          "addedBytes": 81
+        },
+        {
+          "id": "prose",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "no_declaration",
+          "addedBytes": 78
+        },
+        {
+          "id": "ambiguous",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "invalid_declaration",
+          "addedBytes": 83
+        },
+        {
+          "id": "wrong-stage",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "stage_mismatch",
+          "addedBytes": 78
+        },
+        {
+          "id": "truncated",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "truncated_excerpt",
+          "addedBytes": 83
+        },
+        {
+          "id": "omitted",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "omitted",
+          "addedBytes": 20
+        }
+      ]
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "inputs": {
+        "target": {
+          "path": "source/mean.js",
+          "sha256": "a62cf4f665061ebcd42c5987ed14bbf2af1debfb1cc460b2023ee19a6684933c"
+        },
+        "caller": {
+          "path": "source/median.js",
+          "sha256": "8a6f6f22319da6e6d57f09e1b5c2f0744b3087142d7af1b780461f2f2be1ef09"
+        },
+        "target-test": {
+          "path": "test/mean.js",
+          "sha256": "f3158ceae349a0bc85bfe5613147c62a39691f9877fd79ab88cb2d3c21329642"
+        },
+        "caller-test": {
+          "path": "test/median.js",
+          "sha256": "08a86e9f26767a5a8e8eaab2e2e863ba57d8413bd63f44a3c5bac63f087a9468"
+        }
+      },
+      "control": {
+        "cases": 11,
+        "expectedMissing": 7,
+        "falsePositives": 0,
+        "omissions": 7,
+        "abstentions": 11
+      },
+      "summary": {
+        "cases": 11,
+        "expectedMissing": 7,
+        "falsePositives": 0,
+        "omissions": 0,
+        "abstentions": 6
+      },
+      "rows": [
+        {
+          "id": "absent",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "unavailable",
+          "addedBytes": 20
+        },
+        {
+          "id": "none",
+          "supplied": [],
+          "expected": [
+            "caller",
+            "caller-test",
+            "target",
+            "target-test"
+          ],
+          "status": "missing",
+          "missing": [
+            "caller",
+            "caller-test",
+            "target",
+            "target-test"
+          ],
+          "addedBytes": 169
+        },
+        {
+          "id": "sources",
+          "supplied": [
+            "target",
+            "caller"
+          ],
+          "expected": [
+            "caller-test",
+            "target-test"
+          ],
+          "status": "missing",
+          "missing": [
+            "caller-test",
+            "target-test"
+          ],
+          "addedBytes": 168
+        },
+        {
+          "id": "one-test",
+          "supplied": [
+            "target-test",
+            "target",
+            "caller"
+          ],
+          "expected": [
+            "caller-test"
+          ],
+          "status": "missing",
+          "missing": [
+            "caller-test"
+          ],
+          "addedBytes": 168
+        },
+        {
+          "id": "all",
+          "supplied": [
+            "caller-test",
+            "target-test",
+            "target",
+            "caller"
+          ],
+          "expected": [],
+          "status": "covered",
+          "missing": [],
+          "addedBytes": 171
+        },
+        {
+          "id": "empty",
+          "supplied": [],
+          "expected": [],
+          "status": "covered",
+          "missing": [],
+          "addedBytes": 81
+        },
+        {
+          "id": "prose",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "no_declaration",
+          "addedBytes": 78
+        },
+        {
+          "id": "ambiguous",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "invalid_declaration",
+          "addedBytes": 83
+        },
+        {
+          "id": "wrong-stage",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "stage_mismatch",
+          "addedBytes": 78
+        },
+        {
+          "id": "truncated",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "truncated_excerpt",
+          "addedBytes": 83
+        },
+        {
+          "id": "omitted",
+          "supplied": [],
+          "expected": null,
+          "status": "unknown",
+          "reason": "omitted",
+          "addedBytes": 20
+        }
+      ]
+    }
+  ]
+}
