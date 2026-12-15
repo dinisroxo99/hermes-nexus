@@ -66,22 +66,25 @@ async function traceSuite(f, tree, suite, session) {
   return { sources, hits };
 }
 
-export async function profile(directory, { project, revision, checks }) {
-  return inRepository(directory, { project, revision }, async (f) => {
-    const tree = f.git(["rev-parse", "HEAD^{tree}"]);
-    const suites = {};
-    const session = new Session();
-    session.connect();
-    try {
-      await session.post("Profiler.enable");
-      await session.post("Profiler.startPreciseCoverage", { callCount: true, detailed: true });
-      for (const [name, suite] of Object.entries(checks)) {
-        suites[name] = await traceSuite(f, tree, suite, session);
-      }
-      await session.post("Profiler.stopPreciseCoverage");
-    } finally {
-      session.disconnect();
+export async function profileRepository(f, { project, revision, checks }) {
+  assert.equal(f.git(["rev-parse", "HEAD"]), revision);
+  const tree = f.git(["rev-parse", "HEAD^{tree}"]);
+  const suites = {};
+  const session = new Session();
+  session.connect();
+  try {
+    await session.post("Profiler.enable");
+    await session.post("Profiler.startPreciseCoverage", { callCount: true, detailed: true });
+    for (const [name, suite] of Object.entries(checks)) {
+      suites[name] = await traceSuite(f, tree, suite, session);
     }
-    return { project, revision, tree, suites };
-  });
+    await session.post("Profiler.stopPreciseCoverage");
+  } finally {
+    session.disconnect();
+  }
+  return { project, revision, tree, suites };
+}
+
+export async function profile(directory, fixture) {
+  return inRepository(directory, fixture, (f) => profileRepository(f, fixture));
 }
