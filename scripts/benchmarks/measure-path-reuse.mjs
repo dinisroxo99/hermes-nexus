@@ -94,10 +94,12 @@ async function prepare(f, spec, references) {
   return inputs;
 }
 
-async function measure(f, spec, progress) {
+export async function measureSequences(f, spec, progress, experiment) {
   const references = [], rounds = [], graphs = [];
   Object.assign(progress, { phase: "reference", references, rounds, graphs });
-  const inputs = await prepare(f, spec, references);
+  const prepared = await prepare(f, spec, references);
+  const inputs = experiment ? experiment.indices.map((i) => prepared[i]) : prepared;
+  const schedule = experiment?.orders ?? orders;
   async function sequence(arm) {
     const samples = [];
     progress.pending = { arm, samples };
@@ -109,28 +111,31 @@ async function measure(f, spec, progress) {
         samples.push(await runLimitArm(f, trial, arm, progress));
         continue;
       }
-      let hit, size;
+      let hit, size, storage;
+      progress.arm = arm;
       const { sample, graph } = await explicitBatch(progress, graphs[i], async (calls) => {
-        if (!slot || arm === "fresh") slot = pathSlot();
+        if (!slot || arm === "fresh") slot = pathSlot(experiment?.policies[arm]);
         const result = await slot(f, binding, suite, calls);
-        ({ hit, size } = result);
+        ({ hit, size, storage } = result);
         return result;
       }, (candidates) => runLimitArm(f, trial, arm, progress, () => pathReader(f, binding, candidates)));
       graphs[i] ??= graph;
+      if (experiment) sample.storage = storage;
       samples.push({ ...sample, hit, size });
     }
     delete progress.pending;
     return samples;
   }
   progress.phase = "warm-up";
-  for (const arm of orders[0]) await sequence(arm);
+  for (const arm of schedule[0]) await sequence(arm);
   progress.phase = "measurement";
-  for (const order of orders) {
+  for (const order of schedule) {
     const round = [];
     rounds.push(round);
     for (const arm of order) round.push(await sequence(arm));
   }
-  return { project: spec.project, references, graphs, rounds };
+  const ordered = experiment ? experiment.indices.map((i) => references[i]) : references;
+  return { project: spec.project, references: ordered, graphs, rounds };
 }
 
 if (process.argv[1] === import.meta.filename) {
@@ -142,7 +147,7 @@ if (process.argv[1] === import.meta.filename) {
   const specs = sequences();
   for (const spec of order === "forward" ? specs : specs.reverse()) {
     const ok = await captureProject(session, spec.project, (progress) =>
-      inRepository(resolve(directory), spec, (f) => measure(f, spec, progress)));
+      inRepository(resolve(directory), spec, (f) => measureSequences(f, spec, progress)));
     if (!ok) break;
   }
   console.log(JSON.stringify(session));
