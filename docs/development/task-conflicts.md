@@ -155,6 +155,12 @@ merge establishes textual compatibility alone. Preserve the existing
 advisory and distinguish failures in either task from failures introduced
 by their interaction.
 
+An [offline coverage experiment](selection-evaluation.md) selected
+executable checks from the original tree before merging. Keeping checks
+that reached either changed line preserved the observed failures on the
+sample. Missing coverage remains unknown. The endpoint accepts no test
+code, coverage profiles or proposed file contents.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,
