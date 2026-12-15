@@ -58,6 +58,10 @@ function intervals(base, edit) {
   return ranges;
 }
 
+export function originalIntervals(original, edited) {
+  return intervals(lines(original), lines(edited));
+}
+
 const distant = ([a, b], [c, d]) => b < c || d < a;
 const envelope = (ranges) => [ranges[0][0], ranges.at(-1)[1]];
 

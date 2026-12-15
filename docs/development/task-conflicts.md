@@ -161,6 +161,12 @@ that reached either changed line preserved the observed failures on the
 sample. Missing coverage remains unknown. The endpoint accepts no test
 code, coverage profiles or proposed file contents.
 
+The [coverage fallback study](fallback-evaluation.md) checked insertions,
+moves and edits across four files. A profile can lose the only failing
+check while retaining the correct revision and source hashes. The study
+ran the entire affected suite on a mismatch with trusted coverage. An
+absent executable contract still leaves the outcome unknown.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

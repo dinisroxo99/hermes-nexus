@@ -72,14 +72,17 @@ export function checkMerge(git) {
   return exit === 0;
 }
 
-export async function runContracts(f, { git, final }, drafts, { revision, suite }) {
+export async function runContracts(f, { git, final }, drafts, { revision, suite, paths }) {
   assert.deepEqual([drafts.left, drafts.right], [git.left, git.right]);
   const { dir, other, left, right } = drafts;
   const tree = (ref, cwd) => f.git(["rev-parse", ref + "^{tree}"], cwd);
   for (const [index, commit] of [left, right].entries()) {
     const receipt = final.observed[index];
     assert.deepEqual([receipt.parent, receipt.commit], [revision, commit]);
-    assert.deepEqual(receipt.files.map((file) => file.path), [suite.entries[index] ?? suite.entries[0]]);
+    const expected = suite.entries[index] ?? suite.entries[0];
+    const required = paths?.[index] ?? [expected];
+    assert.ok(required.includes(expected));
+    assert.deepEqual(receipt.files.map((file) => file.path), required);
   }
   if (!checkMerge(git)) return null;
   assert.equal(f.git(["write-tree"], other), git.forward.tree);

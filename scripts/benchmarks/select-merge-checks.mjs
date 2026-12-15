@@ -5,7 +5,7 @@ export function blobId(source) {
   return createHash("sha1").update("blob " + Buffer.byteLength(source) + "\0").update(source).digest("hex");
 }
 
-function read(f, dir, oid) {
+export function verifiedLines(f, dir, oid) {
   const bytes = f.readBlob(oid, dir);
   if (!isUtf8(bytes) || bytes.includes(0) || blobId(bytes) !== oid) throw new Error("Unverified blob");
   return bytes.toString("utf8").split("\n");
@@ -14,8 +14,8 @@ function read(f, dir, oid) {
 function point(f, dir, receipt, commit, revision) {
   if (receipt?.parent !== revision || receipt.commit !== commit || receipt.files.length !== 1) return null;
   const { path, before, after } = receipt.files[0];
-  const base = read(f, dir, before);
-  const edit = read(f, dir, after);
+  const base = verifiedLines(f, dir, before);
+  const edit = verifiedLines(f, dir, after);
   if (base.length !== edit.length) return null;
   const changed = base.flatMap((line, i) => line === edit[i] ? [] : [i]);
   if (changed.length !== 1 || !base[changed[0]].trim() || !edit[changed[0]].trim()) return null;
