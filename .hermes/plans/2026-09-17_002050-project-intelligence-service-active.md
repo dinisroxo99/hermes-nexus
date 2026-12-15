@@ -2,8 +2,8 @@
 
 ## Current checkpoint
 
-On 2026-12-14 the active slice is Step 9, paired evaluation on real repositories.
-See the [current evidence and gaps](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-12-14)
+On 2026-12-15 the active slice is Step 9, paired evaluation on real repositories.
+See the [current evidence and gaps](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-12-15)
 and [paired results](../../docs/development/paired-repository-results.md). The initial scope covers
 30 dependency and test-selection questions on two revisions, a five-question Hermes subset,
 an opt-in static import brief and explicit ICM context selection. Preserve the earlier fixture
@@ -47,11 +47,16 @@ Both 1.5B Ramda turns stopped. Neither arm passed a change. All three executable
 failed the visible examples and regressed in the hidden caller checks. Keep the comparison
 incomplete. No evidence supports a larger first-attempt example trial yet.
 
-Next, test one bounded correction with a failed public example against one correction
-without feedback on development cases. Retain the original attempts, keep private scores
-out of the feedback and report incremental acceptance, tokens and interruptions.
-Preserve the current defaults and grant checks. Semantic provider improvements, workflow transitions
-and cross-task conflict accuracy still need separate ground truth.
+The [single correction study](../../docs/development/paired-feedback-results.md) retained the
+two distinct failing Examples patches. Five corrections finished. Neither review method
+recovered a change. Three 7B startup timeouts left one primary pair incomplete. Keep the
+separate startup check out of that decision. Preserve Named, the current defaults and grants.
+
+Next, validate missing inputs for an [explicit ICM stage](../../docs/project-intelligence/04_ICM_AND_CONTEXT_PACK.md#explicit-workflow-context)
+on pinned projects. Compare declared requirements with supplied input names, including
+absent, ambiguous and truncated evidence. Measure false positives and omissions against
+known cases. Keep execution and grants with the caller. Semantic provider improvements,
+workflow transitions and cross-task conflict accuracy still need separate ground truth.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

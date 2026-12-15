@@ -33,6 +33,16 @@ operations. This page does not invent `dirty: false` or opaque IDs. Untracked
 `__pycache__` is not Nexus dirty. Other untracked paths and all tracked dirt
 still count.
 
+## Development checkpoint 2026-12-15
+
+The [single correction study](development/paired-feedback-results.md) compared a review
+with and without the first observed public failure. Five of eight scheduled corrections
+reached the model. None passed. Both 1.5B d3-array answers repeated the original patch,
+including the caller regression. Three server startup timeouts left the other primary
+pair and one transfer pair incomplete. All three requests finished in a separate 7B
+startup check. None passed. A date reminder affected one supplementary system prompt.
+Keep Review as the control and leave production settings unchanged.
+
 ## Development checkpoint 2026-12-14
 
 The [executable examples comparison](development/paired-examples-results.md) verified
@@ -93,7 +103,7 @@ The stock guarded worker could not start on this host because Bubblewrap was una
 
 | Area | Evidence on this branch | Remaining gap |
 |---|---|---|
-| Two-module edits | The four-arm Named comparison had no accepted patch. Executable examples exposed every tested regression in a separate two-task study. | Compare one correction with visible feedback against the same budget without feedback. Keep hidden checks independent. |
+| Two-module edits | The four-arm Named comparison had no accepted patch. Public examples caught all three executable regressions in a separate study. A single correction recovered none of the five completed responses. | One primary correction pair is missing. Keep hidden contracts independent and avoid drawing a model ranking from two known failures. |
 | Adaptive behavior | On the 7B model, all three Nexus arms solved variance where Baseline failed. All four failed divide. | Only one paired win per Nexus arm. No separate evidence of a behavior-specific gain. Preserve the current defaults. |
 | Initial code changes | One of 16 primary proposals produced a patch. Nine of 16 did so with constrained generation and no tools. The tests caught one regression in the first cohort and five in the second. | No demonstrated acceptance gain on those four tasks. The later study used fresh functions. |
 | Evaluation | The historical Coder comparison rescored at 2/6 for each arm. A new 18-session replay scored 3/6 baseline and 2/6 for full and compact. The median prompt deltas reproduced. | Small repeated fixture, no reads, unexplained absolute prompt shift. |
