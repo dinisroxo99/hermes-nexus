@@ -33,12 +33,17 @@ export function limitCases() {
   });
 }
 
-export function padding({ prefix, dimension, over }, original) {
-  const delta = bounds[dimension] + Number(over) - original[dimension];
+export function padding({ prefix, dimension, over, targetBytes }, original) {
+  if (targetBytes !== undefined) {
+    assert.equal(dimension, "bytes");
+    assert.ok(targetBytes === 73728 || targetBytes === 73729);
+  }
+  const delta = (targetBytes ?? (bounds[dimension] + Number(over))) - original[dimension];
   assert.ok(delta > 0);
   // A listing record has a fixed header, the ASCII path and a NUL.
   const overhead = Buffer.byteLength("100644 blob " + "0".repeat(40) + "\t\0");
-  const count = dimension === "entries" ? delta : Math.ceil(delta / 260);
+  // Longer names let the larger byte fixtures stay below the entry limit.
+  const count = dimension === "entries" ? delta : Math.ceil(delta / (targetBytes ? 310 : 260));
   const bytes = dimension === "entries" ? count * 90 : delta;
   const paths = Array.from({ length: count }, (_, i) => {
     const stem = prefix + "/limit/" + String(i).padStart(4, "0");

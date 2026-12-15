@@ -108,9 +108,9 @@ export async function measureSequences(f, spec, progress, experiment) {
     let slot;
     for (const [i, { id, binding, suite, trial }] of inputs.entries()) {
       progress.task = id;
-      if (arm === "switch") {
+      if (arm === "switch" || arm === "wide") {
         const start = process.hrtime.bigint();
-        slot ??= experiment.createSwitch();
+        slot ??= experiment.createSwitch({ arm });
         samples.push(await slot.run(f, binding, suite, trial, progress, graphs[i], start));
         continue;
       }

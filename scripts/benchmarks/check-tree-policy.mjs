@@ -33,7 +33,7 @@ export function controls(item, session, evidence) {
   });
 }
 
-export function checkRecursive(item, samples, expected) {
+export function checkRecursive(item, samples, expected, inconclusiveBase = false) {
   assert.equal(samples.length, 5);
   const { kind, expectedShape, padded } = item;
   const accepted = padded ? 0 : 5;
@@ -48,7 +48,10 @@ export function checkRecursive(item, samples, expected) {
     assert.deepEqual(listing, { calls: 5, invalid: 5 - accepted,
       entries: accepted * expectedShape.entries, bytes: accepted * expectedShape.bytes,
       served: padded ? 0 : requests, missing: 0 });
-    assert.deepEqual(s.overflow, { entries: kind === "entries" ? 5 : 0, bytes: kind === "bytes" ? 5 : 0, skipped: 0 });
+    // An interrupted base probe cannot confirm overflow. The four later
+    // ordinary listings still record their own transport failures.
+    assert.deepEqual(s.overflow, { entries: kind === "entries" ? 5 : 0,
+      bytes: kind === "bytes" ? 5 - Number(inconclusiveBase) : 0, skipped: 0 });
     return cost;
   });
   return { calls, totalCalls: sum(calls) };

@@ -1,0 +1,5848 @@
+[
+ {
+  "id": "d3-array-original",
+  "control": null,
+  "references": [
+   {
+    "id": "sets-a",
+    "git": {
+     "left": "308b295db0e60c55a24e7779f72510b22e5ed201",
+     "right": "5298f02d02cfa6c07c9c309ea2af35c5943c0a25",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "9e389e078013442b24373b9c415e8f5e62bbd755"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "9e389e078013442b24373b9c415e8f5e62bbd755"
+     }
+    },
+    "observed": [
+     {
+      "commit": "308b295db0e60c55a24e7779f72510b22e5ed201",
+      "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "files": [
+       {
+        "path": "src/superset.js",
+        "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+        "after": "2c80dfce7ab50bb0e0cad2cf7d2320c13d8a858f"
+       }
+      ]
+     },
+     {
+      "commit": "5298f02d02cfa6c07c9c309ea2af35c5943c0a25",
+      "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "files": [
+       {
+        "path": "src/subset.js",
+        "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+        "after": "a18b77c71f1ab93db2317e741c7fa7906a9ef939"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "left": {
+      "tree": "43832a06ac5b360a259fd0713600a37db05eae10",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "right": {
+      "tree": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "forward": {
+      "tree": "9e389e078013442b24373b9c415e8f5e62bbd755",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "reverse": {
+      "tree": "9e389e078013442b24373b9c415e8f5e62bbd755",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     }
+    }
+   },
+   {
+    "id": "grid-a",
+    "git": {
+     "left": "658fafe35a411e68478d97a7cfb153fad2dd27fb",
+     "right": "d51ecd7b24ba8b2d0ef1a92ba7d229a450dc6e69",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff"
+     }
+    },
+    "observed": [
+     {
+      "commit": "658fafe35a411e68478d97a7cfb153fad2dd27fb",
+      "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "files": [
+       {
+        "path": "src/ticks.js",
+        "before": "5868d8d20b312bd901fd3bc595d2ea9afdae2a37",
+        "after": "81a9f519af8764bdc0bbf9e63414bfbd830b6172"
+       }
+      ]
+     },
+     {
+      "commit": "d51ecd7b24ba8b2d0ef1a92ba7d229a450dc6e69",
+      "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "files": [
+       {
+        "path": "src/nice.js",
+        "before": "579b418c71fcbcd5eeb8173b8599bd93b82c256c",
+        "after": "b982511b60fab7bb8c77006a417028c88d7ba01c"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "left": {
+      "tree": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "right": {
+      "tree": "538a56f89c266f5fa75a2cfe077591d73116f66c",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "forward": {
+      "tree": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "reverse": {
+      "tree": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     }
+    }
+   },
+   {
+    "id": "sets-b",
+    "git": {
+     "left": "7592b259a8b3f692a76bee21bb566af238939b14",
+     "right": "5298f02d02cfa6c07c9c309ea2af35c5943c0a25",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b"
+     }
+    },
+    "observed": [
+     {
+      "commit": "7592b259a8b3f692a76bee21bb566af238939b14",
+      "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "files": [
+       {
+        "path": "src/superset.js",
+        "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+        "after": "a7f541207cbf5a99fd49eace5c01ce4a69f8cb4e"
+       }
+      ]
+     },
+     {
+      "commit": "5298f02d02cfa6c07c9c309ea2af35c5943c0a25",
+      "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "files": [
+       {
+        "path": "src/subset.js",
+        "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+        "after": "a18b77c71f1ab93db2317e741c7fa7906a9ef939"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "left": {
+      "tree": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "right": {
+      "tree": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "forward": {
+      "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "reverse": {
+      "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     }
+    }
+   },
+   {
+    "id": "grid-b",
+    "git": {
+     "left": "658fafe35a411e68478d97a7cfb153fad2dd27fb",
+     "right": "c8169d44e673f6452da0b2546cf9d878e4232089",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6"
+     }
+    },
+    "observed": [
+     {
+      "commit": "658fafe35a411e68478d97a7cfb153fad2dd27fb",
+      "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "files": [
+       {
+        "path": "src/ticks.js",
+        "before": "5868d8d20b312bd901fd3bc595d2ea9afdae2a37",
+        "after": "81a9f519af8764bdc0bbf9e63414bfbd830b6172"
+       }
+      ]
+     },
+     {
+      "commit": "c8169d44e673f6452da0b2546cf9d878e4232089",
+      "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "files": [
+       {
+        "path": "src/nice.js",
+        "before": "579b418c71fcbcd5eeb8173b8599bd93b82c256c",
+        "after": "2a4396cdda4bd46b1e3c7a5e15452c0413b92a5f"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "left": {
+      "tree": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "right": {
+      "tree": "2e8aa55d2f07347cc0c459ab9a7ecab0f0eecad9",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": false,
+       "negative": false,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "forward": {
+      "tree": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": false,
+       "negative": false,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "reverse": {
+      "tree": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": false,
+       "negative": false,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     }
+    }
+   },
+   {
+    "id": "sets-b-import",
+    "git": {
+     "left": "7592b259a8b3f692a76bee21bb566af238939b14",
+     "right": "aea66e8180509e74e52e2d464f72bedc793badfd",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "7a71173eaa147a31d4460053c8878f3348c5a0e8"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "7a71173eaa147a31d4460053c8878f3348c5a0e8"
+     }
+    },
+    "observed": [
+     {
+      "commit": "7592b259a8b3f692a76bee21bb566af238939b14",
+      "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "files": [
+       {
+        "path": "src/superset.js",
+        "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+        "after": "a7f541207cbf5a99fd49eace5c01ce4a69f8cb4e"
+       }
+      ]
+     },
+     {
+      "commit": "aea66e8180509e74e52e2d464f72bedc793badfd",
+      "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "files": [
+       {
+        "path": "src/subset.js",
+        "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+        "after": "5033028ff0af022cc1a0b6b7af5ccb5e3a84adf7"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "left": {
+      "tree": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "right": {
+      "tree": "afcd558ddaa55a4fe41f18d3a6d0e6dd8e853a34",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "forward": {
+      "tree": "7a71173eaa147a31d4460053c8878f3348c5a0e8",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "reverse": {
+      "tree": "7a71173eaa147a31d4460053c8878f3348c5a0e8",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     }
+    }
+   }
+  ],
+  "visits": [
+   {
+    "base": {
+     "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "left": {
+     "tree": "43832a06ac5b360a259fd0713600a37db05eae10",
+     "original": "43832a06ac5b360a259fd0713600a37db05eae10",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "right": {
+     "tree": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+     "original": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "forward": {
+     "tree": "9e389e078013442b24373b9c415e8f5e62bbd755",
+     "original": "9e389e078013442b24373b9c415e8f5e62bbd755",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "reverse": {
+     "tree": "9e389e078013442b24373b9c415e8f5e62bbd755",
+     "original": "9e389e078013442b24373b9c415e8f5e62bbd755",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "left": {
+     "tree": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+     "original": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "right": {
+     "tree": "538a56f89c266f5fa75a2cfe077591d73116f66c",
+     "original": "538a56f89c266f5fa75a2cfe077591d73116f66c",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "forward": {
+     "tree": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+     "original": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "reverse": {
+     "tree": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+     "original": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "left": {
+     "tree": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a",
+     "original": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "right": {
+     "tree": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+     "original": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "forward": {
+     "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+     "original": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "reverse": {
+     "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+     "original": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "left": {
+     "tree": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+     "original": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "right": {
+     "tree": "2e8aa55d2f07347cc0c459ab9a7ecab0f0eecad9",
+     "original": "2e8aa55d2f07347cc0c459ab9a7ecab0f0eecad9",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "forward": {
+     "tree": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+     "original": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "reverse": {
+     "tree": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+     "original": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "left": {
+     "tree": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a",
+     "original": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "right": {
+     "tree": "afcd558ddaa55a4fe41f18d3a6d0e6dd8e853a34",
+     "original": "afcd558ddaa55a4fe41f18d3a6d0e6dd8e853a34",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "forward": {
+     "tree": "7a71173eaa147a31d4460053c8878f3348c5a0e8",
+     "original": "7a71173eaa147a31d4460053c8878f3348c5a0e8",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    },
+    "reverse": {
+     "tree": "7a71173eaa147a31d4460053c8878f3348c5a0e8",
+     "original": "7a71173eaa147a31d4460053c8878f3348c5a0e8",
+     "shape": {
+      "entries": 61,
+      "bytes": 4144
+     }
+    }
+   }
+  ],
+  "graphs": [
+   {
+    "project": "d3-array",
+    "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+    "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+    "paths": [
+     "src/subset.js",
+     "src/superset.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+    "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+    "paths": [
+     "src/nice.js",
+     "src/ticks.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+    "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+    "paths": [
+     "src/subset.js",
+     "src/superset.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+    "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+    "paths": [
+     "src/nice.js",
+     "src/ticks.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+    "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+    "paths": [
+     "src/subset.js",
+     "src/superset.js"
+    ]
+   }
+  ],
+  "evidence": [
+   "b28e44213fde13189640111f9328055367fb536f67df2a1a5c53fbb67d921b47",
+   "02555818f691ec0d84205e9be325c369eff5b0e89f73315fc80f2c019d2783a5",
+   "8279596ccb5ad5bbb4ae36ca67b30b991f27cfb7213f844aea0c04003f79b211",
+   "5a9ce07edca61056c0137719e4632d445533e32dba2191953cc92693d5b0d7c0",
+   "9bfd0c051b6a861a3c06c645e230292714e552101f9a5522b29b0835bced3249"
+  ]
+ },
+ {
+  "id": "d3-array-73728",
+  "control": {
+   "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+   "revision": "04b803065bc6aad29c2d376930db6305e938f449",
+   "original": {
+    "entries": 61,
+    "bytes": 4144
+   },
+   "added": 225,
+   "shapes": [
+    {
+     "entries": 286,
+     "bytes": 73728
+    },
+    {
+     "entries": 286,
+     "bytes": 73728
+    },
+    {
+     "entries": 286,
+     "bytes": 73728
+    },
+    {
+     "entries": 286,
+     "bytes": 73728
+    },
+    {
+     "entries": 286,
+     "bytes": 73728
+    }
+   ],
+   "git": {
+    "left": "f3f72d862e7e22080b5008c25fcf165be437e675",
+    "right": "def4efca0bc1c4ef327bd35b63e34b2a677d4491",
+    "forward": {
+     "exit": 0,
+     "conflicts": [],
+     "tree": "479e81beb7d762a13ea0b86ffe744ea3d51442f2"
+    },
+    "reverse": {
+     "exit": 0,
+     "conflicts": [],
+     "tree": "479e81beb7d762a13ea0b86ffe744ea3d51442f2"
+    }
+   },
+   "observed": [
+    {
+     "commit": "f3f72d862e7e22080b5008c25fcf165be437e675",
+     "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+     "files": [
+      {
+       "path": "src/superset.js",
+       "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+       "after": "a7f541207cbf5a99fd49eace5c01ce4a69f8cb4e"
+      }
+     ]
+    },
+    {
+     "commit": "def4efca0bc1c4ef327bd35b63e34b2a677d4491",
+     "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+     "files": [
+      {
+       "path": "src/subset.js",
+       "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+       "after": "a18b77c71f1ab93db2317e741c7fa7906a9ef939"
+      }
+     ]
+    }
+   ],
+   "runs": {
+    "base": {
+     "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+     "results": {
+      "empty": true,
+      "absent": true,
+      "duplicate": true,
+      "nan": true,
+      "dates": true,
+      "subset": true,
+      "nan-subset": true,
+      "missing": true,
+      "iterable": true
+     }
+    },
+    "left": {
+     "tree": "0485a2ac3b697ae873cf44c11172078467184ce7",
+     "results": {
+      "empty": true,
+      "absent": true,
+      "duplicate": true,
+      "nan": false,
+      "dates": true,
+      "subset": true,
+      "nan-subset": false,
+      "missing": true,
+      "iterable": true
+     }
+    },
+    "right": {
+     "tree": "1045c58aa07c55712b5a8d9777e5381d9ae6192a",
+     "results": {
+      "empty": true,
+      "absent": true,
+      "duplicate": true,
+      "nan": true,
+      "dates": true,
+      "subset": true,
+      "nan-subset": true,
+      "missing": true,
+      "iterable": true
+     }
+    },
+    "forward": {
+     "tree": "479e81beb7d762a13ea0b86ffe744ea3d51442f2",
+     "results": {
+      "empty": true,
+      "absent": true,
+      "duplicate": true,
+      "nan": false,
+      "dates": true,
+      "subset": true,
+      "nan-subset": false,
+      "missing": true,
+      "iterable": true
+     }
+    },
+    "reverse": {
+     "tree": "479e81beb7d762a13ea0b86ffe744ea3d51442f2",
+     "results": {
+      "empty": true,
+      "absent": true,
+      "duplicate": true,
+      "nan": false,
+      "dates": true,
+      "subset": true,
+      "nan-subset": false,
+      "missing": true,
+      "iterable": true
+     }
+    }
+   }
+  },
+  "references": [
+   {
+    "id": "sets-a",
+    "git": {
+     "left": "49cbc7d489180d762e09363a6d4cdc5295772666",
+     "right": "def4efca0bc1c4ef327bd35b63e34b2a677d4491",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "4e82b53982c34b7d222975efb50ad01fced3727e"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "4e82b53982c34b7d222975efb50ad01fced3727e"
+     }
+    },
+    "observed": [
+     {
+      "commit": "49cbc7d489180d762e09363a6d4cdc5295772666",
+      "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+      "files": [
+       {
+        "path": "src/superset.js",
+        "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+        "after": "2c80dfce7ab50bb0e0cad2cf7d2320c13d8a858f"
+       }
+      ]
+     },
+     {
+      "commit": "def4efca0bc1c4ef327bd35b63e34b2a677d4491",
+      "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+      "files": [
+       {
+        "path": "src/subset.js",
+        "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+        "after": "a18b77c71f1ab93db2317e741c7fa7906a9ef939"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "left": {
+      "tree": "5b876e74a9563468f12222331fc9795e30eea7e0",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "right": {
+      "tree": "1045c58aa07c55712b5a8d9777e5381d9ae6192a",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "forward": {
+      "tree": "4e82b53982c34b7d222975efb50ad01fced3727e",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "reverse": {
+      "tree": "4e82b53982c34b7d222975efb50ad01fced3727e",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     }
+    }
+   },
+   {
+    "id": "grid-a",
+    "git": {
+     "left": "7dbe2ff3bfe14d3d61cb6c31ff3d38cf0626a9b7",
+     "right": "c53befd4fa2be54b00b40dcae960e6821451d602",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "0fca3da960a9215d0baa9e249fead637a6dce262"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "0fca3da960a9215d0baa9e249fead637a6dce262"
+     }
+    },
+    "observed": [
+     {
+      "commit": "7dbe2ff3bfe14d3d61cb6c31ff3d38cf0626a9b7",
+      "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+      "files": [
+       {
+        "path": "src/ticks.js",
+        "before": "5868d8d20b312bd901fd3bc595d2ea9afdae2a37",
+        "after": "81a9f519af8764bdc0bbf9e63414bfbd830b6172"
+       }
+      ]
+     },
+     {
+      "commit": "c53befd4fa2be54b00b40dcae960e6821451d602",
+      "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+      "files": [
+       {
+        "path": "src/nice.js",
+        "before": "579b418c71fcbcd5eeb8173b8599bd93b82c256c",
+        "after": "b982511b60fab7bb8c77006a417028c88d7ba01c"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "left": {
+      "tree": "2b0c67436b7152a87e724af0f092086e79dd40a1",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "right": {
+      "tree": "896a161b6eaabc5a23ef8d44a573552a31674016",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "forward": {
+      "tree": "0fca3da960a9215d0baa9e249fead637a6dce262",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "reverse": {
+      "tree": "0fca3da960a9215d0baa9e249fead637a6dce262",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     }
+    }
+   },
+   {
+    "id": "sets-b",
+    "git": {
+     "left": "f3f72d862e7e22080b5008c25fcf165be437e675",
+     "right": "def4efca0bc1c4ef327bd35b63e34b2a677d4491",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "479e81beb7d762a13ea0b86ffe744ea3d51442f2"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "479e81beb7d762a13ea0b86ffe744ea3d51442f2"
+     }
+    },
+    "observed": [
+     {
+      "commit": "f3f72d862e7e22080b5008c25fcf165be437e675",
+      "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+      "files": [
+       {
+        "path": "src/superset.js",
+        "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+        "after": "a7f541207cbf5a99fd49eace5c01ce4a69f8cb4e"
+       }
+      ]
+     },
+     {
+      "commit": "def4efca0bc1c4ef327bd35b63e34b2a677d4491",
+      "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+      "files": [
+       {
+        "path": "src/subset.js",
+        "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+        "after": "a18b77c71f1ab93db2317e741c7fa7906a9ef939"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "left": {
+      "tree": "0485a2ac3b697ae873cf44c11172078467184ce7",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "right": {
+      "tree": "1045c58aa07c55712b5a8d9777e5381d9ae6192a",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "forward": {
+      "tree": "479e81beb7d762a13ea0b86ffe744ea3d51442f2",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "reverse": {
+      "tree": "479e81beb7d762a13ea0b86ffe744ea3d51442f2",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     }
+    }
+   },
+   {
+    "id": "grid-b",
+    "git": {
+     "left": "7dbe2ff3bfe14d3d61cb6c31ff3d38cf0626a9b7",
+     "right": "752371a3192df2226dbb7c9ca0dfd0e56b2d24b2",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "0c65bae90a989d87afd1593bba5afc92613d6116"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "0c65bae90a989d87afd1593bba5afc92613d6116"
+     }
+    },
+    "observed": [
+     {
+      "commit": "7dbe2ff3bfe14d3d61cb6c31ff3d38cf0626a9b7",
+      "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+      "files": [
+       {
+        "path": "src/ticks.js",
+        "before": "5868d8d20b312bd901fd3bc595d2ea9afdae2a37",
+        "after": "81a9f519af8764bdc0bbf9e63414bfbd830b6172"
+       }
+      ]
+     },
+     {
+      "commit": "752371a3192df2226dbb7c9ca0dfd0e56b2d24b2",
+      "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+      "files": [
+       {
+        "path": "src/nice.js",
+        "before": "579b418c71fcbcd5eeb8173b8599bd93b82c256c",
+        "after": "2a4396cdda4bd46b1e3c7a5e15452c0413b92a5f"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "left": {
+      "tree": "2b0c67436b7152a87e724af0f092086e79dd40a1",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "right": {
+      "tree": "edde77c0ab0353ab833ec585915dd42f9041f614",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": false,
+       "negative": false,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "forward": {
+      "tree": "0c65bae90a989d87afd1593bba5afc92613d6116",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": false,
+       "negative": false,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "reverse": {
+      "tree": "0c65bae90a989d87afd1593bba5afc92613d6116",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": false,
+       "negative": false,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     }
+    }
+   },
+   {
+    "id": "sets-b-import",
+    "git": {
+     "left": "f3f72d862e7e22080b5008c25fcf165be437e675",
+     "right": "d7db9462052db07f4a4213a4c12401bcf2f071d2",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "c5388b03392a7eefb8590a0cbc6e791a59fc39e4"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "c5388b03392a7eefb8590a0cbc6e791a59fc39e4"
+     }
+    },
+    "observed": [
+     {
+      "commit": "f3f72d862e7e22080b5008c25fcf165be437e675",
+      "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+      "files": [
+       {
+        "path": "src/superset.js",
+        "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+        "after": "a7f541207cbf5a99fd49eace5c01ce4a69f8cb4e"
+       }
+      ]
+     },
+     {
+      "commit": "d7db9462052db07f4a4213a4c12401bcf2f071d2",
+      "parent": "04b803065bc6aad29c2d376930db6305e938f449",
+      "files": [
+       {
+        "path": "src/subset.js",
+        "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+        "after": "5033028ff0af022cc1a0b6b7af5ccb5e3a84adf7"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "left": {
+      "tree": "0485a2ac3b697ae873cf44c11172078467184ce7",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "right": {
+      "tree": "fed4711046bba0287fea538781401dd9a0c18079",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "forward": {
+      "tree": "c5388b03392a7eefb8590a0cbc6e791a59fc39e4",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "reverse": {
+      "tree": "c5388b03392a7eefb8590a0cbc6e791a59fc39e4",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     }
+    }
+   }
+  ],
+  "visits": [
+   {
+    "base": {
+     "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "left": {
+     "tree": "5b876e74a9563468f12222331fc9795e30eea7e0",
+     "original": "43832a06ac5b360a259fd0713600a37db05eae10",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "right": {
+     "tree": "1045c58aa07c55712b5a8d9777e5381d9ae6192a",
+     "original": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "forward": {
+     "tree": "4e82b53982c34b7d222975efb50ad01fced3727e",
+     "original": "9e389e078013442b24373b9c415e8f5e62bbd755",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "reverse": {
+     "tree": "4e82b53982c34b7d222975efb50ad01fced3727e",
+     "original": "9e389e078013442b24373b9c415e8f5e62bbd755",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "left": {
+     "tree": "2b0c67436b7152a87e724af0f092086e79dd40a1",
+     "original": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "right": {
+     "tree": "896a161b6eaabc5a23ef8d44a573552a31674016",
+     "original": "538a56f89c266f5fa75a2cfe077591d73116f66c",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "forward": {
+     "tree": "0fca3da960a9215d0baa9e249fead637a6dce262",
+     "original": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "reverse": {
+     "tree": "0fca3da960a9215d0baa9e249fead637a6dce262",
+     "original": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "left": {
+     "tree": "0485a2ac3b697ae873cf44c11172078467184ce7",
+     "original": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "right": {
+     "tree": "1045c58aa07c55712b5a8d9777e5381d9ae6192a",
+     "original": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "forward": {
+     "tree": "479e81beb7d762a13ea0b86ffe744ea3d51442f2",
+     "original": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "reverse": {
+     "tree": "479e81beb7d762a13ea0b86ffe744ea3d51442f2",
+     "original": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "left": {
+     "tree": "2b0c67436b7152a87e724af0f092086e79dd40a1",
+     "original": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "right": {
+     "tree": "edde77c0ab0353ab833ec585915dd42f9041f614",
+     "original": "2e8aa55d2f07347cc0c459ab9a7ecab0f0eecad9",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "forward": {
+     "tree": "0c65bae90a989d87afd1593bba5afc92613d6116",
+     "original": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "reverse": {
+     "tree": "0c65bae90a989d87afd1593bba5afc92613d6116",
+     "original": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "left": {
+     "tree": "0485a2ac3b697ae873cf44c11172078467184ce7",
+     "original": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "right": {
+     "tree": "fed4711046bba0287fea538781401dd9a0c18079",
+     "original": "afcd558ddaa55a4fe41f18d3a6d0e6dd8e853a34",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "forward": {
+     "tree": "c5388b03392a7eefb8590a0cbc6e791a59fc39e4",
+     "original": "7a71173eaa147a31d4460053c8878f3348c5a0e8",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    },
+    "reverse": {
+     "tree": "c5388b03392a7eefb8590a0cbc6e791a59fc39e4",
+     "original": "7a71173eaa147a31d4460053c8878f3348c5a0e8",
+     "shape": {
+      "entries": 286,
+      "bytes": 73728
+     }
+    }
+   }
+  ],
+  "graphs": [
+   {
+    "project": "d3-array",
+    "revision": "04b803065bc6aad29c2d376930db6305e938f449",
+    "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+    "paths": [
+     "src/subset.js",
+     "src/superset.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "04b803065bc6aad29c2d376930db6305e938f449",
+    "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+    "paths": [
+     "src/nice.js",
+     "src/ticks.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "04b803065bc6aad29c2d376930db6305e938f449",
+    "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+    "paths": [
+     "src/subset.js",
+     "src/superset.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "04b803065bc6aad29c2d376930db6305e938f449",
+    "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+    "paths": [
+     "src/nice.js",
+     "src/ticks.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "04b803065bc6aad29c2d376930db6305e938f449",
+    "tree": "f7023c66ee814b55f3cd67aa07132a64bf2e8f46",
+    "paths": [
+     "src/subset.js",
+     "src/superset.js"
+    ]
+   }
+  ],
+  "evidence": [
+   "249bcd020d554511545081ca7204ec42dc6bcabb448cf5dec2d58dc8f722e470",
+   "54278519fa9b32014ed9be1ad1c44d042615acb30f1a776b7bbb9042e950e579",
+   "3d1c3def0e43b2f40c1444a64d87d873c11c2045ec6f3c57e08f15064a12af5b",
+   "821a9b7cc5a96b68da36055c44b5bdb018df7d6fbc94b78ce5684a351a9d92c4",
+   "acf888085997d23d85b7f9c6c35136012ab70a946b88f84c67c72877dd411bb9"
+  ]
+ },
+ {
+  "id": "d3-array-73729",
+  "control": {
+   "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+   "revision": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+   "original": {
+    "entries": 61,
+    "bytes": 4144
+   },
+   "added": 225,
+   "shapes": [
+    {
+     "entries": 286,
+     "bytes": 73729
+    },
+    {
+     "entries": 286,
+     "bytes": 73729
+    },
+    {
+     "entries": 286,
+     "bytes": 73729
+    },
+    {
+     "entries": 286,
+     "bytes": 73729
+    },
+    {
+     "entries": 286,
+     "bytes": 73729
+    }
+   ],
+   "git": {
+    "left": "83c5ad157d56f0ff0042724cdced25836a7fe793",
+    "right": "22ca99fa200bcb22daac7a3f32674e1a2aaebb66",
+    "forward": {
+     "exit": 0,
+     "conflicts": [],
+     "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058"
+    },
+    "reverse": {
+     "exit": 0,
+     "conflicts": [],
+     "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058"
+    }
+   },
+   "observed": [
+    {
+     "commit": "83c5ad157d56f0ff0042724cdced25836a7fe793",
+     "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+     "files": [
+      {
+       "path": "src/superset.js",
+       "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+       "after": "a7f541207cbf5a99fd49eace5c01ce4a69f8cb4e"
+      }
+     ]
+    },
+    {
+     "commit": "22ca99fa200bcb22daac7a3f32674e1a2aaebb66",
+     "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+     "files": [
+      {
+       "path": "src/subset.js",
+       "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+       "after": "a18b77c71f1ab93db2317e741c7fa7906a9ef939"
+      }
+     ]
+    }
+   ],
+   "runs": {
+    "base": {
+     "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+     "results": {
+      "empty": true,
+      "absent": true,
+      "duplicate": true,
+      "nan": true,
+      "dates": true,
+      "subset": true,
+      "nan-subset": true,
+      "missing": true,
+      "iterable": true
+     }
+    },
+    "left": {
+     "tree": "1803ae6d12a9ab756df5fa435e5b01191a80eead",
+     "results": {
+      "empty": true,
+      "absent": true,
+      "duplicate": true,
+      "nan": false,
+      "dates": true,
+      "subset": true,
+      "nan-subset": false,
+      "missing": true,
+      "iterable": true
+     }
+    },
+    "right": {
+     "tree": "7f35d96f266633d6ff2bb6920530ac0e48b21b35",
+     "results": {
+      "empty": true,
+      "absent": true,
+      "duplicate": true,
+      "nan": true,
+      "dates": true,
+      "subset": true,
+      "nan-subset": true,
+      "missing": true,
+      "iterable": true
+     }
+    },
+    "forward": {
+     "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058",
+     "results": {
+      "empty": true,
+      "absent": true,
+      "duplicate": true,
+      "nan": false,
+      "dates": true,
+      "subset": true,
+      "nan-subset": false,
+      "missing": true,
+      "iterable": true
+     }
+    },
+    "reverse": {
+     "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058",
+     "results": {
+      "empty": true,
+      "absent": true,
+      "duplicate": true,
+      "nan": false,
+      "dates": true,
+      "subset": true,
+      "nan-subset": false,
+      "missing": true,
+      "iterable": true
+     }
+    }
+   }
+  },
+  "references": [
+   {
+    "id": "sets-a",
+    "git": {
+     "left": "6a6f365233e2292fad10bce7b1e0211a539650b4",
+     "right": "22ca99fa200bcb22daac7a3f32674e1a2aaebb66",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "a96abba2d946e59c8f35d2c748b88caeab3a3dae"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "a96abba2d946e59c8f35d2c748b88caeab3a3dae"
+     }
+    },
+    "observed": [
+     {
+      "commit": "6a6f365233e2292fad10bce7b1e0211a539650b4",
+      "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+      "files": [
+       {
+        "path": "src/superset.js",
+        "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+        "after": "2c80dfce7ab50bb0e0cad2cf7d2320c13d8a858f"
+       }
+      ]
+     },
+     {
+      "commit": "22ca99fa200bcb22daac7a3f32674e1a2aaebb66",
+      "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+      "files": [
+       {
+        "path": "src/subset.js",
+        "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+        "after": "a18b77c71f1ab93db2317e741c7fa7906a9ef939"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "left": {
+      "tree": "e7f6967ecc5ca7898475656bb8d70dab6a65e8aa",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "right": {
+      "tree": "7f35d96f266633d6ff2bb6920530ac0e48b21b35",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "forward": {
+      "tree": "a96abba2d946e59c8f35d2c748b88caeab3a3dae",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "reverse": {
+      "tree": "a96abba2d946e59c8f35d2c748b88caeab3a3dae",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     }
+    }
+   },
+   {
+    "id": "grid-a",
+    "git": {
+     "left": "6d0b9b21bf78d976909cb99cc016ee08df8b7a0e",
+     "right": "8533220b1740daec18eb18a49ec67b7eaf9a1e66",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "3a353b7aef143c12a4c2b737d9c02764d3c19db5"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "3a353b7aef143c12a4c2b737d9c02764d3c19db5"
+     }
+    },
+    "observed": [
+     {
+      "commit": "6d0b9b21bf78d976909cb99cc016ee08df8b7a0e",
+      "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+      "files": [
+       {
+        "path": "src/ticks.js",
+        "before": "5868d8d20b312bd901fd3bc595d2ea9afdae2a37",
+        "after": "81a9f519af8764bdc0bbf9e63414bfbd830b6172"
+       }
+      ]
+     },
+     {
+      "commit": "8533220b1740daec18eb18a49ec67b7eaf9a1e66",
+      "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+      "files": [
+       {
+        "path": "src/nice.js",
+        "before": "579b418c71fcbcd5eeb8173b8599bd93b82c256c",
+        "after": "b982511b60fab7bb8c77006a417028c88d7ba01c"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "left": {
+      "tree": "21598998c5bf40418289600686709c67cc49254f",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "right": {
+      "tree": "e73f359d91d2656447da146e8a7ec2d33bec503a",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "forward": {
+      "tree": "3a353b7aef143c12a4c2b737d9c02764d3c19db5",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "reverse": {
+      "tree": "3a353b7aef143c12a4c2b737d9c02764d3c19db5",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     }
+    }
+   },
+   {
+    "id": "sets-b",
+    "git": {
+     "left": "83c5ad157d56f0ff0042724cdced25836a7fe793",
+     "right": "22ca99fa200bcb22daac7a3f32674e1a2aaebb66",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058"
+     }
+    },
+    "observed": [
+     {
+      "commit": "83c5ad157d56f0ff0042724cdced25836a7fe793",
+      "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+      "files": [
+       {
+        "path": "src/superset.js",
+        "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+        "after": "a7f541207cbf5a99fd49eace5c01ce4a69f8cb4e"
+       }
+      ]
+     },
+     {
+      "commit": "22ca99fa200bcb22daac7a3f32674e1a2aaebb66",
+      "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+      "files": [
+       {
+        "path": "src/subset.js",
+        "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+        "after": "a18b77c71f1ab93db2317e741c7fa7906a9ef939"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "left": {
+      "tree": "1803ae6d12a9ab756df5fa435e5b01191a80eead",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "right": {
+      "tree": "7f35d96f266633d6ff2bb6920530ac0e48b21b35",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "forward": {
+      "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "reverse": {
+      "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     }
+    }
+   },
+   {
+    "id": "grid-b",
+    "git": {
+     "left": "6d0b9b21bf78d976909cb99cc016ee08df8b7a0e",
+     "right": "dba5cb2ccee9081d78dfb2f9833a0ad4de674e53",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "16d2879a5b9cfba999979c0fec561a7ec13cbc5f"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "16d2879a5b9cfba999979c0fec561a7ec13cbc5f"
+     }
+    },
+    "observed": [
+     {
+      "commit": "6d0b9b21bf78d976909cb99cc016ee08df8b7a0e",
+      "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+      "files": [
+       {
+        "path": "src/ticks.js",
+        "before": "5868d8d20b312bd901fd3bc595d2ea9afdae2a37",
+        "after": "81a9f519af8764bdc0bbf9e63414bfbd830b6172"
+       }
+      ]
+     },
+     {
+      "commit": "dba5cb2ccee9081d78dfb2f9833a0ad4de674e53",
+      "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+      "files": [
+       {
+        "path": "src/nice.js",
+        "before": "579b418c71fcbcd5eeb8173b8599bd93b82c256c",
+        "after": "2a4396cdda4bd46b1e3c7a5e15452c0413b92a5f"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "left": {
+      "tree": "21598998c5bf40418289600686709c67cc49254f",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": true,
+       "negative": true,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "right": {
+      "tree": "fd028bbdde713faffe50e118a4906d01b90d2418",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": false,
+       "negative": false,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "forward": {
+      "tree": "16d2879a5b9cfba999979c0fec561a7ec13cbc5f",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": false,
+       "negative": false,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     },
+     "reverse": {
+      "tree": "16d2879a5b9cfba999979c0fec561a7ec13cbc5f",
+      "results": {
+       "linear": true,
+       "reverse": true,
+       "empty": true,
+       "constant": true,
+       "outwards": false,
+       "negative": false,
+       "fraction": true,
+       "flat": true,
+       "aligned": true
+      }
+     }
+    }
+   },
+   {
+    "id": "sets-b-import",
+    "git": {
+     "left": "83c5ad157d56f0ff0042724cdced25836a7fe793",
+     "right": "5f7c9ea7606e337046f5d7f82428d5d466df4edf",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "3b825ff6ceb3d8c40632fd732eb20b05804b03bf"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "3b825ff6ceb3d8c40632fd732eb20b05804b03bf"
+     }
+    },
+    "observed": [
+     {
+      "commit": "83c5ad157d56f0ff0042724cdced25836a7fe793",
+      "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+      "files": [
+       {
+        "path": "src/superset.js",
+        "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+        "after": "a7f541207cbf5a99fd49eace5c01ce4a69f8cb4e"
+       }
+      ]
+     },
+     {
+      "commit": "5f7c9ea7606e337046f5d7f82428d5d466df4edf",
+      "parent": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+      "files": [
+       {
+        "path": "src/subset.js",
+        "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+        "after": "5033028ff0af022cc1a0b6b7af5ccb5e3a84adf7"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "left": {
+      "tree": "1803ae6d12a9ab756df5fa435e5b01191a80eead",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "right": {
+      "tree": "f3cd6b84aef84ccc244dff296f1b46481513f428",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": true,
+       "dates": true,
+       "subset": true,
+       "nan-subset": true,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "forward": {
+      "tree": "3b825ff6ceb3d8c40632fd732eb20b05804b03bf",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     },
+     "reverse": {
+      "tree": "3b825ff6ceb3d8c40632fd732eb20b05804b03bf",
+      "results": {
+       "empty": true,
+       "absent": true,
+       "duplicate": true,
+       "nan": false,
+       "dates": true,
+       "subset": true,
+       "nan-subset": false,
+       "missing": true,
+       "iterable": true
+      }
+     }
+    }
+   }
+  ],
+  "visits": [
+   {
+    "base": {
+     "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "left": {
+     "tree": "e7f6967ecc5ca7898475656bb8d70dab6a65e8aa",
+     "original": "43832a06ac5b360a259fd0713600a37db05eae10",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "right": {
+     "tree": "7f35d96f266633d6ff2bb6920530ac0e48b21b35",
+     "original": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "forward": {
+     "tree": "a96abba2d946e59c8f35d2c748b88caeab3a3dae",
+     "original": "9e389e078013442b24373b9c415e8f5e62bbd755",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "reverse": {
+     "tree": "a96abba2d946e59c8f35d2c748b88caeab3a3dae",
+     "original": "9e389e078013442b24373b9c415e8f5e62bbd755",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "left": {
+     "tree": "21598998c5bf40418289600686709c67cc49254f",
+     "original": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "right": {
+     "tree": "e73f359d91d2656447da146e8a7ec2d33bec503a",
+     "original": "538a56f89c266f5fa75a2cfe077591d73116f66c",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "forward": {
+     "tree": "3a353b7aef143c12a4c2b737d9c02764d3c19db5",
+     "original": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "reverse": {
+     "tree": "3a353b7aef143c12a4c2b737d9c02764d3c19db5",
+     "original": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "left": {
+     "tree": "1803ae6d12a9ab756df5fa435e5b01191a80eead",
+     "original": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "right": {
+     "tree": "7f35d96f266633d6ff2bb6920530ac0e48b21b35",
+     "original": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "forward": {
+     "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058",
+     "original": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "reverse": {
+     "tree": "a9df0db0990c2be5597b5cd7ee17bd4aed771058",
+     "original": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "left": {
+     "tree": "21598998c5bf40418289600686709c67cc49254f",
+     "original": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "right": {
+     "tree": "fd028bbdde713faffe50e118a4906d01b90d2418",
+     "original": "2e8aa55d2f07347cc0c459ab9a7ecab0f0eecad9",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "forward": {
+     "tree": "16d2879a5b9cfba999979c0fec561a7ec13cbc5f",
+     "original": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "reverse": {
+     "tree": "16d2879a5b9cfba999979c0fec561a7ec13cbc5f",
+     "original": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+     "original": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "left": {
+     "tree": "1803ae6d12a9ab756df5fa435e5b01191a80eead",
+     "original": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "right": {
+     "tree": "f3cd6b84aef84ccc244dff296f1b46481513f428",
+     "original": "afcd558ddaa55a4fe41f18d3a6d0e6dd8e853a34",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "forward": {
+     "tree": "3b825ff6ceb3d8c40632fd732eb20b05804b03bf",
+     "original": "7a71173eaa147a31d4460053c8878f3348c5a0e8",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    },
+    "reverse": {
+     "tree": "3b825ff6ceb3d8c40632fd732eb20b05804b03bf",
+     "original": "7a71173eaa147a31d4460053c8878f3348c5a0e8",
+     "shape": {
+      "entries": 286,
+      "bytes": 73729
+     }
+    }
+   }
+  ],
+  "graphs": [
+   {
+    "project": "d3-array",
+    "revision": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+    "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+    "paths": [
+     "src/subset.js",
+     "src/superset.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+    "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+    "paths": [
+     "src/nice.js",
+     "src/ticks.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+    "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+    "paths": [
+     "src/subset.js",
+     "src/superset.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+    "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+    "paths": [
+     "src/nice.js",
+     "src/ticks.js"
+    ]
+   },
+   {
+    "project": "d3-array",
+    "revision": "c27811f604ab9b71869cfc86b26da6f32b5f0a42",
+    "tree": "8a5f25af8dc08a33043bc003898b2974a81e7b40",
+    "paths": [
+     "src/subset.js",
+     "src/superset.js"
+    ]
+   }
+  ],
+  "evidence": [
+   "d6ba46a117fef3ace416335e4904dca168d7d477eafde0e0fe7621d4e4e17973",
+   "5fb9fc181f3abc718652d7b2627aeeb3313790d682bdbc34c7cc4469331082e4",
+   "90b791cc50be957c82e60a8f44ea6a1e266b5b74fbe72df4f1c2d572bf6e66f4",
+   "83f29aa9646147d08fa050541b15b267f9c5bbb31df403047759d0dfe2d966f3",
+   "d6a0523cf4df1d789e4140287fc94c1413f0fa176156f09c3f2d2f756621d698"
+  ]
+ },
+ {
+  "id": "ramda-original",
+  "control": null,
+  "references": [
+   {
+    "id": "center-a",
+    "git": {
+     "left": "94a09b9f7be9d37a01bd4d2ffb7daac5e5650d75",
+     "right": "2d85a15df27e8056527f5d156b767eae28996ed8",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "58f4c846a745f9a1f71af01e335d003508d6a057"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "58f4c846a745f9a1f71af01e335d003508d6a057"
+     }
+    },
+    "observed": [
+     {
+      "commit": "94a09b9f7be9d37a01bd4d2ffb7daac5e5650d75",
+      "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "files": [
+       {
+        "path": "source/mean.js",
+        "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+        "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe"
+       }
+      ]
+     },
+     {
+      "commit": "2d85a15df27e8056527f5d156b767eae28996ed8",
+      "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "files": [
+       {
+        "path": "source/median.js",
+        "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+        "after": "1fede40ac8d4c8c962061f0b65d9256ae867f1e0"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "left": {
+      "tree": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "right": {
+      "tree": "7dcd54217c3c3f987ab5c7379ba865b6e6d1a621",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "forward": {
+      "tree": "58f4c846a745f9a1f71af01e335d003508d6a057",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "reverse": {
+      "tree": "58f4c846a745f9a1f71af01e335d003508d6a057",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     }
+    }
+   },
+   {
+    "id": "keys-a",
+    "git": {
+     "left": "8b9a9802bd031846da9157a97af3a677107011d7",
+     "right": "e3ab0d2acdcf9c2f9d2838a9469997ffbc2fc1e7",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "7d5e29bb0786dcf041264e58272be7ecb1759fdf"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "7d5e29bb0786dcf041264e58272be7ecb1759fdf"
+     }
+    },
+    "observed": [
+     {
+      "commit": "8b9a9802bd031846da9157a97af3a677107011d7",
+      "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "files": [
+       {
+        "path": "source/prop.js",
+        "before": "e1be288c9534334eea39ef6570ea9a609aec51e4",
+        "after": "70dccf3bf50e272082a75dd9e4b37c3b44ced3c9"
+       }
+      ]
+     },
+     {
+      "commit": "e3ab0d2acdcf9c2f9d2838a9469997ffbc2fc1e7",
+      "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "files": [
+       {
+        "path": "source/pluck.js",
+        "before": "319afb2584253dcaf34eccd927b5da1aa414df34",
+        "after": "003a356f13c419fa15458c0f5c507594b96748b7"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "left": {
+      "tree": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "right": {
+      "tree": "7bc34bfb59edc39dd586e4f362215017caebc3da",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "forward": {
+      "tree": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "reverse": {
+      "tree": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     }
+    }
+   },
+   {
+    "id": "center-b",
+    "git": {
+     "left": "94a09b9f7be9d37a01bd4d2ffb7daac5e5650d75",
+     "right": "1fa982a97186f6f5ea33c1116b848a25a7b855ed",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "02b4d24a833ad4cc968738bb54425de5a692b201"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "02b4d24a833ad4cc968738bb54425de5a692b201"
+     }
+    },
+    "observed": [
+     {
+      "commit": "94a09b9f7be9d37a01bd4d2ffb7daac5e5650d75",
+      "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "files": [
+       {
+        "path": "source/mean.js",
+        "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+        "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe"
+       }
+      ]
+     },
+     {
+      "commit": "1fa982a97186f6f5ea33c1116b848a25a7b855ed",
+      "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "files": [
+       {
+        "path": "source/median.js",
+        "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+        "after": "1fe7a48c0683f67b2b1d83b1ae4b4e8c7f1fcbf3"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "left": {
+      "tree": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "right": {
+      "tree": "127917f232652e5e3288b53be9c141116890207e",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "forward": {
+      "tree": "02b4d24a833ad4cc968738bb54425de5a692b201",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     },
+     "reverse": {
+      "tree": "02b4d24a833ad4cc968738bb54425de5a692b201",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     }
+    }
+   },
+   {
+    "id": "keys-b",
+    "git": {
+     "left": "8b9a9802bd031846da9157a97af3a677107011d7",
+     "right": "8c415fd0295d16bbd15704e63ac190b51b05f10e",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29"
+     }
+    },
+    "observed": [
+     {
+      "commit": "8b9a9802bd031846da9157a97af3a677107011d7",
+      "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "files": [
+       {
+        "path": "source/prop.js",
+        "before": "e1be288c9534334eea39ef6570ea9a609aec51e4",
+        "after": "70dccf3bf50e272082a75dd9e4b37c3b44ced3c9"
+       }
+      ]
+     },
+     {
+      "commit": "8c415fd0295d16bbd15704e63ac190b51b05f10e",
+      "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "files": [
+       {
+        "path": "source/pluck.js",
+        "before": "319afb2584253dcaf34eccd927b5da1aa414df34",
+        "after": "c0e78e1a94f6acb4f151054d0d4684168caa2453"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "left": {
+      "tree": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "right": {
+      "tree": "845be008d5724e7227abd062a0f0471310bf830e",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": false,
+       "strings": false
+      }
+     },
+     "forward": {
+      "tree": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": false,
+       "strings": false
+      }
+     },
+     "reverse": {
+      "tree": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": false,
+       "strings": false
+      }
+     }
+    }
+   },
+   {
+    "id": "center-b-import",
+    "git": {
+     "left": "94a09b9f7be9d37a01bd4d2ffb7daac5e5650d75",
+     "right": "426f1bdef2a0ad0400fcc094b0edc0b56ede5f10",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "f068865f2406ce1ce01b642fec8629c76777714e"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "f068865f2406ce1ce01b642fec8629c76777714e"
+     }
+    },
+    "observed": [
+     {
+      "commit": "94a09b9f7be9d37a01bd4d2ffb7daac5e5650d75",
+      "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "files": [
+       {
+        "path": "source/mean.js",
+        "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+        "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe"
+       }
+      ]
+     },
+     {
+      "commit": "426f1bdef2a0ad0400fcc094b0edc0b56ede5f10",
+      "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "files": [
+       {
+        "path": "source/median.js",
+        "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+        "after": "b06e7e60f40cf7539f5737f9eac8834ba16651cc"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "left": {
+      "tree": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "right": {
+      "tree": "d0d900d7cd8ca508d5420b7654ce2498e3fc4daf",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "forward": {
+      "tree": "f068865f2406ce1ce01b642fec8629c76777714e",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     },
+     "reverse": {
+      "tree": "f068865f2406ce1ce01b642fec8629c76777714e",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     }
+    }
+   }
+  ],
+  "visits": [
+   {
+    "base": {
+     "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "left": {
+     "tree": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "original": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "right": {
+     "tree": "7dcd54217c3c3f987ab5c7379ba865b6e6d1a621",
+     "original": "7dcd54217c3c3f987ab5c7379ba865b6e6d1a621",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "forward": {
+     "tree": "58f4c846a745f9a1f71af01e335d003508d6a057",
+     "original": "58f4c846a745f9a1f71af01e335d003508d6a057",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "reverse": {
+     "tree": "58f4c846a745f9a1f71af01e335d003508d6a057",
+     "original": "58f4c846a745f9a1f71af01e335d003508d6a057",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "left": {
+     "tree": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+     "original": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "right": {
+     "tree": "7bc34bfb59edc39dd586e4f362215017caebc3da",
+     "original": "7bc34bfb59edc39dd586e4f362215017caebc3da",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "forward": {
+     "tree": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+     "original": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "reverse": {
+     "tree": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+     "original": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "left": {
+     "tree": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "original": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "right": {
+     "tree": "127917f232652e5e3288b53be9c141116890207e",
+     "original": "127917f232652e5e3288b53be9c141116890207e",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "forward": {
+     "tree": "02b4d24a833ad4cc968738bb54425de5a692b201",
+     "original": "02b4d24a833ad4cc968738bb54425de5a692b201",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "reverse": {
+     "tree": "02b4d24a833ad4cc968738bb54425de5a692b201",
+     "original": "02b4d24a833ad4cc968738bb54425de5a692b201",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "left": {
+     "tree": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+     "original": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "right": {
+     "tree": "845be008d5724e7227abd062a0f0471310bf830e",
+     "original": "845be008d5724e7227abd062a0f0471310bf830e",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "forward": {
+     "tree": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+     "original": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "reverse": {
+     "tree": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+     "original": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "left": {
+     "tree": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "original": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "right": {
+     "tree": "d0d900d7cd8ca508d5420b7654ce2498e3fc4daf",
+     "original": "d0d900d7cd8ca508d5420b7654ce2498e3fc4daf",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "forward": {
+     "tree": "f068865f2406ce1ce01b642fec8629c76777714e",
+     "original": "f068865f2406ce1ce01b642fec8629c76777714e",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    },
+    "reverse": {
+     "tree": "f068865f2406ce1ce01b642fec8629c76777714e",
+     "original": "f068865f2406ce1ce01b642fec8629c76777714e",
+     "shape": {
+      "entries": 358,
+      "bytes": 26368
+     }
+    }
+   }
+  ],
+  "graphs": [
+   {
+    "project": "ramda",
+    "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+    "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+    "paths": [
+     "source/add.js",
+     "source/bind.js",
+     "source/internal/_arity.js",
+     "source/internal/_createReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curry3.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isArrayLike.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_xArrayReduce.js",
+     "source/internal/_xReduce.js",
+     "source/internal/_xwrap.js",
+     "source/mean.js",
+     "source/median.js",
+     "source/reduce.js",
+     "source/sum.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+    "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+    "paths": [
+     "source/curryN.js",
+     "source/internal/_arity.js",
+     "source/internal/_arrayReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curryN.js",
+     "source/internal/_dispatchable.js",
+     "source/internal/_has.js",
+     "source/internal/_isArguments.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isInteger.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_isTransformer.js",
+     "source/internal/_map.js",
+     "source/internal/_nth.js",
+     "source/internal/_xfBase.js",
+     "source/internal/_xmap.js",
+     "source/keys.js",
+     "source/map.js",
+     "source/pluck.js",
+     "source/prop.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+    "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+    "paths": [
+     "source/add.js",
+     "source/bind.js",
+     "source/internal/_arity.js",
+     "source/internal/_createReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curry3.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isArrayLike.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_xArrayReduce.js",
+     "source/internal/_xReduce.js",
+     "source/internal/_xwrap.js",
+     "source/mean.js",
+     "source/median.js",
+     "source/reduce.js",
+     "source/sum.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+    "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+    "paths": [
+     "source/curryN.js",
+     "source/internal/_arity.js",
+     "source/internal/_arrayReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curryN.js",
+     "source/internal/_dispatchable.js",
+     "source/internal/_has.js",
+     "source/internal/_isArguments.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isInteger.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_isTransformer.js",
+     "source/internal/_map.js",
+     "source/internal/_nth.js",
+     "source/internal/_xfBase.js",
+     "source/internal/_xmap.js",
+     "source/keys.js",
+     "source/map.js",
+     "source/pluck.js",
+     "source/prop.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+    "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+    "paths": [
+     "source/add.js",
+     "source/bind.js",
+     "source/internal/_arity.js",
+     "source/internal/_createReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curry3.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isArrayLike.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_xArrayReduce.js",
+     "source/internal/_xReduce.js",
+     "source/internal/_xwrap.js",
+     "source/mean.js",
+     "source/median.js",
+     "source/reduce.js",
+     "source/sum.js"
+    ]
+   }
+  ],
+  "evidence": [
+   "c26f3c74b491eebd57b63d572c843da94ecb89911827fb2385e8f44fa1691fab",
+   "69cc268a01a94db108fa2f06a534c7e73beb4c13e8fd10e12624018f5adca584",
+   "ca1d96ad11b369a94db6d33d91b3e035c06fc4562ddd4becbac54a48ed601ffe",
+   "4b5b4434356bdaba94156e1cf95eab2711618d85b4182ebb66dc084e5cba5b48",
+   "68a4ac26e78f466366de76a041e64e5040786ae7b8f86b11ac5a34c17c0702f8"
+  ]
+ },
+ {
+  "id": "ramda-73728",
+  "control": {
+   "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+   "revision": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+   "original": {
+    "entries": 358,
+    "bytes": 26368
+   },
+   "added": 153,
+   "shapes": [
+    {
+     "entries": 511,
+     "bytes": 73728
+    },
+    {
+     "entries": 511,
+     "bytes": 73728
+    },
+    {
+     "entries": 511,
+     "bytes": 73728
+    },
+    {
+     "entries": 511,
+     "bytes": 73728
+    },
+    {
+     "entries": 511,
+     "bytes": 73728
+    }
+   ],
+   "git": {
+    "left": "31cd50e3db16e537e96cb338dac79c8dd9f1e6c6",
+    "right": "8c7705431e67afa840e2f1b462d12357b2718dcf",
+    "forward": {
+     "exit": 0,
+     "conflicts": [],
+     "tree": "54ec2da7b2e8ac77170ae1bccced8ca33e2553a7"
+    },
+    "reverse": {
+     "exit": 0,
+     "conflicts": [],
+     "tree": "54ec2da7b2e8ac77170ae1bccced8ca33e2553a7"
+    }
+   },
+   "observed": [
+    {
+     "commit": "31cd50e3db16e537e96cb338dac79c8dd9f1e6c6",
+     "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+     "files": [
+      {
+       "path": "source/mean.js",
+       "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+       "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe"
+      }
+     ]
+    },
+    {
+     "commit": "8c7705431e67afa840e2f1b462d12357b2718dcf",
+     "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+     "files": [
+      {
+       "path": "source/median.js",
+       "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+       "after": "1fe7a48c0683f67b2b1d83b1ae4b4e8c7f1fcbf3"
+      }
+     ]
+    }
+   ],
+   "runs": {
+    "base": {
+     "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+     "results": {
+      "mean": true,
+      "single": true,
+      "empty": true,
+      "curried": true,
+      "odd": true,
+      "even": true,
+      "median-empty": true,
+      "negative": true,
+      "copy": true
+     }
+    },
+    "left": {
+     "tree": "5fd81f6d50f9ff51ebb6203be26cc8ecb37a4db3",
+     "results": {
+      "mean": true,
+      "single": true,
+      "empty": true,
+      "curried": true,
+      "odd": true,
+      "even": true,
+      "median-empty": true,
+      "negative": true,
+      "copy": true
+     }
+    },
+    "right": {
+     "tree": "678a6c03a86a45a853860da7837bf4c7da01d05c",
+     "results": {
+      "mean": true,
+      "single": true,
+      "empty": true,
+      "curried": true,
+      "odd": true,
+      "even": true,
+      "median-empty": true,
+      "negative": true,
+      "copy": true
+     }
+    },
+    "forward": {
+     "tree": "54ec2da7b2e8ac77170ae1bccced8ca33e2553a7",
+     "results": {
+      "mean": true,
+      "single": true,
+      "empty": true,
+      "curried": true,
+      "odd": false,
+      "even": true,
+      "median-empty": true,
+      "negative": false,
+      "copy": true
+     }
+    },
+    "reverse": {
+     "tree": "54ec2da7b2e8ac77170ae1bccced8ca33e2553a7",
+     "results": {
+      "mean": true,
+      "single": true,
+      "empty": true,
+      "curried": true,
+      "odd": false,
+      "even": true,
+      "median-empty": true,
+      "negative": false,
+      "copy": true
+     }
+    }
+   }
+  },
+  "references": [
+   {
+    "id": "center-a",
+    "git": {
+     "left": "31cd50e3db16e537e96cb338dac79c8dd9f1e6c6",
+     "right": "c920ebb4d6c6cdca3f93d5b0886a2c343d2ce912",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "a917e0215e96348fd8dc6e4094631dd249b3d50c"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "a917e0215e96348fd8dc6e4094631dd249b3d50c"
+     }
+    },
+    "observed": [
+     {
+      "commit": "31cd50e3db16e537e96cb338dac79c8dd9f1e6c6",
+      "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+      "files": [
+       {
+        "path": "source/mean.js",
+        "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+        "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe"
+       }
+      ]
+     },
+     {
+      "commit": "c920ebb4d6c6cdca3f93d5b0886a2c343d2ce912",
+      "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+      "files": [
+       {
+        "path": "source/median.js",
+        "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+        "after": "1fede40ac8d4c8c962061f0b65d9256ae867f1e0"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "left": {
+      "tree": "5fd81f6d50f9ff51ebb6203be26cc8ecb37a4db3",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "right": {
+      "tree": "3650bd1af458cebe8bef3710bec9daad9881ea91",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "forward": {
+      "tree": "a917e0215e96348fd8dc6e4094631dd249b3d50c",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "reverse": {
+      "tree": "a917e0215e96348fd8dc6e4094631dd249b3d50c",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     }
+    }
+   },
+   {
+    "id": "keys-a",
+    "git": {
+     "left": "6ba5be3786050250902512f27f7d45be63969633",
+     "right": "e9aa77322077f5e75a2d337b74076326263bc14f",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "9cd49dcee02ab40494143dbdf34700849e30ba45"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "9cd49dcee02ab40494143dbdf34700849e30ba45"
+     }
+    },
+    "observed": [
+     {
+      "commit": "6ba5be3786050250902512f27f7d45be63969633",
+      "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+      "files": [
+       {
+        "path": "source/prop.js",
+        "before": "e1be288c9534334eea39ef6570ea9a609aec51e4",
+        "after": "70dccf3bf50e272082a75dd9e4b37c3b44ced3c9"
+       }
+      ]
+     },
+     {
+      "commit": "e9aa77322077f5e75a2d337b74076326263bc14f",
+      "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+      "files": [
+       {
+        "path": "source/pluck.js",
+        "before": "319afb2584253dcaf34eccd927b5da1aa414df34",
+        "after": "003a356f13c419fa15458c0f5c507594b96748b7"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "left": {
+      "tree": "cae0d8f0d679103a344f8f025080321417524a59",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "right": {
+      "tree": "d3070395455c891add218b6db03f01ed2b886e62",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "forward": {
+      "tree": "9cd49dcee02ab40494143dbdf34700849e30ba45",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "reverse": {
+      "tree": "9cd49dcee02ab40494143dbdf34700849e30ba45",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     }
+    }
+   },
+   {
+    "id": "center-b",
+    "git": {
+     "left": "31cd50e3db16e537e96cb338dac79c8dd9f1e6c6",
+     "right": "8c7705431e67afa840e2f1b462d12357b2718dcf",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "54ec2da7b2e8ac77170ae1bccced8ca33e2553a7"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "54ec2da7b2e8ac77170ae1bccced8ca33e2553a7"
+     }
+    },
+    "observed": [
+     {
+      "commit": "31cd50e3db16e537e96cb338dac79c8dd9f1e6c6",
+      "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+      "files": [
+       {
+        "path": "source/mean.js",
+        "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+        "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe"
+       }
+      ]
+     },
+     {
+      "commit": "8c7705431e67afa840e2f1b462d12357b2718dcf",
+      "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+      "files": [
+       {
+        "path": "source/median.js",
+        "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+        "after": "1fe7a48c0683f67b2b1d83b1ae4b4e8c7f1fcbf3"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "left": {
+      "tree": "5fd81f6d50f9ff51ebb6203be26cc8ecb37a4db3",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "right": {
+      "tree": "678a6c03a86a45a853860da7837bf4c7da01d05c",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "forward": {
+      "tree": "54ec2da7b2e8ac77170ae1bccced8ca33e2553a7",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     },
+     "reverse": {
+      "tree": "54ec2da7b2e8ac77170ae1bccced8ca33e2553a7",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     }
+    }
+   },
+   {
+    "id": "keys-b",
+    "git": {
+     "left": "6ba5be3786050250902512f27f7d45be63969633",
+     "right": "91f83c390f86d1d425787406d47375b747c9f6e2",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "1a8ad80910954cde970fbb1e6ce7ea4a9320cd74"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "1a8ad80910954cde970fbb1e6ce7ea4a9320cd74"
+     }
+    },
+    "observed": [
+     {
+      "commit": "6ba5be3786050250902512f27f7d45be63969633",
+      "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+      "files": [
+       {
+        "path": "source/prop.js",
+        "before": "e1be288c9534334eea39ef6570ea9a609aec51e4",
+        "after": "70dccf3bf50e272082a75dd9e4b37c3b44ced3c9"
+       }
+      ]
+     },
+     {
+      "commit": "91f83c390f86d1d425787406d47375b747c9f6e2",
+      "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+      "files": [
+       {
+        "path": "source/pluck.js",
+        "before": "319afb2584253dcaf34eccd927b5da1aa414df34",
+        "after": "c0e78e1a94f6acb4f151054d0d4684168caa2453"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "left": {
+      "tree": "cae0d8f0d679103a344f8f025080321417524a59",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "right": {
+      "tree": "c9ca0ac3384b3f56849e76d8877eacecd7ab4b55",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": false,
+       "strings": false
+      }
+     },
+     "forward": {
+      "tree": "1a8ad80910954cde970fbb1e6ce7ea4a9320cd74",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": false,
+       "strings": false
+      }
+     },
+     "reverse": {
+      "tree": "1a8ad80910954cde970fbb1e6ce7ea4a9320cd74",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": false,
+       "strings": false
+      }
+     }
+    }
+   },
+   {
+    "id": "center-b-import",
+    "git": {
+     "left": "31cd50e3db16e537e96cb338dac79c8dd9f1e6c6",
+     "right": "c871d76bd7844b4ddd7d59af8b5d8b0ce683f252",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "1e44ec1bc501c6d31858ffce24bbf96606e08057"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "1e44ec1bc501c6d31858ffce24bbf96606e08057"
+     }
+    },
+    "observed": [
+     {
+      "commit": "31cd50e3db16e537e96cb338dac79c8dd9f1e6c6",
+      "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+      "files": [
+       {
+        "path": "source/mean.js",
+        "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+        "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe"
+       }
+      ]
+     },
+     {
+      "commit": "c871d76bd7844b4ddd7d59af8b5d8b0ce683f252",
+      "parent": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+      "files": [
+       {
+        "path": "source/median.js",
+        "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+        "after": "b06e7e60f40cf7539f5737f9eac8834ba16651cc"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "left": {
+      "tree": "5fd81f6d50f9ff51ebb6203be26cc8ecb37a4db3",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "right": {
+      "tree": "1a9bd46cd0f81976551b05fd92dfa7f9db1e0a00",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "forward": {
+      "tree": "1e44ec1bc501c6d31858ffce24bbf96606e08057",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     },
+     "reverse": {
+      "tree": "1e44ec1bc501c6d31858ffce24bbf96606e08057",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     }
+    }
+   }
+  ],
+  "visits": [
+   {
+    "base": {
+     "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "left": {
+     "tree": "5fd81f6d50f9ff51ebb6203be26cc8ecb37a4db3",
+     "original": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "right": {
+     "tree": "3650bd1af458cebe8bef3710bec9daad9881ea91",
+     "original": "7dcd54217c3c3f987ab5c7379ba865b6e6d1a621",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "forward": {
+     "tree": "a917e0215e96348fd8dc6e4094631dd249b3d50c",
+     "original": "58f4c846a745f9a1f71af01e335d003508d6a057",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "reverse": {
+     "tree": "a917e0215e96348fd8dc6e4094631dd249b3d50c",
+     "original": "58f4c846a745f9a1f71af01e335d003508d6a057",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "left": {
+     "tree": "cae0d8f0d679103a344f8f025080321417524a59",
+     "original": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "right": {
+     "tree": "d3070395455c891add218b6db03f01ed2b886e62",
+     "original": "7bc34bfb59edc39dd586e4f362215017caebc3da",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "forward": {
+     "tree": "9cd49dcee02ab40494143dbdf34700849e30ba45",
+     "original": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "reverse": {
+     "tree": "9cd49dcee02ab40494143dbdf34700849e30ba45",
+     "original": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "left": {
+     "tree": "5fd81f6d50f9ff51ebb6203be26cc8ecb37a4db3",
+     "original": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "right": {
+     "tree": "678a6c03a86a45a853860da7837bf4c7da01d05c",
+     "original": "127917f232652e5e3288b53be9c141116890207e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "forward": {
+     "tree": "54ec2da7b2e8ac77170ae1bccced8ca33e2553a7",
+     "original": "02b4d24a833ad4cc968738bb54425de5a692b201",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "reverse": {
+     "tree": "54ec2da7b2e8ac77170ae1bccced8ca33e2553a7",
+     "original": "02b4d24a833ad4cc968738bb54425de5a692b201",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "left": {
+     "tree": "cae0d8f0d679103a344f8f025080321417524a59",
+     "original": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "right": {
+     "tree": "c9ca0ac3384b3f56849e76d8877eacecd7ab4b55",
+     "original": "845be008d5724e7227abd062a0f0471310bf830e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "forward": {
+     "tree": "1a8ad80910954cde970fbb1e6ce7ea4a9320cd74",
+     "original": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "reverse": {
+     "tree": "1a8ad80910954cde970fbb1e6ce7ea4a9320cd74",
+     "original": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "left": {
+     "tree": "5fd81f6d50f9ff51ebb6203be26cc8ecb37a4db3",
+     "original": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "right": {
+     "tree": "1a9bd46cd0f81976551b05fd92dfa7f9db1e0a00",
+     "original": "d0d900d7cd8ca508d5420b7654ce2498e3fc4daf",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "forward": {
+     "tree": "1e44ec1bc501c6d31858ffce24bbf96606e08057",
+     "original": "f068865f2406ce1ce01b642fec8629c76777714e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    },
+    "reverse": {
+     "tree": "1e44ec1bc501c6d31858ffce24bbf96606e08057",
+     "original": "f068865f2406ce1ce01b642fec8629c76777714e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73728
+     }
+    }
+   }
+  ],
+  "graphs": [
+   {
+    "project": "ramda",
+    "revision": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+    "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+    "paths": [
+     "source/add.js",
+     "source/bind.js",
+     "source/internal/_arity.js",
+     "source/internal/_createReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curry3.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isArrayLike.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_xArrayReduce.js",
+     "source/internal/_xReduce.js",
+     "source/internal/_xwrap.js",
+     "source/mean.js",
+     "source/median.js",
+     "source/reduce.js",
+     "source/sum.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+    "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+    "paths": [
+     "source/curryN.js",
+     "source/internal/_arity.js",
+     "source/internal/_arrayReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curryN.js",
+     "source/internal/_dispatchable.js",
+     "source/internal/_has.js",
+     "source/internal/_isArguments.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isInteger.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_isTransformer.js",
+     "source/internal/_map.js",
+     "source/internal/_nth.js",
+     "source/internal/_xfBase.js",
+     "source/internal/_xmap.js",
+     "source/keys.js",
+     "source/map.js",
+     "source/pluck.js",
+     "source/prop.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+    "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+    "paths": [
+     "source/add.js",
+     "source/bind.js",
+     "source/internal/_arity.js",
+     "source/internal/_createReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curry3.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isArrayLike.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_xArrayReduce.js",
+     "source/internal/_xReduce.js",
+     "source/internal/_xwrap.js",
+     "source/mean.js",
+     "source/median.js",
+     "source/reduce.js",
+     "source/sum.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+    "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+    "paths": [
+     "source/curryN.js",
+     "source/internal/_arity.js",
+     "source/internal/_arrayReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curryN.js",
+     "source/internal/_dispatchable.js",
+     "source/internal/_has.js",
+     "source/internal/_isArguments.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isInteger.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_isTransformer.js",
+     "source/internal/_map.js",
+     "source/internal/_nth.js",
+     "source/internal/_xfBase.js",
+     "source/internal/_xmap.js",
+     "source/keys.js",
+     "source/map.js",
+     "source/pluck.js",
+     "source/prop.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "55385d0012bb25ab34f774cd0ff87f33db52e6e1",
+    "tree": "b79799462955ec6aa97d4cdf577515e50e9556fb",
+    "paths": [
+     "source/add.js",
+     "source/bind.js",
+     "source/internal/_arity.js",
+     "source/internal/_createReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curry3.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isArrayLike.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_xArrayReduce.js",
+     "source/internal/_xReduce.js",
+     "source/internal/_xwrap.js",
+     "source/mean.js",
+     "source/median.js",
+     "source/reduce.js",
+     "source/sum.js"
+    ]
+   }
+  ],
+  "evidence": [
+   "814b9afd920f2c22721a1c8364c538962ba8e3b72a836b9532f43cbc0fbdc261",
+   "981f9229fc39f336b2b17fd4f5422841b1fbb1defa885826e7a98a0162c68327",
+   "7ab26af20aa9ff9b4e5ef3f568c6abefd1a1e0f7d01573ba88e01d557f2033c2",
+   "c135634b6cc44870960a2d85a15c2abede19191ea514bb9e398e6dd7742d7f83",
+   "c860922c3bfa55fbb0323abee43cd2d322be4689096e7a863180016c9b2dad23"
+  ]
+ },
+ {
+  "id": "ramda-73729",
+  "control": {
+   "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+   "revision": "db9d31daa77357cfc73360133563e18a6edf06db",
+   "original": {
+    "entries": 358,
+    "bytes": 26368
+   },
+   "added": 153,
+   "shapes": [
+    {
+     "entries": 511,
+     "bytes": 73729
+    },
+    {
+     "entries": 511,
+     "bytes": 73729
+    },
+    {
+     "entries": 511,
+     "bytes": 73729
+    },
+    {
+     "entries": 511,
+     "bytes": 73729
+    },
+    {
+     "entries": 511,
+     "bytes": 73729
+    }
+   ],
+   "git": {
+    "left": "8eaf6f1e30288747c5ffe4c3ca62417c03da14bf",
+    "right": "3a3fadf5f3d91aa746d41645c74e41f0a1b6f448",
+    "forward": {
+     "exit": 0,
+     "conflicts": [],
+     "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf"
+    },
+    "reverse": {
+     "exit": 0,
+     "conflicts": [],
+     "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf"
+    }
+   },
+   "observed": [
+    {
+     "commit": "8eaf6f1e30288747c5ffe4c3ca62417c03da14bf",
+     "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+     "files": [
+      {
+       "path": "source/mean.js",
+       "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+       "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe"
+      }
+     ]
+    },
+    {
+     "commit": "3a3fadf5f3d91aa746d41645c74e41f0a1b6f448",
+     "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+     "files": [
+      {
+       "path": "source/median.js",
+       "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+       "after": "1fe7a48c0683f67b2b1d83b1ae4b4e8c7f1fcbf3"
+      }
+     ]
+    }
+   ],
+   "runs": {
+    "base": {
+     "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+     "results": {
+      "mean": true,
+      "single": true,
+      "empty": true,
+      "curried": true,
+      "odd": true,
+      "even": true,
+      "median-empty": true,
+      "negative": true,
+      "copy": true
+     }
+    },
+    "left": {
+     "tree": "f87a3b5b56bc8f6db386399c2800b6882075128d",
+     "results": {
+      "mean": true,
+      "single": true,
+      "empty": true,
+      "curried": true,
+      "odd": true,
+      "even": true,
+      "median-empty": true,
+      "negative": true,
+      "copy": true
+     }
+    },
+    "right": {
+     "tree": "0fb4e4a5cf3fa4f0dea934090925d492ea416df7",
+     "results": {
+      "mean": true,
+      "single": true,
+      "empty": true,
+      "curried": true,
+      "odd": true,
+      "even": true,
+      "median-empty": true,
+      "negative": true,
+      "copy": true
+     }
+    },
+    "forward": {
+     "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf",
+     "results": {
+      "mean": true,
+      "single": true,
+      "empty": true,
+      "curried": true,
+      "odd": false,
+      "even": true,
+      "median-empty": true,
+      "negative": false,
+      "copy": true
+     }
+    },
+    "reverse": {
+     "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf",
+     "results": {
+      "mean": true,
+      "single": true,
+      "empty": true,
+      "curried": true,
+      "odd": false,
+      "even": true,
+      "median-empty": true,
+      "negative": false,
+      "copy": true
+     }
+    }
+   }
+  },
+  "references": [
+   {
+    "id": "center-a",
+    "git": {
+     "left": "8eaf6f1e30288747c5ffe4c3ca62417c03da14bf",
+     "right": "3706b2b874d7e26b1aa6e248ac693183f434370c",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "e66310c3df8496a4464c8995dec2ef8cadddede7"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "e66310c3df8496a4464c8995dec2ef8cadddede7"
+     }
+    },
+    "observed": [
+     {
+      "commit": "8eaf6f1e30288747c5ffe4c3ca62417c03da14bf",
+      "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+      "files": [
+       {
+        "path": "source/mean.js",
+        "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+        "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe"
+       }
+      ]
+     },
+     {
+      "commit": "3706b2b874d7e26b1aa6e248ac693183f434370c",
+      "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+      "files": [
+       {
+        "path": "source/median.js",
+        "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+        "after": "1fede40ac8d4c8c962061f0b65d9256ae867f1e0"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "left": {
+      "tree": "f87a3b5b56bc8f6db386399c2800b6882075128d",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "right": {
+      "tree": "e7f73f93a63cd43e9984c370c721d073bcbac16d",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "forward": {
+      "tree": "e66310c3df8496a4464c8995dec2ef8cadddede7",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "reverse": {
+      "tree": "e66310c3df8496a4464c8995dec2ef8cadddede7",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     }
+    }
+   },
+   {
+    "id": "keys-a",
+    "git": {
+     "left": "82314269df815d53c8636ac230d282b0f0bfde5b",
+     "right": "022f467509e3af3d790550a83a382cd47cdb329a",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "f9aa0bc38a037f18e02457724926d69172e464de"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "f9aa0bc38a037f18e02457724926d69172e464de"
+     }
+    },
+    "observed": [
+     {
+      "commit": "82314269df815d53c8636ac230d282b0f0bfde5b",
+      "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+      "files": [
+       {
+        "path": "source/prop.js",
+        "before": "e1be288c9534334eea39ef6570ea9a609aec51e4",
+        "after": "70dccf3bf50e272082a75dd9e4b37c3b44ced3c9"
+       }
+      ]
+     },
+     {
+      "commit": "022f467509e3af3d790550a83a382cd47cdb329a",
+      "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+      "files": [
+       {
+        "path": "source/pluck.js",
+        "before": "319afb2584253dcaf34eccd927b5da1aa414df34",
+        "after": "003a356f13c419fa15458c0f5c507594b96748b7"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "left": {
+      "tree": "ffa26368997bb0a0fb393e28e4ced2a09091c336",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "right": {
+      "tree": "ab32f47489735ef239110ec11fe07164fd816d5b",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "forward": {
+      "tree": "f9aa0bc38a037f18e02457724926d69172e464de",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "reverse": {
+      "tree": "f9aa0bc38a037f18e02457724926d69172e464de",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     }
+    }
+   },
+   {
+    "id": "center-b",
+    "git": {
+     "left": "8eaf6f1e30288747c5ffe4c3ca62417c03da14bf",
+     "right": "3a3fadf5f3d91aa746d41645c74e41f0a1b6f448",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf"
+     }
+    },
+    "observed": [
+     {
+      "commit": "8eaf6f1e30288747c5ffe4c3ca62417c03da14bf",
+      "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+      "files": [
+       {
+        "path": "source/mean.js",
+        "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+        "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe"
+       }
+      ]
+     },
+     {
+      "commit": "3a3fadf5f3d91aa746d41645c74e41f0a1b6f448",
+      "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+      "files": [
+       {
+        "path": "source/median.js",
+        "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+        "after": "1fe7a48c0683f67b2b1d83b1ae4b4e8c7f1fcbf3"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "left": {
+      "tree": "f87a3b5b56bc8f6db386399c2800b6882075128d",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "right": {
+      "tree": "0fb4e4a5cf3fa4f0dea934090925d492ea416df7",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "forward": {
+      "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     },
+     "reverse": {
+      "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     }
+    }
+   },
+   {
+    "id": "keys-b",
+    "git": {
+     "left": "82314269df815d53c8636ac230d282b0f0bfde5b",
+     "right": "2623238c4ab53d9413c1f0a61ef053563841372b",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "6368f357b63220d558ceaaee1b618ffac2962d59"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "6368f357b63220d558ceaaee1b618ffac2962d59"
+     }
+    },
+    "observed": [
+     {
+      "commit": "82314269df815d53c8636ac230d282b0f0bfde5b",
+      "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+      "files": [
+       {
+        "path": "source/prop.js",
+        "before": "e1be288c9534334eea39ef6570ea9a609aec51e4",
+        "after": "70dccf3bf50e272082a75dd9e4b37c3b44ced3c9"
+       }
+      ]
+     },
+     {
+      "commit": "2623238c4ab53d9413c1f0a61ef053563841372b",
+      "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+      "files": [
+       {
+        "path": "source/pluck.js",
+        "before": "319afb2584253dcaf34eccd927b5da1aa414df34",
+        "after": "c0e78e1a94f6acb4f151054d0d4684168caa2453"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "left": {
+      "tree": "ffa26368997bb0a0fb393e28e4ced2a09091c336",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": true,
+       "strings": true
+      }
+     },
+     "right": {
+      "tree": "ef267d5f40cc20a7daeb8defda9accd4090251a0",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": false,
+       "strings": false
+      }
+     },
+     "forward": {
+      "tree": "6368f357b63220d558ceaaee1b618ffac2962d59",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": false,
+       "strings": false
+      }
+     },
+     "reverse": {
+      "tree": "6368f357b63220d558ceaaee1b618ffac2962d59",
+      "results": {
+       "nullish": true,
+       "missing": true,
+       "named": true,
+       "curried": true,
+       "negative": true,
+       "empty": true,
+       "column": true,
+       "last": false,
+       "strings": false
+      }
+     }
+    }
+   },
+   {
+    "id": "center-b-import",
+    "git": {
+     "left": "8eaf6f1e30288747c5ffe4c3ca62417c03da14bf",
+     "right": "b710a7bbf0d8c833ed4dbbc7d40a32bd0ea3611b",
+     "forward": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "fc1a3cda83c1265976ddf4155a3a81a15a9dc323"
+     },
+     "reverse": {
+      "exit": 0,
+      "conflicts": [],
+      "tree": "fc1a3cda83c1265976ddf4155a3a81a15a9dc323"
+     }
+    },
+    "observed": [
+     {
+      "commit": "8eaf6f1e30288747c5ffe4c3ca62417c03da14bf",
+      "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+      "files": [
+       {
+        "path": "source/mean.js",
+        "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+        "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe"
+       }
+      ]
+     },
+     {
+      "commit": "b710a7bbf0d8c833ed4dbbc7d40a32bd0ea3611b",
+      "parent": "db9d31daa77357cfc73360133563e18a6edf06db",
+      "files": [
+       {
+        "path": "source/median.js",
+        "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+        "after": "b06e7e60f40cf7539f5737f9eac8834ba16651cc"
+       }
+      ]
+     }
+    ],
+    "runs": {
+     "base": {
+      "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "left": {
+      "tree": "f87a3b5b56bc8f6db386399c2800b6882075128d",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "right": {
+      "tree": "c080a8ce860cfb18ad37843edaf5a0877aae37f5",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": true,
+       "even": true,
+       "median-empty": true,
+       "negative": true,
+       "copy": true
+      }
+     },
+     "forward": {
+      "tree": "fc1a3cda83c1265976ddf4155a3a81a15a9dc323",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     },
+     "reverse": {
+      "tree": "fc1a3cda83c1265976ddf4155a3a81a15a9dc323",
+      "results": {
+       "mean": true,
+       "single": true,
+       "empty": true,
+       "curried": true,
+       "odd": false,
+       "even": true,
+       "median-empty": true,
+       "negative": false,
+       "copy": true
+      }
+     }
+    }
+   }
+  ],
+  "visits": [
+   {
+    "base": {
+     "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "left": {
+     "tree": "f87a3b5b56bc8f6db386399c2800b6882075128d",
+     "original": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "right": {
+     "tree": "e7f73f93a63cd43e9984c370c721d073bcbac16d",
+     "original": "7dcd54217c3c3f987ab5c7379ba865b6e6d1a621",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "forward": {
+     "tree": "e66310c3df8496a4464c8995dec2ef8cadddede7",
+     "original": "58f4c846a745f9a1f71af01e335d003508d6a057",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "reverse": {
+     "tree": "e66310c3df8496a4464c8995dec2ef8cadddede7",
+     "original": "58f4c846a745f9a1f71af01e335d003508d6a057",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "left": {
+     "tree": "ffa26368997bb0a0fb393e28e4ced2a09091c336",
+     "original": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "right": {
+     "tree": "ab32f47489735ef239110ec11fe07164fd816d5b",
+     "original": "7bc34bfb59edc39dd586e4f362215017caebc3da",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "forward": {
+     "tree": "f9aa0bc38a037f18e02457724926d69172e464de",
+     "original": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "reverse": {
+     "tree": "f9aa0bc38a037f18e02457724926d69172e464de",
+     "original": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "left": {
+     "tree": "f87a3b5b56bc8f6db386399c2800b6882075128d",
+     "original": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "right": {
+     "tree": "0fb4e4a5cf3fa4f0dea934090925d492ea416df7",
+     "original": "127917f232652e5e3288b53be9c141116890207e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "forward": {
+     "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf",
+     "original": "02b4d24a833ad4cc968738bb54425de5a692b201",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "reverse": {
+     "tree": "1830fabde03e3e7566c44c85ffad93e16ec00ebf",
+     "original": "02b4d24a833ad4cc968738bb54425de5a692b201",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "left": {
+     "tree": "ffa26368997bb0a0fb393e28e4ced2a09091c336",
+     "original": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "right": {
+     "tree": "ef267d5f40cc20a7daeb8defda9accd4090251a0",
+     "original": "845be008d5724e7227abd062a0f0471310bf830e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "forward": {
+     "tree": "6368f357b63220d558ceaaee1b618ffac2962d59",
+     "original": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "reverse": {
+     "tree": "6368f357b63220d558ceaaee1b618ffac2962d59",
+     "original": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    }
+   },
+   {
+    "base": {
+     "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+     "original": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "left": {
+     "tree": "f87a3b5b56bc8f6db386399c2800b6882075128d",
+     "original": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "right": {
+     "tree": "c080a8ce860cfb18ad37843edaf5a0877aae37f5",
+     "original": "d0d900d7cd8ca508d5420b7654ce2498e3fc4daf",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "forward": {
+     "tree": "fc1a3cda83c1265976ddf4155a3a81a15a9dc323",
+     "original": "f068865f2406ce1ce01b642fec8629c76777714e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    },
+    "reverse": {
+     "tree": "fc1a3cda83c1265976ddf4155a3a81a15a9dc323",
+     "original": "f068865f2406ce1ce01b642fec8629c76777714e",
+     "shape": {
+      "entries": 511,
+      "bytes": 73729
+     }
+    }
+   }
+  ],
+  "graphs": [
+   {
+    "project": "ramda",
+    "revision": "db9d31daa77357cfc73360133563e18a6edf06db",
+    "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+    "paths": [
+     "source/add.js",
+     "source/bind.js",
+     "source/internal/_arity.js",
+     "source/internal/_createReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curry3.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isArrayLike.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_xArrayReduce.js",
+     "source/internal/_xReduce.js",
+     "source/internal/_xwrap.js",
+     "source/mean.js",
+     "source/median.js",
+     "source/reduce.js",
+     "source/sum.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "db9d31daa77357cfc73360133563e18a6edf06db",
+    "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+    "paths": [
+     "source/curryN.js",
+     "source/internal/_arity.js",
+     "source/internal/_arrayReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curryN.js",
+     "source/internal/_dispatchable.js",
+     "source/internal/_has.js",
+     "source/internal/_isArguments.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isInteger.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_isTransformer.js",
+     "source/internal/_map.js",
+     "source/internal/_nth.js",
+     "source/internal/_xfBase.js",
+     "source/internal/_xmap.js",
+     "source/keys.js",
+     "source/map.js",
+     "source/pluck.js",
+     "source/prop.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "db9d31daa77357cfc73360133563e18a6edf06db",
+    "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+    "paths": [
+     "source/add.js",
+     "source/bind.js",
+     "source/internal/_arity.js",
+     "source/internal/_createReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curry3.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isArrayLike.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_xArrayReduce.js",
+     "source/internal/_xReduce.js",
+     "source/internal/_xwrap.js",
+     "source/mean.js",
+     "source/median.js",
+     "source/reduce.js",
+     "source/sum.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "db9d31daa77357cfc73360133563e18a6edf06db",
+    "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+    "paths": [
+     "source/curryN.js",
+     "source/internal/_arity.js",
+     "source/internal/_arrayReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curryN.js",
+     "source/internal/_dispatchable.js",
+     "source/internal/_has.js",
+     "source/internal/_isArguments.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isInteger.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_isTransformer.js",
+     "source/internal/_map.js",
+     "source/internal/_nth.js",
+     "source/internal/_xfBase.js",
+     "source/internal/_xmap.js",
+     "source/keys.js",
+     "source/map.js",
+     "source/pluck.js",
+     "source/prop.js"
+    ]
+   },
+   {
+    "project": "ramda",
+    "revision": "db9d31daa77357cfc73360133563e18a6edf06db",
+    "tree": "de13fcdd3b271f248458a94f1f5b77b5fd94d1b4",
+    "paths": [
+     "source/add.js",
+     "source/bind.js",
+     "source/internal/_arity.js",
+     "source/internal/_createReduce.js",
+     "source/internal/_curry1.js",
+     "source/internal/_curry2.js",
+     "source/internal/_curry3.js",
+     "source/internal/_isArray.js",
+     "source/internal/_isArrayLike.js",
+     "source/internal/_isPlaceholder.js",
+     "source/internal/_isString.js",
+     "source/internal/_xArrayReduce.js",
+     "source/internal/_xReduce.js",
+     "source/internal/_xwrap.js",
+     "source/mean.js",
+     "source/median.js",
+     "source/reduce.js",
+     "source/sum.js"
+    ]
+   }
+  ],
+  "evidence": [
+   "2565ad1faf53ea8dffe9b557d4e77cdae6d5ffc26dbf3f679785773f22b9f58a",
+   "0fd91523d274cd1896474cad6656c92e49bade03d066370778e04502eae56a95",
+   "67c84a765fa5103740c78019f32a5f07daa3ab96cf3eca6d2ee5035641969188",
+   "b2d5fd2b6831352205aeae5d9022e842f603d27bf3f303c4b5c0c9e91c13ed6a",
+   "ee8ed1743e1ad12166fa4aac888ce82a9bdba07fd9768cd56707edebfe9819c1"
+  ]
+ }
+]

@@ -178,12 +178,18 @@ outcomes. On d3-array at 65,537 bytes, gains over individual reads
 missed the threshold. A change of base cleared the decision. A larger
 listing still required exact fallback.
 
-Next, evaluate bounded confirmation for larger byte overflows in
-isolated copies. Include short and long module graphs, charge all
-additional attempts and compare against the current fallback. Reject
-incomplete or malformed evidence and transient Git errors. Preserve
-independent task reads, VMs and verdicts, the textual oracle,
-scheduling and grants. Keep the experiment offline.
+The [bounded confirmation study](../../docs/development/bounded-confirmation-evaluation.md)
+found that a 72 KiB probe beat the previous switch in 31 of 32 rounds
+at 73,728 bytes. All 86,400 contract outcomes matched. One byte above
+that boundary both readers paid for 25 failed listings per five tasks.
+On d3-array, Wide lost all 16 rounds to individual reads in that case.
+
+Next, measure skipping the four remaining optional listings within a
+task after the base probe exhausts its buffer. Use exact reads for
+that task and retry on the next. Include mixed tree sizes and transient
+failures. Never carry an inconclusive decision between tasks. Preserve
+independent reads, VMs and verdicts, the textual oracle, scheduling and
+grants. Keep the experiment offline.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

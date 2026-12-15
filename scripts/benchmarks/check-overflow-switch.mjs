@@ -15,24 +15,30 @@ const previous = JSON.parse(raw).results;
 const sum = (numbers) => numbers.reduce((a, b) => a + b, 0);
 const fixed = ["individual", "recursive", "two"];
 
-function normalized(item, arm, samples) {
+function normalized(item, arm, samples, budget) {
   assert.equal(samples.length, 5);
-  const mode = item.padded ? "two" : "recursive";
+  const { entries, bytes } = item.expectedShape;
+  const interrupted = budget !== undefined && bytes > budget;
+  const confirmed = item.padded && !interrupted;
+  const mode = confirmed ? "two" : "recursive";
   return samples.map((s, i) => {
     assert.equal(s.arm, arm);
-    if (arm !== "switch") {
+    if (arm !== "switch" && arm !== "wide") {
       assert.equal(s.decision, undefined);
       return s;
     }
     const { ns, probeNs, probe, reason } = s.decision;
     assert.equal(s.decision.mode, mode);
-    assert.equal(reason, item.padded && !i ? item.kind : null);
+    assert.equal(reason, confirmed && !i ? item.kind : null);
     assert.ok(Number.isSafeInteger(ns) && ns > 0 && ns < s.total);
     assert.ok(Number.isSafeInteger(probeNs) && probeNs >= 0 && ns > probeNs);
-    assert.equal(probeNs > 0, !item.padded || !i);
+    assert.equal(probeNs > 0, !confirmed || !i);
     if (probeNs > 0) {
-      const { entries, bytes } = item.expectedShape;
+      const transport = budget === undefined ? {} : { transport: {
+        budget, received: interrupted ? null : bytes, failure: interrupted ? "buffer" : null
+      } };
       assert.deepEqual(probe, {
+        ...transport,
         listings: { calls: 1, ns: probeNs, invalid: Number(item.padded),
           bytes: item.padded ? 0 : bytes, entries: item.padded ? 0 : entries, served: 0, missing: 0 },
         overflow: { entries: Number(reason === "entries"), bytes: Number(reason === "bytes"), skipped: 0 }
@@ -54,21 +60,23 @@ function comparison(before, after) {
     fraction: saving / sum(before), passes: wins >= 7 && saving > 0 };
 }
 
-function summarize(item, session, prior) {
+export function summarizeSwitch(item, session, prior, study) {
   assert.equal(session.id, prior.id);
   for (const key of ["references", "graphs", "visits"]) assert.deepEqual(session[key], prior[key]);
-  const evidence = prior.samples[0][0].find((tasks) => tasks[0].arm === "individual").map((s) => s.evidence);
+  const evidence = prior.evidence ?? prior.samples[0][0].find((tasks) => tasks[0].arm === "individual").map((s) => s.evidence);
   const expected = controls(item, session, evidence);
-  assert.deepEqual(session.rounds.map((r) => r.map((tasks) => tasks[0].arm)), orders);
+  assert.deepEqual(session.rounds.map((r) => r.map((tasks) => tasks[0].arm)), study.orders);
   const metrics = {}, times = {}, results = {};
-  for (const arm of [...fixed, "switch"]) {
+  for (const arm of [...study.comparators, study.candidate]) {
+    const budget = study.budgets?.[arm];
     const totals = [], decisions = [], probes = [], discovery = [];
     let counts;
     for (const round of session.rounds) {
       const tasks = round.find((seq) => seq[0].arm === arm);
-      const samples = normalized(item, arm, tasks);
+      const samples = normalized(item, arm, tasks, budget);
       const mode = samples[0].arm;
-      const stats = mode === "recursive" ? checkRecursive(item, samples, expected) :
+      const interrupted = budget !== undefined && item.expectedShape.bytes > budget;
+      const stats = mode === "recursive" ? checkRecursive(item, samples, expected, interrupted) :
         checkSequence(mode, samples, expected);
       // The recursive reader already includes its own successful probe.
       // Only a discarded reader has separate listing work.
@@ -81,6 +89,12 @@ function summarize(item, session, prior) {
         exact: sum(samples.map((s) => s["ls-tree"].calls)), hits: stats.hits ?? 0,
         peakBytes: stats.peakBytes ?? 0
       };
+      if (budget !== undefined) {
+        const probes = tasks.flatMap((s) => s.decision.probe ? [s.decision.probe] : []);
+        observed.baseCalls = sum(probes.map((p) => p.listings.calls));
+        observed.interrupted = probes.filter((p) => p.transport.failure === "buffer").length;
+        observed.completeBytes = sum(probes.map((p) => p.transport.received ?? 0));
+      }
       counts ??= observed;
       assert.deepEqual(observed, counts);
       totals.push(sum(tasks.map((s) => s.total)));
@@ -92,7 +106,7 @@ function summarize(item, session, prior) {
     metrics[arm] = { ...counts, total: distribution(totals), decision: distribution(decisions),
       probe: distribution(probes), discovery: distribution(discovery) };
   }
-  for (const arm of fixed) results[arm] = comparison(times[arm], times.switch);
+  for (const arm of study.comparators) results[arm] = comparison(times[arm], times[study.candidate]);
   return { metrics, results };
 }
 
@@ -104,7 +118,8 @@ export function switchReport(forward, reverse) {
   for (const s of [forward, reverse]) assert.equal(s.results.length, cases.length);
   const results = cases.map((item, i) => {
     const sessions = [forward.results[i], reverse.results.at(-i - 1)];
-    const summaries = sessions.map((session) => summarize(item, session, previous[i]));
+    const study = { orders, comparators: fixed, candidate: "switch" };
+    const summaries = sessions.map((session) => summarizeSwitch(item, session, previous[i], study));
     const repeatable = {};
     for (const arm of fixed) repeatable[arm] = summaries.every((s) => s.results[arm].passes);
     return { id: item.id, summaries, repeatable };

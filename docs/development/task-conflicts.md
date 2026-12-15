@@ -221,6 +221,12 @@ response beyond the detection buffer triggered individual lookups
 and a retry on the next task. The study leaves conflict scoring and
 Hermes scheduling unchanged.
 
+The [larger probe](bounded-confirmation-evaluation.md) confirmed
+overflow with a complete 72 KiB reply. The 64 KiB limit for using
+listing entries stayed in place. At 73,729 bytes both adaptive readers
+fell back to exact lookups on every visit. No partial listing could
+change the decision for a later task.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

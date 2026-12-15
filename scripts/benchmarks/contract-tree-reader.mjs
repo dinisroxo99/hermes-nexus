@@ -4,15 +4,16 @@ import assert from "node:assert/strict";
 import { isUtf8 } from "node:buffer";
 import { createHash } from "node:crypto";
 import { relative } from "node:path";
-import { treeListingBytes } from "../../tests/helpers/git-fixture.js";
+import { listingBudget, treeListingBytes } from "../../tests/helpers/git-fixture.js";
 import { batchReader } from "./contract-blob-reader.mjs";
 
 export const treeEntryLimit = 512;
 const now = process.hrtime.bigint;
 
-export function parseListing(bytes, prefix, onEntryLimit, onByteLimit) {
+export function parseListing(bytes, prefix, onEntryLimit, onByteLimit, wide = false) {
   const probe = typeof onByteLimit === "function";
-  if (!Buffer.isBuffer(bytes) || !bytes.length || bytes.length > treeListingBytes + Number(probe) ||
+  const budget = listingBudget(probe && wide ? "wide" : probe);
+  if (!Buffer.isBuffer(bytes) || !bytes.length || bytes.length > budget ||
       bytes.at(-1) !== 0 || !isUtf8(bytes)) return null;
   const entries = new Map();
   const directories = new Set();
@@ -36,7 +37,7 @@ export function parseListing(bytes, prefix, onEntryLimit, onByteLimit) {
     entries.set(path, record);
   }
   // Only a complete, validated listing can change policy across tasks.
-  // The extra transport byte or an excess entry never supplies a module.
+  // Extra transport bytes or excess entries never supply a module.
   if (bytes.length > treeListingBytes) {
     onByteLimit();
     return null;
@@ -58,7 +59,7 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths 
   const oversized = new Set();
   let active;
 
-  function load(dir, tree, prefix, probe = false) {
+  function load(dir, tree, prefix, probe = false, transport) {
     // A hint can only suppress an optional listing. The original individual
     // lookup and all source checks still run for every requested module.
     const key = rememberOverflow && JSON.stringify([dir, tree, prefix]);
@@ -75,7 +76,9 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths 
     let bytes;
     try {
       bytes = paths ? f.listPaths(tree, paths, dir) : f.listTree(tree, prefix, dir, probe);
+      if (transport && Buffer.isBuffer(bytes)) transport.received = bytes.length;
     } catch (error) {
+      if (transport) transport.failure = error.code === "ENOBUFS" ? "buffer" : "git";
       // An unavailable or oversized listing falls back to the exact lookup.
       if (!probe && error.code === "ENOBUFS") exceeded("bytes");
       listings.invalid++;
@@ -84,7 +87,7 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths 
       listings.ns += Number(now() - start);
     }
     const entries = parseListing(bytes, prefix, () => exceeded("entries"),
-      probe ? () => exceeded("bytes") : undefined);
+      probe ? () => exceeded("bytes") : undefined, probe === "wide");
     if (!entries || (paths && [...entries.keys()].some((path) => !paths.includes(path)))) {
       listings.invalid++;
       return null;
@@ -116,11 +119,13 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths 
     evidence.update(JSON.stringify([relative(f.root, dir), tree, name, entry]) + "\n");
     return entry;
   };
-  function prime(tree, prefix) {
+  function prime(tree, prefix, { wide = false, transport } = {}) {
     assert.ok(indexed && !paths && !rememberOverflow && !active);
     assert.match(tree, /^[0-9a-f]{40}$/);
     assert.ok(prefix === "src" || prefix === "source");
-    active = { dir: f.repo, tree, prefix, entries: load(f.repo, tree, prefix, true) };
+    const probe = wide ? "wide" : true;
+    if (transport) transport.budget = listingBudget(probe);
+    active = { dir: f.repo, tree, prefix, entries: load(f.repo, tree, prefix, probe, transport) };
     return overflow.bytes ? "bytes" : overflow.entries ? "entries" : null;
   }
   return { reader, stats, overflow, prime, finish() { stats.evidence = evidence.digest("hex"); } };

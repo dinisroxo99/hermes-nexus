@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [72 KiB probe](development/bounded-confirmation-evaluation.md)
+beat the earlier switch in 31 of 32 paired rounds at 73,728 bytes.
+Rejected listings fell from 25 to one per five tasks. One byte above
+the new limit both readers rejected all 25 listings. All 86,400
+contract outcomes matched. The study runs offline and leaves the
+installed reader unchanged.
+
 The [adaptive Git reader](development/overflow-switch-evaluation.md)
 beat fixed path lists in 31 of 32 paired rounds on original directories
 and recursive listings in all 64 at the overflow boundaries. The repeat
