@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [shared-path advisory](development/shared-path-advisory.md) flagged all
+five missed Git conflicts on the 32 previous pairs and five more on 16
+fresh pairs. Counting these hints alongside serialization added four and
+five false alarms respectively. Precision held at 55.6% and 50%. The new
+sample reached the preselected limit of one extra clean merge per recovered
+conflict. These are unverified declarations. The service still requests a
+fresh observation and keeps scheduling and permissions unchanged.
+
 The [parallel task study](development/task-conflict-evaluation.md) compared 32
 pairs with 64 actual Git merges. Nexus recommended serialization for five of
 ten conflicts, giving 55.6% precision and 50% recall. Four alerts were clean
