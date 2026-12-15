@@ -8,6 +8,7 @@ import { isTestPath } from "./test-path.js";
 import { checkStageInputs } from "./workflow-stage-inputs.js";
 import { checkStageReferences } from "./workflow-stage-references.js";
 import { checkStageDependencies } from "./workflow-stage-dependencies.js";
+import { checkStageTransition } from "./workflow-stage-contract.js";
 
 const within = (file, directory) => directory === "." || file === directory || file.startsWith(`${directory}/`);
 const stem = (file) => path.posix.basename(file).replace(/\.[^.]+$/, "").replace(/(?:\.(?:test|spec)|_test|Tests?)$/i, "").replace(/^test_/i, "").toLowerCase();
@@ -180,12 +181,19 @@ function describeStage(section, stage, selected, { indexed, byPath }) {
   if (stage.dependencyStages) {
     section.workflowStage.dependencyStagesSha256 = contextDigest(JSON.stringify(stage.dependencyStages));
   }
+  if (stage.proposedTransition) {
+    section.workflowStage.proposedTransitionSha256 = contextDigest(JSON.stringify(stage.proposedTransition));
+  }
   if (!observed || !section.items.length) return;
   // Keep the result with its evidence so pack trimming cannot strand a positive check.
   const item = section.items[0];
   if (stage.dependencyStages) {
     item.dependencyCheck = checkStageDependencies(stage, { indexed, byPath }, item.excerpt);
     if (item.dependencyCheck.status !== "acyclic") section.status = "partial";
+  }
+  if (stage.proposedTransition) {
+    item.transitionCheck = checkStageTransition(stage, { indexed, byPath }, item.excerpt);
+    if (item.transitionCheck.status !== "declared") section.status = "partial";
   }
   if (!stage.suppliedInputs) return;
   item.inputCheck = checkStageInputs(stage, byPath.get(contextPath).text, item.excerpt);

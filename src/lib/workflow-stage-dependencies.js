@@ -1,24 +1,7 @@
 import { compareContextStrings } from "./project-context-files.js";
-import { readStageDeclaration } from "./workflow-stage-inputs.js";
-import { ambiguousStagePath } from "./workflow-stage-references.js";
+import { observedStage } from "./workflow-stage-contract.js";
 
 const byId = (a, b) => compareContextStrings(a.id, b.id);
-
-function resolve(id, path, observation) {
-  if (!path) return { reason: "missing_binding" };
-  const { indexed, byPath } = observation;
-  const docs = indexed.filter((doc) => doc?.path === path);
-  if (docs.length > 1) return { reason: "ambiguous_document" };
-  const source = byPath.get(path);
-  const [doc] = docs;
-  if (doc?.kind !== "context" || typeof doc.title !== "string" || doc.title.length > 1024 || !source) {
-    return { reason: "not_observed" };
-  }
-  if (ambiguousStagePath(path, byPath.keys())) return { reason: "ambiguous_path" };
-  const declaration = readStageDeclaration(source.text, id, true);
-  if (!declaration.dependsOn) return { reason: declaration.reason ?? "missing_dependencies" };
-  return { sha256: source.sha256, dependsOn: declaration.dependsOn };
-}
 
 // Each valid binding is visited once. A shared predecessor in a diamond is not a cycle.
 // Only an edge to an ancestor on the active path proves a cycle.
@@ -37,9 +20,9 @@ export function checkStageDependencies(stage, observation, excerpt) {
     }
     if (visited.has(id)) return;
     visited.add(id);
-    const result = resolve(id, paths.get(id), observation);
-    if (result.reason) {
-      issues.push({ id, reason: result.reason });
+    const result = observedStage({ id, contextPath: paths.get(id) }, observation, stage);
+    if (!result.dependsOn) {
+      issues.push({ id, reason: result.reason ?? "missing_dependencies" });
       return;
     }
     evidence.push({ id, sha256: result.sha256, dependsOn: result.dependsOn });
