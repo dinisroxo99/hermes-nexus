@@ -97,7 +97,7 @@ The caller decides whether the inputs are satisfied and the workflow may advance
 
 The optional top-level `workflowStage` selects one indexed `CONTEXT.md`
 independently of workspace ancestry. Supply `id` and `contextPath`. The optional
-fields `suppliedInputs` and `inputReferences` enable the checks described below.
+fields `suppliedInputs`, `inputReferences` and `dependencyStages` enable the checks below.
 The ID is a caller-provided label matching `^[a-z][a-z0-9-]{0,63}$`. The path
 must be a canonical project-relative path ending in the exact filename
 `CONTEXT.md` and pass the same source-boundary checks as other context paths.
@@ -155,8 +155,8 @@ identifiers only. Never include input contents or secrets. Invalid caller lists
 return HTTP 400. The request names appear in sorted order under
 `sections.documents.workflowStage.suppliedInputs` as untrusted request data.
 
-The first two `---` delimiter lines enclose a mapping with exactly `stage`
-and `requiredInputs`. The first delimiter must begin the file. The 2,048-byte
+Without dependency checking, the first two `---` delimiter lines enclose a mapping
+with exactly `stage` and `requiredInputs`. The first delimiter begins the file. The 2,048-byte
 UTF-8 bound includes both delimiters and internal line endings. The stage must
 match the request ID. Anchors, aliases, tags, duplicate names or keys, parser
 warnings and unsupported fields invalidate the declaration. No additional
@@ -252,6 +252,75 @@ contents in the reference results. Existing source selection and provenance
 rules still apply to independently selected files. The caller retains
 responsibility for artifact identity, relevance, permissions and execution.
 See the [comparison across four revisions](../development/stage-references.md).
+
+### Optional stage dependency check
+
+Include `workflowStage.dependencyStages` to check the prerequisites reachable
+from the selected stage. Omit it to preserve the preceding behavior. An empty
+array binds only the selected stage, so a self-reference can still be detected.
+
+```json
+{
+  "workflowStage": {
+    "id": "review",
+    "contextPath": "icm/review/CONTEXT.md",
+    "dependencyStages": [
+      { "id": "prepare", "contextPath": "icm/prepare/CONTEXT.md" }
+    ]
+  }
+}
+```
+
+Bind up to 15 additional stages. Each binding must have exactly `id` and
+`contextPath`. The same stage naming and path rules apply. IDs and paths must
+be unique across all bindings including the root. Redacted IDs or redacted
+additional paths are invalid. Malformed requests return HTTP 400. The request
+metadata includes `dependencyStagesSha256`, the SHA-256 of compact JSON sorted by
+ID with keys in `id`, `contextPath` order. Binding a document never selects its
+body, expands a task path or causes a read. Normal selection can include it
+independently.
+
+Each reachable contract must explicitly declare its prerequisites. For example,
+the review document could start with this header.
+
+```markdown
+---
+stage: review
+requiredInputs: []
+dependsOn: [prepare]
+---
+# Review
+```
+
+In the prepare document use `stage: prepare` and `dependsOn: []` for a leaf.
+The existing header and YAML restrictions apply. Up to eight distinct stage
+IDs are allowed per list. A two-field header can still supply an input check
+but leaves dependencies unknown. Each reachable binding needs one indexed
+context document at the exact observed path with the matching stage ID.
+No stage is discovered by guessing a directory or reading prose.
+
+Read `dependencyCheck` on the retained stage item. It disappears with that
+item on count or byte eviction. An unavailable or ambiguous root has no item.
+
+| Status | Evidence |
+|---|---|
+| `acyclic` | All reachable declarations resolved and no path returned to an ancestor. |
+| `cycle` | `cycle` lists the first closed path in depth-first order with sorted prerequisites. Other branches may still have issues. |
+| `unknown` | Some evidence was unavailable and no cycle was proved. |
+
+Outside a proven cycle, `cycle` is null. The sorted `evidence` array reports each
+resolved ID, source SHA-256 and sorted `dependsOn` list once. Unreachable bindings
+are ignored. The first 16 unresolved IDs and reasons appear in `issues`, sorted
+by ID. Check `issueCount` and `issuesTruncated` for overflow. Reasons include
+`missing_binding`, `not_observed`, `ambiguous_document`, `ambiguous_path`,
+`missing_dependencies` and the input declaration errors above. A truncated
+root excerpt yields no graph evidence. An absent observation cannot establish
+that a file is missing on disk.
+
+Cycles and unknowns mark the section partial and the observation incomplete.
+Input and reference checks remain separate. The result describes untrusted
+declarations only. Hermes retains responsibility for execution, grants and
+transitions. See the [paired dependency study](../development/stage-dependencies.md).
 
 ### Versioned output and provenance
 

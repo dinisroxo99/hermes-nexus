@@ -88,6 +88,9 @@ For a registered project, the service can:
   [Input names](docs/project-intelligence/04_ICM_AND_CONTEXT_PACK.md#optional-stage-input-check) ·
   [File references](docs/project-intelligence/04_ICM_AND_CONTEXT_PACK.md#optional-stage-reference-check) ·
   [Comparison across releases](docs/development/stage-references.md)
+- Trace explicit ICM stage dependencies and inspect a closed cycle or unresolved evidence.
+  [Dependency contract](docs/project-intelligence/04_ICM_AND_CONTEXT_PACK.md#optional-stage-dependency-check) ·
+  [Evaluation on two projects](docs/development/stage-dependencies.md)
 - Sync a project's validated run history and observe API usage on selected Kanban workers.
   [Run history](docs/development/run-history.md) · [Worker usage](docs/development/worker-usage-observer.md)
 - Reproduce measured baseline/Nexus experiments and score deterministic questions against a frozen corpus.
