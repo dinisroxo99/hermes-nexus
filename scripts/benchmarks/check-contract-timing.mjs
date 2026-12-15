@@ -6,13 +6,14 @@ import { checkMerge } from "./merge-contract-runner.mjs";
 import { arms, summarizeTiming } from "./timing-statistics.mjs";
 import { decide, expectedRuns, timingCases, timingState } from "./measure-contract-timing.mjs";
 
-function validateRow(state, row, pair, fixture) {
+function validateRow(state, row, pair, fixture, policies) {
   assert.ok(checkMerge(row.git));
   assert.equal(row.runs.base.tree, state.catalogue.tree);
   assert.deepEqual(row.sides.map((side) => side.map((file) => file.path)),
     [pair.left, pair.right].map((id) => [fixture.edits[id][0]]));
   const outcomes = {};
-  for (const arm of arms) {
+  assert.deepEqual(Object.keys(row.decisions), policies);
+  for (const arm of policies) {
     const planned = decide(state, row.sides, arm, row.git.left);
     assert.deepEqual(row.decisions[arm], planned);
     assert.deepEqual(decide(state, [...row.sides].reverse(), arm, row.git.left), planned);
@@ -22,6 +23,7 @@ function validateRow(state, row, pair, fixture) {
   assert.equal(outcomes.full, row.outcome);
   const { full, intact, partial, stale } = row.decisions;
   assert.equal(intact.state, "selected");
+  if (!policies.includes("partial")) return outcomes;
   assert.equal(stale.reason, "revision");
   assert.deepEqual(stale.names, full.names);
   if (full.name === Object.keys(state.checks)[1]) {
@@ -31,16 +33,16 @@ function validateRow(state, row, pair, fixture) {
   return outcomes;
 }
 
-function controls(fixture, catalogue, rows) {
+export function controls(fixture, catalogue, rows, policies = arms) {
   assert.deepEqual([catalogue.project, catalogue.revision], [fixture.project, fixture.revision]);
   assert.deepEqual(rows.map((r) => r.id), fixture.pairs.map((p) => p.id));
   const state = timingState(fixture, catalogue);
   const mismatches = [];
-  const checks = Object.fromEntries(arms.map((arm) => [arm, 0]));
+  const checks = Object.fromEntries(policies.map((arm) => [arm, 0]));
   for (const [i, row] of rows.entries()) {
     const pair = fixture.pairs[i];
-    const verdicts = validateRow(state, row, pair, fixture);
-    for (const arm of arms) {
+    const verdicts = validateRow(state, row, pair, fixture, policies);
+    for (const arm of policies) {
       const { names } = row.decisions[arm];
       checks[arm] += names.length;
       const actual = verdicts[arm];

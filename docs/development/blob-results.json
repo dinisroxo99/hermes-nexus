@@ -1,0 +1,6296 @@
+{
+  "version": 1,
+  "baselineRevision": "ad0ed00c2d166b19a87f6abac1e2e5270630c959",
+  "casesSha256": "9c66f95bd557f390fb97d061058cc5ebb48d7ffcc81385910d16263bd00a65f0",
+  "environment": {
+    "git": "git version 2.43.0",
+    "node": "v22.22.2",
+    "v8": "12.4.254.21-node.39",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "unit": "ns",
+  "results": [
+    {
+      "catalogue": {
+        "project": "d3-array",
+        "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+        "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+        "suites": {
+          "sets": {
+            "sources": {
+              "src/superset.js": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+              "src/subset.js": "8a1c56407ef3d476e67af176b82ac09b2d31f82e"
+            },
+            "hits": {
+              "empty": {
+                "src/superset.js": [
+                  2,
+                  3,
+                  14,
+                  15
+                ],
+                "src/subset.js": []
+              },
+              "absent": {
+                "src/superset.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13,
+                  15,
+                  17,
+                  18,
+                  19
+                ],
+                "src/subset.js": []
+              },
+              "duplicate": {
+                "src/superset.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  17,
+                  18,
+                  19
+                ],
+                "src/subset.js": []
+              },
+              "nan": {
+                "src/superset.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  17,
+                  18,
+                  19
+                ],
+                "src/subset.js": []
+              },
+              "dates": {
+                "src/superset.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  17,
+                  18,
+                  19
+                ],
+                "src/subset.js": []
+              },
+              "subset": {
+                "src/superset.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  17,
+                  18,
+                  19
+                ],
+                "src/subset.js": [
+                  4,
+                  5
+                ]
+              },
+              "nan-subset": {
+                "src/superset.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  17,
+                  18,
+                  19
+                ],
+                "src/subset.js": [
+                  4,
+                  5
+                ]
+              },
+              "missing": {
+                "src/superset.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  15,
+                  17,
+                  18,
+                  19
+                ],
+                "src/subset.js": [
+                  4,
+                  5
+                ]
+              },
+              "iterable": {
+                "src/superset.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  17,
+                  18,
+                  19
+                ],
+                "src/subset.js": [
+                  4,
+                  5
+                ]
+              }
+            }
+          },
+          "grid": {
+            "sources": {
+              "src/ticks.js": "5868d8d20b312bd901fd3bc595d2ea9afdae2a37",
+              "src/nice.js": "579b418c71fcbcd5eeb8173b8599bd93b82c256c"
+            },
+            "hits": {
+              "linear": {
+                "src/ticks.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  30,
+                  31,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  40,
+                  41,
+                  42,
+                  43,
+                  44
+                ],
+                "src/nice.js": []
+              },
+              "reverse": {
+                "src/ticks.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  25,
+                  26,
+                  27,
+                  30,
+                  31,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  37,
+                  39,
+                  43,
+                  44
+                ],
+                "src/nice.js": []
+              },
+              "empty": {
+                "src/ticks.js": [
+                  30,
+                  31,
+                  34,
+                  44
+                ],
+                "src/nice.js": []
+              },
+              "constant": {
+                "src/ticks.js": [
+                  30,
+                  31,
+                  32,
+                  34,
+                  44
+                ],
+                "src/nice.js": []
+              },
+              "outwards": {
+                "src/ticks.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  47,
+                  48,
+                  49
+                ],
+                "src/nice.js": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  16,
+                  17,
+                  18
+                ]
+              },
+              "negative": {
+                "src/ticks.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  47,
+                  48,
+                  49
+                ],
+                "src/nice.js": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  16,
+                  17,
+                  18
+                ]
+              },
+              "fraction": {
+                "src/ticks.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  25,
+                  26,
+                  27,
+                  47,
+                  48,
+                  49
+                ],
+                "src/nice.js": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18
+                ]
+              },
+              "flat": {
+                "src/ticks.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  25,
+                  26,
+                  27,
+                  47,
+                  48,
+                  49
+                ],
+                "src/nice.js": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  18
+                ]
+              },
+              "aligned": {
+                "src/ticks.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  47,
+                  48,
+                  49
+                ],
+                "src/nice.js": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  16,
+                  17,
+                  18
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "sets-a",
+          "git": {
+            "left": "308b295db0e60c55a24e7779f72510b22e5ed201",
+            "right": "5298f02d02cfa6c07c9c309ea2af35c5943c0a25",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "9e389e078013442b24373b9c415e8f5e62bbd755"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "9e389e078013442b24373b9c415e8f5e62bbd755"
+            }
+          },
+          "action": "reobserve",
+          "sides": [
+            [
+              {
+                "path": "src/superset.js",
+                "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+                "after": "2c80dfce7ab50bb0e0cad2cf7d2320c13d8a858f",
+                "lines": [
+                  11
+                ]
+              }
+            ],
+            [
+              {
+                "path": "src/subset.js",
+                "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+                "after": "a18b77c71f1ab93db2317e741c7fa7906a9ef939",
+                "lines": [
+                  4
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "sets",
+              "state": "full",
+              "names": [
+                "empty",
+                "absent",
+                "duplicate",
+                "nan",
+                "dates",
+                "subset",
+                "nan-subset",
+                "missing",
+                "iterable"
+              ]
+            },
+            "intact": {
+              "name": "sets",
+              "state": "selected",
+              "names": [
+                "duplicate",
+                "nan",
+                "dates",
+                "subset",
+                "nan-subset",
+                "missing",
+                "iterable"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "empty": true,
+                "absent": true,
+                "duplicate": true,
+                "nan": true,
+                "dates": true,
+                "subset": true,
+                "nan-subset": true,
+                "missing": true,
+                "iterable": true
+              }
+            },
+            "left": {
+              "tree": "43832a06ac5b360a259fd0713600a37db05eae10",
+              "results": {
+                "empty": true,
+                "absent": true,
+                "duplicate": true,
+                "nan": true,
+                "dates": true,
+                "subset": true,
+                "nan-subset": true,
+                "missing": true,
+                "iterable": true
+              }
+            },
+            "right": {
+              "tree": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+              "results": {
+                "empty": true,
+                "absent": true,
+                "duplicate": true,
+                "nan": true,
+                "dates": true,
+                "subset": true,
+                "nan-subset": true,
+                "missing": true,
+                "iterable": true
+              }
+            },
+            "forward": {
+              "tree": "9e389e078013442b24373b9c415e8f5e62bbd755",
+              "results": {
+                "empty": true,
+                "absent": true,
+                "duplicate": true,
+                "nan": true,
+                "dates": true,
+                "subset": true,
+                "nan-subset": true,
+                "missing": true,
+                "iterable": true
+              }
+            },
+            "reverse": {
+              "tree": "9e389e078013442b24373b9c415e8f5e62bbd755",
+              "results": {
+                "empty": true,
+                "absent": true,
+                "duplicate": true,
+                "nan": true,
+                "dates": true,
+                "subset": true,
+                "nan-subset": true,
+                "missing": true,
+                "iterable": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "sets-b",
+          "git": {
+            "left": "7592b259a8b3f692a76bee21bb566af238939b14",
+            "right": "5298f02d02cfa6c07c9c309ea2af35c5943c0a25",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b"
+            }
+          },
+          "action": "reobserve",
+          "sides": [
+            [
+              {
+                "path": "src/superset.js",
+                "before": "d178e9c24acc926e3bc9b9da4dafe03df57d0ed0",
+                "after": "a7f541207cbf5a99fd49eace5c01ce4a69f8cb4e",
+                "lines": [
+                  11
+                ]
+              }
+            ],
+            [
+              {
+                "path": "src/subset.js",
+                "before": "8a1c56407ef3d476e67af176b82ac09b2d31f82e",
+                "after": "a18b77c71f1ab93db2317e741c7fa7906a9ef939",
+                "lines": [
+                  4
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "sets",
+              "state": "full",
+              "names": [
+                "empty",
+                "absent",
+                "duplicate",
+                "nan",
+                "dates",
+                "subset",
+                "nan-subset",
+                "missing",
+                "iterable"
+              ]
+            },
+            "intact": {
+              "name": "sets",
+              "state": "selected",
+              "names": [
+                "duplicate",
+                "nan",
+                "dates",
+                "subset",
+                "nan-subset",
+                "missing",
+                "iterable"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "empty": true,
+                "absent": true,
+                "duplicate": true,
+                "nan": true,
+                "dates": true,
+                "subset": true,
+                "nan-subset": true,
+                "missing": true,
+                "iterable": true
+              }
+            },
+            "left": {
+              "tree": "0a1ed9143aacf6773d64e5b33b55e6b0b191e10a",
+              "results": {
+                "empty": true,
+                "absent": true,
+                "duplicate": true,
+                "nan": false,
+                "dates": true,
+                "subset": true,
+                "nan-subset": false,
+                "missing": true,
+                "iterable": true
+              }
+            },
+            "right": {
+              "tree": "51660524fd2b5ffbdea63e2b7a95b72d95d3056b",
+              "results": {
+                "empty": true,
+                "absent": true,
+                "duplicate": true,
+                "nan": true,
+                "dates": true,
+                "subset": true,
+                "nan-subset": true,
+                "missing": true,
+                "iterable": true
+              }
+            },
+            "forward": {
+              "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+              "results": {
+                "empty": true,
+                "absent": true,
+                "duplicate": true,
+                "nan": false,
+                "dates": true,
+                "subset": true,
+                "nan-subset": false,
+                "missing": true,
+                "iterable": true
+              }
+            },
+            "reverse": {
+              "tree": "1b6b8749d606c89bbe87b67f2d92111fd952313b",
+              "results": {
+                "empty": true,
+                "absent": true,
+                "duplicate": true,
+                "nan": false,
+                "dates": true,
+                "subset": true,
+                "nan-subset": false,
+                "missing": true,
+                "iterable": true
+              }
+            }
+          },
+          "outcome": "left"
+        },
+        {
+          "id": "grid-a",
+          "git": {
+            "left": "658fafe35a411e68478d97a7cfb153fad2dd27fb",
+            "right": "d51ecd7b24ba8b2d0ef1a92ba7d229a450dc6e69",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff"
+            }
+          },
+          "action": "reobserve",
+          "sides": [
+            [
+              {
+                "path": "src/ticks.js",
+                "before": "5868d8d20b312bd901fd3bc595d2ea9afdae2a37",
+                "after": "81a9f519af8764bdc0bbf9e63414bfbd830b6172",
+                "lines": [
+                  48
+                ]
+              }
+            ],
+            [
+              {
+                "path": "src/nice.js",
+                "before": "579b418c71fcbcd5eeb8173b8599bd93b82c256c",
+                "after": "b982511b60fab7bb8c77006a417028c88d7ba01c",
+                "lines": [
+                  10
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "grid",
+              "state": "full",
+              "names": [
+                "linear",
+                "reverse",
+                "empty",
+                "constant",
+                "outwards",
+                "negative",
+                "fraction",
+                "flat",
+                "aligned"
+              ]
+            },
+            "intact": {
+              "name": "grid",
+              "state": "selected",
+              "names": [
+                "outwards",
+                "negative",
+                "fraction",
+                "flat",
+                "aligned"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "linear": true,
+                "reverse": true,
+                "empty": true,
+                "constant": true,
+                "outwards": true,
+                "negative": true,
+                "fraction": true,
+                "flat": true,
+                "aligned": true
+              }
+            },
+            "left": {
+              "tree": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+              "results": {
+                "linear": true,
+                "reverse": true,
+                "empty": true,
+                "constant": true,
+                "outwards": true,
+                "negative": true,
+                "fraction": true,
+                "flat": true,
+                "aligned": true
+              }
+            },
+            "right": {
+              "tree": "538a56f89c266f5fa75a2cfe077591d73116f66c",
+              "results": {
+                "linear": true,
+                "reverse": true,
+                "empty": true,
+                "constant": true,
+                "outwards": true,
+                "negative": true,
+                "fraction": true,
+                "flat": true,
+                "aligned": true
+              }
+            },
+            "forward": {
+              "tree": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+              "results": {
+                "linear": true,
+                "reverse": true,
+                "empty": true,
+                "constant": true,
+                "outwards": true,
+                "negative": true,
+                "fraction": true,
+                "flat": true,
+                "aligned": true
+              }
+            },
+            "reverse": {
+              "tree": "3fadfcbb102ef078e4f1828a4e43be8ea04d96ff",
+              "results": {
+                "linear": true,
+                "reverse": true,
+                "empty": true,
+                "constant": true,
+                "outwards": true,
+                "negative": true,
+                "fraction": true,
+                "flat": true,
+                "aligned": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "grid-b",
+          "git": {
+            "left": "658fafe35a411e68478d97a7cfb153fad2dd27fb",
+            "right": "c8169d44e673f6452da0b2546cf9d878e4232089",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6"
+            }
+          },
+          "action": "reobserve",
+          "sides": [
+            [
+              {
+                "path": "src/ticks.js",
+                "before": "5868d8d20b312bd901fd3bc595d2ea9afdae2a37",
+                "after": "81a9f519af8764bdc0bbf9e63414bfbd830b6172",
+                "lines": [
+                  48
+                ]
+              }
+            ],
+            [
+              {
+                "path": "src/nice.js",
+                "before": "579b418c71fcbcd5eeb8173b8599bd93b82c256c",
+                "after": "2a4396cdda4bd46b1e3c7a5e15452c0413b92a5f",
+                "lines": [
+                  10
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "grid",
+              "state": "full",
+              "names": [
+                "linear",
+                "reverse",
+                "empty",
+                "constant",
+                "outwards",
+                "negative",
+                "fraction",
+                "flat",
+                "aligned"
+              ]
+            },
+            "intact": {
+              "name": "grid",
+              "state": "selected",
+              "names": [
+                "outwards",
+                "negative",
+                "fraction",
+                "flat",
+                "aligned"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "linear": true,
+                "reverse": true,
+                "empty": true,
+                "constant": true,
+                "outwards": true,
+                "negative": true,
+                "fraction": true,
+                "flat": true,
+                "aligned": true
+              }
+            },
+            "left": {
+              "tree": "66c6e1a3cd3799ce1e7b48f69df872fec2a1d110",
+              "results": {
+                "linear": true,
+                "reverse": true,
+                "empty": true,
+                "constant": true,
+                "outwards": true,
+                "negative": true,
+                "fraction": true,
+                "flat": true,
+                "aligned": true
+              }
+            },
+            "right": {
+              "tree": "2e8aa55d2f07347cc0c459ab9a7ecab0f0eecad9",
+              "results": {
+                "linear": true,
+                "reverse": true,
+                "empty": true,
+                "constant": true,
+                "outwards": false,
+                "negative": false,
+                "fraction": true,
+                "flat": true,
+                "aligned": true
+              }
+            },
+            "forward": {
+              "tree": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+              "results": {
+                "linear": true,
+                "reverse": true,
+                "empty": true,
+                "constant": true,
+                "outwards": false,
+                "negative": false,
+                "fraction": true,
+                "flat": true,
+                "aligned": true
+              }
+            },
+            "reverse": {
+              "tree": "4fd2ca582fed0b58453dbe22e0592fe63d6753e6",
+              "results": {
+                "linear": true,
+                "reverse": true,
+                "empty": true,
+                "constant": true,
+                "outwards": false,
+                "negative": false,
+                "fraction": true,
+                "flat": true,
+                "aligned": true
+              }
+            }
+          },
+          "outcome": "right"
+        }
+      ],
+      "checks": {
+        "full": 36,
+        "intact": 24
+      },
+      "samples": [
+        {
+          "setup": {
+            "total": 106266366,
+            "hits": 0,
+            "entries": 0,
+            "bytes": 0,
+            "bypass": 0,
+            "blob": {
+              "calls": 8,
+              "ns": 14466407
+            },
+            "ls-tree": {
+              "calls": 8,
+              "ns": 15855842
+            },
+            "rev-parse": {
+              "calls": 2,
+              "ns": 3488269
+            },
+            "write-tree": {
+              "calls": 0,
+              "ns": 0
+            }
+          },
+          "rounds": [
+            [
+              {
+                "arm": "full",
+                "total": 285409450,
+                "planning": 28461,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 84891184
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 91402450
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 27625048
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 18474908
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 244488501,
+                "planning": 26779,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 57590700
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 85996546
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 25457665
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 16743599
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 289469727,
+                "planning": 34291123,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 79214520
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 100183233
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 28693908
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21822661
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 337517409,
+                "planning": 44795391,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 134744225
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 93302514
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 29917937
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19126732
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseFull",
+                "total": 270963521,
+                "planning": 16464,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 60281831
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 93287282
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 29180529
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19588408
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 308887492,
+                "planning": 41664928,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 122616455
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 88929442
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 25564835
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 15912133
+                }
+              },
+              {
+                "arm": "full",
+                "total": 281840829,
+                "planning": 15234,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 86055860
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 89326733
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 25422767
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 17573901
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 271988733,
+                "planning": 34216709,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 73531495
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 89832990
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 27951013
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 18991588
+                }
+              }
+            ],
+            [
+              {
+                "arm": "selected",
+                "total": 292795055,
+                "planning": 33153673,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 112015418
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 84909662
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 24529204
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 17013375
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 275366824,
+                "planning": 34613674,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 75443964
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 93778282
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 27181274
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 17546629
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 246552992,
+                "planning": 14239,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 57555490
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 83424478
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 25796996
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 17835226
+                }
+              },
+              {
+                "arm": "full",
+                "total": 267102119,
+                "planning": 14463,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 80173036
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 82970317
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 25494484
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 17849463
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseSelected",
+                "total": 263146243,
+                "planning": 32568734,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 72445019
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 87879053
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 27117120
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19586158
+                }
+              },
+              {
+                "arm": "full",
+                "total": 289379381,
+                "planning": 28636,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 86725741
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 89403888
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 27241550
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 18466667
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 337394153,
+                "planning": 36788993,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 125439566
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 97715717
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 30387699
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20073756
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 288365204,
+                "planning": 13874,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 64289322
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 98834412
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 30662585
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19548276
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseSelected",
+                "total": 320268284,
+                "planning": 41816370,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 88381400
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 107957832
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31426962
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20947888
+                }
+              },
+              {
+                "arm": "full",
+                "total": 320093059,
+                "planning": 20058,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 95044994
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 97280091
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 30192391
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21886288
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 336433877,
+                "planning": 39839704,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 125858592
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 100056897
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 27274137
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 18260790
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 257901170,
+                "planning": 14879,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 58690424
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 88516767
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 26786497
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 16831069
+                }
+              }
+            ],
+            [
+              {
+                "arm": "selected",
+                "total": 311946859,
+                "planning": 38700652,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 120893101
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 88666074
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 25727523
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 16965258
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 323751568,
+                "planning": 36197852,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 86696396
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 109132195
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31401416
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22991693
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 325986787,
+                "planning": 17317,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 74563347
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 111086296
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35422359
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25353013
+                }
+              },
+              {
+                "arm": "full",
+                "total": 290434123,
+                "planning": 14482,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 86466271
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 90457397
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 27849642
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19172361
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseFull",
+                "total": 275844237,
+                "planning": 14913,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 62956572
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 93962884
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 29801327
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 18530585
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 318904048,
+                "planning": 37401606,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 122374597
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 91027547
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 27076262
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 17786248
+                }
+              },
+              {
+                "arm": "full",
+                "total": 299956529,
+                "planning": 17143,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 90170616
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 94539182
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 28398240
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 18282048
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 287764751,
+                "planning": 42681252,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 83154167
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 91039752
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 26919090
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22701265
+                }
+              }
+            ],
+            [
+              {
+                "arm": "full",
+                "total": 280103582,
+                "planning": 14302,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 82690124
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 89336568
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 25048562
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 15632388
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 276866802,
+                "planning": 15744,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 61323533
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 94146240
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 28113115
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19191902
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 294562347,
+                "planning": 37711279,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 79424405
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 99734928
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 27626587
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 18516886
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 353473450,
+                "planning": 43632422,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 134355104
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 102747864
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 29581702
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 18893778
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "setup": {
+            "total": 519119845,
+            "hits": 0,
+            "entries": 0,
+            "bytes": 0,
+            "bypass": 0,
+            "blob": {
+              "calls": 8,
+              "ns": 20834024
+            },
+            "ls-tree": {
+              "calls": 8,
+              "ns": 23972285
+            },
+            "rev-parse": {
+              "calls": 2,
+              "ns": 4845800
+            },
+            "write-tree": {
+              "calls": 0,
+              "ns": 0
+            }
+          },
+          "rounds": [
+            [
+              {
+                "arm": "full",
+                "total": 326188018,
+                "planning": 18686,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 101583182
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 107247539
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 29511130
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23489649
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 297469904,
+                "planning": 15446,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 70794264
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 108832010
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32031787
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21444534
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 328798147,
+                "planning": 48243106,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 98613925
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 114003142
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32438705
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23655726
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 420185755,
+                "planning": 48210214,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 162468593
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 129199968
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37520684
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23825311
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseFull",
+                "total": 341636339,
+                "planning": 17499,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 78256188
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 129241089
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37642064
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23851808
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 396882364,
+                "planning": 47694734,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 152626529
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 120743285
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32786226
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23674207
+                }
+              },
+              {
+                "arm": "full",
+                "total": 365923729,
+                "planning": 31796,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 113429165
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 118924539
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36291619
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25679626
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 372016255,
+                "planning": 58784899,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 111943790
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 130364752
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36623012
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26740304
+                }
+              }
+            ],
+            [
+              {
+                "arm": "selected",
+                "total": 411184764,
+                "planning": 48617218,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 157673958
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 125653833
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37916291
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23398503
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 396546578,
+                "planning": 60095446,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 119886065
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 142413609
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37122694
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25885846
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 341039191,
+                "planning": 19218,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 77815303
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 123944280
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39032338
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25600460
+                }
+              },
+              {
+                "arm": "full",
+                "total": 363163890,
+                "planning": 21151,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 110359125
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 119813351
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37517956
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25576655
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseSelected",
+                "total": 349657732,
+                "planning": 50121020,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 104872516
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 123476401
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33852540
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21213197
+                }
+              },
+              {
+                "arm": "full",
+                "total": 407066160,
+                "planning": 18662,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 133117652
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 130184525
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 41608093
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27304968
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 406476746,
+                "planning": 49852443,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 157408479
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 121098319
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35706755
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21553863
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 353050557,
+                "planning": 18053,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 84091469
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 128632662
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39339262
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26953612
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseSelected",
+                "total": 359342872,
+                "planning": 49265353,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 99106649
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 126689790
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39627578
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25881871
+                }
+              },
+              {
+                "arm": "full",
+                "total": 397205026,
+                "planning": 21447,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 124797451
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 131396336
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39501748
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25058330
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 413727173,
+                "planning": 53147672,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 157462280
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 123079309
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 38465469
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24012990
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 346353003,
+                "planning": 17744,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 80963640
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 124792492
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 39280688
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25995967
+                }
+              }
+            ],
+            [
+              {
+                "arm": "selected",
+                "total": 414151547,
+                "planning": 65286676,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 168581830
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 116298253
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36311854
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24904681
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 327472554,
+                "planning": 48644209,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 94433268
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 116021460
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 30107527
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22222143
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 318753690,
+                "planning": 17135,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 73064766
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 114432657
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36184410
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22085897
+                }
+              },
+              {
+                "arm": "full",
+                "total": 365721438,
+                "planning": 18997,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 116429885
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 121268973
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31911438
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24237476
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseFull",
+                "total": 435783300,
+                "planning": 39317,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 104087467
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 161892097
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 46718533
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 33131179
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 453341753,
+                "planning": 57276762,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 174245113
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 133407407
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 41104900
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 29863020
+                }
+              },
+              {
+                "arm": "full",
+                "total": 392632498,
+                "planning": 17049,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 119847388
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 126997498
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 42068482
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 28257487
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 346950624,
+                "planning": 51255843,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 101507088
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 116116528
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33295716
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27713733
+                }
+              }
+            ],
+            [
+              {
+                "arm": "full",
+                "total": 340610661,
+                "planning": 19515,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 40,
+                  "ns": 103300539
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 113186684
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33228657
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23152310
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 323035179,
+                "planning": 21597,
+                "hits": 12,
+                "entries": 28,
+                "bytes": 22068,
+                "bypass": 0,
+                "blob": {
+                  "calls": 28,
+                  "ns": 74858155
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 115317453
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33155228
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26791304
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 401205827,
+                "planning": 51694290,
+                "hits": 20,
+                "entries": 36,
+                "bytes": 28360,
+                "bypass": 0,
+                "blob": {
+                  "calls": 36,
+                  "ns": 110018519
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 143396675
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 41780731
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26917827
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 384365594,
+                "planning": 55106971,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 56,
+                  "ns": 153607509
+                },
+                "ls-tree": {
+                  "calls": 40,
+                  "ns": 106670811
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34027509
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22962287
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "summaries": [
+        {
+          "summary": {
+            "full": {
+              "calls": {
+                "blob": 40,
+                "ls-tree": 40,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 0,
+              "entries": 0,
+              "bytes": 0,
+              "bypass": 0,
+              "total": {
+                "median": 287394415.5,
+                "p95": 320093059
+              },
+              "planning": {
+                "median": 16188.5,
+                "p95": 28636
+              },
+              "git": {
+                "blob": {
+                  "median": 86261065.5,
+                  "p95": 95044994
+                },
+                "ls-tree": {
+                  "median": 89930642.5,
+                  "p95": 97280091
+                },
+                "rev-parse": {
+                  "median": 27433299,
+                  "p95": 30192391
+                },
+                "write-tree": {
+                  "median": 18374357.5,
+                  "p95": 21886288
+                }
+              },
+              "reads": {
+                "median": 203644930.5,
+                "p95": 222517476
+              },
+              "readFraction": 0.706128707908777
+            },
+            "reuseFull": {
+              "calls": {
+                "blob": 28,
+                "ls-tree": 40,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 12,
+              "entries": 28,
+              "bytes": 22068,
+              "bypass": 0,
+              "total": {
+                "median": 273403879,
+                "p95": 325986787
+              },
+              "planning": {
+                "median": 15328.5,
+                "p95": 26779
+              },
+              "git": {
+                "blob": {
+                  "median": 60802682,
+                  "p95": 74563347
+                },
+                "ls-tree": {
+                  "median": 93625083,
+                  "p95": 111086296
+                },
+                "rev-parse": {
+                  "median": 28646822,
+                  "p95": 35422359
+                },
+                "write-tree": {
+                  "median": 18861243.5,
+                  "p95": 25353013
+                }
+              },
+              "reads": {
+                "median": 183166265,
+                "p95": 221072002
+              },
+              "readFraction": 0.6756963872834837
+            },
+            "selected": {
+              "calls": {
+                "blob": 56,
+                "ls-tree": 40,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 0,
+              "entries": 0,
+              "bytes": 0,
+              "bypass": 0,
+              "total": {
+                "median": 327668962.5,
+                "p95": 353473450
+              },
+              "planning": {
+                "median": 39270178,
+                "p95": 44795391
+              },
+              "git": {
+                "blob": {
+                  "median": 124028010.5,
+                  "p95": 134744225
+                },
+                "ls-tree": {
+                  "median": 92165030.5,
+                  "p95": 102747864
+                },
+                "rev-parse": {
+                  "median": 27175199.5,
+                  "p95": 30387699
+                },
+                "write-tree": {
+                  "median": 18023519,
+                  "p95": 20073756
+                }
+              },
+              "reads": {
+                "median": 246834016,
+                "p95": 266684670
+              },
+              "readFraction": 0.756813791281609
+            },
+            "reuseSelected": {
+              "calls": {
+                "blob": 36,
+                "ls-tree": 40,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 20,
+              "entries": 36,
+              "bytes": 28360,
+              "bypass": 0,
+              "total": {
+                "median": 288617239,
+                "p95": 323751568
+              },
+              "planning": {
+                "median": 35405763,
+                "p95": 42681252
+              },
+              "git": {
+                "blob": {
+                  "median": 79319462.5,
+                  "p95": 88381400
+                },
+                "ls-tree": {
+                  "median": 96756605,
+                  "p95": 109132195
+                },
+                "rev-parse": {
+                  "median": 27788800,
+                  "p95": 31426962
+                },
+                "write-tree": {
+                  "median": 20267023,
+                  "p95": 22991693
+                }
+              },
+              "reads": {
+                "median": 203949464.5,
+                "p95": 227766194
+              },
+              "readFraction": 0.7076189340691034
+            }
+          },
+          "reuse": {
+            "full": {
+              "wins": 7,
+              "medianSaving": 15713217.5,
+              "cumulative": [
+                40920949,
+                51798257,
+                72347384,
+                73361561,
+                135553450,
+                100000786,
+                124113078,
+                127349858
+              ],
+              "passes": true
+            },
+            "selected": {
+              "wins": 7,
+              "medianSaving": 34019028,
+              "cumulative": [
+                48047682,
+                84946441,
+                102374672,
+                176622582,
+                192788175,
+                180983466,
+                212122763,
+                271033866
+              ],
+              "passes": true
+            }
+          },
+          "selection": {
+            "fresh": {
+              "wins": 0,
+              "medianSaving": -26369799.5,
+              "warm": [
+                -52107959,
+                -79154622,
+                -104847558,
+                -152862330,
+                -169203148,
+                -190715884,
+                -209663403,
+                -283033271
+              ],
+              "cold": [
+                -158374325,
+                -185420988,
+                -211113924,
+                -259128696,
+                -275469514,
+                -296982250,
+                -315929769,
+                -389299637
+              ],
+              "sustainedFrom": null,
+              "passesTime": false
+            },
+            "reused": {
+              "wins": 2,
+              "medianSaving": -14808029.5,
+              "warm": [
+                -44981226,
+                -46006438,
+                -74820270,
+                -49601309,
+                -111968423,
+                -109733204,
+                -121653718,
+                -139349263
+              ],
+              "cold": [
+                -151247592,
+                -152272804,
+                -181086636,
+                -155867675,
+                -218234789,
+                -215999570,
+                -227920084,
+                -245615629
+              ],
+              "sustainedFrom": null,
+              "passesTime": false
+            }
+          }
+        },
+        {
+          "summary": {
+            "full": {
+              "calls": {
+                "blob": 40,
+                "ls-tree": 40,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 0,
+              "entries": 0,
+              "bytes": 0,
+              "bypass": 0,
+              "total": {
+                "median": 365822583.5,
+                "p95": 407066160
+              },
+              "planning": {
+                "median": 19256,
+                "p95": 31796
+              },
+              "git": {
+                "blob": {
+                  "median": 114929525,
+                  "p95": 133117652
+                },
+                "ls-tree": {
+                  "median": 120541162,
+                  "p95": 131396336
+                },
+                "rev-parse": {
+                  "median": 36904787.5,
+                  "p95": 42068482
+                },
+                "write-tree": {
+                  "median": 25317492.5,
+                  "p95": 28257487
+                }
+              },
+              "reads": {
+                "median": 269127809.5,
+                "p95": 304910270
+              },
+              "readFraction": 0.7380478372464758
+            },
+            "reuseFull": {
+              "calls": {
+                "blob": 28,
+                "ls-tree": 40,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 12,
+              "entries": 28,
+              "bytes": 22068,
+              "bypass": 0,
+              "total": {
+                "median": 341337765,
+                "p95": 435783300
+              },
+              "planning": {
+                "median": 17898.5,
+                "p95": 39317
+              },
+              "git": {
+                "blob": {
+                  "median": 78035745.5,
+                  "p95": 104087467
+                },
+                "ls-tree": {
+                  "median": 124368386,
+                  "p95": 161892097
+                },
+                "rev-parse": {
+                  "median": 38337201,
+                  "p95": 46718533
+                },
+                "write-tree": {
+                  "median": 25798213.5,
+                  "p95": 33131179
+                }
+              },
+              "reads": {
+                "median": 242914370.5,
+                "p95": 312698097
+              },
+              "readFraction": 0.7088554279832351
+            },
+            "selected": {
+              "calls": {
+                "blob": 56,
+                "ls-tree": 40,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 0,
+              "entries": 0,
+              "bytes": 0,
+              "bypass": 0,
+              "total": {
+                "median": 412455968.5,
+                "p95": 453341753
+              },
+              "planning": {
+                "median": 51500057.5,
+                "p95": 65286676
+              },
+              "git": {
+                "blob": {
+                  "median": 157568119,
+                  "p95": 174245113
+                },
+                "ls-tree": {
+                  "median": 122088814,
+                  "p95": 133407407
+                },
+                "rev-parse": {
+                  "median": 36916269,
+                  "p95": 41104900
+                },
+                "write-tree": {
+                  "median": 23749759,
+                  "p95": 29863020
+                }
+              },
+              "reads": {
+                "median": 320099497.5,
+                "p95": 348757420
+              },
+              "readFraction": 0.773885106535578
+            },
+            "reuseSelected": {
+              "calls": {
+                "blob": 36,
+                "ls-tree": 40,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 20,
+              "entries": 36,
+              "bytes": 28360,
+              "bypass": 0,
+              "total": {
+                "median": 354500302,
+                "p95": 401205827
+              },
+              "planning": {
+                "median": 50688431.5,
+                "p95": 60095446
+              },
+              "git": {
+                "blob": {
+                  "median": 103189802,
+                  "p95": 119886065
+                },
+                "ls-tree": {
+                  "median": 125083095.5,
+                  "p95": 143396675
+                },
+                "rev-parse": {
+                  "median": 35237776,
+                  "p95": 41780731
+                },
+                "write-tree": {
+                  "median": 25883858.5,
+                  "p95": 27713733
+                }
+              },
+              "reads": {
+                "median": 263812737,
+                "p95": 299422368
+              },
+              "readFraction": 0.7417486677989982
+            }
+          },
+          "reuse": {
+            "full": {
+              "wins": 7,
+              "medianSaving": 26502752,
+              "cumulative": [
+                28718114,
+                53005504,
+                75130203,
+                129145806,
+                179997829,
+                226965577,
+                183814775,
+                201390257
+              ],
+              "passes": true
+            },
+            "selected": {
+              "wins": 7,
+              "medianSaving": 55601657.5,
+              "cumulative": [
+                91387608,
+                116253717,
+                130891903,
+                187710917,
+                242095218,
+                328774211,
+                435165340,
+                418325107
+              ],
+              "passes": true
+            }
+          },
+          "selection": {
+            "fresh": {
+              "wins": 1,
+              "medianSaving": -45887903.5,
+              "warm": [
+                -93997737,
+                -124956372,
+                -172977246,
+                -172387832,
+                -188909979,
+                -237340088,
+                -298049343,
+                -341804276
+              ],
+              "cold": [
+                -613117582,
+                -644076217,
+                -692097091,
+                -691507677,
+                -708029824,
+                -756459933,
+                -817169188,
+                -860924121
+              ],
+              "sustainedFrom": null,
+              "passesTime": false
+            },
+            "reused": {
+              "wins": 2,
+              "medianSaving": -21684892.5,
+              "warm": [
+                -31328243,
+                -61708159,
+                -117215546,
+                -113822721,
+                -126812590,
+                -135531454,
+                -46698778,
+                -124869426
+              ],
+              "cold": [
+                -550448088,
+                -580828004,
+                -636335391,
+                -632942566,
+                -645932435,
+                -654651299,
+                -565818623,
+                -643989271
+              ],
+              "sustainedFrom": null,
+              "passesTime": false
+            }
+          }
+        }
+      ],
+      "mismatches": [],
+      "repeatable": {
+        "full": true,
+        "selected": true
+      }
+    },
+    {
+      "catalogue": {
+        "project": "ramda",
+        "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+        "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+        "suites": {
+          "center": {
+            "sources": {
+              "source/mean.js": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+              "source/median.js": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a"
+            },
+            "hits": {
+              "mean": {
+                "source/mean.js": [
+                  22,
+                  23
+                ],
+                "source/median.js": []
+              },
+              "single": {
+                "source/mean.js": [
+                  22,
+                  23
+                ],
+                "source/median.js": []
+              },
+              "empty": {
+                "source/mean.js": [
+                  22,
+                  23
+                ],
+                "source/median.js": []
+              },
+              "curried": {
+                "source/mean.js": [],
+                "source/median.js": []
+              },
+              "odd": {
+                "source/mean.js": [
+                  22,
+                  23
+                ],
+                "source/median.js": [
+                  23,
+                  24,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32
+                ]
+              },
+              "even": {
+                "source/mean.js": [
+                  22,
+                  23
+                ],
+                "source/median.js": [
+                  23,
+                  24,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32
+                ]
+              },
+              "median-empty": {
+                "source/mean.js": [],
+                "source/median.js": [
+                  23,
+                  24,
+                  25,
+                  26,
+                  32
+                ]
+              },
+              "negative": {
+                "source/mean.js": [
+                  22,
+                  23
+                ],
+                "source/median.js": [
+                  23,
+                  24,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32
+                ]
+              },
+              "copy": {
+                "source/mean.js": [
+                  22,
+                  23
+                ],
+                "source/median.js": [
+                  23,
+                  24,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32
+                ]
+              }
+            }
+          },
+          "keys": {
+            "sources": {
+              "source/prop.js": "e1be288c9534334eea39ef6570ea9a609aec51e4",
+              "source/pluck.js": "319afb2584253dcaf34eccd927b5da1aa414df34"
+            },
+            "hits": {
+              "nullish": {
+                "source/prop.js": [
+                  29,
+                  30,
+                  31,
+                  33
+                ],
+                "source/pluck.js": []
+              },
+              "missing": {
+                "source/prop.js": [
+                  29,
+                  30,
+                  31,
+                  33
+                ],
+                "source/pluck.js": []
+              },
+              "named": {
+                "source/prop.js": [
+                  29,
+                  32,
+                  33
+                ],
+                "source/pluck.js": []
+              },
+              "curried": {
+                "source/prop.js": [
+                  29,
+                  32,
+                  33
+                ],
+                "source/pluck.js": []
+              },
+              "negative": {
+                "source/prop.js": [
+                  29,
+                  32,
+                  33
+                ],
+                "source/pluck.js": []
+              },
+              "empty": {
+                "source/prop.js": [],
+                "source/pluck.js": [
+                  34,
+                  35
+                ]
+              },
+              "column": {
+                "source/prop.js": [
+                  29,
+                  32,
+                  33
+                ],
+                "source/pluck.js": [
+                  34,
+                  35
+                ]
+              },
+              "last": {
+                "source/prop.js": [
+                  29,
+                  32,
+                  33
+                ],
+                "source/pluck.js": [
+                  34,
+                  35
+                ]
+              },
+              "strings": {
+                "source/prop.js": [
+                  29,
+                  32,
+                  33
+                ],
+                "source/pluck.js": [
+                  34,
+                  35
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "center-a",
+          "git": {
+            "left": "94a09b9f7be9d37a01bd4d2ffb7daac5e5650d75",
+            "right": "2d85a15df27e8056527f5d156b767eae28996ed8",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "58f4c846a745f9a1f71af01e335d003508d6a057"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "58f4c846a745f9a1f71af01e335d003508d6a057"
+            }
+          },
+          "action": "revalidate",
+          "sides": [
+            [
+              {
+                "path": "source/mean.js",
+                "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+                "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe",
+                "lines": [
+                  22
+                ]
+              }
+            ],
+            [
+              {
+                "path": "source/median.js",
+                "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+                "after": "1fede40ac8d4c8c962061f0b65d9256ae867f1e0",
+                "lines": [
+                  31
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "center",
+              "state": "full",
+              "names": [
+                "mean",
+                "single",
+                "empty",
+                "curried",
+                "odd",
+                "even",
+                "median-empty",
+                "negative",
+                "copy"
+              ]
+            },
+            "intact": {
+              "name": "center",
+              "state": "selected",
+              "names": [
+                "mean",
+                "single",
+                "empty",
+                "odd",
+                "even",
+                "negative",
+                "copy"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "mean": true,
+                "single": true,
+                "empty": true,
+                "curried": true,
+                "odd": true,
+                "even": true,
+                "median-empty": true,
+                "negative": true,
+                "copy": true
+              }
+            },
+            "left": {
+              "tree": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+              "results": {
+                "mean": true,
+                "single": true,
+                "empty": true,
+                "curried": true,
+                "odd": true,
+                "even": true,
+                "median-empty": true,
+                "negative": true,
+                "copy": true
+              }
+            },
+            "right": {
+              "tree": "7dcd54217c3c3f987ab5c7379ba865b6e6d1a621",
+              "results": {
+                "mean": true,
+                "single": true,
+                "empty": true,
+                "curried": true,
+                "odd": true,
+                "even": true,
+                "median-empty": true,
+                "negative": true,
+                "copy": true
+              }
+            },
+            "forward": {
+              "tree": "58f4c846a745f9a1f71af01e335d003508d6a057",
+              "results": {
+                "mean": true,
+                "single": true,
+                "empty": true,
+                "curried": true,
+                "odd": true,
+                "even": true,
+                "median-empty": true,
+                "negative": true,
+                "copy": true
+              }
+            },
+            "reverse": {
+              "tree": "58f4c846a745f9a1f71af01e335d003508d6a057",
+              "results": {
+                "mean": true,
+                "single": true,
+                "empty": true,
+                "curried": true,
+                "odd": true,
+                "even": true,
+                "median-empty": true,
+                "negative": true,
+                "copy": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "center-b",
+          "git": {
+            "left": "94a09b9f7be9d37a01bd4d2ffb7daac5e5650d75",
+            "right": "1fa982a97186f6f5ea33c1116b848a25a7b855ed",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "02b4d24a833ad4cc968738bb54425de5a692b201"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "02b4d24a833ad4cc968738bb54425de5a692b201"
+            }
+          },
+          "action": "revalidate",
+          "sides": [
+            [
+              {
+                "path": "source/mean.js",
+                "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+                "after": "22c715f58767eb3dcf9ba5d11c5c8d33bfbe0ebe",
+                "lines": [
+                  22
+                ]
+              }
+            ],
+            [
+              {
+                "path": "source/median.js",
+                "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+                "after": "1fe7a48c0683f67b2b1d83b1ae4b4e8c7f1fcbf3",
+                "lines": [
+                  31
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "center",
+              "state": "full",
+              "names": [
+                "mean",
+                "single",
+                "empty",
+                "curried",
+                "odd",
+                "even",
+                "median-empty",
+                "negative",
+                "copy"
+              ]
+            },
+            "intact": {
+              "name": "center",
+              "state": "selected",
+              "names": [
+                "mean",
+                "single",
+                "empty",
+                "odd",
+                "even",
+                "negative",
+                "copy"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "mean": true,
+                "single": true,
+                "empty": true,
+                "curried": true,
+                "odd": true,
+                "even": true,
+                "median-empty": true,
+                "negative": true,
+                "copy": true
+              }
+            },
+            "left": {
+              "tree": "0082a0f8edc134c9fc5c03ffda7d7663b5365893",
+              "results": {
+                "mean": true,
+                "single": true,
+                "empty": true,
+                "curried": true,
+                "odd": true,
+                "even": true,
+                "median-empty": true,
+                "negative": true,
+                "copy": true
+              }
+            },
+            "right": {
+              "tree": "127917f232652e5e3288b53be9c141116890207e",
+              "results": {
+                "mean": true,
+                "single": true,
+                "empty": true,
+                "curried": true,
+                "odd": true,
+                "even": true,
+                "median-empty": true,
+                "negative": true,
+                "copy": true
+              }
+            },
+            "forward": {
+              "tree": "02b4d24a833ad4cc968738bb54425de5a692b201",
+              "results": {
+                "mean": true,
+                "single": true,
+                "empty": true,
+                "curried": true,
+                "odd": false,
+                "even": true,
+                "median-empty": true,
+                "negative": false,
+                "copy": true
+              }
+            },
+            "reverse": {
+              "tree": "02b4d24a833ad4cc968738bb54425de5a692b201",
+              "results": {
+                "mean": true,
+                "single": true,
+                "empty": true,
+                "curried": true,
+                "odd": false,
+                "even": true,
+                "median-empty": true,
+                "negative": false,
+                "copy": true
+              }
+            }
+          },
+          "outcome": "interaction"
+        },
+        {
+          "id": "keys-a",
+          "git": {
+            "left": "8b9a9802bd031846da9157a97af3a677107011d7",
+            "right": "e3ab0d2acdcf9c2f9d2838a9469997ffbc2fc1e7",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "7d5e29bb0786dcf041264e58272be7ecb1759fdf"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "7d5e29bb0786dcf041264e58272be7ecb1759fdf"
+            }
+          },
+          "action": "revalidate",
+          "sides": [
+            [
+              {
+                "path": "source/prop.js",
+                "before": "e1be288c9534334eea39ef6570ea9a609aec51e4",
+                "after": "70dccf3bf50e272082a75dd9e4b37c3b44ced3c9",
+                "lines": [
+                  32
+                ]
+              }
+            ],
+            [
+              {
+                "path": "source/pluck.js",
+                "before": "319afb2584253dcaf34eccd927b5da1aa414df34",
+                "after": "003a356f13c419fa15458c0f5c507594b96748b7",
+                "lines": [
+                  34
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "keys",
+              "state": "full",
+              "names": [
+                "nullish",
+                "missing",
+                "named",
+                "curried",
+                "negative",
+                "empty",
+                "column",
+                "last",
+                "strings"
+              ]
+            },
+            "intact": {
+              "name": "keys",
+              "state": "selected",
+              "names": [
+                "named",
+                "curried",
+                "negative",
+                "empty",
+                "column",
+                "last",
+                "strings"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "nullish": true,
+                "missing": true,
+                "named": true,
+                "curried": true,
+                "negative": true,
+                "empty": true,
+                "column": true,
+                "last": true,
+                "strings": true
+              }
+            },
+            "left": {
+              "tree": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+              "results": {
+                "nullish": true,
+                "missing": true,
+                "named": true,
+                "curried": true,
+                "negative": true,
+                "empty": true,
+                "column": true,
+                "last": true,
+                "strings": true
+              }
+            },
+            "right": {
+              "tree": "7bc34bfb59edc39dd586e4f362215017caebc3da",
+              "results": {
+                "nullish": true,
+                "missing": true,
+                "named": true,
+                "curried": true,
+                "negative": true,
+                "empty": true,
+                "column": true,
+                "last": true,
+                "strings": true
+              }
+            },
+            "forward": {
+              "tree": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+              "results": {
+                "nullish": true,
+                "missing": true,
+                "named": true,
+                "curried": true,
+                "negative": true,
+                "empty": true,
+                "column": true,
+                "last": true,
+                "strings": true
+              }
+            },
+            "reverse": {
+              "tree": "7d5e29bb0786dcf041264e58272be7ecb1759fdf",
+              "results": {
+                "nullish": true,
+                "missing": true,
+                "named": true,
+                "curried": true,
+                "negative": true,
+                "empty": true,
+                "column": true,
+                "last": true,
+                "strings": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "keys-b",
+          "git": {
+            "left": "8b9a9802bd031846da9157a97af3a677107011d7",
+            "right": "8c415fd0295d16bbd15704e63ac190b51b05f10e",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29"
+            }
+          },
+          "action": "revalidate",
+          "sides": [
+            [
+              {
+                "path": "source/prop.js",
+                "before": "e1be288c9534334eea39ef6570ea9a609aec51e4",
+                "after": "70dccf3bf50e272082a75dd9e4b37c3b44ced3c9",
+                "lines": [
+                  32
+                ]
+              }
+            ],
+            [
+              {
+                "path": "source/pluck.js",
+                "before": "319afb2584253dcaf34eccd927b5da1aa414df34",
+                "after": "c0e78e1a94f6acb4f151054d0d4684168caa2453",
+                "lines": [
+                  34
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "keys",
+              "state": "full",
+              "names": [
+                "nullish",
+                "missing",
+                "named",
+                "curried",
+                "negative",
+                "empty",
+                "column",
+                "last",
+                "strings"
+              ]
+            },
+            "intact": {
+              "name": "keys",
+              "state": "selected",
+              "names": [
+                "named",
+                "curried",
+                "negative",
+                "empty",
+                "column",
+                "last",
+                "strings"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "nullish": true,
+                "missing": true,
+                "named": true,
+                "curried": true,
+                "negative": true,
+                "empty": true,
+                "column": true,
+                "last": true,
+                "strings": true
+              }
+            },
+            "left": {
+              "tree": "9cad1a110689f2522d3fc5a05eceab09b7293b37",
+              "results": {
+                "nullish": true,
+                "missing": true,
+                "named": true,
+                "curried": true,
+                "negative": true,
+                "empty": true,
+                "column": true,
+                "last": true,
+                "strings": true
+              }
+            },
+            "right": {
+              "tree": "845be008d5724e7227abd062a0f0471310bf830e",
+              "results": {
+                "nullish": true,
+                "missing": true,
+                "named": true,
+                "curried": true,
+                "negative": true,
+                "empty": true,
+                "column": true,
+                "last": false,
+                "strings": false
+              }
+            },
+            "forward": {
+              "tree": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+              "results": {
+                "nullish": true,
+                "missing": true,
+                "named": true,
+                "curried": true,
+                "negative": true,
+                "empty": true,
+                "column": true,
+                "last": false,
+                "strings": false
+              }
+            },
+            "reverse": {
+              "tree": "a103c0b9101d773eb6f5d13310e154aa9d7d9f29",
+              "results": {
+                "nullish": true,
+                "missing": true,
+                "named": true,
+                "curried": true,
+                "negative": true,
+                "empty": true,
+                "column": true,
+                "last": false,
+                "strings": false
+              }
+            }
+          },
+          "outcome": "right"
+        }
+      ],
+      "checks": {
+        "full": 36,
+        "intact": 28
+      },
+      "samples": [
+        {
+          "setup": {
+            "total": 413275493,
+            "hits": 0,
+            "entries": 0,
+            "bytes": 0,
+            "bypass": 0,
+            "blob": {
+              "calls": 44,
+              "ns": 101620842
+            },
+            "ls-tree": {
+              "calls": 44,
+              "ns": 108566969
+            },
+            "rev-parse": {
+              "calls": 2,
+              "ns": 4318213
+            },
+            "write-tree": {
+              "calls": 0,
+              "ns": 0
+            }
+          },
+          "rounds": [
+            [
+              {
+                "arm": "full",
+                "total": 2441721595,
+                "planning": 18758,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1062570832
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1119913934
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33155433
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24099739
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 1797870055,
+                "planning": 20115,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 520948782
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1036475121
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33016451
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22847444
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 1875292755,
+                "planning": 44242953,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 538858466
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1081717010
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35002025
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19583059
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2291861529,
+                "planning": 46528181,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1016961784
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1025006248
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32560993
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20968039
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseFull",
+                "total": 1748773333,
+                "planning": 18737,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 492273148
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1009878480
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 29364920
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21081478
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2525247141,
+                "planning": 42217812,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1117520542
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1123590624
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36866011
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22620301
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2431541822,
+                "planning": 26218,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1047244859
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1097734887
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31019102
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20594753
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 1935554538,
+                "planning": 44216790,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 542165010
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1106771750
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34118068
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23130942
+                }
+              }
+            ],
+            [
+              {
+                "arm": "selected",
+                "total": 2342917835,
+                "planning": 43979023,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1019518794
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1035879223
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32440285
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22727742
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 1967505902,
+                "planning": 47794370,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 531793828
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1130440159
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33290859
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22057382
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 1937214283,
+                "planning": 28607,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 528792097
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1098871801
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 38597117
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23711362
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2360440132,
+                "planning": 17506,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 989492694
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1054261227
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34343336
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22432265
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseSelected",
+                "total": 1899500390,
+                "planning": 45838533,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 519369153
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1070453154
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32266391
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22981846
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2410806283,
+                "planning": 19577,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1006171572
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1074847831
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33657132
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23049940
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2570667004,
+                "planning": 43969536,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1096051709
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1126240754
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33619866
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24712322
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 2032241441,
+                "planning": 17962,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 547063722
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1138810260
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33815277
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20711246
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseSelected",
+                "total": 1892588438,
+                "planning": 46040770,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 511438361
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1053899933
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31316087
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 18793361
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2587643295,
+                "planning": 19431,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1056795366
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1142800822
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34153433
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24092872
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2641856078,
+                "planning": 45650336,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1114258878
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1135639903
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34597175
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25135103
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 1948132529,
+                "planning": 18109,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 508969889
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1076614172
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 30758728
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20824516
+                }
+              }
+            ],
+            [
+              {
+                "arm": "selected",
+                "total": 2448413690,
+                "planning": 50757110,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1015628919
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1048829356
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32679040
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23404654
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 2328151663,
+                "planning": 42994768,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 602278248
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1285679415
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37807053
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23818088
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 1901979610,
+                "planning": 20765,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 487633059
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1038187944
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34467964
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21613281
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2865603031,
+                "planning": 18154,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1158010955
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1247853727
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36917326
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20874130
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseFull",
+                "total": 1954752192,
+                "planning": 19744,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 502819084
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1048551085
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35641752
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23665799
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2664786972,
+                "planning": 41104386,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1079515954
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1133834475
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35479496
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24258802
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2564859245,
+                "planning": 19778,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1023118022
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1093988632
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34094154
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24282194
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 2281022043,
+                "planning": 70332099,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 607191775
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1203250297
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34964817
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23765086
+                }
+              }
+            ],
+            [
+              {
+                "arm": "full",
+                "total": 2723234431,
+                "planning": 17914,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1071728838
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1161577661
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 37187604
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23949807
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 2130359202,
+                "planning": 17960,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 520427437
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1143730898
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33089240
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24093487
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 2057659312,
+                "planning": 51935685,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 532297347
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1073849995
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31577956
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22699877
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2887532261,
+                "planning": 47152110,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1154190935
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1212135174
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33152073
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20400360
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "setup": {
+            "total": 282200662,
+            "hits": 0,
+            "entries": 0,
+            "bytes": 0,
+            "bypass": 0,
+            "blob": {
+              "calls": 44,
+              "ns": 92137988
+            },
+            "ls-tree": {
+              "calls": 44,
+              "ns": 101615559
+            },
+            "rev-parse": {
+              "calls": 2,
+              "ns": 4579680
+            },
+            "write-tree": {
+              "calls": 0,
+              "ns": 0
+            }
+          },
+          "rounds": [
+            [
+              {
+                "arm": "full",
+                "total": 2316918271,
+                "planning": 23231,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 993691922
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1067723668
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33088263
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22670094
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 2026462171,
+                "planning": 14783,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 556965016
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1192242019
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34677630
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22236384
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 1940434925,
+                "planning": 45625401,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 540559331
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1129061177
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34229959
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 27961924
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2376003170,
+                "planning": 36521700,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1035747081
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1067901751
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35846265
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22513248
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseFull",
+                "total": 1828152637,
+                "planning": 16110,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 495180370
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1064226537
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33864308
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21524746
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2372732152,
+                "planning": 36024337,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1036645153
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1068751811
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31066761
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19440022
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2379551153,
+                "planning": 21597,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1008639105
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1077584097
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34154884
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23506398
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 1838597779,
+                "planning": 44284575,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 508444145
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1050653713
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35139478
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23787246
+                }
+              }
+            ],
+            [
+              {
+                "arm": "selected",
+                "total": 2297829165,
+                "planning": 38098472,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 989339473
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1020080613
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31496653
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 18710327
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 1759611949,
+                "planning": 36626841,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 485726512
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 996103534
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31717433
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19507136
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 1942651530,
+                "planning": 16135,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 537821965
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1091749488
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32437870
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21664787
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2496476122,
+                "planning": 26926,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1040239212
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1111573005
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36925592
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24675588
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseSelected",
+                "total": 1838793945,
+                "planning": 47735218,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 504984963
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1026554427
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 30349540
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21964537
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2274622254,
+                "planning": 25829,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 932877195
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1009356437
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35234706
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 25972564
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2507990111,
+                "planning": 38123111,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1053444867
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1108959416
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32340485
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21056451
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 1979244533,
+                "planning": 16834,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 518123753
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1110455571
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34045217
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20389108
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseSelected",
+                "total": 2026528865,
+                "planning": 42288345,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 530515575
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1135396448
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36159086
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24094559
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2321818901,
+                "planning": 19702,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 947009340
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1022223985
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31844978
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 23379343
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2365433782,
+                "planning": 39773141,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 982841994
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1023296052
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33229001
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19542591
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 2045270953,
+                "planning": 17322,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 527285590
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1137772752
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32394932
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22130044
+                }
+              }
+            ],
+            [
+              {
+                "arm": "selected",
+                "total": 2495683205,
+                "planning": 36492365,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1029498909
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1076351598
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 33443114
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24605289
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 1930430890,
+                "planning": 35764485,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 527140654
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1031344433
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31418126
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20848735
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 1875544134,
+                "planning": 18020,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 459741764
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1037627930
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31115317
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22086007
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2554355336,
+                "planning": 16357,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1010235253
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1114366203
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 34773339
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 22018689
+                }
+              }
+            ],
+            [
+              {
+                "arm": "reuseFull",
+                "total": 2073181825,
+                "planning": 18747,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 519187629
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1132835239
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 32875762
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20760427
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2735164261,
+                "planning": 77244738,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 1129716636
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1147229617
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 36186143
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 26947512
+                }
+              },
+              {
+                "arm": "full",
+                "total": 2442618501,
+                "planning": 16750,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 963278435
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1051819326
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 29938482
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 20384602
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 2064137147,
+                "planning": 46766477,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 526845132
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1104689455
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 29784786
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21486500
+                }
+              }
+            ],
+            [
+              {
+                "arm": "full",
+                "total": 2683978419,
+                "planning": 20730,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 400,
+                  "ns": 1045559477
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1151882370
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 35629472
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 28269842
+                }
+              },
+              {
+                "arm": "reuseFull",
+                "total": 2045448449,
+                "planning": 18500,
+                "hits": 198,
+                "entries": 202,
+                "bytes": 152738,
+                "bypass": 0,
+                "blob": {
+                  "calls": 202,
+                  "ns": 496580644
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1071777832
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 31726415
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 24111929
+                }
+              },
+              {
+                "arm": "reuseSelected",
+                "total": 2018277454,
+                "planning": 39700802,
+                "hits": 206,
+                "entries": 210,
+                "bytes": 159444,
+                "bypass": 0,
+                "blob": {
+                  "calls": 210,
+                  "ns": 500459016
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1067260033
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 29962730
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 21228066
+                }
+              },
+              {
+                "arm": "selected",
+                "total": 2471544364,
+                "planning": 43958576,
+                "hits": 0,
+                "entries": 0,
+                "bytes": 0,
+                "bypass": 0,
+                "blob": {
+                  "calls": 416,
+                  "ns": 976561121
+                },
+                "ls-tree": {
+                  "calls": 400,
+                  "ns": 1032039359
+                },
+                "rev-parse": {
+                  "calls": 12,
+                  "ns": 30827660
+                },
+                "write-tree": {
+                  "calls": 8,
+                  "ns": 19503637
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "summaries": [
+        {
+          "summary": {
+            "full": {
+              "calls": {
+                "blob": 400,
+                "ls-tree": 400,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 0,
+              "entries": 0,
+              "bytes": 0,
+              "bypass": 0,
+              "total": {
+                "median": 2503290420,
+                "p95": 2865603031
+              },
+              "planning": {
+                "median": 19094.5,
+                "p95": 26218
+              },
+              "git": {
+                "blob": {
+                  "median": 1052020112.5,
+                  "p95": 1158010955
+                },
+                "ls-tree": {
+                  "median": 1108824410.5,
+                  "p95": 1247853727
+                },
+                "rev-parse": {
+                  "median": 34123793.5,
+                  "p95": 37187604
+                },
+                "write-tree": {
+                  "median": 23499873.5,
+                  "p95": 24282194
+                }
+              },
+              "reads": {
+                "median": 2195819523.5,
+                "p95": 2442782008
+              },
+              "readFraction": 0.8673977059081677
+            },
+            "reuseFull": {
+              "calls": {
+                "blob": 202,
+                "ls-tree": 400,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 198,
+              "entries": 202,
+              "bytes": 152738,
+              "bypass": 0,
+              "total": {
+                "median": 1942673406,
+                "p95": 2130359202
+              },
+              "planning": {
+                "median": 19240.5,
+                "p95": 28607
+              },
+              "git": {
+                "blob": {
+                  "median": 514698663,
+                  "p95": 547063722
+                },
+                "ls-tree": {
+                  "median": 1062582628.5,
+                  "p95": 1143730898
+                },
+                "rev-parse": {
+                  "median": 33452258.5,
+                  "p95": 38597117
+                },
+                "write-tree": {
+                  "median": 22230362.5,
+                  "p95": 24093487
+                }
+              },
+              "reads": {
+                "median": 1603391571.5,
+                "p95": 1719689259
+              },
+              "readFraction": 0.8393325753375982
+            },
+            "selected": {
+              "calls": {
+                "blob": 416,
+                "ls-tree": 400,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 0,
+              "entries": 0,
+              "bytes": 0,
+              "bypass": 0,
+              "total": {
+                "median": 2547957072.5,
+                "p95": 2887532261
+              },
+              "planning": {
+                "median": 44814679.5,
+                "p95": 50757110
+              },
+              "git": {
+                "blob": {
+                  "median": 1087783831.5,
+                  "p95": 1154190935
+                },
+                "ls-tree": {
+                  "median": 1124915689,
+                  "p95": 1212135174
+                },
+                "rev-parse": {
+                  "median": 33385969.5,
+                  "p95": 36866011
+                },
+                "write-tree": {
+                  "median": 23066198,
+                  "p95": 25135103
+                }
+              },
+              "reads": {
+                "median": 2252371127,
+                "p95": 2399478182
+              },
+              "readFraction": 0.8700707999459238
+            },
+            "reuseSelected": {
+              "calls": {
+                "blob": 210,
+                "ls-tree": 400,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 206,
+              "entries": 210,
+              "bytes": 159444,
+              "bypass": 0,
+              "total": {
+                "median": 1951530220,
+                "p95": 2328151663
+              },
+              "planning": {
+                "median": 45939651.5,
+                "p95": 70332099
+              },
+              "git": {
+                "blob": {
+                  "median": 535577906.5,
+                  "p95": 607191775
+                },
+                "ls-tree": {
+                  "median": 1094244380,
+                  "p95": 1285679415
+                },
+                "rev-parse": {
+                  "median": 33704463.5,
+                  "p95": 37807053
+                },
+                "write-tree": {
+                  "median": 22840861.5,
+                  "p95": 23818088
+                }
+              },
+              "reads": {
+                "median": 1669316164.5,
+                "p95": 1925764716
+              },
+              "readFraction": 0.8413848458256217
+            }
+          },
+          "reuse": {
+            "full": {
+              "wins": 8,
+              "medianSaving": 624808909.5,
+              "cumulative": [
+                643851540,
+                1326620029,
+                1749845878,
+                2128410720,
+                2767921486,
+                3731544907,
+                4341651960,
+                4934527189
+              ],
+              "passes": true
+            },
+            "selected": {
+              "wins": 8,
+              "medianSaving": 503130688.5,
+              "cumulative": [
+                416568774,
+                1006261377,
+                1381673310,
+                2052839924,
+                2802107564,
+                2922369591,
+                3306134520,
+                4136007469
+              ],
+              "passes": true
+            }
+          },
+          "selection": {
+            "fresh": {
+              "wins": 3,
+              "medianSaving": -73959051,
+              "warm": [
+                149860066,
+                56154747,
+                73677044,
+                -86183677,
+                -140396460,
+                276792881,
+                176865154,
+                12567324
+              ],
+              "cold": [
+                -263415427,
+                -357120746,
+                -339598449,
+                -499459170,
+                -553671953,
+                -136482612,
+                -236410339,
+                -400708169
+              ],
+              "sustainedFrom": null,
+              "passesTime": false
+            },
+            "reused": {
+              "wins": 3,
+              "medianSaving": -53857159.5,
+              "warm": [
+                -77422700,
+                -264203905,
+                -294495524,
+                -161754473,
+                -106210382,
+                -532382435,
+                -858652286,
+                -785952396
+              ],
+              "cold": [
+                -490698193,
+                -677479398,
+                -707771017,
+                -575029966,
+                -519485875,
+                -945657928,
+                -1271927779,
+                -1199227889
+              ],
+              "sustainedFrom": null,
+              "passesTime": false
+            }
+          }
+        },
+        {
+          "summary": {
+            "full": {
+              "calls": {
+                "blob": 400,
+                "ls-tree": 400,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 0,
+              "entries": 0,
+              "bytes": 0,
+              "bypass": 0,
+              "total": {
+                "median": 2411084827,
+                "p95": 2683978419
+              },
+              "planning": {
+                "median": 21163.5,
+                "p95": 26926
+              },
+              "git": {
+                "blob": {
+                  "median": 1001165513.5,
+                  "p95": 1045559477
+                },
+                "ls-tree": {
+                  "median": 1072653882.5,
+                  "p95": 1151882370
+                },
+                "rev-parse": {
+                  "median": 34464111.5,
+                  "p95": 36925592
+                },
+                "write-tree": {
+                  "median": 23442870.5,
+                  "p95": 28269842
+                }
+              },
+              "reads": {
+                "median": 2107440969.5,
+                "p95": 2233071319
+              },
+              "readFraction": 0.8638600890896653
+            },
+            "reuseFull": {
+              "calls": {
+                "blob": 202,
+                "ls-tree": 400,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 198,
+              "entries": 202,
+              "bytes": 152738,
+              "bypass": 0,
+              "total": {
+                "median": 2002853352,
+                "p95": 2073181825
+              },
+              "planning": {
+                "median": 17078,
+                "p95": 18747
+              },
+              "git": {
+                "blob": {
+                  "median": 518655691,
+                  "p95": 556965016
+                },
+                "ls-tree": {
+                  "median": 1101102529.5,
+                  "p95": 1192242019
+                },
+                "rev-parse": {
+                  "median": 32656816,
+                  "p95": 34677630
+                },
+                "write-tree": {
+                  "median": 21875397,
+                  "p95": 24111929
+                }
+              },
+              "reads": {
+                "median": 1662316932,
+                "p95": 1783884665
+              },
+              "readFraction": 0.8354039019953201
+            },
+            "selected": {
+              "calls": {
+                "blob": 416,
+                "ls-tree": 400,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 0,
+              "entries": 0,
+              "bytes": 0,
+              "bypass": 0,
+              "total": {
+                "median": 2423773767,
+                "p95": 2735164261
+              },
+              "planning": {
+                "median": 38110791.5,
+                "p95": 77244738
+              },
+              "git": {
+                "blob": {
+                  "median": 1032622995,
+                  "p95": 1129716636
+                },
+                "ls-tree": {
+                  "median": 1068326781,
+                  "p95": 1147229617
+                },
+                "rev-parse": {
+                  "median": 32784743,
+                  "p95": 36186143
+                },
+                "write-tree": {
+                  "median": 20299521,
+                  "p95": 26947512
+                }
+              },
+              "reads": {
+                "median": 2137878673,
+                "p95": 2313132396
+              },
+              "readFraction": 0.8685409899617881
+            },
+            "reuseSelected": {
+              "calls": {
+                "blob": 210,
+                "ls-tree": 400,
+                "rev-parse": 12,
+                "write-tree": 8
+              },
+              "hits": 206,
+              "entries": 210,
+              "bytes": 159444,
+              "bypass": 0,
+              "total": {
+                "median": 1935432907.5,
+                "p95": 2064137147
+              },
+              "planning": {
+                "median": 43286460,
+                "p95": 47735218
+              },
+              "git": {
+                "blob": {
+                  "median": 517644638.5,
+                  "p95": 540559331
+                },
+                "ls-tree": {
+                  "median": 1058956873,
+                  "p95": 1135396448
+                },
+                "rev-parse": {
+                  "median": 31567779.5,
+                  "p95": 36159086
+                },
+                "write-tree": {
+                  "median": 21725518.5,
+                  "p95": 27961924
+                }
+              },
+              "reads": {
+                "median": 1595959557.5,
+                "p95": 1703850467
+              },
+              "readFraction": 0.8383379706664111
+            }
+          },
+          "reuse": {
+            "full": {
+              "wins": 8,
+              "medianSaving": 460417596,
+              "cumulative": [
+                290456100,
+                841854616,
+                1395679208,
+                1691056929,
+                1967604877,
+                2646416079,
+                3015852755,
+                3654382725
+              ],
+              "passes": true
+            },
+            "selected": {
+              "wins": 8,
+              "medianSaving": 536175794.5,
+              "cumulative": [
+                435568245,
+                969702618,
+                1507919834,
+                2177116000,
+                2516020917,
+                3081273232,
+                3752300346,
+                4205567256
+              ],
+              "passes": true
+            }
+          },
+          "selection": {
+            "fresh": {
+              "wins": 4,
+              "medianSaving": -18397940,
+              "warm": [
+                -59084899,
+                -52265898,
+                146381059,
+                -86986798,
+                -130601679,
+                -71929548,
+                -364475308,
+                -152041253
+              ],
+              "cold": [
+                -341285561,
+                -334466560,
+                -135819603,
+                -369187460,
+                -412802341,
+                -354130210,
+                -646675970,
+                -434241915
+              ],
+              "sustainedFrom": null,
+              "passesTime": false
+            },
+            "reused": {
+              "wins": 6,
+              "medianSaving": 22956541.5,
+              "warm": [
+                86027246,
+                75582104,
+                258621685,
+                399072273,
+                417814361,
+                362927605,
+                371972283,
+                399143278
+              ],
+              "cold": [
+                -196173416,
+                -206618558,
+                -23578977,
+                116871611,
+                135613699,
+                80726943,
+                89771621,
+                116942616
+              ],
+              "sustainedFrom": 4,
+              "passesTime": true
+            }
+          }
+        }
+      ],
+      "mismatches": [],
+      "repeatable": {
+        "full": true,
+        "selected": true
+      }
+    }
+  ],
+  "controlsPass": true
+}

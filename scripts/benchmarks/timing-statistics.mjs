@@ -3,8 +3,13 @@ import assert from "node:assert/strict";
 export const arms = ["full", "intact", "partial", "stale"];
 
 // Each ordered pair occurs once as adjacent arms in the first four rounds.
-const square = arms.map((_, i) => [0, 1, 3, 2].map((j) => arms[(i + j) % 4]));
-export const orders = [...square, ...[...square].reverse()];
+export function balancedOrders(strategies) {
+  assert.equal(new Set(strategies).size, 4);
+  assert.equal(strategies.length, 4);
+  const square = strategies.map((_, i) => [0, 1, 3, 2].map((j) => strategies[(i + j) % 4]));
+  return [...square, ...[...square].reverse()];
+}
+export const orders = balancedOrders(arms);
 
 export function distribution(values) {
   assert.ok(values.length > 0 && values.every(Number.isSafeInteger));

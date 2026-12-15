@@ -66,12 +66,12 @@ export function decide(state, sides, arm, other) {
   return { name, ...choice };
 }
 
-function probe(state) {
+export function probe(state, policies = arms) {
   return (f, drafts, { final, expected }) => {
     assert.deepEqual(expected, [state.revision, state.revision]);
     const sides = changeSets(f, drafts, final.observed, state.revision);
     const decisions = {};
-    for (const arm of arms) {
+    for (const arm of policies) {
       decisions[arm] = decide(state, sides, arm, drafts.left);
       assert.deepEqual(decide(state, [...sides].reverse(), arm, drafts.left), decisions[arm]);
     }
@@ -89,7 +89,7 @@ function plan(f, state, { row, finalDrafts }, arm) {
   return { choice, suite: { entries: suite.entries, expressions } };
 }
 
-async function timedBatch(f, state, trials, arm) {
+export async function timedBatch(f, state, trials, arm) {
   const start = now();
   const plans = trials.map((trial) => plan(f, state, trial, arm));
   const ready = now();
@@ -102,7 +102,7 @@ async function timedBatch(f, state, trials, arm) {
   return { plans, results, timing: { arm, planning: Number(ready - start), total: Number(end - start) } };
 }
 
-function referenceRows(trials, reference) {
+export function referenceRows(trials, reference) {
   return trials.map(({ row }, i) => {
     const { git, prediction, id, ranges } = row;
     assert.ok(checkMerge(git));
@@ -125,7 +125,7 @@ export function expectedRuns(row, names) {
   return subset;
 }
 
-function verifyBatch(rows, { timing, plans, results }) {
+export function verifyBatch(rows, { timing, plans, results }) {
   assert.equal(results.length, rows.length);
   for (const [i, row] of rows.entries()) {
     const choice = row.decisions[timing.arm];

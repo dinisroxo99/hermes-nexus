@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [Git read study](development/blob-evaluation.md) measured eight new
+pairs. Reusing verified bytes within one clone and batch won 60 of 64
+paired comparisons. With full checks, cumulative time fell by 5.5–6.8%
+on d3-array and 18.8–24.2% on Ramda. All observed failures survived.
+Selecting checks offered no consistent additional saving. This is a
+disposable benchmark with fresh VMs per tree and no runtime cache.
+
 The [timing study](development/timing-evaluation.md) compared full checks
 with intact, partial and stale coverage on eight new pairs. All observed
 failures survived selection. Only intact coverage on d3-array saved time
