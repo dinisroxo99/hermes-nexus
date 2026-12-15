@@ -90,7 +90,6 @@ async function prepare(f, spec, references) {
     const binding = { project: spec.project, revision: spec.revision, tree: runs.base.tree };
     inputs.push({ id, suite, binding, trial: { reference: binding, row, drafts, groups: [suite], expected: [runs] } });
   }
-  checkReference(spec, references);
   return inputs;
 }
 
@@ -98,6 +97,8 @@ export async function measureSequences(f, spec, progress, experiment) {
   const references = [], rounds = [], graphs = [];
   Object.assign(progress, { phase: "reference", references, rounds, graphs });
   const prepared = await prepare(f, spec, references);
+  if (experiment?.verifyFixture) experiment.verifyFixture(prepared, references);
+  else checkReference(spec, references);
   const inputs = experiment ? experiment.indices.map((i) => prepared[i]) : prepared;
   const schedule = experiment?.orders ?? orders;
   async function sequence(arm) {
@@ -107,7 +108,7 @@ export async function measureSequences(f, spec, progress, experiment) {
     let slot;
     for (const [i, { id, binding, suite, trial }] of inputs.entries()) {
       progress.task = id;
-      if (arm === "individual") {
+      if (arm === "individual" || arm === "recursive") {
         samples.push(await runLimitArm(f, trial, arm, progress));
         continue;
       }
