@@ -10,14 +10,18 @@ import { batchReader } from "./contract-blob-reader.mjs";
 export const treeEntryLimit = 512;
 const now = process.hrtime.bigint;
 
-export function parseListing(bytes, prefix) {
+export function parseListing(bytes, prefix, onEntryLimit) {
   if (!Buffer.isBuffer(bytes) || !bytes.length || bytes.length > treeListingBytes ||
       bytes.at(-1) !== 0 || !isUtf8(bytes)) return null;
   const entries = new Map();
   const directories = new Set();
   for (const record of bytes.toString("utf8", 0, bytes.length - 1).split("\0")) {
     const match = /^100644 blob ([0-9a-f]{40})\t([a-zA-Z0-9_./-]+)$/.exec(record);
-    if (!match || /^0+$/.test(match[1]) || entries.size >= treeEntryLimit) return null;
+    if (!match || /^0+$/.test(match[1])) return null;
+    if (entries.size >= treeEntryLimit) {
+      onEntryLimit?.();
+      return null;
+    }
     const path = match[2];
     if (path.length > 256 || !path.startsWith(prefix + "/") || entries.has(path) || directories.has(path)) return null;
     const parts = path.split("/");
@@ -33,28 +37,42 @@ export function parseListing(bytes, prefix) {
   return entries;
 }
 
-export function treeReader(f, { reuse, indexed }) {
+export function treeReader(f, { reuse, indexed, rememberOverflow = false }) {
   const { reader, stats } = batchReader(f, reuse);
   const individual = reader.git;
   const evidence = createHash("sha256");
   const listings = { calls: 0, ns: 0, invalid: 0, bytes: 0, entries: 0, served: 0, missing: 0 };
   stats.listings = listings;
+  const overflow = { entries: 0, bytes: 0, skipped: 0 };
+  const oversized = new Set();
   let active;
 
   function load(dir, tree, prefix) {
+    // A hint can only suppress an optional listing. The original individual
+    // lookup and all source checks still run for every requested module.
+    const key = rememberOverflow && JSON.stringify([dir, tree, prefix]);
+    if (key && oversized.has(key)) {
+      overflow.skipped++;
+      return null;
+    }
+    function exceeded(limit) {
+      overflow[limit]++;
+      if (key && oversized.size < 5) oversized.add(key);
+    }
     listings.calls++;
     const start = now();
     let bytes;
     try {
       bytes = f.listTree(tree, prefix, dir);
-    } catch {
+    } catch (error) {
       // An unavailable or oversized listing falls back to the exact lookup.
+      if (error.code === "ENOBUFS") exceeded("bytes");
       listings.invalid++;
       return null;
     } finally {
       listings.ns += Number(now() - start);
     }
-    const entries = parseListing(bytes, prefix);
+    const entries = parseListing(bytes, prefix, () => exceeded("entries"));
     if (!entries) {
       listings.invalid++;
       return null;
@@ -86,5 +104,5 @@ export function treeReader(f, { reuse, indexed }) {
     evidence.update(JSON.stringify([relative(f.root, dir), tree, name, entry]) + "\n");
     return entry;
   };
-  return { reader, stats, finish() { stats.evidence = evidence.digest("hex"); } };
+  return { reader, stats, overflow, finish() { stats.evidence = evidence.digest("hex"); } };
 }
