@@ -45,12 +45,14 @@ test("task-conflicts HTTP computes symmetric overlap from live scopes and refuse
   assert.equal(forward.status, 200);
   const data = forward.payload.data;
   assert.equal(data.severity, "high", JSON.stringify(data));
+  assert.equal(Object.hasOwn(data, "sharedPathAdvisory"), false);
   assert.ok(data.overlaps.some((item) => item.path === "src/one.ts"));
   assert.deepEqual((await f.post({ left: right, right: left })).payload.data, data);
   const stale = { ...right, expectedRevision: { ...right.expectedRevision, commitSha: "1".repeat(40) } };
   const result = await f.post({ left, right: stale });
   assert.equal(result.status, 200);
   assert.equal(result.payload.data.findingState, "not_evaluated");
+  assert.equal(Object.hasOwn(result.payload.data, "sharedPathAdvisory"), false);
   assert.deepEqual(result.payload.data.overlaps, []);
 });
 
@@ -79,6 +81,7 @@ test("task-conflicts HTTP requires distinct task intents and rejects client evid
   const main = await f.post({ left, right });
   assert.equal(main.status, 200);
   assert.equal(main.payload.data.findingState, "not_evaluated");
+  assert.equal(Object.hasOwn(main.payload.data, "sharedPathAdvisory"), false);
   for (const body of [{ left, right: left }, { left }, { left, right, scope: {} },
     { left, right: { ...right, impact: {} } }, { left, right: { ...right, projectId: "Other" } }]) {
     const refused = await f.post(body);
@@ -207,6 +210,58 @@ test("late changes to the first sibling discard the entire pair instead of retur
   f.worktree("right");
   const left = f.intent("a", "left"), right = f.intent("b", "right");
   moveCheckout = () => { f.write("late.ts", "export const late = 1;", firstTree); f.commit("move left", firstTree); };
+  const changed = await f.post({ left, right });
+  assert.equal(changed.status, 409);
+  assert.equal(changed.payload.error, "impact_sources_changed");
+  assert.equal(Object.hasOwn(changed.payload, "data"), false);
+});
+
+test("a real scope budget refusal adds only a symmetric untrusted path hint", async (t) => {
+  const f = await fixture(t);
+  f.worktree("left");
+  f.worktree("right");
+  const left = { ...f.intent("fix", "left"), limits: { compactBytes: 1 } };
+  const right = f.intent("review", "right");
+  const { status, payload } = await f.post({ left, right });
+  assert.equal(status, 200);
+  const data = payload.data;
+  assert.deepEqual(data.sharedPathAdvisory, {
+    kind: "shared_declared_paths", declaredOnly: true, trust: "untrusted_request_text", revalidationRequired: true,
+    paths: [{ path: "src/one.ts", observedOnBoth: true }], totalPaths: 1, truncated: false
+  });
+  assert.equal(data.status, "not_evaluated");
+  assert.equal(data.findingState, "not_evaluated");
+  assert.equal(data.severity, null);
+  assert.equal(data.recommendedAction, "reobserve");
+  assert.deepEqual(data.reasons, ["scope_rejected"]);
+  assert.deepEqual(data.overlaps, []);
+  assert.deepEqual(data.revalidation, { required: true, distinctCommits: null });
+  assert.deepEqual((await f.post({ left: right, right: left })).payload.data, data);
+  const stale = { ...right, expectedRevision: { ...right.expectedRevision, commitSha: "1".repeat(40) } };
+  for (const other of [stale, f.intent("other", "right", "src/unrelated.ts")]) {
+    const result = await f.post({ left, right: other });
+    assert.equal(result.status, 200);
+    assert.equal(Object.hasOwn(result.payload.data, "sharedPathAdvisory"), false);
+  }
+  const forged = { ...right, sharedPathAdvisory: data.sharedPathAdvisory };
+  assert.equal((await f.post({ left, right: forged })).status, 400);
+});
+
+test("a checkout moving before the last advisory check invalidates the response", async (t) => {
+  let calls = 0;
+  const f = await fixture(t, {
+    buildProjectImpact(id, request, options) {
+      if (++calls === 4) {
+        f.write("late.ts", "export const late = 1;", secondTree);
+        f.commit("move right", secondTree);
+      }
+      return buildProjectImpact(id, request, options);
+    }
+  });
+  f.worktree("left");
+  const secondTree = f.worktree("right");
+  const left = { ...f.intent("a", "left"), limits: { compactBytes: 1 } };
+  const right = f.intent("b", "right");
   const changed = await f.post({ left, right });
   assert.equal(changed.status, 409);
   assert.equal(changed.payload.error, "impact_sources_changed");
