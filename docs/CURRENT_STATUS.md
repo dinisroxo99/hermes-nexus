@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [coverage fallback experiment](development/fallback-evaluation.md)
+measured insertions, moves and multi-file changes on 26 fresh pairs.
+Partial profiles hid five of eight interactions when the selector trusted
+the remaining hits. Checking each suite against its pinned record retained
+all eight interactions and ten isolated failures. The verified policy
+requested 216 of 238 checks on intact coverage, 232 with one damaged
+suite per pair and all 238 on a revision mismatch. Keep it offline.
+
 The [contract selection study](development/selection-evaluation.md)
 compared 20 fresh task pairs. Keeping checks that reached either changed
 line retained all six interactions and six isolated regressions. Requests

@@ -119,11 +119,17 @@ retained all six interactions and six isolated regressions with 96 of
 both lines missed one of each. Both rules returned unknown on all 20
 withheld catalogues. Keep this single-line experiment offline.
 
-Next, test selection on fresh insertions, moved code and changes spanning
-multiple files. Include stale and partial coverage, isolated regressions
-on both sides and changes to control flow. Compare full-suite fallback
-cost and missed interactions. Keep the textual Git comparison separate
-and preserve serialization, scheduling, grants and online behavior.
+The [fallback study](../../docs/development/fallback-evaluation.md)
+used 26 fresh task pairs. Checking each suite against trusted coverage
+recovered five of eight interactions missed with a damaged trace.
+Verified selection preserved all ten isolated failures. After profiling,
+the saving with partial coverage was two of 1,190 executions.
+
+Next, measure elapsed time and profiling amortization on fresh suites
+and repeated batches. Compare running all checks with verified selection
+on intact, partial and stale coverage. Record setup costs, unfavorable
+results and correctness separately. Keep the experiment offline and
+preserve the textual oracle, serialization, scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
