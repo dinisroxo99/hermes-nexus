@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "edits": {
+        "rounded-range": ["src/range.js","Math.ceil((stop - start) / step)","Math.round((stop - start) / step)"],
+        "short-range": ["src/range.js","Math.ceil((stop - start) / step)","Math.floor((stop - start) / step)"],
+        "right-first": ["src/pairs.js","return [a, b];","return [b, a];"],
+        "named-pair": ["src/pairs.js","return [a, b];","return {a, b};"],
+        "empty-matrix": ["src/transpose.js","matrix.length)) return [];","matrix.length)) return null;"],
+        "missing-matrix": ["src/transpose.js","matrix.length)) return [];","matrix.length)) return undefined;"],
+        "copy-zip": ["src/zip.js","transpose(arguments)","transpose(Array.from(arguments))"],
+        "min-null": ["src/min.js","return min;","return min ?? null;"],
+        "define-min": ["src/min.js","let min;","let min = undefined;"],
+        "shuffle-range": ["src/shuffle.js","let m = i1 - (i0 = +i0);","let m = Math.max(0, i1 - (i0 = +i0));"],
+        "copy-shuffle": ["src/shuffle.js","return array;","return array.slice();"],
+        "double-sum": ["src/cumsum.js","var sum = 0, index = 0;","let sum = 0, index = 0;"],
+        "permute-fallback": ["src/permute.js","key => source[key]","key => source[key] ?? null"],
+        "max-null": ["src/max.js","return max;","return max ?? null;"]
+      },
+      "pairs": [
+        ["rounding","competing",["rounded-range"],["short-range"]],
+        ["pair-format","competing",["right-first","permute-fallback"],["named-pair"]],
+        ["matrix","competing",["empty-matrix"],["missing-matrix"]],
+        ["min-bounds","separate-hunks",["min-null"],["define-min"]],
+        ["shuffle-bounds","separate-hunks",["shuffle-range"],["copy-shuffle"]],
+        ["sum-local","identical",["double-sum"],["double-sum","max-null"]],
+        ["transpose-zip","direct-import",["empty-matrix"],["copy-zip"]],
+        ["max-range","different",["max-null"],["short-range"]]
+      ]
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "edits": {
+        "negative-range": ["test/range.js","eq(R.range(4, 7), [4, 5, 6]);","eq(R.range(-2, 1), [-2, -1, 0]);"],
+        "single-range": ["test/range.js","eq(R.range(4, 7), [4, 5, 6]);","eq(R.range(2, 3), [2]);"],
+        "negative-divisor": ["test/modulo.js","eq(R.modulo(100, 3), 1);","eq(R.modulo(100, -3), 1);"],
+        "equal-divisor": ["test/modulo.js","eq(R.modulo(100, 3), 1);","eq(R.modulo(3, 3), 0);"],
+        "strict-clamp": ["source/clamp.js","if (min > max)","if (min >= max)"],
+        "finite-clamp": ["source/clamp.js","if (min > max)","if (!isFinite(min) || !isFinite(max) || min > max)"],
+        "low-clamp": ["test/clamp.js","eq(R.clamp(1, 10, 0), 1);","eq(R.clamp(1, 10, -1), 1);"],
+        "high-clamp": ["test/clamp.js","eq(R.clamp(1, 10, 20), 10);","eq(R.clamp(1, 10, Infinity), 10);"],
+        "take-large": ["test/take.js","eq(R.take(3, [1, 2]), [1, 2]);","eq(R.take(4, [1, 2]), [1, 2]);"],
+        "take-negative": ["test/take.js","eq(R.take(-1, [1, 2, 3]), [1, 2, 3]);","eq(R.take(-3, [1, 2]), [1, 2]);"],
+        "negate-decimal": ["test/negate.js","eq(R.negate(-1), 1);","eq(R.negate(-0.5), 0.5);"],
+        "cast-negate": ["source/negate.js","return -n;","return -Number(n);"],
+        "modulo-zero": ["source/modulo.js","return a % b;","return b === 0 ? null : a % b;"],
+        "nan-defined": ["test/isNil.js","eq(R.isNil(0), false);","eq(R.isNil(NaN), false);"],
+        "reverse-empty": ["test/not.js","eq(R.not(1), false);","eq(R.not([]), false);"]
+      },
+      "pairs": [
+        ["range-examples","competing",["negative-range"],["single-range"]],
+        ["modulo-examples","competing",["negative-divisor"],["equal-divisor"]],
+        ["clamp-guards","competing",["strict-clamp"],["finite-clamp"]],
+        ["clamp-bounds","separate-hunks",["low-clamp"],["high-clamp"]],
+        ["take-bounds","separate-hunks",["take-large"],["take-negative"]],
+        ["negate-examples","identical",["negate-decimal"],["negate-decimal","cast-negate"]],
+        ["numeric-operators","different",["cast-negate"],["modulo-zero"]],
+        ["truthiness","different",["nan-defined"],["reverse-empty"]]
+      ]
+    }
+  ]
+}
