@@ -1,0 +1,462 @@
+{
+  "format": "nexus-feedback-startup-proposals-v1",
+  "cohort": "7b",
+  "manifestSha256": "a167114f657d828c939909e47239f051021a972f26e7af7d9efa42877bf211a2",
+  "acceptanceSha256": "900400aa1dc0b888407fa2b50bffc8fa2527a03b8c36d081d7e83b98b9b9ac44",
+  "probesSha256": "c83b93498791b5b9cbad9d22b7bc403e6087b3d4e47d5e47e62bede20ae4feec",
+  "protocolSha256": "f37f354ff1f48d82a291ac60dbb3735c288a574f87eb63fd59af84f4d4f7ae3a",
+  "grammarTemplateSha256": "f91af2d6d2a1a0fbfccfca15d46cbd939853871a0d709c8bfe69d672b7526ac7",
+  "firstProposalsSha256": {
+    "1.5b": "bbb03734bdae1b23b2c85b8e9653f661caf611d629ec9e2124c1bc55c65f6b93",
+    "7b": "79c0a6e5789e99583ff34e2c023db5803e95db6c9305fc97005056cac1c0fc88"
+  },
+  "feedbackProbeSha256": "cbe363babd65ba4e4da869c8887f0dc97a6342cba2baae12df4aa4aa3b87d1b5",
+  "feedbackProtocolSha256": "0118c2824e39d4ff4d2e0873c457795377a9d27bece09762b2181733b83b3505",
+  "initialProposalsSha256": "712c3f29a3b0adb600007b5dd0729a4a4936a915ab5d57f438a034fad1477b35",
+  "startupProtocolSha256": "c1d9af39e2483e187a6e4cb5b981ad6fd44dbcc6bb9c3922f0736ca5aba916d3",
+  "serverHealthPollLimit": 600,
+  "rows": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-leastindex",
+      "arm": "review",
+      "repeat": 1,
+      "sessionId": "feedback-startup-7b-d3-leastindex-review",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "initialSessionId": "feedback-7b-d3-leastindex-review",
+      "promptSha256": "7fad6a3d1052311e96b0d3527ed059048591de2dce23651e6c448299729b4b35",
+      "grammarSha256": "35eb90f17bfc1956151d5994e8821261bac5c5095342b51d5c8963e57dbac0f0",
+      "evidenceSha256": "4032e9077d030575f760e23a12ac00c1904972fdb5d6a99fccc8e880ebb564d2",
+      "evidenceBytes": 346,
+      "evidenceTokens": 88,
+      "startupSeconds": 47.33,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "provider: min ==-1\ncaller: result ==-1",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 94.516,
+      "usage": {
+        "sessionId": "feedback-startup-7b-d3-leastindex-review",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1083,
+          "output_tokens": 14,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "9434743375bf1290831b8ba588e6e6552b81ebd6d4fb4a4de1e386beb4047ba7",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1097,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "feedback-startup-7b-d3-leastindex-review.sqlite",
+        "sha256": "b4c4a7767948674b1f443e5d60ef7c938190d4e18fafc65628ffef021d58257d"
+      }
+    },
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "task": "d3-leastindex",
+      "arm": "feedback",
+      "repeat": 1,
+      "sessionId": "feedback-startup-7b-d3-leastindex-feedback",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "initialSessionId": "feedback-7b-d3-leastindex-feedback",
+      "promptSha256": "4763e9c431f5420e01e028d3dfcf7a2cd6aae2296f8a23fc7a8ee616d9cd5060",
+      "grammarSha256": "35eb90f17bfc1956151d5994e8821261bac5c5095342b51d5c8963e57dbac0f0",
+      "evidenceSha256": "37b1084569873ce070068d407f3478b7ebc83fc840b6bee29136fdc8bbb53e64",
+      "evidenceBytes": 420,
+      "evidenceTokens": 105,
+      "startupSeconds": 12.2,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "provider: min ==null\ncaller: result ==null",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 82.613,
+      "usage": {
+        "sessionId": "feedback-startup-7b-d3-leastindex-feedback",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1,
+          "output_tokens": 12,
+          "cache_read_tokens": 1142,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "08514dcecca0720045dbd54b05c0986da853ef2fdcd17f8ac9ecf0797df6c2b5",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1155,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "feedback-startup-7b-d3-leastindex-feedback.sqlite",
+        "sha256": "a913b44b138d38233ff2099298c3b6cb8ea97fea5d752a7a36678495c0a0c675"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "task": "ramda-mean",
+      "arm": "review",
+      "repeat": 1,
+      "sessionId": "feedback-startup-7b-ramda-mean-review",
+      "execution": "completed",
+      "score": "not_evaluated",
+      "initialSessionId": "feedback-7b-ramda-mean-review",
+      "promptSha256": "7142bd30589a58da982c181b9208328a352375f83aa317472028f3be9226a560",
+      "grammarSha256": "980baa6b674a39e73f38149a662f28d39eb6289a4d4067e9aabcbeb2367fc279",
+      "evidenceSha256": "ad6389b88f4c91d291f071e4598484c5504ef97c8bff929b34b28bcf513f5544",
+      "evidenceBytes": 355,
+      "evidenceTokens": 113,
+      "startupSeconds": 126.665,
+      "engineVersion": "version: 0.9.0-dev (build 12230, commit a4d4f2fd4)\nbuilt with GNU 11.4.0 for Linux x86_64",
+      "error": null,
+      "answer": "provider: total / size\ncaller: result / 1024",
+      "turnExitReason": "text_response(finish_reason=stop)",
+      "turnApiCalls": 1,
+      "seconds": 102.159,
+      "usage": {
+        "sessionId": "feedback-startup-7b-ramda-mean-review",
+        "status": "present",
+        "counters": {
+          "input_tokens": 1491,
+          "output_tokens": 16,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "api_call_count": 1
+        },
+        "positiveTokenCountObserved": true
+      },
+      "nativeMetadata": {
+        "systemPromptHash": "5ce66fe84d413fdda1b7bfc4ca631edffd736674b33e89cd9441d1a13f90977c",
+        "costStatus": "unknown",
+        "costSource": "none",
+        "estimatedUsd": null,
+        "actualUsd": null
+      },
+      "fixtureReadCalls": 0,
+      "filesRead": [],
+      "totalTokens": 1507,
+      "checkoutClean": true,
+      "nativeSnapshot": {
+        "status": "retained",
+        "file": "feedback-startup-7b-ramda-mean-review.sqlite",
+        "sha256": "ab514bf6ddbbfe942701d62878dcc7360deec68ef912e647c76f0e51df9c4763"
+      }
+    }
+  ],
+  "nexusBaseRevision": "ba05d6f73996f50c680f04020b4a7886897b43a5",
+  "implementationSha256": "e26a485fec4393fb3855c70cbd45c2b0f7628383b5805dd9d980df6d1c17cb2e",
+  "observations": {
+    "d3-leastindex": {
+      "id": "d3-leastindex",
+      "brief": {
+        "projectId": "PrJ_Bench_d3_array",
+        "revision": {
+          "status": "available",
+          "commitSha": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+          "branch": null,
+          "dirty": false,
+          "isGit": null,
+          "isLinkedWorktree": false
+        },
+        "target": {
+          "path": "src/leastIndex.js",
+          "hash": "7657e7e08db054a405df2f3e8d7770781b544c23aeabe4d42e5cc2efa83ab29f"
+        },
+        "caller": {
+          "path": "src/scan.js",
+          "hash": "65b776b9d7f643a9f99e16638a504a41e2c0ba9b90d5cfe5e71a558b9885ae7b"
+        },
+        "edge": {
+          "originPath": "src/leastIndex.js",
+          "minimumDistance": 1,
+          "witness": {
+            "provider": {
+              "id": "native.typescript.static-imports",
+              "version": "1"
+            },
+            "capability": "dependencies",
+            "relationshipKind": "imports",
+            "source": {
+              "path": "src/scan.js",
+              "hash": "65b776b9d7f643a9f99e16638a504a41e2c0ba9b90d5cfe5e71a558b9885ae7b"
+            },
+            "location": null,
+            "trust": "derived_analysis",
+            "basis": "structural"
+          }
+        },
+        "coverage": {
+          "incomplete": true,
+          "completeness": {
+            "source": [],
+            "provider": [
+              "provider_partial"
+            ],
+            "traversal": [],
+            "output": []
+          },
+          "maxBytes": 2048,
+          "excludedByRole": 0,
+          "truncated": false
+        },
+        "kind": "change_contract",
+        "compact": "Direct import (partial): src/scan.js imports src/leastIndex.js.",
+        "text": "Direct import (partial): src/scan.js imports src/leastIndex.js.\nOperator examples for this change:\nChange leastIndex([null,NaN]) from -1 to null.\nPreserve scan([null,NaN]) => undefined.\nPreserve scan([2,8]) => 0.",
+        "examples": {
+          "change": {
+            "call": "leastIndex([null,NaN])",
+            "before": "-1",
+            "after": "null"
+          },
+          "preserve": [
+            {
+              "call": "scan([null,NaN])",
+              "expected": "undefined"
+            },
+            {
+              "call": "scan([2,8])",
+              "expected": "0"
+            }
+          ],
+          "basis": "operator_declared",
+          "sha256": "69788a3824029e6e89562475b1ec97c1351bc66f224758cd303c8613ec208d76"
+        },
+        "limits": {
+          "maxBytes": 768,
+          "bytes": 212,
+          "examplesOmitted": 0
+        }
+      },
+      "sourceSha256": {
+        "src/leastIndex.js": "7657e7e08db054a405df2f3e8d7770781b544c23aeabe4d42e5cc2efa83ab29f",
+        "src/scan.js": "65b776b9d7f643a9f99e16638a504a41e2c0ba9b90d5cfe5e71a558b9885ae7b"
+      },
+      "promptSha256": "8f87ed006c0d2cdce7d4f9c61d3a7aa7feb5c4fc7eab30efc093afcd8dfe4007",
+      "grammarSha256": "35eb90f17bfc1956151d5994e8821261bac5c5095342b51d5c8963e57dbac0f0",
+      "original": {
+        "before": true,
+        "after": false,
+        "preserved": [
+          true,
+          true
+        ]
+      },
+      "prefixes": {
+        "review": "Direct import (partial): src/scan.js imports src/leastIndex.js.\nAfter the edit each JavaScript check must be true.\nleastIndex([null,NaN]) === null\nscan([null,NaN]) === undefined\nscan([2,8]) === 0\nPrevious proposal:\nprovider: min ==-1\ncaller: result ==-1\nReview this proposal once. Return a complete corrected pair for the original request below.\n",
+        "feedback": "Direct import (partial): src/scan.js imports src/leastIndex.js.\nAfter the edit each JavaScript check must be true.\nleastIndex([null,NaN]) === null\nscan([null,NaN]) === undefined\nscan([2,8]) === 0\nPrevious proposal:\nprovider: min ==-1\ncaller: result ==-1\nPublic check failed. leastIndex([null,NaN]) returned true, expected null.\nReview this proposal once. Return a complete corrected pair for the original request below.\n"
+      },
+      "inputs": {
+        "review": {
+          "promptSha256": "7fad6a3d1052311e96b0d3527ed059048591de2dce23651e6c448299729b4b35",
+          "grammarSha256": "35eb90f17bfc1956151d5994e8821261bac5c5095342b51d5c8963e57dbac0f0",
+          "evidenceSha256": "4032e9077d030575f760e23a12ac00c1904972fdb5d6a99fccc8e880ebb564d2",
+          "evidenceBytes": 346
+        },
+        "feedback": {
+          "promptSha256": "4763e9c431f5420e01e028d3dfcf7a2cd6aae2296f8a23fc7a8ee616d9cd5060",
+          "grammarSha256": "35eb90f17bfc1956151d5994e8821261bac5c5095342b51d5c8963e57dbac0f0",
+          "evidenceSha256": "37b1084569873ce070068d407f3478b7ebc83fc840b6bee29136fdc8bbb53e64",
+          "evidenceBytes": 420
+        }
+      },
+      "firstAttempt": {
+        "cohort": "1.5b",
+        "sessionId": "examples-1p5b-d3-leastindex-examples",
+        "answer": "provider: min ==-1\ncaller: result ==-1",
+        "totalTokens": 1066,
+        "promptSha256": "58dc503548150dfca0b71c22bebb359258f7437104d8453b0f0187bba90c7a98",
+        "patchSha256": "e3a7bfaf3d4ef6279307b9ff27d99093b7e5259d00237fd96c8daf873e242e75"
+      },
+      "publicFailure": {
+        "call": "leastIndex([null,NaN])",
+        "expected": "null",
+        "actual": "true"
+      }
+    },
+    "ramda-mean": {
+      "id": "ramda-mean",
+      "brief": {
+        "projectId": "PrJ_Bench_ramda",
+        "revision": {
+          "status": "available",
+          "commitSha": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+          "branch": null,
+          "dirty": false,
+          "isGit": null,
+          "isLinkedWorktree": false
+        },
+        "target": {
+          "path": "source/mean.js",
+          "hash": "a62cf4f665061ebcd42c5987ed14bbf2af1debfb1cc460b2023ee19a6684933c"
+        },
+        "caller": {
+          "path": "source/median.js",
+          "hash": "8a6f6f22319da6e6d57f09e1b5c2f0744b3087142d7af1b780461f2f2be1ef09"
+        },
+        "edge": {
+          "originPath": "source/mean.js",
+          "minimumDistance": 1,
+          "witness": {
+            "provider": {
+              "id": "native.typescript.static-imports",
+              "version": "1"
+            },
+            "capability": "dependencies",
+            "relationshipKind": "imports",
+            "source": {
+              "path": "source/median.js",
+              "hash": "8a6f6f22319da6e6d57f09e1b5c2f0744b3087142d7af1b780461f2f2be1ef09"
+            },
+            "location": null,
+            "trust": "derived_analysis",
+            "basis": "structural"
+          }
+        },
+        "coverage": {
+          "incomplete": true,
+          "completeness": {
+            "source": [
+              "source_limit"
+            ],
+            "provider": [
+              "provider_partial"
+            ],
+            "traversal": [],
+            "output": []
+          },
+          "maxBytes": 2048,
+          "excludedByRole": 0,
+          "truncated": false
+        },
+        "kind": "change_contract",
+        "compact": "Direct import (partial): source/median.js imports source/mean.js.",
+        "text": "Direct import (partial): source/median.js imports source/mean.js.\nOperator examples for this change:\nChange mean([1024,3072]) from 2048 to 2.\nPreserve median([1024,3072]) => 2048.\nPreserve median([256]) => 256.",
+        "examples": {
+          "change": {
+            "call": "mean([1024,3072])",
+            "before": "2048",
+            "after": "2"
+          },
+          "preserve": [
+            {
+              "call": "median([1024,3072])",
+              "expected": "2048"
+            },
+            {
+              "call": "median([256])",
+              "expected": "256"
+            }
+          ],
+          "basis": "operator_declared",
+          "sha256": "cfc71fbfaacd8e1b1b49176cc506819f130e690bc9bec80776ffd638ce29df35"
+        },
+        "limits": {
+          "maxBytes": 768,
+          "bytes": 210,
+          "examplesOmitted": 0
+        }
+      },
+      "sourceSha256": {
+        "source/mean.js": "a62cf4f665061ebcd42c5987ed14bbf2af1debfb1cc460b2023ee19a6684933c",
+        "source/median.js": "8a6f6f22319da6e6d57f09e1b5c2f0744b3087142d7af1b780461f2f2be1ef09"
+      },
+      "promptSha256": "9db0c95277e7c7602247fdd33b5c61e8e59d73874f32858c2f198dda5aa6212f",
+      "grammarSha256": "980baa6b674a39e73f38149a662f28d39eb6289a4d4067e9aabcbeb2367fc279",
+      "original": {
+        "before": true,
+        "after": false,
+        "preserved": [
+          true,
+          true
+        ]
+      },
+      "prefixes": {
+        "review": "Direct import (partial): source/median.js imports source/mean.js.\nAfter the edit each JavaScript check must be true.\nmean([1024,3072]) === 2\nmedian([1024,3072]) === 2048\nmedian([256]) === 256\nPrevious proposal:\nprovider: 1024 * total / size\ncaller: 1024 * result\nReview this proposal once. Return a complete corrected pair for the original request below.\n",
+        "feedback": "Direct import (partial): source/median.js imports source/mean.js.\nAfter the edit each JavaScript check must be true.\nmean([1024,3072]) === 2\nmedian([1024,3072]) === 2048\nmedian([256]) === 256\nPrevious proposal:\nprovider: 1024 * total / size\ncaller: 1024 * result\nPublic check failed. mean([1024,3072]) returned 2097152, expected 2.\nReview this proposal once. Return a complete corrected pair for the original request below.\n"
+      },
+      "inputs": {
+        "review": {
+          "promptSha256": "7142bd30589a58da982c181b9208328a352375f83aa317472028f3be9226a560",
+          "grammarSha256": "980baa6b674a39e73f38149a662f28d39eb6289a4d4067e9aabcbeb2367fc279",
+          "evidenceSha256": "ad6389b88f4c91d291f071e4598484c5504ef97c8bff929b34b28bcf513f5544",
+          "evidenceBytes": 355
+        },
+        "feedback": {
+          "promptSha256": "024827aae351481ea3a09539171502aa520196dca42107e4042fcfe0e46f8f37",
+          "grammarSha256": "980baa6b674a39e73f38149a662f28d39eb6289a4d4067e9aabcbeb2367fc279",
+          "evidenceSha256": "c64a2e93d57237959d6ed17a0aae41baed5f975e09988cfcd81ff4668ee4c229",
+          "evidenceBytes": 424
+        }
+      },
+      "firstAttempt": {
+        "cohort": "7b",
+        "sessionId": "examples-7b-ramda-mean-examples",
+        "answer": "provider: 1024 * total / size\ncaller: 1024 * result",
+        "totalTokens": 1476,
+        "promptSha256": "202f1bb4838f6a624218f3936b12b4eda38eb93ec5a4d69d9403a0311d6de6ed",
+        "patchSha256": "3d9795defd6b54b848c256ead11c81702b84d06ef13b975e9f8aec127283a431"
+      },
+      "publicFailure": {
+        "call": "mean([1024,3072])",
+        "expected": "2",
+        "actual": "2097152"
+      }
+    }
+  },
+  "runtime": {
+    "model": "qwen2.5-coder-7b",
+    "provider": "custom/llama.cpp",
+    "threads": 6,
+    "hermesRevision": "903a57c540917cedd30c7d971938f1af7bdf60e2",
+    "maxIterations": 4,
+    "maxOutputTokens": 160,
+    "temperature": 0,
+    "seed": 42,
+    "serverContextTokens": 65536,
+    "runBudgetSeconds": 110,
+    "workerTimeoutSeconds": 135,
+    "tools": [],
+    "freshServerPerSession": true,
+    "modelSha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+    "engineSha256": "523c55e2d680718afd84b0ac980f852531d96fea93a9a9762ab4ae52ce094422",
+    "status": "ready",
+    "tokenizerSha256": "7c3f70571062369fc096448742930ac934a7693473826fc7131186368946806e",
+    "evidenceTokenLimit": 192,
+    "grammarTemplateSha256": "f91af2d6d2a1a0fbfccfca15d46cbd939853871a0d709c8bfe69d672b7526ac7"
+  },
+  "measurement": {
+    "expectedGroups": 2,
+    "observedGroups": 1,
+    "status": "partial"
+  }
+}
