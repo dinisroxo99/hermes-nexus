@@ -84,18 +84,24 @@ function evaluate(f, plan, change, { control, probe }) {
   return { row: { ...row, first, final, ...(probe ? { ranges } : {}), git }, finalDrafts };
 }
 
+// Allow a paired timing run to reuse a fixed set of verified Git objects.
+// The caller owns the disposable repository until all measurements finish.
+export async function collectTrials(f, project, probe, parent) {
+  const plans = await predictAll(f, project, parent);
+  const variants = Object.entries(project.changes ?? {}).map(([id, [, kind, a, b]]) => [id, kind, a, b]);
+  const changes = prepareCases(f, { ...project, pairs: variants });
+  const revisions = new Map(changes.map((pair) => [pair.id, { pair, stage: project.changes[pair.id][0] }]));
+  return plans.map((plan) => evaluate(f, plan, revisions.get(plan.row.id), {
+    control: project.controls?.[plan.row.id], probe
+  }));
+}
+
 async function batch(directory, project, alternate, { probe, afterMerge }) {
   const pairs = project.pairs.filter(([id]) => (project.conditions?.[id] === "distinct_parent") === alternate);
   if (!pairs.length) return [];
   return inRepository(directory, project, async (f) => {
     const parent = alternate ? distinctParent(f) : undefined;
-    const plans = await predictAll(f, { ...project, pairs }, parent);
-    const variants = Object.entries(project.changes ?? {}).map(([id, [, kind, a, b]]) => [id, kind, a, b]);
-    const changes = prepareCases(f, { ...project, pairs: variants });
-    const revisions = new Map(changes.map((pair) => [pair.id, { pair, stage: project.changes[pair.id][0] }]));
-    const trials = plans.map((plan) => evaluate(f, plan, revisions.get(plan.row.id), {
-      control: project.controls?.[plan.row.id], probe
-    }));
+    const trials = await collectTrials(f, { ...project, pairs }, probe, parent);
     // Keep executable checks separate from predictions and the two Git oracles.
     if (afterMerge) {
       for (const { row, finalDrafts } of trials) row.contracts = await afterMerge(f, row, finalDrafts);

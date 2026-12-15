@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "edits": {
+        "matrix-left": ["src/min.js", "if (value != null", "if (value"],
+        "matrix-right": ["src/transpose.js", "min(matrix, length)", "min(matrix, row => row.length)"],
+        "matrix-alt-right": ["src/transpose.js", "min(matrix, length)", "min(matrix.map(length))"],
+        "ordering-left": ["src/permute.js", "return Array.from(keys, key => source[key]);", "return Array.from(keys).map(i => source[i]);"],
+        "ordering-right": ["src/sort.js", "return permute(values, index);", "return permute(values, Array.from(index));"],
+        "ordering-alt-right": ["src/sort.js", "return permute(values, index);", "return permute(values, index.reverse());"]
+      },
+      "checks": {
+        "matrix": {
+          "entries": [
+            "src/min.js",
+            "src/transpose.js"
+          ],
+          "expressions": {
+            "minimum": "api([4,3,7,-2]) === -2",
+            "missing": "api([null,NaN,4]) === 4",
+            "empty": "api([]) === undefined",
+            "accessor": "api([{n:3},{n:0}], x=>x.n) === 0",
+            "set": "api(new Set([5,1,3]), x=>x*2) === 2",
+            "accessor-null": "api([null,4,8], x=>x) === 4",
+            "empty-matrix": "same(caller([]),[])",
+            "empty-row": "same(caller([[],[3,4]]),[])",
+            "ragged": "same(caller([[1,2],[4]]),[[1,4]])",
+            "square": "same(caller([[1,2],[3,4]]),[[1,3],[2,4]])",
+            "bulk": "api(Array.from({length:32768}, (_,i)=>({n:32768-i})), x=>x.n) === 1"
+          }
+        },
+        "ordering": {
+          "entries": [
+            "src/permute.js",
+            "src/sort.js"
+          ],
+          "expressions": {
+            "keys": "same(api(['a','b','c'],[2,0]),['c','a'])",
+            "duplicate": "same(api([5,7],[1,1]),[7,7])",
+            "generator": "same(api([1,2],new Set([1,0])),[2,1])",
+            "numeric": "same(caller([10,1,4]),[1,4,10])",
+            "descending": "same(caller([1,3,2],(a,b)=>b-a),[3,2,1])",
+            "string": "same(caller(['b','a']),['a','b'])",
+            "empty": "same(caller([]),[])",
+            "accessor": "same(caller([2,4,1],x=>-x),[4,2,1])",
+            "tie": "same(caller(['a','b','cc'],x=>x.length),['a','b','cc'])",
+            "immutable": "(() => {const a=[3,1,2];caller(a);return same(a,[3,1,2]);})()",
+            "bulk": "(() => {const xs=caller(Array.from({length:32768}, (_,i)=>(i*7919)%32768));return xs.every((x,i)=>x===i);})()"
+          }
+        }
+      },
+      "pairs": [
+        {
+          "id": "matrix-a",
+          "left": "matrix-left",
+          "right": "matrix-right",
+          "expected": "compatible"
+        },
+        {
+          "id": "matrix-b",
+          "left": "matrix-left",
+          "right": "matrix-alt-right",
+          "expected": "interaction"
+        },
+        {
+          "id": "ordering-a",
+          "left": "ordering-left",
+          "right": "ordering-right",
+          "expected": "compatible"
+        },
+        {
+          "id": "ordering-b",
+          "left": "ordering-left",
+          "right": "ordering-alt-right",
+          "expected": "right"
+        }
+      ]
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "edits": {
+        "repetition-left": ["source/times.js", "list[idx] = fn(idx);", "list[idx] = fn.call(undefined, idx);"],
+        "repetition-right": ["source/repeat.js", "return times(always(value), n);", "return times(() => value, n);"],
+        "repetition-alt-left": ["source/times.js", "list[idx] = fn(idx);", "list[idx] = fn(idx + 1);"],
+        "replacement-left": ["source/adjust.js", "var _idx = (len + idx) % len;", "var _idx = idx < 0 ? len + idx : idx;"],
+        "replacement-right": ["source/update.js", "return adjust(idx, always(x), list);", "return adjust(idx, () => x, list);"],
+        "replacement-alt-right": ["source/update.js", "return adjust(idx, always(x), list);", "return adjust(Math.max(0, idx), () => x, list);"]
+      },
+      "checks": {
+        "repetition": {
+          "entries": [
+            "source/times.js",
+            "source/repeat.js"
+          ],
+          "expressions": {
+            "index": "same(api(i=>i,4),[0,1,2,3])",
+            "empty": "same(api(i=>i,0),[])",
+            "square": "same(api(x=>x*x)(3),[0,1,4])",
+            "partial": "typeof api(x=>x) === 'function'",
+            "count-string": "same(api(x=>x,'2'),[0,1])",
+            "negative": "(() => {try {api(i=>i,-1);}catch(e){return e instanceof RangeError;}return false;})()",
+            "repeat": "same(caller('x',2), ['x','x'])",
+            "reference": "(() => {const a={};const xs=caller(a,3);return xs.every(x=>x===a);})()",
+            "empty-repeat": "same(caller(7,0),[])",
+            "curried": "same(caller(4)(1),[4])",
+            "bulk": "api(x=>x+1,32768).every((x,i)=>x===i+1)"
+          }
+        },
+        "replacement": {
+          "entries": [
+            "source/adjust.js",
+            "source/update.js"
+          ],
+          "expressions": {
+            "first": "same(api(0, x=>x+1,[1,2]),[2,2])",
+            "negative": "same(api(-1, x=>x+1,[1,2]),[1,3])",
+            "empty": "same(api(0,x=>x,[]),[])",
+            "outside": "(() => {const a=[1,2];return api(2,x=>x,a)===a;})()",
+            "before": "(() => {const a=[1];return api(-2,x=>x,a)===a;})()",
+            "partial": "typeof api(2) === 'function'",
+            "update": "same(caller(1,9,[2,3]),[2,9])",
+            "last": "same(caller(-1,5,[1,2,3]),[1,2,5])",
+            "caller-out": "same(caller(3,8,[1]),[1])",
+            "copy": "(() => {const a=[1,2];const b=caller(0,4,a);return a!==b && a[0]===1;})()",
+            "bulk": "(() => {const a=Array.from({length:32768}, (_,i)=>i);const b=api(-1,x=>x+1,a);return b[32767]===32768 && a[32767]===32767;})()"
+          }
+        }
+      },
+      "pairs": [
+        {
+          "id": "repetition-a",
+          "left": "repetition-left",
+          "right": "repetition-right",
+          "expected": "compatible"
+        },
+        {
+          "id": "repetition-b",
+          "left": "repetition-alt-left",
+          "right": "repetition-right",
+          "expected": "left"
+        },
+        {
+          "id": "replacement-a",
+          "left": "replacement-left",
+          "right": "replacement-right",
+          "expected": "compatible"
+        },
+        {
+          "id": "replacement-b",
+          "left": "replacement-left",
+          "right": "replacement-alt-right",
+          "expected": "right"
+        }
+      ]
+    }
+  ]
+}

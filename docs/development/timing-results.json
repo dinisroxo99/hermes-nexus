@@ -1,0 +1,3540 @@
+{
+  "version": 1,
+  "baselineRevision": "0c09f829d96bcd3845ac659c5fd8f3d9a9648fc2",
+  "casesSha256": "ca758d6a122f470d8772c2bd15763dd74066cba76e207df0728b74a952263769",
+  "environment": {
+    "git": "git version 2.43.0",
+    "node": "v22.22.2",
+    "v8": "12.4.254.21-node.39"
+  },
+  "unit": "ns",
+  "results": [
+    {
+      "catalogue": {
+        "project": "d3-array",
+        "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+        "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+        "suites": {
+          "matrix": {
+            "sources": {
+              "src/min.js": "df88bfb2676e32bec9e7ff3416aa3c5d65a585d3",
+              "src/transpose.js": "de6caebdee8087ef4de340d24d70314c62ce9fca"
+            },
+            "hits": {
+              "minimum": {
+                "src/min.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  19,
+                  20
+                ],
+                "src/transpose.js": []
+              },
+              "missing": {
+                "src/min.js": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  19,
+                  20
+                ],
+                "src/transpose.js": []
+              },
+              "empty": {
+                "src/min.js": [
+                  2,
+                  3,
+                  4,
+                  10,
+                  19,
+                  20
+                ],
+                "src/transpose.js": []
+              },
+              "accessor": {
+                "src/min.js": [
+                  2,
+                  3,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                "src/transpose.js": []
+              },
+              "set": {
+                "src/min.js": [
+                  2,
+                  3,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                "src/transpose.js": []
+              },
+              "accessor-null": {
+                "src/min.js": [
+                  2,
+                  3,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                "src/transpose.js": []
+              },
+              "empty-matrix": {
+                "src/min.js": [],
+                "src/transpose.js": [
+                  4,
+                  11
+                ]
+              },
+              "empty-row": {
+                "src/min.js": [
+                  2,
+                  3,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                "src/transpose.js": [
+                  4,
+                  5,
+                  10,
+                  11,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              "ragged": {
+                "src/min.js": [
+                  2,
+                  3,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                "src/transpose.js": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              "square": {
+                "src/min.js": [
+                  2,
+                  3,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                "src/transpose.js": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              "bulk": {
+                "src/min.js": [
+                  2,
+                  3,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                "src/transpose.js": []
+              }
+            }
+          },
+          "ordering": {
+            "sources": {
+              "src/permute.js": "f050865cbdb4b1205c34c255348b0c843793c56e",
+              "src/sort.js": "14541beb75344728acaae85e545bbf292c7f9895"
+            },
+            "hits": {
+              "keys": {
+                "src/permute.js": [
+                  2,
+                  3
+                ],
+                "src/sort.js": []
+              },
+              "duplicate": {
+                "src/permute.js": [
+                  2,
+                  3
+                ],
+                "src/sort.js": []
+              },
+              "generator": {
+                "src/permute.js": [
+                  2,
+                  3
+                ],
+                "src/sort.js": []
+              },
+              "numeric": {
+                "src/permute.js": [],
+                "src/sort.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  24,
+                  25,
+                  28,
+                  35,
+                  38,
+                  39
+                ]
+              },
+              "descending": {
+                "src/permute.js": [],
+                "src/sort.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  24,
+                  25,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32,
+                  34,
+                  35
+                ]
+              },
+              "string": {
+                "src/permute.js": [],
+                "src/sort.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  24,
+                  25,
+                  28,
+                  35,
+                  38,
+                  39
+                ]
+              },
+              "empty": {
+                "src/permute.js": [],
+                "src/sort.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  24,
+                  25,
+                  28,
+                  35
+                ]
+              },
+              "accessor": {
+                "src/permute.js": [
+                  2,
+                  3
+                ],
+                "src/sort.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  25,
+                  38,
+                  39
+                ]
+              },
+              "tie": {
+                "src/permute.js": [
+                  2,
+                  3
+                ],
+                "src/sort.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  25,
+                  38,
+                  39
+                ]
+              },
+              "immutable": {
+                "src/permute.js": [],
+                "src/sort.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  24,
+                  25,
+                  28,
+                  35,
+                  38,
+                  39
+                ]
+              },
+              "bulk": {
+                "src/permute.js": [],
+                "src/sort.js": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  24,
+                  25,
+                  28,
+                  35,
+                  38,
+                  39
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "matrix-a",
+          "git": {
+            "left": "211a038e9c63c3887d87226794aeef3b9189ea33",
+            "right": "6f19ef4110aa7f476792732be2a9cead610b7149",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "3371b9e44519fd031d3b80d96c904675e4fb6c3a"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "3371b9e44519fd031d3b80d96c904675e4fb6c3a"
+            }
+          },
+          "action": "reobserve",
+          "sides": [
+            [
+              {
+                "path": "src/min.js",
+                "before": "df88bfb2676e32bec9e7ff3416aa3c5d65a585d3",
+                "after": "d10d9bab594c2f66049f9268ced4426936fbf9cb",
+                "lines": [
+                  5
+                ]
+              }
+            ],
+            [
+              {
+                "path": "src/transpose.js",
+                "before": "de6caebdee8087ef4de340d24d70314c62ce9fca",
+                "after": "75f1cd45c3cd30ef7ee59da6833d642cb53d187f",
+                "lines": [
+                  5
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "matrix",
+              "state": "full",
+              "names": [
+                "minimum",
+                "missing",
+                "empty",
+                "accessor",
+                "set",
+                "accessor-null",
+                "empty-matrix",
+                "empty-row",
+                "ragged",
+                "square",
+                "bulk"
+              ]
+            },
+            "intact": {
+              "name": "matrix",
+              "state": "selected",
+              "names": [
+                "minimum",
+                "missing",
+                "empty-row",
+                "ragged",
+                "square"
+              ]
+            },
+            "partial": {
+              "name": "matrix",
+              "state": "selected",
+              "names": [
+                "minimum",
+                "missing",
+                "empty-row",
+                "ragged",
+                "square"
+              ]
+            },
+            "stale": {
+              "name": "matrix",
+              "state": "fallback",
+              "reason": "revision",
+              "names": [
+                "minimum",
+                "missing",
+                "empty",
+                "accessor",
+                "set",
+                "accessor-null",
+                "empty-matrix",
+                "empty-row",
+                "ragged",
+                "square",
+                "bulk"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "minimum": true,
+                "missing": true,
+                "empty": true,
+                "accessor": true,
+                "set": true,
+                "accessor-null": true,
+                "empty-matrix": true,
+                "empty-row": true,
+                "ragged": true,
+                "square": true,
+                "bulk": true
+              }
+            },
+            "left": {
+              "tree": "0779196cfb5abbe806d966a677f60124a24f96e2",
+              "results": {
+                "minimum": true,
+                "missing": true,
+                "empty": true,
+                "accessor": true,
+                "set": true,
+                "accessor-null": true,
+                "empty-matrix": true,
+                "empty-row": true,
+                "ragged": true,
+                "square": true,
+                "bulk": true
+              }
+            },
+            "right": {
+              "tree": "03d4db038c2e700ece2d4170a69d8ba23b404328",
+              "results": {
+                "minimum": true,
+                "missing": true,
+                "empty": true,
+                "accessor": true,
+                "set": true,
+                "accessor-null": true,
+                "empty-matrix": true,
+                "empty-row": true,
+                "ragged": true,
+                "square": true,
+                "bulk": true
+              }
+            },
+            "forward": {
+              "tree": "3371b9e44519fd031d3b80d96c904675e4fb6c3a",
+              "results": {
+                "minimum": true,
+                "missing": true,
+                "empty": true,
+                "accessor": true,
+                "set": true,
+                "accessor-null": true,
+                "empty-matrix": true,
+                "empty-row": true,
+                "ragged": true,
+                "square": true,
+                "bulk": true
+              }
+            },
+            "reverse": {
+              "tree": "3371b9e44519fd031d3b80d96c904675e4fb6c3a",
+              "results": {
+                "minimum": true,
+                "missing": true,
+                "empty": true,
+                "accessor": true,
+                "set": true,
+                "accessor-null": true,
+                "empty-matrix": true,
+                "empty-row": true,
+                "ragged": true,
+                "square": true,
+                "bulk": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "matrix-b",
+          "git": {
+            "left": "211a038e9c63c3887d87226794aeef3b9189ea33",
+            "right": "394e0f4e13d5cae8aa9da609b5008a2605d2c714",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "56f9ef1152d3844c19ea61cf01c70197bdde90c1"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "56f9ef1152d3844c19ea61cf01c70197bdde90c1"
+            }
+          },
+          "action": "reobserve",
+          "sides": [
+            [
+              {
+                "path": "src/min.js",
+                "before": "df88bfb2676e32bec9e7ff3416aa3c5d65a585d3",
+                "after": "d10d9bab594c2f66049f9268ced4426936fbf9cb",
+                "lines": [
+                  5
+                ]
+              }
+            ],
+            [
+              {
+                "path": "src/transpose.js",
+                "before": "de6caebdee8087ef4de340d24d70314c62ce9fca",
+                "after": "e84c1c784f39cf39a28a5eaa8c6bb5bd874d0826",
+                "lines": [
+                  5
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "matrix",
+              "state": "full",
+              "names": [
+                "minimum",
+                "missing",
+                "empty",
+                "accessor",
+                "set",
+                "accessor-null",
+                "empty-matrix",
+                "empty-row",
+                "ragged",
+                "square",
+                "bulk"
+              ]
+            },
+            "intact": {
+              "name": "matrix",
+              "state": "selected",
+              "names": [
+                "minimum",
+                "missing",
+                "empty-row",
+                "ragged",
+                "square"
+              ]
+            },
+            "partial": {
+              "name": "matrix",
+              "state": "selected",
+              "names": [
+                "minimum",
+                "missing",
+                "empty-row",
+                "ragged",
+                "square"
+              ]
+            },
+            "stale": {
+              "name": "matrix",
+              "state": "fallback",
+              "reason": "revision",
+              "names": [
+                "minimum",
+                "missing",
+                "empty",
+                "accessor",
+                "set",
+                "accessor-null",
+                "empty-matrix",
+                "empty-row",
+                "ragged",
+                "square",
+                "bulk"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "minimum": true,
+                "missing": true,
+                "empty": true,
+                "accessor": true,
+                "set": true,
+                "accessor-null": true,
+                "empty-matrix": true,
+                "empty-row": true,
+                "ragged": true,
+                "square": true,
+                "bulk": true
+              }
+            },
+            "left": {
+              "tree": "0779196cfb5abbe806d966a677f60124a24f96e2",
+              "results": {
+                "minimum": true,
+                "missing": true,
+                "empty": true,
+                "accessor": true,
+                "set": true,
+                "accessor-null": true,
+                "empty-matrix": true,
+                "empty-row": true,
+                "ragged": true,
+                "square": true,
+                "bulk": true
+              }
+            },
+            "right": {
+              "tree": "08196c0730101aa5e4f678a8667577765d322ed5",
+              "results": {
+                "minimum": true,
+                "missing": true,
+                "empty": true,
+                "accessor": true,
+                "set": true,
+                "accessor-null": true,
+                "empty-matrix": true,
+                "empty-row": true,
+                "ragged": true,
+                "square": true,
+                "bulk": true
+              }
+            },
+            "forward": {
+              "tree": "56f9ef1152d3844c19ea61cf01c70197bdde90c1",
+              "results": {
+                "minimum": true,
+                "missing": true,
+                "empty": true,
+                "accessor": true,
+                "set": true,
+                "accessor-null": true,
+                "empty-matrix": true,
+                "empty-row": false,
+                "ragged": true,
+                "square": true,
+                "bulk": true
+              }
+            },
+            "reverse": {
+              "tree": "56f9ef1152d3844c19ea61cf01c70197bdde90c1",
+              "results": {
+                "minimum": true,
+                "missing": true,
+                "empty": true,
+                "accessor": true,
+                "set": true,
+                "accessor-null": true,
+                "empty-matrix": true,
+                "empty-row": false,
+                "ragged": true,
+                "square": true,
+                "bulk": true
+              }
+            }
+          },
+          "outcome": "interaction"
+        },
+        {
+          "id": "ordering-a",
+          "git": {
+            "left": "939dd02d92dd101a4ef633d0ac755b2738b4421e",
+            "right": "294381e1eeaa46a544cc57dc33ab6ac2f48c9479",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "12820de8da1fe961efb30e927505a629fd586692"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "12820de8da1fe961efb30e927505a629fd586692"
+            }
+          },
+          "action": "reobserve",
+          "sides": [
+            [
+              {
+                "path": "src/permute.js",
+                "before": "f050865cbdb4b1205c34c255348b0c843793c56e",
+                "after": "32bde3de48faf3793cb0f00b1c7d4bd8aa1f6356",
+                "lines": [
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "path": "src/sort.js",
+                "before": "14541beb75344728acaae85e545bbf292c7f9895",
+                "after": "4696a8b453e2e53fa0a30e70099c2b88b9f5f1c4",
+                "lines": [
+                  22
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "ordering",
+              "state": "full",
+              "names": [
+                "keys",
+                "duplicate",
+                "generator",
+                "numeric",
+                "descending",
+                "string",
+                "empty",
+                "accessor",
+                "tie",
+                "immutable",
+                "bulk"
+              ]
+            },
+            "intact": {
+              "name": "ordering",
+              "state": "selected",
+              "names": [
+                "keys",
+                "duplicate",
+                "generator",
+                "accessor",
+                "tie"
+              ]
+            },
+            "partial": {
+              "name": "ordering",
+              "state": "fallback",
+              "reason": "integrity",
+              "names": [
+                "keys",
+                "duplicate",
+                "generator",
+                "numeric",
+                "descending",
+                "string",
+                "empty",
+                "accessor",
+                "tie",
+                "immutable",
+                "bulk"
+              ]
+            },
+            "stale": {
+              "name": "ordering",
+              "state": "fallback",
+              "reason": "revision",
+              "names": [
+                "keys",
+                "duplicate",
+                "generator",
+                "numeric",
+                "descending",
+                "string",
+                "empty",
+                "accessor",
+                "tie",
+                "immutable",
+                "bulk"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "keys": true,
+                "duplicate": true,
+                "generator": true,
+                "numeric": true,
+                "descending": true,
+                "string": true,
+                "empty": true,
+                "accessor": true,
+                "tie": true,
+                "immutable": true,
+                "bulk": true
+              }
+            },
+            "left": {
+              "tree": "b62f9cfcd1202c099c2ba5c12c30c33a8c18536e",
+              "results": {
+                "keys": true,
+                "duplicate": true,
+                "generator": true,
+                "numeric": true,
+                "descending": true,
+                "string": true,
+                "empty": true,
+                "accessor": true,
+                "tie": true,
+                "immutable": true,
+                "bulk": true
+              }
+            },
+            "right": {
+              "tree": "6334b95f042da7557db53c4857232af03b59b501",
+              "results": {
+                "keys": true,
+                "duplicate": true,
+                "generator": true,
+                "numeric": true,
+                "descending": true,
+                "string": true,
+                "empty": true,
+                "accessor": true,
+                "tie": true,
+                "immutable": true,
+                "bulk": true
+              }
+            },
+            "forward": {
+              "tree": "12820de8da1fe961efb30e927505a629fd586692",
+              "results": {
+                "keys": true,
+                "duplicate": true,
+                "generator": true,
+                "numeric": true,
+                "descending": true,
+                "string": true,
+                "empty": true,
+                "accessor": true,
+                "tie": true,
+                "immutable": true,
+                "bulk": true
+              }
+            },
+            "reverse": {
+              "tree": "12820de8da1fe961efb30e927505a629fd586692",
+              "results": {
+                "keys": true,
+                "duplicate": true,
+                "generator": true,
+                "numeric": true,
+                "descending": true,
+                "string": true,
+                "empty": true,
+                "accessor": true,
+                "tie": true,
+                "immutable": true,
+                "bulk": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "ordering-b",
+          "git": {
+            "left": "939dd02d92dd101a4ef633d0ac755b2738b4421e",
+            "right": "f02ff541fee21ad9cd8397dc263b8c74d47d5b8d",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "12e6156b32c307d6589dfbe4a408669a2629a6b7"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "12e6156b32c307d6589dfbe4a408669a2629a6b7"
+            }
+          },
+          "action": "reobserve",
+          "sides": [
+            [
+              {
+                "path": "src/permute.js",
+                "before": "f050865cbdb4b1205c34c255348b0c843793c56e",
+                "after": "32bde3de48faf3793cb0f00b1c7d4bd8aa1f6356",
+                "lines": [
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "path": "src/sort.js",
+                "before": "14541beb75344728acaae85e545bbf292c7f9895",
+                "after": "d6b87eae7a6abfb6e8ab665ad2bf1bbb4875c65d",
+                "lines": [
+                  22
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "ordering",
+              "state": "full",
+              "names": [
+                "keys",
+                "duplicate",
+                "generator",
+                "numeric",
+                "descending",
+                "string",
+                "empty",
+                "accessor",
+                "tie",
+                "immutable",
+                "bulk"
+              ]
+            },
+            "intact": {
+              "name": "ordering",
+              "state": "selected",
+              "names": [
+                "keys",
+                "duplicate",
+                "generator",
+                "accessor",
+                "tie"
+              ]
+            },
+            "partial": {
+              "name": "ordering",
+              "state": "fallback",
+              "reason": "integrity",
+              "names": [
+                "keys",
+                "duplicate",
+                "generator",
+                "numeric",
+                "descending",
+                "string",
+                "empty",
+                "accessor",
+                "tie",
+                "immutable",
+                "bulk"
+              ]
+            },
+            "stale": {
+              "name": "ordering",
+              "state": "fallback",
+              "reason": "revision",
+              "names": [
+                "keys",
+                "duplicate",
+                "generator",
+                "numeric",
+                "descending",
+                "string",
+                "empty",
+                "accessor",
+                "tie",
+                "immutable",
+                "bulk"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+              "results": {
+                "keys": true,
+                "duplicate": true,
+                "generator": true,
+                "numeric": true,
+                "descending": true,
+                "string": true,
+                "empty": true,
+                "accessor": true,
+                "tie": true,
+                "immutable": true,
+                "bulk": true
+              }
+            },
+            "left": {
+              "tree": "b62f9cfcd1202c099c2ba5c12c30c33a8c18536e",
+              "results": {
+                "keys": true,
+                "duplicate": true,
+                "generator": true,
+                "numeric": true,
+                "descending": true,
+                "string": true,
+                "empty": true,
+                "accessor": true,
+                "tie": true,
+                "immutable": true,
+                "bulk": true
+              }
+            },
+            "right": {
+              "tree": "2e3ea1502fa40c932cdd2eae70ad7c8ad9728513",
+              "results": {
+                "keys": true,
+                "duplicate": true,
+                "generator": true,
+                "numeric": true,
+                "descending": true,
+                "string": true,
+                "empty": true,
+                "accessor": false,
+                "tie": false,
+                "immutable": true,
+                "bulk": true
+              }
+            },
+            "forward": {
+              "tree": "12e6156b32c307d6589dfbe4a408669a2629a6b7",
+              "results": {
+                "keys": true,
+                "duplicate": true,
+                "generator": true,
+                "numeric": true,
+                "descending": true,
+                "string": true,
+                "empty": true,
+                "accessor": false,
+                "tie": false,
+                "immutable": true,
+                "bulk": true
+              }
+            },
+            "reverse": {
+              "tree": "12e6156b32c307d6589dfbe4a408669a2629a6b7",
+              "results": {
+                "keys": true,
+                "duplicate": true,
+                "generator": true,
+                "numeric": true,
+                "descending": true,
+                "string": true,
+                "empty": true,
+                "accessor": false,
+                "tie": false,
+                "immutable": true,
+                "bulk": true
+              }
+            }
+          },
+          "outcome": "right"
+        }
+      ],
+      "checks": {
+        "full": 44,
+        "intact": 20,
+        "partial": 32,
+        "stale": 44
+      },
+      "samples": [
+        {
+          "setup": [
+            170291548,
+            160239411,
+            148143108,
+            143441473,
+            141572940,
+            147662286,
+            151417784,
+            147377079
+          ],
+          "rounds": [
+            [
+              {
+                "arm": "full",
+                "planning": 25280,
+                "total": 476610277
+              },
+              {
+                "arm": "intact",
+                "planning": 39076857,
+                "total": 376418677
+              },
+              {
+                "arm": "stale",
+                "planning": 36951080,
+                "total": 507391914
+              },
+              {
+                "arm": "partial",
+                "planning": 34805344,
+                "total": 441069346
+              }
+            ],
+            [
+              {
+                "arm": "intact",
+                "planning": 33595725,
+                "total": 339157262
+              },
+              {
+                "arm": "partial",
+                "planning": 34341260,
+                "total": 426635413
+              },
+              {
+                "arm": "full",
+                "planning": 18036,
+                "total": 492266708
+              },
+              {
+                "arm": "stale",
+                "planning": 62854575,
+                "total": 558310846
+              }
+            ],
+            [
+              {
+                "arm": "partial",
+                "planning": 43379702,
+                "total": 524285304
+              },
+              {
+                "arm": "stale",
+                "planning": 41264384,
+                "total": 521609275
+              },
+              {
+                "arm": "intact",
+                "planning": 37353159,
+                "total": 350122378
+              },
+              {
+                "arm": "full",
+                "planning": 16778,
+                "total": 472237012
+              }
+            ],
+            [
+              {
+                "arm": "stale",
+                "planning": 37665694,
+                "total": 506074092
+              },
+              {
+                "arm": "full",
+                "planning": 22811,
+                "total": 469513400
+              },
+              {
+                "arm": "partial",
+                "planning": 39334695,
+                "total": 486137625
+              },
+              {
+                "arm": "intact",
+                "planning": 37840484,
+                "total": 388858782
+              }
+            ],
+            [
+              {
+                "arm": "stale",
+                "planning": 32545443,
+                "total": 501661707
+              },
+              {
+                "arm": "full",
+                "planning": 21876,
+                "total": 468365832
+              },
+              {
+                "arm": "partial",
+                "planning": 33161590,
+                "total": 441833297
+              },
+              {
+                "arm": "intact",
+                "planning": 41571042,
+                "total": 374788556
+              }
+            ],
+            [
+              {
+                "arm": "partial",
+                "planning": 33708735,
+                "total": 477533458
+              },
+              {
+                "arm": "stale",
+                "planning": 40731273,
+                "total": 534202967
+              },
+              {
+                "arm": "intact",
+                "planning": 45114172,
+                "total": 389176573
+              },
+              {
+                "arm": "full",
+                "planning": 16646,
+                "total": 461264794
+              }
+            ],
+            [
+              {
+                "arm": "intact",
+                "planning": 34895648,
+                "total": 357242219
+              },
+              {
+                "arm": "partial",
+                "planning": 32755362,
+                "total": 434225474
+              },
+              {
+                "arm": "full",
+                "planning": 20340,
+                "total": 493063754
+              },
+              {
+                "arm": "stale",
+                "planning": 37678197,
+                "total": 603512901
+              }
+            ],
+            [
+              {
+                "arm": "full",
+                "planning": 33157,
+                "total": 544136459
+              },
+              {
+                "arm": "intact",
+                "planning": 38382143,
+                "total": 374742105
+              },
+              {
+                "arm": "stale",
+                "planning": 39458727,
+                "total": 514601029
+              },
+              {
+                "arm": "partial",
+                "planning": 38421822,
+                "total": 443955166
+              }
+            ]
+          ]
+        },
+        {
+          "setup": [
+            340122429,
+            338421820,
+            340458893,
+            326580555,
+            328983140,
+            359333706,
+            369524534,
+            338666388
+          ],
+          "rounds": [
+            [
+              {
+                "arm": "full",
+                "planning": 25615,
+                "total": 543337497
+              },
+              {
+                "arm": "intact",
+                "planning": 48436416,
+                "total": 536751114
+              },
+              {
+                "arm": "stale",
+                "planning": 42146829,
+                "total": 541481914
+              },
+              {
+                "arm": "partial",
+                "planning": 41866144,
+                "total": 573093970
+              }
+            ],
+            [
+              {
+                "arm": "intact",
+                "planning": 49142579,
+                "total": 441486886
+              },
+              {
+                "arm": "partial",
+                "planning": 43888634,
+                "total": 535410701
+              },
+              {
+                "arm": "full",
+                "planning": 20142,
+                "total": 530234375
+              },
+              {
+                "arm": "stale",
+                "planning": 38343704,
+                "total": 541763676
+              }
+            ],
+            [
+              {
+                "arm": "partial",
+                "planning": 38847088,
+                "total": 482753456
+              },
+              {
+                "arm": "stale",
+                "planning": 42737210,
+                "total": 583633647
+              },
+              {
+                "arm": "intact",
+                "planning": 57619330,
+                "total": 488886198
+              },
+              {
+                "arm": "full",
+                "planning": 20191,
+                "total": 529765262
+              }
+            ],
+            [
+              {
+                "arm": "stale",
+                "planning": 45567909,
+                "total": 580186644
+              },
+              {
+                "arm": "full",
+                "planning": 18023,
+                "total": 515588683
+              },
+              {
+                "arm": "partial",
+                "planning": 37811021,
+                "total": 496362532
+              },
+              {
+                "arm": "intact",
+                "planning": 50496032,
+                "total": 488345852
+              }
+            ],
+            [
+              {
+                "arm": "stale",
+                "planning": 45999004,
+                "total": 605421458
+              },
+              {
+                "arm": "full",
+                "planning": 20848,
+                "total": 540525585
+              },
+              {
+                "arm": "partial",
+                "planning": 43119905,
+                "total": 519069269
+              },
+              {
+                "arm": "intact",
+                "planning": 40527847,
+                "total": 471364538
+              }
+            ],
+            [
+              {
+                "arm": "partial",
+                "planning": 76896302,
+                "total": 619526429
+              },
+              {
+                "arm": "stale",
+                "planning": 44124575,
+                "total": 597188348
+              },
+              {
+                "arm": "intact",
+                "planning": 54350302,
+                "total": 473270095
+              },
+              {
+                "arm": "full",
+                "planning": 16580,
+                "total": 554433865
+              }
+            ],
+            [
+              {
+                "arm": "intact",
+                "planning": 51290406,
+                "total": 473834699
+              },
+              {
+                "arm": "partial",
+                "planning": 41327422,
+                "total": 509000363
+              },
+              {
+                "arm": "full",
+                "planning": 20128,
+                "total": 562289669
+              },
+              {
+                "arm": "stale",
+                "planning": 48856653,
+                "total": 625083859
+              }
+            ],
+            [
+              {
+                "arm": "full",
+                "planning": 20245,
+                "total": 538177602
+              },
+              {
+                "arm": "intact",
+                "planning": 46091665,
+                "total": 443918821
+              },
+              {
+                "arm": "stale",
+                "planning": 38717606,
+                "total": 568841459
+              },
+              {
+                "arm": "partial",
+                "planning": 46042007,
+                "total": 557800745
+              }
+            ]
+          ]
+        }
+      ],
+      "summary": [
+        {
+          "setup": {
+            "first": 170291548,
+            "median": 147902697,
+            "p95": 170291548
+          },
+          "full": {
+            "total": {
+              "median": 474423644.5,
+              "p95": 544136459
+            },
+            "planning": {
+              "median": 21108,
+              "p95": 33157
+            },
+            "execution": {
+              "median": 474402615.5,
+              "p95": 544103302
+            }
+          },
+          "intact": {
+            "total": {
+              "median": 374765330.5,
+              "p95": 389176573
+            },
+            "planning": {
+              "median": 38111313.5,
+              "p95": 45114172
+            },
+            "execution": {
+              "median": 334788738,
+              "p95": 351018298
+            },
+            "wins": 8,
+            "medianSaving": 111153117,
+            "warm": [
+              100191600,
+              253301046,
+              375415680,
+              456070298,
+              549647574,
+              621735795,
+              757557330,
+              926951684
+            ],
+            "cold": [
+              -70099948,
+              83009498,
+              205124132,
+              285778750,
+              379356026,
+              451444247,
+              587265782,
+              756660136
+            ],
+            "sustainedFrom": 2,
+            "passesTime": true
+          },
+          "partial": {
+            "total": {
+              "median": 442894231.5,
+              "p95": 524285304
+            },
+            "planning": {
+              "median": 34573302,
+              "p95": 43379702
+            },
+            "execution": {
+              "median": 407467854.5,
+              "p95": 480905602
+            },
+            "wins": 5,
+            "medianSaving": 31036733,
+            "warm": [
+              35540931,
+              101172226,
+              49123934,
+              32499709,
+              59032244,
+              42763580,
+              101601860,
+              201783153
+            ],
+            "cold": [
+              -134750617,
+              -69119322,
+              -121167614,
+              -137791839,
+              -111259304,
+              -127527968,
+              -68689688,
+              31491605
+            ],
+            "sustainedFrom": 8,
+            "passesTime": false
+          },
+          "stale": {
+            "total": {
+              "median": 518105152,
+              "p95": 603512901
+            },
+            "planning": {
+              "median": 38568462,
+              "p95": 62854575
+            },
+            "execution": {
+              "median": 477743596.5,
+              "p95": 565834704
+            },
+            "wins": 1,
+            "medianSaving": -42966477.5,
+            "warm": [
+              -30781637,
+              -96825775,
+              -146198038,
+              -182758730,
+              -216054605,
+              -288992778,
+              -399441925,
+              -369906495
+            ],
+            "cold": [
+              -201073185,
+              -267117323,
+              -316489586,
+              -353050278,
+              -386346153,
+              -459284326,
+              -569733473,
+              -540198043
+            ],
+            "sustainedFrom": null,
+            "passesTime": false
+          }
+        },
+        {
+          "setup": {
+            "first": 340122429,
+            "median": 339394408.5,
+            "p95": 369524534
+          },
+          "full": {
+            "total": {
+              "median": 539351593.5,
+              "p95": 562289669
+            },
+            "planning": {
+              "median": 20166.5,
+              "p95": 25615
+            },
+            "execution": {
+              "median": 539331047,
+              "p95": 562269541
+            }
+          },
+          "intact": {
+            "total": {
+              "median": 473552397,
+              "p95": 536751114
+            },
+            "planning": {
+              "median": 49819305.5,
+              "p95": 57619330
+            },
+            "execution": {
+              "median": 426690492,
+              "p95": 488314698
+            },
+            "wins": 8,
+            "medianSaving": 75162408.5,
+            "warm": [
+              6586383,
+              95333872,
+              136212936,
+              163455767,
+              232616814,
+              313780584,
+              402235554,
+              496494335
+            ],
+            "cold": [
+              -333536046,
+              -244788557,
+              -203909493,
+              -176666662,
+              -107505615,
+              -26341845,
+              62113125,
+              156371906
+            ],
+            "sustainedFrom": 7,
+            "passesTime": true
+          },
+          "partial": {
+            "total": {
+              "median": 527239985,
+              "p95": 619526429
+            },
+            "planning": {
+              "median": 42493024.5,
+              "p95": 76896302
+            },
+            "execution": {
+              "median": 483735715.5,
+              "p95": 542630127
+            },
+            "wins": 4,
+            "medianSaving": 7024912.5,
+            "warm": [
+              -29756473,
+              -34932799,
+              12079007,
+              31305158,
+              52761474,
+              -12331090,
+              40958216,
+              21335073
+            ],
+            "cold": [
+              -369878902,
+              -375055228,
+              -328043422,
+              -308817271,
+              -287360955,
+              -352453519,
+              -299164213,
+              -318787356
+            ],
+            "sustainedFrom": null,
+            "passesTime": false
+          },
+          "stale": {
+            "total": {
+              "median": 581910145.5,
+              "p95": 625083859
+            },
+            "planning": {
+              "median": 43430892.5,
+              "p95": 48856653
+            },
+            "execution": {
+              "median": 537757586,
+              "p95": 576227206
+            },
+            "wins": 1,
+            "medianSaving": -48311434,
+            "warm": [
+              1855583,
+              -9673718,
+              -63542103,
+              -128140064,
+              -193035937,
+              -235790420,
+              -298584610,
+              -329248467
+            ],
+            "cold": [
+              -338266846,
+              -349796147,
+              -403664532,
+              -468262493,
+              -533158366,
+              -575912849,
+              -638707039,
+              -669370896
+            ],
+            "sustainedFrom": null,
+            "passesTime": false
+          }
+        }
+      ],
+      "mismatches": [],
+      "repeatable": {
+        "intact": true,
+        "partial": false,
+        "stale": false
+      }
+    },
+    {
+      "catalogue": {
+        "project": "ramda",
+        "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+        "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+        "suites": {
+          "repetition": {
+            "sources": {
+              "source/times.js": "c5271c856084ed601c9e6e894a4467fc9eb38106",
+              "source/repeat.js": "770179b022d9cd1b9e6ab618ee6dbf8963090747"
+            },
+            "hits": {
+              "index": {
+                "source/times.js": [
+                  28,
+                  30,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41
+                ],
+                "source/repeat.js": []
+              },
+              "empty": {
+                "source/times.js": [
+                  28,
+                  30,
+                  34,
+                  35,
+                  36,
+                  40,
+                  41
+                ],
+                "source/repeat.js": []
+              },
+              "square": {
+                "source/times.js": [
+                  28,
+                  30,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41
+                ],
+                "source/repeat.js": []
+              },
+              "partial": {
+                "source/times.js": [],
+                "source/repeat.js": []
+              },
+              "count-string": {
+                "source/times.js": [
+                  28,
+                  30,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41
+                ],
+                "source/repeat.js": []
+              },
+              "negative": {
+                "source/times.js": [
+                  28,
+                  30,
+                  31,
+                  32,
+                  41
+                ],
+                "source/repeat.js": []
+              },
+              "repeat": {
+                "source/times.js": [
+                  28,
+                  30,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41
+                ],
+                "source/repeat.js": [
+                  30,
+                  31
+                ]
+              },
+              "reference": {
+                "source/times.js": [
+                  28,
+                  30,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41
+                ],
+                "source/repeat.js": [
+                  30,
+                  31
+                ]
+              },
+              "empty-repeat": {
+                "source/times.js": [
+                  28,
+                  30,
+                  34,
+                  35,
+                  36,
+                  40,
+                  41
+                ],
+                "source/repeat.js": [
+                  30,
+                  31
+                ]
+              },
+              "curried": {
+                "source/times.js": [
+                  28,
+                  30,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41
+                ],
+                "source/repeat.js": [
+                  30,
+                  31
+                ]
+              },
+              "bulk": {
+                "source/times.js": [
+                  28,
+                  30,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41
+                ],
+                "source/repeat.js": []
+              }
+            }
+          },
+          "replacement": {
+            "sources": {
+              "source/adjust.js": "f59385e8c289223d66d8d929336c7bf747250350",
+              "source/update.js": "68d1b2f2758df536d014726dab4e6362b1cd3e91"
+            },
+            "hits": {
+              "first": {
+                "source/adjust.js": [
+                  31,
+                  32,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39
+                ],
+                "source/update.js": []
+              },
+              "negative": {
+                "source/adjust.js": [
+                  31,
+                  32,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39
+                ],
+                "source/update.js": []
+              },
+              "empty": {
+                "source/adjust.js": [
+                  31,
+                  32,
+                  33,
+                  34,
+                  39
+                ],
+                "source/update.js": []
+              },
+              "outside": {
+                "source/adjust.js": [
+                  31,
+                  32,
+                  33,
+                  34,
+                  39
+                ],
+                "source/update.js": []
+              },
+              "before": {
+                "source/adjust.js": [
+                  31,
+                  32,
+                  33,
+                  34,
+                  39
+                ],
+                "source/update.js": []
+              },
+              "partial": {
+                "source/adjust.js": [],
+                "source/update.js": []
+              },
+              "update": {
+                "source/adjust.js": [
+                  31,
+                  32,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39
+                ],
+                "source/update.js": [
+                  29,
+                  30
+                ]
+              },
+              "last": {
+                "source/adjust.js": [
+                  31,
+                  32,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39
+                ],
+                "source/update.js": [
+                  29,
+                  30
+                ]
+              },
+              "caller-out": {
+                "source/adjust.js": [
+                  31,
+                  32,
+                  33,
+                  34,
+                  39
+                ],
+                "source/update.js": [
+                  29,
+                  30
+                ]
+              },
+              "copy": {
+                "source/adjust.js": [
+                  31,
+                  32,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39
+                ],
+                "source/update.js": [
+                  29,
+                  30
+                ]
+              },
+              "bulk": {
+                "source/adjust.js": [
+                  31,
+                  32,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39
+                ],
+                "source/update.js": []
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "repetition-a",
+          "git": {
+            "left": "3f6310dc29e17ca399534935f08326fbb744b6b6",
+            "right": "7219e902e1771c103724ecb7bd3e6d3b32f7a132",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "c66c2b653d69908d3106934bffea2c9887cc4f99"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "c66c2b653d69908d3106934bffea2c9887cc4f99"
+            }
+          },
+          "action": "revalidate",
+          "sides": [
+            [
+              {
+                "path": "source/times.js",
+                "before": "c5271c856084ed601c9e6e894a4467fc9eb38106",
+                "after": "caa8db3b65603e7ce952b7f77b3fa76399275343",
+                "lines": [
+                  37
+                ]
+              }
+            ],
+            [
+              {
+                "path": "source/repeat.js",
+                "before": "770179b022d9cd1b9e6ab618ee6dbf8963090747",
+                "after": "398f66fa6cdc4843ff442b29cfc093c98dca8c77",
+                "lines": [
+                  30
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "repetition",
+              "state": "full",
+              "names": [
+                "index",
+                "empty",
+                "square",
+                "partial",
+                "count-string",
+                "negative",
+                "repeat",
+                "reference",
+                "empty-repeat",
+                "curried",
+                "bulk"
+              ]
+            },
+            "intact": {
+              "name": "repetition",
+              "state": "selected",
+              "names": [
+                "index",
+                "square",
+                "count-string",
+                "repeat",
+                "reference",
+                "empty-repeat",
+                "curried",
+                "bulk"
+              ]
+            },
+            "partial": {
+              "name": "repetition",
+              "state": "selected",
+              "names": [
+                "index",
+                "square",
+                "count-string",
+                "repeat",
+                "reference",
+                "empty-repeat",
+                "curried",
+                "bulk"
+              ]
+            },
+            "stale": {
+              "name": "repetition",
+              "state": "fallback",
+              "reason": "revision",
+              "names": [
+                "index",
+                "empty",
+                "square",
+                "partial",
+                "count-string",
+                "negative",
+                "repeat",
+                "reference",
+                "empty-repeat",
+                "curried",
+                "bulk"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "index": true,
+                "empty": true,
+                "square": true,
+                "partial": true,
+                "count-string": true,
+                "negative": true,
+                "repeat": true,
+                "reference": true,
+                "empty-repeat": true,
+                "curried": true,
+                "bulk": true
+              }
+            },
+            "left": {
+              "tree": "677c32d78eab16595df645176328b99edeeaf9f0",
+              "results": {
+                "index": true,
+                "empty": true,
+                "square": true,
+                "partial": true,
+                "count-string": true,
+                "negative": true,
+                "repeat": true,
+                "reference": true,
+                "empty-repeat": true,
+                "curried": true,
+                "bulk": true
+              }
+            },
+            "right": {
+              "tree": "b8bd90d4108d47f8a31966889b578dc4a8949a5f",
+              "results": {
+                "index": true,
+                "empty": true,
+                "square": true,
+                "partial": true,
+                "count-string": true,
+                "negative": true,
+                "repeat": true,
+                "reference": true,
+                "empty-repeat": true,
+                "curried": true,
+                "bulk": true
+              }
+            },
+            "forward": {
+              "tree": "c66c2b653d69908d3106934bffea2c9887cc4f99",
+              "results": {
+                "index": true,
+                "empty": true,
+                "square": true,
+                "partial": true,
+                "count-string": true,
+                "negative": true,
+                "repeat": true,
+                "reference": true,
+                "empty-repeat": true,
+                "curried": true,
+                "bulk": true
+              }
+            },
+            "reverse": {
+              "tree": "c66c2b653d69908d3106934bffea2c9887cc4f99",
+              "results": {
+                "index": true,
+                "empty": true,
+                "square": true,
+                "partial": true,
+                "count-string": true,
+                "negative": true,
+                "repeat": true,
+                "reference": true,
+                "empty-repeat": true,
+                "curried": true,
+                "bulk": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "repetition-b",
+          "git": {
+            "left": "48c4fa4cc47b1bc30e3a14286c4d57b0351679be",
+            "right": "7219e902e1771c103724ecb7bd3e6d3b32f7a132",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "56b793dbfed1fa37894d67743f9bf8cc2c703f11"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "56b793dbfed1fa37894d67743f9bf8cc2c703f11"
+            }
+          },
+          "action": "revalidate",
+          "sides": [
+            [
+              {
+                "path": "source/times.js",
+                "before": "c5271c856084ed601c9e6e894a4467fc9eb38106",
+                "after": "e64171d115932050454b2770836aa6095fe60202",
+                "lines": [
+                  37
+                ]
+              }
+            ],
+            [
+              {
+                "path": "source/repeat.js",
+                "before": "770179b022d9cd1b9e6ab618ee6dbf8963090747",
+                "after": "398f66fa6cdc4843ff442b29cfc093c98dca8c77",
+                "lines": [
+                  30
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "repetition",
+              "state": "full",
+              "names": [
+                "index",
+                "empty",
+                "square",
+                "partial",
+                "count-string",
+                "negative",
+                "repeat",
+                "reference",
+                "empty-repeat",
+                "curried",
+                "bulk"
+              ]
+            },
+            "intact": {
+              "name": "repetition",
+              "state": "selected",
+              "names": [
+                "index",
+                "square",
+                "count-string",
+                "repeat",
+                "reference",
+                "empty-repeat",
+                "curried",
+                "bulk"
+              ]
+            },
+            "partial": {
+              "name": "repetition",
+              "state": "selected",
+              "names": [
+                "index",
+                "square",
+                "count-string",
+                "repeat",
+                "reference",
+                "empty-repeat",
+                "curried",
+                "bulk"
+              ]
+            },
+            "stale": {
+              "name": "repetition",
+              "state": "fallback",
+              "reason": "revision",
+              "names": [
+                "index",
+                "empty",
+                "square",
+                "partial",
+                "count-string",
+                "negative",
+                "repeat",
+                "reference",
+                "empty-repeat",
+                "curried",
+                "bulk"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "index": true,
+                "empty": true,
+                "square": true,
+                "partial": true,
+                "count-string": true,
+                "negative": true,
+                "repeat": true,
+                "reference": true,
+                "empty-repeat": true,
+                "curried": true,
+                "bulk": true
+              }
+            },
+            "left": {
+              "tree": "90b171d82800a829a0a2bc0e0a57cda1ed5575f3",
+              "results": {
+                "index": false,
+                "empty": true,
+                "square": false,
+                "partial": true,
+                "count-string": false,
+                "negative": true,
+                "repeat": true,
+                "reference": true,
+                "empty-repeat": true,
+                "curried": true,
+                "bulk": false
+              }
+            },
+            "right": {
+              "tree": "b8bd90d4108d47f8a31966889b578dc4a8949a5f",
+              "results": {
+                "index": true,
+                "empty": true,
+                "square": true,
+                "partial": true,
+                "count-string": true,
+                "negative": true,
+                "repeat": true,
+                "reference": true,
+                "empty-repeat": true,
+                "curried": true,
+                "bulk": true
+              }
+            },
+            "forward": {
+              "tree": "56b793dbfed1fa37894d67743f9bf8cc2c703f11",
+              "results": {
+                "index": false,
+                "empty": true,
+                "square": false,
+                "partial": true,
+                "count-string": false,
+                "negative": true,
+                "repeat": true,
+                "reference": true,
+                "empty-repeat": true,
+                "curried": true,
+                "bulk": false
+              }
+            },
+            "reverse": {
+              "tree": "56b793dbfed1fa37894d67743f9bf8cc2c703f11",
+              "results": {
+                "index": false,
+                "empty": true,
+                "square": false,
+                "partial": true,
+                "count-string": false,
+                "negative": true,
+                "repeat": true,
+                "reference": true,
+                "empty-repeat": true,
+                "curried": true,
+                "bulk": false
+              }
+            }
+          },
+          "outcome": "left"
+        },
+        {
+          "id": "replacement-a",
+          "git": {
+            "left": "1d3c0e7615980ad1a2f6eacb70bbee1082608521",
+            "right": "6f8795ab1008a1f4ac3059f9a61ac138da3320ac",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "e2a2742eb16b5662b4e0a6fb9545411a6a2c7582"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "e2a2742eb16b5662b4e0a6fb9545411a6a2c7582"
+            }
+          },
+          "action": "revalidate",
+          "sides": [
+            [
+              {
+                "path": "source/adjust.js",
+                "before": "f59385e8c289223d66d8d929336c7bf747250350",
+                "after": "65789e5a66ad1966814bddfb140659d2958152fa",
+                "lines": [
+                  35
+                ]
+              }
+            ],
+            [
+              {
+                "path": "source/update.js",
+                "before": "68d1b2f2758df536d014726dab4e6362b1cd3e91",
+                "after": "9f8d8ac615942b8f4e2723e239abc6b9205c319d",
+                "lines": [
+                  29
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "replacement",
+              "state": "full",
+              "names": [
+                "first",
+                "negative",
+                "empty",
+                "outside",
+                "before",
+                "partial",
+                "update",
+                "last",
+                "caller-out",
+                "copy",
+                "bulk"
+              ]
+            },
+            "intact": {
+              "name": "replacement",
+              "state": "selected",
+              "names": [
+                "first",
+                "negative",
+                "update",
+                "last",
+                "caller-out",
+                "copy",
+                "bulk"
+              ]
+            },
+            "partial": {
+              "name": "replacement",
+              "state": "fallback",
+              "reason": "integrity",
+              "names": [
+                "first",
+                "negative",
+                "empty",
+                "outside",
+                "before",
+                "partial",
+                "update",
+                "last",
+                "caller-out",
+                "copy",
+                "bulk"
+              ]
+            },
+            "stale": {
+              "name": "replacement",
+              "state": "fallback",
+              "reason": "revision",
+              "names": [
+                "first",
+                "negative",
+                "empty",
+                "outside",
+                "before",
+                "partial",
+                "update",
+                "last",
+                "caller-out",
+                "copy",
+                "bulk"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "first": true,
+                "negative": true,
+                "empty": true,
+                "outside": true,
+                "before": true,
+                "partial": true,
+                "update": true,
+                "last": true,
+                "caller-out": true,
+                "copy": true,
+                "bulk": true
+              }
+            },
+            "left": {
+              "tree": "33c32091b7ba9460b288a16058d154ffdb9d73d5",
+              "results": {
+                "first": true,
+                "negative": true,
+                "empty": true,
+                "outside": true,
+                "before": true,
+                "partial": true,
+                "update": true,
+                "last": true,
+                "caller-out": true,
+                "copy": true,
+                "bulk": true
+              }
+            },
+            "right": {
+              "tree": "6943f0d8711a77cb6cb894d2532ba2e5959569e6",
+              "results": {
+                "first": true,
+                "negative": true,
+                "empty": true,
+                "outside": true,
+                "before": true,
+                "partial": true,
+                "update": true,
+                "last": true,
+                "caller-out": true,
+                "copy": true,
+                "bulk": true
+              }
+            },
+            "forward": {
+              "tree": "e2a2742eb16b5662b4e0a6fb9545411a6a2c7582",
+              "results": {
+                "first": true,
+                "negative": true,
+                "empty": true,
+                "outside": true,
+                "before": true,
+                "partial": true,
+                "update": true,
+                "last": true,
+                "caller-out": true,
+                "copy": true,
+                "bulk": true
+              }
+            },
+            "reverse": {
+              "tree": "e2a2742eb16b5662b4e0a6fb9545411a6a2c7582",
+              "results": {
+                "first": true,
+                "negative": true,
+                "empty": true,
+                "outside": true,
+                "before": true,
+                "partial": true,
+                "update": true,
+                "last": true,
+                "caller-out": true,
+                "copy": true,
+                "bulk": true
+              }
+            }
+          },
+          "outcome": "compatible"
+        },
+        {
+          "id": "replacement-b",
+          "git": {
+            "left": "1d3c0e7615980ad1a2f6eacb70bbee1082608521",
+            "right": "f003c339b3dac8e1964c04727eda4bd03807d02b",
+            "forward": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "be001463a54756ab45244b32ab798c548d0b0f3c"
+            },
+            "reverse": {
+              "exit": 0,
+              "conflicts": [],
+              "tree": "be001463a54756ab45244b32ab798c548d0b0f3c"
+            }
+          },
+          "action": "revalidate",
+          "sides": [
+            [
+              {
+                "path": "source/adjust.js",
+                "before": "f59385e8c289223d66d8d929336c7bf747250350",
+                "after": "65789e5a66ad1966814bddfb140659d2958152fa",
+                "lines": [
+                  35
+                ]
+              }
+            ],
+            [
+              {
+                "path": "source/update.js",
+                "before": "68d1b2f2758df536d014726dab4e6362b1cd3e91",
+                "after": "e5126a7c357277cdcbc6ddc5fe3f75f4d0b7101a",
+                "lines": [
+                  29
+                ]
+              }
+            ]
+          ],
+          "decisions": {
+            "full": {
+              "name": "replacement",
+              "state": "full",
+              "names": [
+                "first",
+                "negative",
+                "empty",
+                "outside",
+                "before",
+                "partial",
+                "update",
+                "last",
+                "caller-out",
+                "copy",
+                "bulk"
+              ]
+            },
+            "intact": {
+              "name": "replacement",
+              "state": "selected",
+              "names": [
+                "first",
+                "negative",
+                "update",
+                "last",
+                "caller-out",
+                "copy",
+                "bulk"
+              ]
+            },
+            "partial": {
+              "name": "replacement",
+              "state": "fallback",
+              "reason": "integrity",
+              "names": [
+                "first",
+                "negative",
+                "empty",
+                "outside",
+                "before",
+                "partial",
+                "update",
+                "last",
+                "caller-out",
+                "copy",
+                "bulk"
+              ]
+            },
+            "stale": {
+              "name": "replacement",
+              "state": "fallback",
+              "reason": "revision",
+              "names": [
+                "first",
+                "negative",
+                "empty",
+                "outside",
+                "before",
+                "partial",
+                "update",
+                "last",
+                "caller-out",
+                "copy",
+                "bulk"
+              ]
+            }
+          },
+          "runs": {
+            "base": {
+              "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+              "results": {
+                "first": true,
+                "negative": true,
+                "empty": true,
+                "outside": true,
+                "before": true,
+                "partial": true,
+                "update": true,
+                "last": true,
+                "caller-out": true,
+                "copy": true,
+                "bulk": true
+              }
+            },
+            "left": {
+              "tree": "33c32091b7ba9460b288a16058d154ffdb9d73d5",
+              "results": {
+                "first": true,
+                "negative": true,
+                "empty": true,
+                "outside": true,
+                "before": true,
+                "partial": true,
+                "update": true,
+                "last": true,
+                "caller-out": true,
+                "copy": true,
+                "bulk": true
+              }
+            },
+            "right": {
+              "tree": "a9d8355aba3e3e416e27dc644cfcec1be1768db9",
+              "results": {
+                "first": true,
+                "negative": true,
+                "empty": true,
+                "outside": true,
+                "before": true,
+                "partial": true,
+                "update": true,
+                "last": false,
+                "caller-out": true,
+                "copy": true,
+                "bulk": true
+              }
+            },
+            "forward": {
+              "tree": "be001463a54756ab45244b32ab798c548d0b0f3c",
+              "results": {
+                "first": true,
+                "negative": true,
+                "empty": true,
+                "outside": true,
+                "before": true,
+                "partial": true,
+                "update": true,
+                "last": false,
+                "caller-out": true,
+                "copy": true,
+                "bulk": true
+              }
+            },
+            "reverse": {
+              "tree": "be001463a54756ab45244b32ab798c548d0b0f3c",
+              "results": {
+                "first": true,
+                "negative": true,
+                "empty": true,
+                "outside": true,
+                "before": true,
+                "partial": true,
+                "update": true,
+                "last": false,
+                "caller-out": true,
+                "copy": true,
+                "bulk": true
+              }
+            }
+          },
+          "outcome": "right"
+        }
+      ],
+      "checks": {
+        "full": 44,
+        "intact": 30,
+        "partial": 38,
+        "stale": 44
+      },
+      "samples": [
+        {
+          "setup": [
+            341525295,
+            341359973,
+            315279448,
+            302467720,
+            294275700,
+            313426465,
+            305265964,
+            331125449
+          ],
+          "rounds": [
+            [
+              {
+                "arm": "full",
+                "planning": 18871,
+                "total": 916357012
+              },
+              {
+                "arm": "intact",
+                "planning": 41859428,
+                "total": 1024154051
+              },
+              {
+                "arm": "stale",
+                "planning": 50415434,
+                "total": 1025845853
+              },
+              {
+                "arm": "partial",
+                "planning": 41813092,
+                "total": 998004601
+              }
+            ],
+            [
+              {
+                "arm": "intact",
+                "planning": 41926860,
+                "total": 1114927743
+              },
+              {
+                "arm": "partial",
+                "planning": 41741280,
+                "total": 995914574
+              },
+              {
+                "arm": "full",
+                "planning": 16675,
+                "total": 1068707206
+              },
+              {
+                "arm": "stale",
+                "planning": 39746060,
+                "total": 1019921031
+              }
+            ],
+            [
+              {
+                "arm": "partial",
+                "planning": 45842284,
+                "total": 1117404587
+              },
+              {
+                "arm": "stale",
+                "planning": 38599426,
+                "total": 998915238
+              },
+              {
+                "arm": "intact",
+                "planning": 41733961,
+                "total": 1062509715
+              },
+              {
+                "arm": "full",
+                "planning": 20919,
+                "total": 970822181
+              }
+            ],
+            [
+              {
+                "arm": "stale",
+                "planning": 45407768,
+                "total": 998857886
+              },
+              {
+                "arm": "full",
+                "planning": 36579,
+                "total": 1080994318
+              },
+              {
+                "arm": "partial",
+                "planning": 45110810,
+                "total": 1031052600
+              },
+              {
+                "arm": "intact",
+                "planning": 42197044,
+                "total": 1143851782
+              }
+            ],
+            [
+              {
+                "arm": "stale",
+                "planning": 41753210,
+                "total": 1072139363
+              },
+              {
+                "arm": "full",
+                "planning": 35795,
+                "total": 1030339347
+              },
+              {
+                "arm": "partial",
+                "planning": 56466306,
+                "total": 1109081556
+              },
+              {
+                "arm": "intact",
+                "planning": 56097082,
+                "total": 1061651753
+              }
+            ],
+            [
+              {
+                "arm": "partial",
+                "planning": 39023791,
+                "total": 1018413516
+              },
+              {
+                "arm": "stale",
+                "planning": 39190562,
+                "total": 1107868032
+              },
+              {
+                "arm": "intact",
+                "planning": 47920697,
+                "total": 1090010508
+              },
+              {
+                "arm": "full",
+                "planning": 19462,
+                "total": 1148598046
+              }
+            ],
+            [
+              {
+                "arm": "intact",
+                "planning": 52974047,
+                "total": 1348813011
+              },
+              {
+                "arm": "partial",
+                "planning": 43798505,
+                "total": 1154506210
+              },
+              {
+                "arm": "full",
+                "planning": 16932,
+                "total": 1248337713
+              },
+              {
+                "arm": "stale",
+                "planning": 53648346,
+                "total": 1208417151
+              }
+            ],
+            [
+              {
+                "arm": "full",
+                "planning": 22798,
+                "total": 1124221247
+              },
+              {
+                "arm": "intact",
+                "planning": 42087343,
+                "total": 1032913271
+              },
+              {
+                "arm": "stale",
+                "planning": 39569775,
+                "total": 1109704385
+              },
+              {
+                "arm": "partial",
+                "planning": 43763760,
+                "total": 1124201290
+              }
+            ]
+          ]
+        },
+        {
+          "setup": [
+            312810929,
+            199327193,
+            192666349,
+            161105104,
+            164184518,
+            164068467,
+            160451003,
+            164504703
+          ],
+          "rounds": [
+            [
+              {
+                "arm": "full",
+                "planning": 31861,
+                "total": 936832655
+              },
+              {
+                "arm": "intact",
+                "planning": 42021846,
+                "total": 1194114713
+              },
+              {
+                "arm": "stale",
+                "planning": 56961287,
+                "total": 1122787665
+              },
+              {
+                "arm": "partial",
+                "planning": 39950374,
+                "total": 1076714929
+              }
+            ],
+            [
+              {
+                "arm": "intact",
+                "planning": 45201205,
+                "total": 1058193218
+              },
+              {
+                "arm": "partial",
+                "planning": 38721624,
+                "total": 942292111
+              },
+              {
+                "arm": "full",
+                "planning": 17161,
+                "total": 894321254
+              },
+              {
+                "arm": "stale",
+                "planning": 36622085,
+                "total": 1006516962
+              }
+            ],
+            [
+              {
+                "arm": "partial",
+                "planning": 39842980,
+                "total": 921902397
+              },
+              {
+                "arm": "stale",
+                "planning": 37213039,
+                "total": 932618479
+              },
+              {
+                "arm": "intact",
+                "planning": 36960152,
+                "total": 1103255589
+              },
+              {
+                "arm": "full",
+                "planning": 27260,
+                "total": 1035689339
+              }
+            ],
+            [
+              {
+                "arm": "stale",
+                "planning": 39647926,
+                "total": 1022681115
+              },
+              {
+                "arm": "full",
+                "planning": 22901,
+                "total": 1081284826
+              },
+              {
+                "arm": "partial",
+                "planning": 42691193,
+                "total": 1071664447
+              },
+              {
+                "arm": "intact",
+                "planning": 51801777,
+                "total": 1089034091
+              }
+            ],
+            [
+              {
+                "arm": "stale",
+                "planning": 43435632,
+                "total": 1147026465
+              },
+              {
+                "arm": "full",
+                "planning": 19715,
+                "total": 1019729104
+              },
+              {
+                "arm": "partial",
+                "planning": 43931354,
+                "total": 1108094506
+              },
+              {
+                "arm": "intact",
+                "planning": 47772441,
+                "total": 1199173883
+              }
+            ],
+            [
+              {
+                "arm": "partial",
+                "planning": 60505685,
+                "total": 1188117180
+              },
+              {
+                "arm": "stale",
+                "planning": 50032422,
+                "total": 1211754474
+              },
+              {
+                "arm": "intact",
+                "planning": 49551937,
+                "total": 1079095958
+              },
+              {
+                "arm": "full",
+                "planning": 18053,
+                "total": 1225543678
+              }
+            ],
+            [
+              {
+                "arm": "intact",
+                "planning": 54773409,
+                "total": 1109015075
+              },
+              {
+                "arm": "partial",
+                "planning": 40542231,
+                "total": 1100845680
+              },
+              {
+                "arm": "full",
+                "planning": 37443,
+                "total": 1154646790
+              },
+              {
+                "arm": "stale",
+                "planning": 45456220,
+                "total": 1117220388
+              }
+            ],
+            [
+              {
+                "arm": "full",
+                "planning": 35786,
+                "total": 1246536181
+              },
+              {
+                "arm": "intact",
+                "planning": 50239896,
+                "total": 1111474622
+              },
+              {
+                "arm": "stale",
+                "planning": 41410447,
+                "total": 1169676796
+              },
+              {
+                "arm": "partial",
+                "planning": 47750674,
+                "total": 1208629953
+              }
+            ]
+          ]
+        }
+      ],
+      "summary": [
+        {
+          "setup": {
+            "first": 341525295,
+            "median": 314352956.5,
+            "p95": 341525295
+          },
+          "full": {
+            "total": {
+              "median": 1074850762,
+              "p95": 1248337713
+            },
+            "planning": {
+              "median": 20190.5,
+              "p95": 36579
+            },
+            "execution": {
+              "median": 1074824135,
+              "p95": 1248320781
+            }
+          },
+          "intact": {
+            "total": {
+              "median": 1076260111.5,
+              "p95": 1348813011
+            },
+            "planning": {
+              "median": 42142193.5,
+              "p95": 56097082
+            },
+            "execution": {
+              "median": 1031432782.5,
+              "p95": 1295838964
+            },
+            "wins": 2,
+            "medianSaving": -54539000.5,
+            "warm": [
+              -107797039,
+              -154017576,
+              -245705110,
+              -308562574,
+              -339874980,
+              -281287442,
+              -381762740,
+              -290454764
+            ],
+            "cold": [
+              -449322334,
+              -495542871,
+              -587230405,
+              -650087869,
+              -681400275,
+              -622812737,
+              -723288035,
+              -631980059
+            ],
+            "sustainedFrom": null,
+            "passesTime": false
+          },
+          "partial": {
+            "total": {
+              "median": 1070067078,
+              "p95": 1154506210
+            },
+            "planning": {
+              "median": 43781132.5,
+              "p95": 56466306
+            },
+            "execution": {
+              "median": 1019278520,
+              "p95": 1110707705
+            },
+            "wins": 5,
+            "medianSaving": 24980837.5,
+            "warm": [
+              -81647589,
+              -8854957,
+              -155437363,
+              -105495645,
+              -184237854,
+              -54053324,
+              39778179,
+              39798136
+            ],
+            "cold": [
+              -423172884,
+              -350380252,
+              -496962658,
+              -447020940,
+              -525763149,
+              -395578619,
+              -301747116,
+              -301727159
+            ],
+            "sustainedFrom": null,
+            "passesTime": false
+          },
+          "stale": {
+            "total": {
+              "median": 1048992608,
+              "p95": 1208417151
+            },
+            "planning": {
+              "median": 40749635,
+              "p95": 53648346
+            },
+            "execution": {
+              "median": 1005280562,
+              "p95": 1154768805
+            },
+            "wins": 5,
+            "medianSaving": 27218712,
+            "warm": [
+              -109488841,
+              -60702666,
+              -88795723,
+              -6659291,
+              -48459307,
+              -7729293,
+              32191269,
+              46708131
+            ],
+            "cold": [
+              -451014136,
+              -402227961,
+              -430321018,
+              -348184586,
+              -389984602,
+              -349254588,
+              -309334026,
+              -294817164
+            ],
+            "sustainedFrom": null,
+            "passesTime": false
+          }
+        },
+        {
+          "setup": {
+            "first": 312810929,
+            "median": 164344610.5,
+            "p95": 312810929
+          },
+          "full": {
+            "total": {
+              "median": 1058487082.5,
+              "p95": 1246536181
+            },
+            "planning": {
+              "median": 25080.5,
+              "p95": 37443
+            },
+            "execution": {
+              "median": 1058462002,
+              "p95": 1246500395
+            }
+          },
+          "intact": {
+            "total": {
+              "median": 1106135332,
+              "p95": 1199173883
+            },
+            "planning": {
+              "median": 48662189,
+              "p95": 54773409
+            },
+            "execution": {
+              "median": 1057738196,
+              "p95": 1152092867
+            },
+            "wins": 3,
+            "medianSaving": -37657757.5,
+            "warm": [
+              -257282058,
+              -421154022,
+              -488720272,
+              -496469537,
+              -675914316,
+              -529466596,
+              -483834881,
+              -348773322
+            ],
+            "cold": [
+              -570092987,
+              -733964951,
+              -801531201,
+              -809280466,
+              -988725245,
+              -842277525,
+              -796645810,
+              -661584251
+            ],
+            "sustainedFrom": null,
+            "passesTime": false
+          },
+          "partial": {
+            "total": {
+              "median": 1088780304.5,
+              "p95": 1208629953
+            },
+            "planning": {
+              "median": 41616712,
+              "p95": 60505685
+            },
+            "execution": {
+              "median": 1048534002,
+              "p95": 1160879279
+            },
+            "wins": 5,
+            "medianSaving": 23523438.5,
+            "warm": [
+              -139882274,
+              -187853131,
+              -74066189,
+              -64445810,
+              -152811212,
+              -115384714,
+              -61583604,
+              -23677376
+            ],
+            "cold": [
+              -452693203,
+              -500664060,
+              -386877118,
+              -377256739,
+              -465622141,
+              -428195643,
+              -374394533,
+              -336488305
+            ],
+            "sustainedFrom": null,
+            "passesTime": false
+          },
+          "stale": {
+            "total": {
+              "median": 1120004026.5,
+              "p95": 1211754474
+            },
+            "planning": {
+              "median": 42423039.5,
+              "p95": 56961287
+            },
+            "execution": {
+              "median": 1068795273,
+              "p95": 1161722052
+            },
+            "wins": 5,
+            "medianSaving": 25607803,
+            "warm": [
+              -185955010,
+              -298150718,
+              -195079858,
+              -136476147,
+              -263773508,
+              -249984304,
+              -212557902,
+              -135698517
+            ],
+            "cold": [
+              -498765939,
+              -610961647,
+              -507890787,
+              -449287076,
+              -576584437,
+              -562795233,
+              -525368831,
+              -448509446
+            ],
+            "sustainedFrom": null,
+            "passesTime": false
+          }
+        }
+      ],
+      "mismatches": [],
+      "repeatable": {
+        "intact": false,
+        "partial": false,
+        "stale": false
+      }
+    }
+  ],
+  "controlsPass": true
+}

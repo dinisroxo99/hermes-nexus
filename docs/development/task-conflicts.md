@@ -167,6 +167,11 @@ check while retaining the correct revision and source hashes. The study
 ran the entire affected suite on a mismatch with trusted coverage. An
 absent executable contract still leaves the outcome unknown.
 
+In the [timing experiment](timing-evaluation.md), only intact coverage in
+d3-array saved time consistently across two processes. No strategy paid
+for profiling in the first batch. Reducing the number of checks alone
+does not establish an elapsed time saving or justify a scheduling change.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

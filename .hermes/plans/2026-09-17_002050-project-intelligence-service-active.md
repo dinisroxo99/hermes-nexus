@@ -125,11 +125,17 @@ recovered five of eight interactions missed with a damaged trace.
 Verified selection preserved all ten isolated failures. After profiling,
 the saving with partial coverage was two of 1,190 executions.
 
-Next, measure elapsed time and profiling amortization on fresh suites
-and repeated batches. Compare running all checks with verified selection
-on intact, partial and stale coverage. Record setup costs, unfavorable
-results and correctness separately. Keep the experiment offline and
-preserve the textual oracle, serialization, scheduling and grants.
+The [timing experiment](../../docs/development/timing-evaluation.md)
+retained every observed failure in eight new pairs. Intact coverage on
+d3-array won all 16 rounds and recovered setup after two and seven
+batches. Ramda, partial coverage and stale coverage showed no repeatable
+advantage. Keep contract selection offline.
+
+Next, isolate Git read costs in the disposable benchmark. Compare fresh
+reads with reuse of verified immutable blob bytes scoped to the repository
+and object ID on held-out suites in both libraries. Keep fresh VMs and
+recompute every verdict. Measure both full and selected checks, include
+setup, and preserve the textual oracle, serialization, scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

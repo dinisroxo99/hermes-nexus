@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [timing study](development/timing-evaluation.md) compared full checks
+with intact, partial and stale coverage on eight new pairs. All observed
+failures survived selection. Only intact coverage on d3-array saved time
+consistently, recovering profiling costs after two and seven batches in
+the two processes. Ramda ran 30 of 44 checks with intact coverage and
+still cost more overall. Keep selection offline.
+
 The [coverage fallback experiment](development/fallback-evaluation.md)
 measured insertions, moves and multi-file changes on 26 fresh pairs.
 Partial profiles hid five of eight interactions when the selector trusted
