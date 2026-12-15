@@ -107,12 +107,17 @@ retained all 30 detected conflicts and reduced clean reviews from 31 to
 recommendations, five lacked usable evidence and two had ambiguous
 alignments. Keep the final interval policy offline.
 
-Next, measure behavioral failures after clean Git merges. Use isolated
-public fixtures with executable contracts for the original tree, each
-individual edit and the merged tree. Distinguish failures introduced by
-one edit from failures that appear only in combination. Include same-file
-edits and changes across module boundaries. Keep the textual Git oracle
-separate and preserve serialization, scheduling and grants.
+The [clean merge study](../../docs/development/merge-contract-evaluation.md)
+found seven interactions in 16 eligible pairs. A separate calibration
+found an eighth on the same edits. Both runs showed that separated
+intervals would lose two warnings relative to final draft priority.
+Keep the failed primary expectation and the calibration separate.
+
+Next, compare targeted executable contract selection with reviewing all
+shared files or direct imports. Use fresh paired changes, record missing
+contracts as unknown and measure checks requested, interactions found and
+compatible pairs flagged. Preserve the textual comparison, serialization,
+scheduling and grants. Keep the experiment offline.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

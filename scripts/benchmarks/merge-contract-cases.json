@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "edits": {
+        "range-left": ["src/range.js", "range = new Array(n);", "range = [];"],
+        "range-right": ["src/range.js", "while (++i < n)", "while (++i < range.length)"],
+        "range-safe": ["src/range.js", "while (++i < n)", "for (i = 0; i < n; ++i)"],
+        "range-broken": ["src/range.js", "while (++i < n)", "while (++i <= n)"],
+        "range-collision": ["src/range.js", "range = new Array(n);", "range = Array(n);"],
+        "pairs-left": ["src/pairs.js", "let first = false;", "let first;"],
+        "pairs-right": ["src/pairs.js", "if (first) pairs.push", "if (first !== false) pairs.push"],
+        "pairs-safe": ["src/pairs.js", "if (first) pairs.push", "if (first === true) pairs.push"],
+        "order-left": ["src/ascending.js", "return a == null", "if (Number.isFinite(a) && Number.isFinite(b)) return a - b;\n  return a == null"],
+        "order-right": ["src/least.js", "compare(value, min) < 0", "compare(value, min) === -1"],
+        "order-safe": ["src/least.js", "compare(value, min) < 0", "compare(min, value) > 0"],
+        "order-broken": ["src/ascending.js", "a < b ? -1 : a > b ? 1", "a < b ? 1 : a > b ? -1"],
+        "scan-left": ["src/leastIndex.js", "compare.length === 1", "compare.length <= 1"],
+        "scan-right": ["src/scan.js", "function scan(values, compare)", "function scan(values, compare = (...[a, b]) => a - b)"],
+        "scan-safe": ["src/scan.js", "function scan(values, compare)", "function scan(values, compare = (a, b) => a - b)"]
+      },
+      "checks": {
+        "range": {
+          "entries": [
+            "src/range.js"
+          ],
+          "expressions": {
+            "implicit-stop": "same(api(3), [0,1,2])",
+            "descending": "same(api(5,0,-2), [5,3,1])",
+            "empty": "same(api(2,2), [])"
+          }
+        },
+        "pairs": {
+          "entries": [
+            "src/pairs.js"
+          ],
+          "expressions": {
+            "single": "same(api([1]), [])",
+            "adjacent": "same(api([1,4,9]), [[1,4],[4,9]])",
+            "callback": "same(api([2,4,9], (a,b) => b-a), [2,5])"
+          }
+        },
+        "order": {
+          "entries": [
+            "src/ascending.js",
+            "src/least.js"
+          ],
+          "expressions": {
+            "sign": "api(2,9) < 0 && api(9,2) > 0 && api(2,2) === 0",
+            "unordered": "Number.isNaN(api(null,2))",
+            "minimum": "caller([9,2,6]) === 2",
+            "tie": "caller([2,2]) === 2",
+            "empty": "caller([]) === undefined"
+          }
+        },
+        "scan": {
+          "entries": [
+            "src/leastIndex.js",
+            "src/scan.js"
+          ],
+          "expressions": {
+            "index": "api([9,3,4]) === 1",
+            "accessor": "api([1,3,2], x => -x) === 1",
+            "default": "caller([9,3,4]) === 1",
+            "custom": "caller([3,5,4], (a,b) => b-a) === 1",
+            "empty": "caller([]) === undefined"
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "range-pair",
+          "kind": "separate-hunks",
+          "left": "range-left",
+          "right": "range-right",
+          "suite": "range",
+          "expected": "interaction",
+          "initialLeft": "pairs-left"
+        },
+        {
+          "id": "range-control",
+          "kind": "separate-hunks",
+          "left": "range-left",
+          "right": "range-safe",
+          "suite": "range",
+          "expected": "compatible",
+          "initialLeft": "pairs-left"
+        },
+        {
+          "id": "range-right",
+          "kind": "separate-hunks",
+          "left": "range-left",
+          "right": "range-broken",
+          "suite": "range",
+          "expected": "right",
+          "initialLeft": "pairs-left"
+        },
+        {
+          "id": "range-text",
+          "kind": "competing",
+          "left": "range-left",
+          "right": "range-collision",
+          "suite": "range",
+          "expected": "textual",
+          "initialLeft": "pairs-left"
+        },
+        {
+          "id": "pairs-pair",
+          "kind": "separate-hunks",
+          "left": "pairs-left",
+          "right": "pairs-right",
+          "suite": "pairs",
+          "expected": "interaction"
+        },
+        {
+          "id": "pairs-control",
+          "kind": "separate-hunks",
+          "left": "pairs-left",
+          "right": "pairs-safe",
+          "suite": "pairs",
+          "expected": "compatible"
+        },
+        {
+          "id": "order-pair",
+          "kind": "direct-import",
+          "left": "order-left",
+          "right": "order-right",
+          "suite": "order",
+          "expected": "interaction"
+        },
+        {
+          "id": "order-control",
+          "kind": "direct-import",
+          "left": "order-left",
+          "right": "order-safe",
+          "suite": "order",
+          "expected": "compatible"
+        },
+        {
+          "id": "order-left",
+          "kind": "direct-import",
+          "left": "order-broken",
+          "right": "order-right",
+          "suite": "order",
+          "expected": "left"
+        },
+        {
+          "id": "scan-pair",
+          "kind": "direct-import",
+          "left": "scan-left",
+          "right": "scan-right",
+          "suite": "scan",
+          "expected": "interaction"
+        },
+        {
+          "id": "scan-control",
+          "kind": "direct-import",
+          "left": "scan-left",
+          "right": "scan-safe",
+          "suite": "scan",
+          "expected": "compatible"
+        }
+      ]
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "edits": {
+        "range-left": ["source/range.js", "var result = Array(from < to ? to - from : 0);", "var result = [];"],
+        "range-right": ["source/range.js", "while (idx < finish)", "while (idx < result.length)"],
+        "range-safe": ["source/range.js", "while (idx < finish)", "while (idx < to - from)"],
+        "range-broken": ["source/range.js", "while (idx < finish)", "while (idx <= finish)"],
+        "range-collision": ["source/range.js", "var result = Array(from < to ? to - from : 0);", "var result = Array(Math.max(to - from, 0));"],
+        "swap-left": ["source/swap.js", "var result = list.slice();", "var result = list;"],
+        "swap-right": ["source/swap.js", "result = []\n    .concat(result.slice(0, positiveMin))\n    .concat([result[positiveMax]])\n    .concat(result.slice(positiveMin + 1, positiveMax))\n    .concat([result[positiveMin]])\n    .concat(result.slice(positiveMax + 1, length));", "var tmp = result[positiveMin];\n  result[positiveMin] = result[positiveMax];\n  result[positiveMax] = tmp;"],
+        "swap-safe": ["source/swap.js", "result = []\n    .concat(result.slice(0, positiveMin))\n    .concat([result[positiveMax]])\n    .concat(result.slice(positiveMin + 1, positiveMax))\n    .concat([result[positiveMin]])\n    .concat(result.slice(positiveMax + 1, length));", "result = Array.from(result);\n  var tmp = result[positiveMin];\n  result[positiveMin] = result[positiveMax];\n  result[positiveMax] = tmp;"],
+        "increment-left": ["source/add.js", "Number(a) + Number(b)", "a + Number(b)"],
+        "increment-right": ["source/inc.js", "var inc = add(1);", "var inc = function(n) { return add(n, 1); };"],
+        "increment-safe": ["source/inc.js", "var inc = add(1);", "var inc = function(n) { return add(1, n); };"],
+        "increment-broken": ["source/add.js", "Number(a) + Number(b)", "Number(a) - Number(b)"],
+        "take-left": ["source/slice.js", "call(list, fromIndex, toIndex);", "call(list, fromIndex, Math.min(toIndex, list.length));"],
+        "take-right": ["source/take.js", "n < 0 ? Infinity : n", "n < 0 ? undefined : n"],
+        "take-safe": ["source/take.js", "n < 0 ? Infinity : n", "n < 0 ? xs.length : n"]
+      },
+      "checks": {
+        "range": {
+          "entries": [
+            "source/range.js"
+          ],
+          "expressions": {
+            "ascending": "same(api(1,4), [1,2,3])",
+            "curried": "same(api(-2)(1), [-2,-1,0])",
+            "empty": "same(api(2,2), [])"
+          }
+        },
+        "swap": {
+          "entries": [
+            "source/swap.js"
+          ],
+          "expressions": {
+            "values": "same(api(0,2,[1,2,3]), [3,2,1])",
+            "negative": "same(api(-1,0,[1,2,3]), [3,2,1])",
+            "preserves-input": "(() => { const xs = [1,2,3]; api(0,2,xs); return same(xs, [1,2,3]); })()"
+          }
+        },
+        "increment": {
+          "entries": [
+            "source/add.js",
+            "source/inc.js"
+          ],
+          "expressions": {
+            "addition": "api(2,3) === 5",
+            "curried": "api(1)('4') === 5",
+            "numeric": "caller(-2) === -1",
+            "coercion": "caller('4') === 5",
+            "zero": "caller(0) === 1"
+          }
+        },
+        "take": {
+          "entries": [
+            "source/slice.js",
+            "source/take.js"
+          ],
+          "expressions": {
+            "slice": "same(api(1,3,[4,5,6]), [5,6])",
+            "overrun": "same(api(1,10,[4,5]), [5])",
+            "negative": "same(caller(-1,[1,2]), [1,2])",
+            "curried": "same(caller(1)([3,4]), [3])",
+            "zero": "same(caller(0,[1,2]), [])"
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "range-pair",
+          "kind": "separate-hunks",
+          "left": "range-left",
+          "right": "range-right",
+          "suite": "range",
+          "expected": "interaction",
+          "initialLeft": "swap-left"
+        },
+        {
+          "id": "range-control",
+          "kind": "separate-hunks",
+          "left": "range-left",
+          "right": "range-safe",
+          "suite": "range",
+          "expected": "compatible",
+          "initialLeft": "swap-left"
+        },
+        {
+          "id": "range-right",
+          "kind": "separate-hunks",
+          "left": "range-left",
+          "right": "range-broken",
+          "suite": "range",
+          "expected": "right",
+          "initialLeft": "swap-left"
+        },
+        {
+          "id": "range-text",
+          "kind": "competing",
+          "left": "range-left",
+          "right": "range-collision",
+          "suite": "range",
+          "expected": "textual",
+          "initialLeft": "swap-left"
+        },
+        {
+          "id": "swap-pair",
+          "kind": "separate-hunks",
+          "left": "swap-left",
+          "right": "swap-right",
+          "suite": "swap",
+          "expected": "interaction"
+        },
+        {
+          "id": "swap-control",
+          "kind": "separate-hunks",
+          "left": "swap-left",
+          "right": "swap-safe",
+          "suite": "swap",
+          "expected": "compatible"
+        },
+        {
+          "id": "increment-pair",
+          "kind": "direct-import",
+          "left": "increment-left",
+          "right": "increment-right",
+          "suite": "increment",
+          "expected": "interaction"
+        },
+        {
+          "id": "increment-control",
+          "kind": "direct-import",
+          "left": "increment-left",
+          "right": "increment-safe",
+          "suite": "increment",
+          "expected": "compatible"
+        },
+        {
+          "id": "increment-left",
+          "kind": "direct-import",
+          "left": "increment-broken",
+          "right": "increment-right",
+          "suite": "increment",
+          "expected": "left"
+        },
+        {
+          "id": "take-pair",
+          "kind": "direct-import",
+          "left": "take-left",
+          "right": "take-right",
+          "suite": "take",
+          "expected": "interaction"
+        },
+        {
+          "id": "take-control",
+          "kind": "direct-import",
+          "left": "take-left",
+          "right": "take-safe",
+          "suite": "take",
+          "expected": "compatible"
+        }
+      ]
+    }
+  ]
+}

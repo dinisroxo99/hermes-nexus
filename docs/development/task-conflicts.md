@@ -149,6 +149,12 @@ objects. Both simulations preserve serialization and keep priority when
 evidence is incomplete or ambiguous. They run in disposable benchmark
 fixtures. They add no API fields, live scheduling behavior or permissions.
 
+The [clean merge study](merge-contract-evaluation.md) found two pairs
+where separated edits broke a contract only in combination. A clean Git
+merge establishes textual compatibility alone. Preserve the existing
+advisory and distinguish failures in either task from failures introduced
+by their interaction.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

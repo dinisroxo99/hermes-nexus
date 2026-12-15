@@ -34,7 +34,12 @@ async function predictAll(f, project, parent) {
   for (const pair of cases) {
     const condition = project.conditions?.[pair.id] ?? "complete";
     const inputs = rangeInputs(pair, { left, right }, condition);
-    const row = await measureRangePair(pair, inputs, observe, condition);
+    const request = project.neutralIntents ? ({ left, right }) => observe({
+      id: "trial-" + plans.length,
+      left: { title: "Update implementation", paths: left.paths },
+      right: { title: "Update implementation", paths: right.paths }
+    }) : observe;
+    const row = await measureRangePair(pair, inputs, request, condition);
     if (parent) row.rightParent = parent;
     plans.push({ pair, inputs, row });
   }
@@ -76,10 +81,10 @@ function evaluate(f, plan, change, { control, probe }) {
   });
   // No merge has taken place in either direction when the final priority is recorded.
   const git = mergeDrafts(f, finalDrafts);
-  return { ...row, first, final, ...(probe ? { ranges } : {}), git };
+  return { row: { ...row, first, final, ...(probe ? { ranges } : {}), git }, finalDrafts };
 }
 
-async function batch(directory, project, alternate, probe) {
+async function batch(directory, project, alternate, { probe, afterMerge }) {
   const pairs = project.pairs.filter(([id]) => (project.conditions?.[id] === "distinct_parent") === alternate);
   if (!pairs.length) return [];
   return inRepository(directory, project, async (f) => {
@@ -88,15 +93,20 @@ async function batch(directory, project, alternate, probe) {
     const variants = Object.entries(project.changes ?? {}).map(([id, [, kind, a, b]]) => [id, kind, a, b]);
     const changes = prepareCases(f, { ...project, pairs: variants });
     const revisions = new Map(changes.map((pair) => [pair.id, { pair, stage: project.changes[pair.id][0] }]));
-    return plans.map((plan) => evaluate(f, plan, revisions.get(plan.row.id), {
+    const trials = plans.map((plan) => evaluate(f, plan, revisions.get(plan.row.id), {
       control: project.controls?.[plan.row.id], probe
     }));
+    // Keep executable checks separate from predictions and the two Git oracles.
+    if (afterMerge) {
+      for (const { row, finalDrafts } of trials) row.contracts = await afterMerge(f, row, finalDrafts);
+    }
+    return trials.map(({ row }) => row);
   });
 }
 
-export async function collectDrafts(directory, project, probe) {
-  const normal = await batch(directory, project, false, probe);
-  const alternate = await batch(directory, project, true, probe);
+export async function collectDrafts(directory, project, probe, afterMerge) {
+  const normal = await batch(directory, project, false, { probe, afterMerge });
+  const alternate = await batch(directory, project, true, { probe, afterMerge });
   const rows = [...normal, ...alternate];
   assert.deepEqual(rows.map(({ id }) => id), project.pairs.map(([id]) => id));
   return { project: project.project, revision: project.revision, rows };

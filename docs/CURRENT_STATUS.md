@@ -35,6 +35,15 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [clean merge study](development/merge-contract-evaluation.md) tested
+22 pairs. Two had textual conflicts and four already failed in isolation.
+Seven of the remaining 16 broke a contract only when combined. One
+expected interaction escaped the primary tests. A separate calibration
+exposed it and reproduced every original result. In both comparisons,
+lowering priority for separated changes lost two behavioral warnings.
+Keep that rule offline. The next comparison should measure the coverage
+and test cost of selecting contracts before a merge.
+
 The [final interval comparison](development/final-range-evaluation.md)
 preserved all 30 detected Git conflicts in 68 pairs. Clean merges flagged
 for review fell from 31 to 22 using a single enclosing interval and to 19
