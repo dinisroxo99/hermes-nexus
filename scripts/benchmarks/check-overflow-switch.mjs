@@ -20,15 +20,16 @@ function normalized(item, arm, samples, budget) {
   const { entries, bytes } = item.expectedShape;
   const interrupted = budget !== undefined && bytes > budget;
   const confirmed = item.padded && !interrupted;
+  const exactOnly = arm === "task" && interrupted;
   const mode = confirmed ? "two" : "recursive";
   return samples.map((s, i) => {
     assert.equal(s.arm, arm);
-    if (arm !== "switch" && arm !== "wide") {
+    if (arm !== "switch" && arm !== "wide" && arm !== "task") {
       assert.equal(s.decision, undefined);
       return s;
     }
     const { ns, probeNs, probe, reason } = s.decision;
-    assert.equal(s.decision.mode, mode);
+    assert.equal(s.decision.mode, exactOnly ? "exact" : mode);
     assert.equal(reason, confirmed && !i ? item.kind : null);
     assert.ok(Number.isSafeInteger(ns) && ns > 0 && ns < s.total);
     assert.ok(Number.isSafeInteger(probeNs) && probeNs >= 0 && ns > probeNs);
@@ -44,7 +45,8 @@ function normalized(item, arm, samples, budget) {
         overflow: { entries: Number(reason === "entries"), bytes: Number(reason === "bytes"), skipped: 0 }
       }, "Missing or inconsistent probe counters");
     } else assert.equal(probe, null);
-    if (mode === "recursive") assert.ok(s.listings.ns > probeNs);
+    if (exactOnly) assert.deepEqual(s.listings, probe.listings);
+    else if (mode === "recursive") assert.ok(s.listings.ns > probeNs);
     // Verify that the remaining time still covers the fixed reader's
     // Git and discovery work. A successful probe is one of its listings.
     const total = s.total - ns + (mode === "recursive" ? probeNs : 0);
@@ -76,7 +78,8 @@ export function summarizeSwitch(item, session, prior, study) {
       const samples = normalized(item, arm, tasks, budget);
       const mode = samples[0].arm;
       const interrupted = budget !== undefined && item.expectedShape.bytes > budget;
-      const stats = mode === "recursive" ? checkRecursive(item, samples, expected, interrupted) :
+      const exactOnly = arm === "task" && interrupted;
+      const stats = mode === "recursive" ? checkRecursive(item, samples, expected, { interrupted, exactOnly }) :
         checkSequence(mode, samples, expected);
       // The recursive reader already includes its own successful probe.
       // Only a discarded reader has separate listing work.
@@ -95,6 +98,7 @@ export function summarizeSwitch(item, session, prior, study) {
         observed.interrupted = probes.filter((p) => p.transport.failure === "buffer").length;
         observed.completeBytes = sum(probes.map((p) => p.transport.received ?? 0));
       }
+      if (study.candidate === "task") observed.skipped = sum(samples.map((s) => s.overflow.skipped));
       counts ??= observed;
       assert.deepEqual(observed, counts);
       totals.push(sum(tasks.map((s) => s.total)));

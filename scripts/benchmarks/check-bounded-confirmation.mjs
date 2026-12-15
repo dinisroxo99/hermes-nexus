@@ -9,7 +9,7 @@ import { schedule } from "./tree-policy-cases.mjs";
 const study = { orders, comparators: ["individual", "two", "switch"],
   candidate: "wide", budgets: { switch: 65537, wide: 73728 } };
 
-export function confirmationReport(forward, reverse) {
+export function compareProbes(forward, reverse, study) {
   assert.ok(!forward.failure && !reverse.failure, "Rejected measurement");
   assert.deepEqual([forward.order, reverse.order], ["forward", "reverse"]);
   assert.deepEqual(forward.environment, reverse.environment);
@@ -30,6 +30,10 @@ export function confirmationReport(forward, reverse) {
   return { version: 1, unit: "ns", referenceSha256, sessionSha256,
     environment: forward.environment, pathBytes: schedule.policies.two.byteLimit, budgets: study.budgets,
     results, controlsPass: true };
+}
+
+export function confirmationReport(forward, reverse) {
+  return compareProbes(forward, reverse, study);
 }
 
 if (process.argv[1] === import.meta.filename) {

@@ -33,9 +33,11 @@ export function controls(item, session, evidence) {
   });
 }
 
-export function checkRecursive(item, samples, expected, inconclusiveBase = false) {
+export function checkRecursive(item, samples, expected, { interrupted = false, exactOnly = false } = {}) {
   assert.equal(samples.length, 5);
   const { kind, expectedShape, padded } = item;
+  assert.ok(!exactOnly || (interrupted && kind === "bytes"));
+  const attempts = exactOnly ? 1 : 5;
   const accepted = padded ? 0 : 5;
   const calls = samples.map((s, i) => {
     const { base } = expected[i];
@@ -45,13 +47,13 @@ export function checkRecursive(item, samples, expected, inconclusiveBase = false
       assert.equal(s[key], undefined);
     }
     const { ns, ...listing } = s.listings;
-    assert.deepEqual(listing, { calls: 5, invalid: 5 - accepted,
+    assert.deepEqual(listing, { calls: attempts, invalid: attempts - accepted,
       entries: accepted * expectedShape.entries, bytes: accepted * expectedShape.bytes,
       served: padded ? 0 : requests, missing: 0 });
-    // An interrupted base probe cannot confirm overflow. The four later
-    // ordinary listings still record their own transport failures.
+    // An interrupted base probe cannot confirm overflow. Later visits
+    // count either a failed listing or a skipped attempt, never both.
     assert.deepEqual(s.overflow, { entries: kind === "entries" ? 5 : 0,
-      bytes: kind === "bytes" ? 5 - Number(inconclusiveBase) : 0, skipped: 0 });
+      bytes: kind === "bytes" ? attempts - Number(interrupted) : 0, skipped: 5 - attempts });
     return cost;
   });
   return { calls, totalCalls: sum(calls) };
