@@ -6,6 +6,12 @@ A single request can compare tasks planned on one clean linked checkout or on in
 sibling worktrees of the same registered project and repository. Each scope binds its own checkout
 and commit. Sibling commits may differ.
 
+The [paired merge evaluation](task-conflict-evaluation.md) compares these
+recommendations with actual Git merges in both directions. In that sample
+all nine serialization alerts identified shared writes, and five of those
+merges conflicted. Five other conflicts had no severity. Check `status` and
+`reasons` before using an empty result.
+
 ## Request
 
 Supply exactly `left` and `right`. Each value is a request for the existing

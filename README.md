@@ -75,7 +75,8 @@ For a registered project, the service can:
 - Observe file creates, moves and complete directory transfers using real source and destination evidence.
   [Scope operations](docs/development/project-operation-observation.md)
 - Compare proposed tasks across revisions and report corroborated dependencies and declaration overlaps.
-  [Task conflicts](docs/development/task-conflicts.md)
+  [Task conflicts](docs/development/task-conflicts.md) ·
+  [Comparison with 64 Git merges](docs/development/task-conflict-evaluation.md)
 - Produce a reviewable patch in an isolated Hermes worker using explicit operator grants intersected with
   fresh scope results. An independent oracle verified a real locally selected edit.
   [Guarded worker](docs/development/hermes-guarded-worker.md)
