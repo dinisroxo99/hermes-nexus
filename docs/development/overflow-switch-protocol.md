@@ -34,3 +34,13 @@ nearest-rank p95, paired wins, median paired and cumulative savings
 against each fixed strategy. Require all controls, at least seven of
 eight strict wins and positive total savings in each process per case
 and comparator. Keep the experiment offline.
+
+## Evidence correction before the second pair of processes
+
+The initial pair timed the rejected probe but the report inferred one
+extra listing from the fixture condition. Preserve that pair and its
+initial report. Repeat both processes with the same cases, order, limits,
+timers and thresholds. Capture listing and overflow counters immediately
+after each probe, before a reader can be discarded or reused. Verify
+the counters against the fixture, require no probe on later path list
+hits or misses and use only observed counts for the new report.
