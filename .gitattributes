@@ -84,3 +84,7 @@ docs/development/bounded-confirmation-reference.json text eol=lf
 docs/development/bounded-confirmation-results.json text eol=lf
 docs/development/bounded-confirmation-forward.json text eol=lf
 docs/development/bounded-confirmation-reverse.json text eol=lf
+docs/development/task-fallback-controls.json text eol=lf
+docs/development/task-fallback-results.json text eol=lf
+docs/development/task-fallback-forward.json text eol=lf
+docs/development/task-fallback-reverse.json text eol=lf

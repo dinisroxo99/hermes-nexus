@@ -10,10 +10,9 @@ import { balancedOrders } from "./timing-statistics.mjs";
 import { schedule } from "./tree-policy-cases.mjs";
 
 export const orders = balancedOrders(["individual", "two", "switch", "wide"]);
-const plan = { ...schedule, orders, createSwitch: ({ arm }) => createSwitch({ arm, recordTransport: true }) };
 
-if (process.argv[1] === import.meta.filename) {
-  const [directory, order] = process.argv.slice(2);
+export async function measureConfirmation([directory, order], rounds) {
+  const plan = { ...schedule, orders: rounds, createSwitch: ({ arm }) => createSwitch({ arm, recordTransport: true }) };
   assert.ok(directory && ["forward", "reverse"].includes(order));
   const environment = { git: execFileSync("git", ["--version"], { encoding: "utf8" }).trim(),
     node: process.version, v8: process.versions.v8, platform: process.platform, arch: process.arch };
@@ -27,3 +26,5 @@ if (process.argv[1] === import.meta.filename) {
   console.log(JSON.stringify(session));
   if (session.failure) process.exitCode = 1;
 }
+
+if (process.argv[1] === import.meta.filename) await measureConfirmation(process.argv.slice(2), orders);
