@@ -48,10 +48,11 @@ function input(task, base, condition) {
   return { repository, revision, paths, originals, proposal: condition === "absent" ? null : proposal };
 }
 
-async function measure(pair, context, condition) {
-  const { observe, left, right } = context;
-  const a = input(pair.left, left, condition);
-  const b = input(pair.right, right);
+export function rangeInputs(pair, { left, right }, condition) {
+  return [input(pair.left, left, condition), input(pair.right, right)];
+}
+
+export async function measureRangePair(pair, [a, b], observe, condition) {
   const paths = [a.paths, b.paths];
   const shared = a.paths.filter((path) => b.paths.includes(path));
   const proposal = compareProposals(a, b);
@@ -77,7 +78,10 @@ async function batch(directory, project, alternate) {
     const left = { ...base, directory: join(f.root, "left") };
     const right = { ...base, directory: join(f.root, "right"), revision: parent ?? project.revision };
     const rows = [];
-    for (const pair of cases) rows.push(await measure(pair, { observe, left, right }, condition(pair.id)));
+    for (const pair of cases) {
+      const state = condition(pair.id);
+      rows.push(await measureRangePair(pair, rangeInputs(pair, { left, right }, state), observe, state));
+    }
     // No task edits exist on disk until both predictions are fixed for the whole fixture.
     return rows.map((row, i) => ({
       ...row, ...(parent ? { rightParent: parent } : {}), git: mergeBothWays(f, cases[i], parent)
