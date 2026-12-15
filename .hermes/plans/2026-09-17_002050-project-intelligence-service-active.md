@@ -184,12 +184,20 @@ at 73,728 bytes. All 86,400 contract outcomes matched. One byte above
 that boundary both readers paid for 25 failed listings per five tasks.
 On d3-array, Wide lost all 16 rounds to individual reads in that case.
 
-Next, measure skipping the four remaining optional listings within a
-task after the base probe exhausts its buffer. Use exact reads for
-that task and retry on the next. Include mixed tree sizes and transient
-failures. Never carry an inconclusive decision between tasks. Preserve
-independent reads, VMs and verdicts, the textual oracle, scheduling and
-grants. Keep the experiment offline.
+The [single-task fallback](../../docs/development/task-fallback-evaluation.md)
+saved 20 Git calls per five tasks above 72 KiB. It beat repeated listing
+in 15 of 16 d3-array rounds and 10 of 16 Ramda rounds. Ramda missed
+the threshold. When four smaller trees followed a large base, skipping
+their usable listings cost 68 extra calls on Ramda. All 86,400 timed
+contract outcomes matched.
+
+Next, collect bounded module names from the exact base reads after
+the buffer fills. Measure resolving these paths in each subsequent
+tree, charging all collection, validation, literal calls and exact
+fallback for new imports. Compare uniform and mixed tree sizes.
+Discard all new hints at task end. Preserve independent reads, VMs
+and verdicts, the textual oracle, scheduling and grants. Keep the
+experiment offline.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

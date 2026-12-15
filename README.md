@@ -93,7 +93,8 @@ For a registered project, the service can:
   [Alternating tasks under a shared byte limit](docs/development/alternating-path-evaluation.md) ·
   [Directory listings and path lists](docs/development/tree-policy-evaluation.md) ·
   [Switching after a confirmed overflow](docs/development/overflow-switch-evaluation.md) ·
-  [Confirming larger Git listings](docs/development/bounded-confirmation-evaluation.md)
+  [Confirming larger Git listings](docs/development/bounded-confirmation-evaluation.md) ·
+  [Exact reads for one task](docs/development/task-fallback-evaluation.md)
 - Produce a reviewable patch in an isolated Hermes worker using explicit operator grants intersected with
   fresh scope results. An independent oracle verified a real locally selected edit.
   [Guarded worker](docs/development/hermes-guarded-worker.md)

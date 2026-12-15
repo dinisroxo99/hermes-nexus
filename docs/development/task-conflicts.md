@@ -227,6 +227,12 @@ listing entries stayed in place. At 73,729 bytes both adaptive readers
 fell back to exact lookups on every visit. No partial listing could
 change the decision for a later task.
 
+The [single-task fallback](task-fallback-evaluation.md) skipped four
+optional listings only after an interrupted base probe exhausted its
+buffer. The next task probed again. It saved 20 calls in five tasks
+when every tree exceeded the limit. In the mixed control, skipping
+four usable listings added 68 calls on Ramda. This remains offline.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

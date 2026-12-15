@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [single-task fallback](development/task-fallback-evaluation.md)
+avoided 20 Git calls per five tasks above 72 KiB. It saved 9.0–9.8%
+over repeated listings on d3-array. Ramda missed the threshold and
+needed 68 additional calls when four smaller trees followed a large
+base in a separate control. All 86,400 timed contract outcomes matched.
+The experiment leaves the installed plugin unchanged.
+
 The [72 KiB probe](development/bounded-confirmation-evaluation.md)
 beat the earlier switch in 31 of 32 paired rounds at 73,728 bytes.
 Rejected listings fell from 25 to one per five tasks. One byte above
