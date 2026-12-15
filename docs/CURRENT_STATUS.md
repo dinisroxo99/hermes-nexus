@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [explicit path study](development/explicit-path-evaluation.md)
+included the Git and VM cost of discovering original module paths.
+Literal queries consistently beat individual reads in five of six Ramda
+cases and zero of six d3-array cases. All 432 timed batches in the rerun
+matched the independent reference, including changed imports and stale
+candidates. This experiment runs offline and leaves Hermes unchanged.
+
 The [listing limit study](development/limit-evaluation.md) added unrelated
 paths in disposable copies. Listings beat individual queries in 48 of 48
 paired rounds at the caps and 10 of 48 one entry or byte over. Remembering
