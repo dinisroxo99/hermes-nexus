@@ -73,14 +73,15 @@ export function prepareCases(f, project) {
   });
 }
 
-function commitSide(f, dir, task, branch) {
-  f.git(["switch", "-c", branch, "origin/codex/base"], dir);
+function commitSide(f, dir, task, { branch, parent }) {
+  if (parent) assert.match(parent, /^[a-f0-9]{40}$/);
+  f.git(["switch", "-c", branch, parent ?? "origin/codex/base"], dir);
   for (const { path, original, content } of task.changes) {
     assert.equal(readFileSync(join(dir, path), "utf8"), original);
     f.write(path, content, dir);
   }
   const sha = f.commit(task.title, dir);
-  assert.equal(f.git(["rev-parse", sha + "^"], dir), f.git(["rev-parse", "HEAD"]));
+  assert.equal(f.git(["rev-parse", sha + "^"], dir), parent ?? f.git(["rev-parse", "HEAD"]));
   assert.deepEqual(f.git(["diff", "--name-only", sha + "^", sha], dir).split("\n"), task.paths);
   return sha;
 }
@@ -105,12 +106,12 @@ function merge(f, dir, ours, theirs) {
   return { exit, conflicts, tree };
 }
 
-export function mergeBothWays(f, pair) {
+export function mergeBothWays(f, pair, rightParent) {
   const dir = join(f.root, pair.id + "-right");
   const other = join(f.root, pair.id + "-left");
   f.git(["clone", "--no-local", "--no-checkout", "--quiet", "--branch", "codex/base", f.repo, dir]);
-  const left = commitSide(f, dir, pair.left, "codex/left");
-  const right = commitSide(f, dir, pair.right, "codex/right");
+  const left = commitSide(f, dir, pair.left, { branch: "codex/left" });
+  const right = commitSide(f, dir, pair.right, { branch: "codex/right", parent: rightParent });
   f.git(["clone", "--no-local", "--quiet", "--branch", "codex/left", dir, other]);
   const forward = merge(f, other, left, right);
   const reverse = merge(f, dir, right, left);
