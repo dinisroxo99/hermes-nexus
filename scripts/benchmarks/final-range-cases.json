@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "edits": {
+        "extra": ["src/superset.js","if (done) return false;","if (done) return null;"],
+        "outer": ["src/nice.js","  let prestep;\n  while (true) {\n    const step = tickIncrement(start, stop, count);\n    if (step === prestep || step === 0 || !isFinite(step)) {\n      return [start, stop];\n    } else if (step > 0) {\n      start = Math.floor(start / step) * step;\n      stop = Math.ceil(stop / step) * step;","  let prestep = null;\n  while (true) {\n    const step = tickIncrement(start, stop, count);\n    if (step === prestep || step === 0 || !isFinite(step)) {\n      return [start, stop];\n    } else if (step > 0) {\n      start = Math.floor(start / step) * step;\n      stop = Math.round(stop / step) * step;"],
+        "middle": ["src/nice.js","return [start, stop];","return Object.freeze([start, stop]);"],
+        "end": ["src/nice.js","Math.ceil(stop / step)","Math.floor(stop / step)"],
+        "next": ["src/nice.js","Math.floor(start / step)","Math.round(start / step)"],
+        "insert": ["src/cross.js","  const j = values.length - 1;","  if (!values.length) return [];\n  const j = values.length - 1;"],
+        "insert-other": ["src/cross.js","  const j = values.length - 1;","  if (lengths.some(empty)) return [];\n  const j = values.length - 1;"],
+        "touch": ["src/cross.js","const j = values.length - 1;","let j = values.length - 1;"],
+        "away": ["src/cross.js","return array.length | 0;","return Number(array.length);"],
+        "remove": ["src/minIndex.js","      ++index;\n",""],
+        "after": ["src/minIndex.js","if (value != null","if (value !== null"],
+        "far": ["src/minIndex.js","return minIndex;","return minIndex ?? 0;"],
+        "repeat": ["src/minIndex.js","      ++index;","      ++index;\n      ++index;"]
+      },
+      "pairs": [
+        ["interleaved","different",["extra"],["middle"]],
+        ["multi-contact","different",["extra"],["end"]],
+        ["adjacent","different",["extra"],["next"]],
+        ["insert-boundary","different",["extra"],["touch"]],
+        ["insert-gap","different",["extra"],["away"]],
+        ["delete-boundary","different",["extra"],["after"]],
+        ["delete-gap","different",["extra"],["far"]],
+        ["repeated","different",["extra"],["far"]],
+        ["identical","different",["extra"],["end"]],
+        ["same-insertion","different",["extra"],["insert-other"]],
+        ["revised","competing",["outer"],["end"]],
+        ["declared","competing",["insert"],["insert-other"]]
+      ],
+      "changes": {
+        "interleaved": ["last","separate-hunks",["outer","extra"],["middle"]],
+        "multi-contact": ["last","competing",["outer","extra"],["end"]],
+        "adjacent": ["last","competing",["outer","extra"],["next"]],
+        "insert-boundary": ["last","competing",["insert","extra"],["touch"]],
+        "insert-gap": ["last","separate-hunks",["insert","extra"],["away"]],
+        "delete-boundary": ["last","competing",["remove","extra"],["after"]],
+        "delete-gap": ["last","separate-hunks",["remove","extra"],["far"]],
+        "repeated": ["last","separate-hunks",["repeat","extra"],["far"]],
+        "identical": ["last","identical",["end","extra"],["end"]],
+        "same-insertion": ["last","competing",["insert","extra"],["insert-other"]],
+        "revised": ["last","separate-hunks",["outer"],["middle"]]
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "edits": {
+        "extra": ["test/ap.js","eq(h(10), 10 + (10 * 2));","eq(h(3), 9);"],
+        "outer": ["test/anyPass.js","    eq(ok(7), true);\n    eq(ok(9), true);\n    eq(ok(10), false);\n    eq(ok(18), false);\n    eq(ok(3), true);\n    eq(ok(22), true);","    eq(ok(11), true);\n    eq(ok(9), true);\n    eq(ok(10), false);\n    eq(ok(18), false);\n    eq(ok(3), true);\n    eq(ok(24), true);"],
+        "middle": ["test/anyPass.js","eq(ok(10), false);","eq(ok(12), false);"],
+        "end": ["test/anyPass.js","eq(ok(22), true);","eq(ok(26), true);"],
+        "next": ["test/anyPass.js","eq(ok(3), true);","eq(ok(1), true);"],
+        "insert": ["test/call.js","    eq(R.call(fn), 0);","    eq(R.call(fn, null), 1);\n    eq(R.call(fn), 0);"],
+        "insert-other": ["test/call.js","    eq(R.call(fn), 0);","    eq(R.call(fn, undefined), 1);\n    eq(R.call(fn), 0);"],
+        "touch": ["test/call.js","eq(R.call(fn), 0);","eq(R.call(fn, true, true), 2);"],
+        "away": ["test/call.js","eq(R.call(obj.method), false);","eq(R.call(obj.method, 3), false);"],
+        "remove": ["test/both.js","    eq(f(13), false);\n",""],
+        "after": ["test/both.js","eq(f(14), true);","eq(f(16), true);"],
+        "far": ["test/both.js","eq(f(4, 5, 11), true);","eq(f(3, 5, 12), true);"],
+        "repeat": ["test/both.js","    eq(f(13), false);","    eq(f(13), false);\n    eq(f(13), false);"]
+      },
+      "pairs": [
+        ["interleaved","different",["extra"],["middle"]],
+        ["multi-contact","different",["extra"],["end"]],
+        ["adjacent","different",["extra"],["next"]],
+        ["insert-boundary","different",["extra"],["touch"]],
+        ["insert-gap","different",["extra"],["away"]],
+        ["delete-boundary","different",["extra"],["after"]],
+        ["delete-gap","different",["extra"],["far"]],
+        ["repeated","different",["extra"],["far"]],
+        ["identical","different",["extra"],["end"]],
+        ["same-insertion","different",["extra"],["insert-other"]],
+        ["revised","competing",["outer"],["end"]],
+        ["declared","competing",["insert"],["insert-other"]]
+      ],
+      "changes": {
+        "interleaved": ["last","separate-hunks",["outer","extra"],["middle"]],
+        "multi-contact": ["last","competing",["outer","extra"],["end"]],
+        "adjacent": ["last","competing",["outer","extra"],["next"]],
+        "insert-boundary": ["last","competing",["insert","extra"],["touch"]],
+        "insert-gap": ["last","separate-hunks",["insert","extra"],["away"]],
+        "delete-boundary": ["last","competing",["remove","extra"],["after"]],
+        "delete-gap": ["last","separate-hunks",["remove","extra"],["far"]],
+        "repeated": ["last","separate-hunks",["repeat","extra"],["far"]],
+        "identical": ["last","identical",["end","extra"],["end"]],
+        "same-insertion": ["last","competing",["insert","extra"],["insert-other"]],
+        "revised": ["last","separate-hunks",["outer"],["middle"]]
+      }
+    }
+  ]
+}
