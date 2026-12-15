@@ -90,12 +90,18 @@ the cost of four and five extra clean-merge reviews respectively. Both
 sets met the frozen limits. The fresh sample left no margin for another
 false alarm. Keep the advisory informational.
 
-Next, measure whether optional revision-bound edit ranges and identical
-change detection can reduce reviews of clean shared-file merges. Preserve
-the path-only baseline when ranges are absent or stale. Include adjacent
-edits, different bases and incomplete declarations in fresh cases. Keep
-grants, scheduling and execution with Hermes. Semantic providers still
-need separate ground truth.
+The [offline edit comparison](../../docs/development/edit-range-evaluation.md)
+reduced clean-merge reviews by four, five and three on 32, 16 and 20 pairs.
+All 22 detected conflicts retained priority. Both methods missed the two
+undeclared competing writes. Keep the online shared-path advisory unchanged.
+
+Next, compare the declared and actual changed paths of isolated draft
+patches before assessing review priority. Test omitted files, stale bases
+and revisions of an initially identical or separated draft that later
+conflict. Measure the extra reviews and recovered conflicts against the
+same Git oracle. Keep proposals local and preserve the original alert
+when evidence is missing or changes. Keep grants, scheduling and execution
+with Hermes. Semantic providers still need separate ground truth.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
