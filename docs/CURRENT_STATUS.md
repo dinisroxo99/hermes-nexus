@@ -35,6 +35,12 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+In [alternating tasks](development/alternating-path-evaluation.md), two
+path lists under one 2,048-byte limit beat one list in both libraries.
+Only Ramda consistently beat individual reads, saving 40.4–41.3%.
+All 16,200 contract outcomes matched the earlier references. The
+experiment leaves runtime behavior and the installed plugin unchanged.
+
 The [path reuse experiment](development/path-reuse-evaluation.md) ran five
 distinct tasks per sequence. Reusing module names cut Ramda Git calls
 from 829 to 454 and saved 38.0–40.2% over individual reads. The gain

@@ -11,9 +11,9 @@ function count(n, min = 0) {
   assert.ok(Number.isSafeInteger(n) && n >= min);
 }
 
-function checkSample(s, arm, base, graph, index, added) {
+export function checkSample(s, arm, base, graph, index, added, expectedHit) {
   const hints = arm !== "individual";
-  const hit = arm === "reuse" && [1, 2, 4].includes(index);
+  const hit = expectedHit ?? (arm === "reuse" && [1, 2, 4].includes(index));
   const names = graph.paths;
   const extra = added ? (graph.project === "ramda" ?
     ["source/identity.js", "source/internal/_identity.js"] : ["src/identity.js"]) : [];
