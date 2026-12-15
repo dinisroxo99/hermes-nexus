@@ -1,0 +1,1656 @@
+{
+ "version": 1,
+ "unit": "ns",
+ "referenceSha256": "bbd77948cbba591eddb7bea642632488ede095183d7135f450245e33b98a7f30",
+ "sessionSha256": [
+  "48eaa5d0305e315a1c993bb2f9f2d23c30888c0d81dca4f2c572690e33fdc432",
+  "9d3927e125b2d1e5f19a4de3823055270e93559a7e7eab39c8cd1a63b0374bdb"
+ ],
+ "environment": {
+  "git": "git version 2.43.0",
+  "node": "v22.22.2",
+  "v8": "12.4.254.21-node.39",
+  "platform": "linux",
+  "arch": "x64"
+ },
+ "pathBytes": 2048,
+ "budgets": {
+  "switch": 65537,
+  "wide": 73728
+ },
+ "results": [
+  {
+   "id": "d3-array-original",
+   "shape": {
+    "entries": 61,
+    "bytes": 4144
+   },
+   "summaries": [
+    {
+     "metrics": {
+      "individual": {
+       "calls": 120,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 344566351,
+        "p95": 383077341
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 113,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 3,
+       "hits": 3,
+       "peakBytes": 398,
+       "total": {
+        "median": 322427580.5,
+        "p95": 369177271
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 41534862,
+        "p95": 45510222
+       }
+      },
+      "switch": {
+       "calls": 92,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 0,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 0,
+       "completeBytes": 20720,
+       "total": {
+        "median": 294440408.5,
+        "p95": 324887303
+       },
+       "decision": {
+        "median": 12843481.5,
+        "p95": 13597422
+       },
+       "probe": {
+        "median": 12310601,
+        "p95": 13080432
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 92,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 0,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 0,
+       "completeBytes": 20720,
+       "total": {
+        "median": 297219566,
+        "p95": 374381355
+       },
+       "decision": {
+        "median": 12352343.5,
+        "p95": 16168072
+       },
+       "probe": {
+        "median": 11859950.5,
+        "p95": 15489778
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 7,
+       "medianSaving": 56775790.5,
+       "saving": 365596948,
+       "fraction": 0.13061842798486425,
+       "passes": true
+      },
+      "two": {
+       "wins": 5,
+       "medianSaving": 24626663,
+       "saving": 197375592,
+       "fraction": 0.07502642168916158,
+       "passes": false
+      },
+      "switch": {
+       "wins": 4,
+       "medianSaving": 5749690.5,
+       "saving": -58136088,
+       "fraction": -0.02447591971926651,
+       "passes": false
+      }
+     }
+    },
+    {
+     "metrics": {
+      "individual": {
+       "calls": 120,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 538368885,
+        "p95": 616030437
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 113,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 3,
+       "hits": 3,
+       "peakBytes": 398,
+       "total": {
+        "median": 511790099.5,
+        "p95": 549677031
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 64850289,
+        "p95": 73462785
+       }
+      },
+      "switch": {
+       "calls": 92,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 0,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 0,
+       "completeBytes": 20720,
+       "total": {
+        "median": 447739551.5,
+        "p95": 488446972
+       },
+       "decision": {
+        "median": 19161248,
+        "p95": 20964872
+       },
+       "probe": {
+        "median": 18573925.5,
+        "p95": 20351913
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 92,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 0,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 0,
+       "completeBytes": 20720,
+       "total": {
+        "median": 424246620,
+        "p95": 512118734
+       },
+       "decision": {
+        "median": 17973027,
+        "p95": 23818981
+       },
+       "probe": {
+        "median": 17373144,
+        "p95": 23006197
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 8,
+       "medianSaving": 102317934,
+       "saving": 912288532,
+       "fraction": 0.20951735810641742,
+       "passes": true
+      },
+      "two": {
+       "wins": 7,
+       "medianSaving": 97432509.5,
+       "saving": 670131748,
+       "fraction": 0.1629665473636204,
+       "passes": true
+      },
+      "switch": {
+       "wins": 5,
+       "medianSaving": 39077499.5,
+       "saving": 121169543,
+       "fraction": 0.03400659031346044,
+       "passes": false
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "individual": true,
+    "two": false,
+    "switch": false
+   }
+  },
+  {
+   "id": "d3-array-73728",
+   "shape": {
+    "entries": 286,
+    "bytes": 73728
+   },
+   "summaries": [
+    {
+     "metrics": {
+      "individual": {
+       "calls": 120,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 384344659,
+        "p95": 457158637
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 113,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 3,
+       "hits": 3,
+       "peakBytes": 398,
+       "total": {
+        "median": 361796805.5,
+        "p95": 407555700
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 45620303.5,
+        "p95": 53898890
+       }
+      },
+      "switch": {
+       "calls": 145,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 437032717,
+        "p95": 481120963
+       },
+       "decision": {
+        "median": 13403397,
+        "p95": 15773902
+       },
+       "probe": {
+        "median": 13197490.5,
+        "p95": 15525634
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 114,
+       "attempts": 26,
+       "rejected": 1,
+       "exact": 3,
+       "hits": 3,
+       "peakBytes": 398,
+       "baseCalls": 1,
+       "interrupted": 0,
+       "completeBytes": 73728,
+       "total": {
+        "median": 351001809.5,
+        "p95": 441064141
+       },
+       "decision": {
+        "median": 2971484,
+        "p95": 3989495
+       },
+       "probe": {
+        "median": 2313442.5,
+        "p95": 2638563
+       },
+       "discovery": {
+        "median": 44005783,
+        "p95": 52559772
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 7,
+       "medianSaving": 33685013,
+       "saving": 274821914,
+       "fraction": 0.08667052812790924,
+       "passes": true
+      },
+      "two": {
+       "wins": 7,
+       "medianSaving": 4956595,
+       "saving": 57629571,
+       "fraction": 0.01951105261825003,
+       "passes": true
+      },
+      "switch": {
+       "wins": 7,
+       "medianSaving": 81185930.5,
+       "saving": 637775960,
+       "fraction": 0.18047701346867498,
+       "passes": true
+      }
+     }
+    },
+    {
+     "metrics": {
+      "individual": {
+       "calls": 120,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 486133801.5,
+        "p95": 562918015
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 113,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 3,
+       "hits": 3,
+       "peakBytes": 398,
+       "total": {
+        "median": 475512595,
+        "p95": 484620422
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 63168610,
+        "p95": 71794668
+       }
+      },
+      "switch": {
+       "calls": 145,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 587646054,
+        "p95": 643019361
+       },
+       "decision": {
+        "median": 19170331.5,
+        "p95": 21058235
+       },
+       "probe": {
+        "median": 18889100.5,
+        "p95": 20749426
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 114,
+       "attempts": 26,
+       "rejected": 1,
+       "exact": 3,
+       "hits": 3,
+       "peakBytes": 398,
+       "baseCalls": 1,
+       "interrupted": 0,
+       "completeBytes": 73728,
+       "total": {
+        "median": 461703275,
+        "p95": 499318106
+       },
+       "decision": {
+        "median": 4387256,
+        "p95": 5559626
+       },
+       "probe": {
+        "median": 3960084,
+        "p95": 4973724
+       },
+       "discovery": {
+        "median": 62633757,
+        "p95": 76118272
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 5,
+       "medianSaving": 12901588.5,
+       "saving": 277817312,
+       "fraction": 0.06892815926140107,
+       "passes": false
+      },
+      "two": {
+       "wins": 5,
+       "medianSaving": 13013759.5,
+       "saving": 34223741,
+       "fraction": 0.009037305626124773,
+       "passes": false
+      },
+      "switch": {
+       "wins": 8,
+       "medianSaving": 125942779,
+       "saving": 910946119,
+       "fraction": 0.19532845594246132,
+       "passes": true
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "individual": false,
+    "two": false,
+    "switch": true
+   }
+  },
+  {
+   "id": "d3-array-73729",
+   "shape": {
+    "entries": 286,
+    "bytes": 73729
+   },
+   "summaries": [
+    {
+     "metrics": {
+      "individual": {
+       "calls": 120,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 383819217.5,
+        "p95": 416417441
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 113,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 3,
+       "hits": 3,
+       "peakBytes": 398,
+       "total": {
+        "median": 402201075.5,
+        "p95": 473022625
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 49183841.5,
+        "p95": 61364911
+       }
+      },
+      "switch": {
+       "calls": 145,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 488707157.5,
+        "p95": 540298821
+       },
+       "decision": {
+        "median": 14648822.5,
+        "p95": 17146959
+       },
+       "probe": {
+        "median": 14381719,
+        "p95": 16840043
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 145,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 463898494,
+        "p95": 501775413
+       },
+       "decision": {
+        "median": 14105537,
+        "p95": 15785424
+       },
+       "probe": {
+        "median": 13883991,
+        "p95": 15518562
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 0,
+       "medianSaving": -79170847.5,
+       "saving": -673057642,
+       "fraction": -0.21779940613414905,
+       "passes": false
+      },
+      "two": {
+       "wins": 1,
+       "medianSaving": -71220530,
+       "saving": -489525164,
+       "fraction": -0.14952828692680784,
+       "passes": false
+      },
+      "switch": {
+       "wins": 6,
+       "medianSaving": 10523327.5,
+       "saving": 128178161,
+       "fraction": 0.03293798556225612,
+       "passes": false
+      }
+     }
+    },
+    {
+     "metrics": {
+      "individual": {
+       "calls": 120,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 445412495,
+        "p95": 519239393
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 113,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 3,
+       "hits": 3,
+       "peakBytes": 398,
+       "total": {
+        "median": 429282347.5,
+        "p95": 471641594
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 58745716,
+        "p95": 64767167
+       }
+      },
+      "switch": {
+       "calls": 145,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 531527789,
+        "p95": 564389783
+       },
+       "decision": {
+        "median": 17945793.5,
+        "p95": 23653316
+       },
+       "probe": {
+        "median": 17678272,
+        "p95": 19469495
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 145,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 53,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 578141431,
+        "p95": 741140981
+       },
+       "decision": {
+        "median": 19325475.5,
+        "p95": 22319016
+       },
+       "probe": {
+        "median": 19051057.5,
+        "p95": 21997509
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 0,
+       "medianSaving": -112980311.5,
+       "saving": -1195870244,
+       "fraction": -0.3303470526085189,
+       "passes": false
+      },
+      "two": {
+       "wins": 0,
+       "medianSaving": -143771640,
+       "saving": -1341409005,
+       "fraction": -0.3860721568443717,
+       "passes": false
+      },
+      "switch": {
+       "wins": 1,
+       "medianSaving": -44012453.5,
+       "saving": -546870030,
+       "fraction": -0.12810133689721398,
+       "passes": false
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "individual": false,
+    "two": false,
+    "switch": false
+   }
+  },
+  {
+   "id": "ramda-original",
+   "shape": {
+    "entries": 358,
+    "bytes": 26368
+   },
+   "summaries": [
+    {
+     "metrics": {
+      "individual": {
+       "calls": 829,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 2399705469,
+        "p95": 2656682548
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 454,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 6,
+       "hits": 3,
+       "peakBytes": 1419,
+       "total": {
+        "median": 1433497426,
+        "p95": 1833893591
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 231600619.5,
+        "p95": 298063194
+       }
+      },
+      "switch": {
+       "calls": 358,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 0,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 0,
+       "completeBytes": 131840,
+       "total": {
+        "median": 1271303512,
+        "p95": 1384814355
+       },
+       "decision": {
+        "median": 17769679.5,
+        "p95": 21042445
+       },
+       "probe": {
+        "median": 16266243,
+        "p95": 16602628
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 358,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 0,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 0,
+       "completeBytes": 131840,
+       "total": {
+        "median": 1261525740.5,
+        "p95": 1389198221
+       },
+       "decision": {
+        "median": 17848107,
+        "p95": 21006245
+       },
+       "probe": {
+        "median": 15585245.5,
+        "p95": 17664736
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 8,
+       "medianSaving": 1232413557,
+       "saving": 9537794534,
+       "fraction": 0.49532388393142324,
+       "passes": true
+      },
+      "two": {
+       "wins": 8,
+       "medianSaving": 237164386,
+       "saving": 2209068934,
+       "fraction": 0.1852166305612492,
+       "passes": true
+      },
+      "switch": {
+       "wins": 6,
+       "medianSaving": 39746665.5,
+       "saving": 301116981,
+       "fraction": 0.03005460926451093,
+       "passes": false
+      }
+     }
+    },
+    {
+     "metrics": {
+      "individual": {
+       "calls": 829,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 4042183973,
+        "p95": 4409410551
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 454,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 6,
+       "hits": 3,
+       "peakBytes": 1419,
+       "total": {
+        "median": 3010689043.5,
+        "p95": 3208679793
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 392836089.5,
+        "p95": 433075247
+       }
+      },
+      "switch": {
+       "calls": 358,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 0,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 0,
+       "completeBytes": 131840,
+       "total": {
+        "median": 2541670267,
+        "p95": 2967654861
+       },
+       "decision": {
+        "median": 20646548,
+        "p95": 23071034
+       },
+       "probe": {
+        "median": 18032285.5,
+        "p95": 19650324
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 358,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 0,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 0,
+       "completeBytes": 131840,
+       "total": {
+        "median": 2577184185.5,
+        "p95": 2899975545
+       },
+       "decision": {
+        "median": 19207743,
+        "p95": 22849399
+       },
+       "probe": {
+        "median": 17679694,
+        "p95": 20814783
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 8,
+       "medianSaving": 1513301447.5,
+       "saving": 12135282984,
+       "fraction": 0.37045997209222237,
+       "passes": true
+      },
+      "two": {
+       "wins": 8,
+       "medianSaving": 356589398.5,
+       "saving": 2971783484,
+       "fraction": 0.12595590694922626,
+       "passes": true
+      },
+      "switch": {
+       "wins": 2,
+       "medianSaving": -48298869.5,
+       "saving": -274317757,
+       "fraction": -0.013481486254216806,
+       "passes": false
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "individual": true,
+    "two": true,
+    "switch": false
+   }
+  },
+  {
+   "id": "ramda-73728",
+   "shape": {
+    "entries": 511,
+    "bytes": 73728
+   },
+   "summaries": [
+    {
+     "metrics": {
+      "individual": {
+       "calls": 829,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 3365298117,
+        "p95": 3875744543
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 454,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 6,
+       "hits": 3,
+       "peakBytes": 1419,
+       "total": {
+        "median": 2434910916,
+        "p95": 2579300186
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 342416766,
+        "p95": 407152393
+       }
+      },
+      "switch": {
+       "calls": 854,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 3709279614.5,
+        "p95": 4289801640
+       },
+       "decision": {
+        "median": 16867883,
+        "p95": 19921902
+       },
+       "probe": {
+        "median": 16622988,
+        "p95": 19629776
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 455,
+       "attempts": 26,
+       "rejected": 1,
+       "exact": 6,
+       "hits": 3,
+       "peakBytes": 1419,
+       "baseCalls": 1,
+       "interrupted": 0,
+       "completeBytes": 73728,
+       "total": {
+        "median": 2207794504,
+        "p95": 2662047853
+       },
+       "decision": {
+        "median": 3847047.5,
+        "p95": 4339200
+       },
+       "probe": {
+        "median": 3300840.5,
+        "p95": 3801174
+       },
+       "discovery": {
+        "median": 341092325,
+        "p95": 428592300
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 8,
+       "medianSaving": 1153340417.5,
+       "saving": 8938041369,
+       "fraction": 0.3314720977608161,
+       "passes": true
+      },
+      "two": {
+       "wins": 2,
+       "medianSaving": -75568519.5,
+       "saving": 23999367,
+       "fraction": 0.0013295573087850315,
+       "passes": false
+      },
+      "switch": {
+       "wins": 8,
+       "medianSaving": 1175466737.5,
+       "saving": 10584150367,
+       "fraction": 0.36993554334072287,
+       "passes": true
+      }
+     }
+    },
+    {
+     "metrics": {
+      "individual": {
+       "calls": 829,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 3314768558,
+        "p95": 3505556041
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 454,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 6,
+       "hits": 3,
+       "peakBytes": 1419,
+       "total": {
+        "median": 2242212529.5,
+        "p95": 2593802459
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 321590784.5,
+        "p95": 382811609
+       }
+      },
+      "switch": {
+       "calls": 854,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 3479997700,
+        "p95": 3652561713
+       },
+       "decision": {
+        "median": 16406977.5,
+        "p95": 21401246
+       },
+       "probe": {
+        "median": 16143629,
+        "p95": 21018380
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 455,
+       "attempts": 26,
+       "rejected": 1,
+       "exact": 6,
+       "hits": 3,
+       "peakBytes": 1419,
+       "baseCalls": 1,
+       "interrupted": 0,
+       "completeBytes": 73728,
+       "total": {
+        "median": 2293702060.5,
+        "p95": 2404960927
+       },
+       "decision": {
+        "median": 4245222.5,
+        "p95": 4762734
+       },
+       "probe": {
+        "median": 3626929.5,
+        "p95": 3799633
+       },
+       "discovery": {
+        "median": 332308989.5,
+        "p95": 368097529
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 8,
+       "medianSaving": 1053537903.5,
+       "saving": 8340013527,
+       "fraction": 0.3119216161135892,
+       "passes": true
+      },
+      "two": {
+       "wins": 4,
+       "medianSaving": -30085769.5,
+       "saving": -273090510,
+       "fraction": -0.015067539935415432,
+       "passes": false
+      },
+      "switch": {
+       "wins": 8,
+       "medianSaving": 1136554921,
+       "saving": 9124155873,
+       "fraction": 0.33152621695313117,
+       "passes": true
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "individual": true,
+    "two": false,
+    "switch": true
+   }
+  },
+  {
+   "id": "ramda-73729",
+   "shape": {
+    "entries": 511,
+    "bytes": 73729
+   },
+   "summaries": [
+    {
+     "metrics": {
+      "individual": {
+       "calls": 829,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 4595251452,
+        "p95": 4811567072
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 454,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 6,
+       "hits": 3,
+       "peakBytes": 1419,
+       "total": {
+        "median": 3152810056,
+        "p95": 3525417557
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 418319888.5,
+        "p95": 448090269
+       }
+      },
+      "switch": {
+       "calls": 854,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 4536911123.5,
+        "p95": 5022514196
+       },
+       "decision": {
+        "median": 20646297.5,
+        "p95": 22813664
+       },
+       "probe": {
+        "median": 20367800,
+        "p95": 22524420
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 854,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 4535450179,
+        "p95": 5131947116
+       },
+       "decision": {
+        "median": 19562280.5,
+        "p95": 26910298
+       },
+       "probe": {
+        "median": 19303690,
+        "p95": 21680530
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 5,
+       "medianSaving": 37343369.5,
+       "saving": -111361279,
+       "fraction": -0.003061350033922588,
+       "passes": false
+      },
+      "two": {
+       "wins": 0,
+       "medianSaving": -1368769637.5,
+       "saving": -11251629875,
+       "fraction": -0.4458517643894198,
+       "passes": false
+      },
+      "switch": {
+       "wins": 5,
+       "medianSaving": 57276681,
+       "saving": 254527155,
+       "fraction": 0.006927338857731679,
+       "passes": false
+      }
+     }
+    },
+    {
+     "metrics": {
+      "individual": {
+       "calls": 829,
+       "attempts": 0,
+       "rejected": 0,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "total": {
+        "median": 2533415681.5,
+        "p95": 2984409533
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "two": {
+       "calls": 454,
+       "attempts": 25,
+       "rejected": 0,
+       "exact": 6,
+       "hits": 3,
+       "peakBytes": 1419,
+       "total": {
+        "median": 1610841846,
+        "p95": 1985446192
+       },
+       "decision": {
+        "median": 0,
+        "p95": 0
+       },
+       "probe": {
+        "median": 0,
+        "p95": 0
+       },
+       "discovery": {
+        "median": 262743982,
+        "p95": 328811758
+       }
+      },
+      "switch": {
+       "calls": 854,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 2552419608.5,
+        "p95": 3222297897
+       },
+       "decision": {
+        "median": 16147277,
+        "p95": 18279185
+       },
+       "probe": {
+        "median": 15922896.5,
+        "p95": 18012068
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      },
+      "wide": {
+       "calls": 854,
+       "attempts": 25,
+       "rejected": 25,
+       "exact": 496,
+       "hits": 0,
+       "peakBytes": 0,
+       "baseCalls": 5,
+       "interrupted": 5,
+       "completeBytes": 0,
+       "total": {
+        "median": 2683728699.5,
+        "p95": 3001573433
+       },
+       "decision": {
+        "median": 16997229,
+        "p95": 18124650
+       },
+       "probe": {
+        "median": 16735170,
+        "p95": 17859910
+       },
+       "discovery": {
+        "median": 0,
+        "p95": 0
+       }
+      }
+     },
+     "results": {
+      "individual": {
+       "wins": 3,
+       "medianSaving": -210606971.5,
+       "saving": -966794334,
+       "fraction": -0.047426059162178284,
+       "passes": false
+      },
+      "two": {
+       "wins": 0,
+       "medianSaving": -1092294617,
+       "saving": -8765282477,
+       "fraction": -0.6963863597401835,
+       "passes": false
+      },
+      "switch": {
+       "wins": 3,
+       "medianSaving": -17052611.5,
+       "saving": 6641412,
+       "fraction": 0.0003109459660501976,
+       "passes": false
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "individual": false,
+    "two": false,
+    "switch": false
+   }
+  }
+ ],
+ "controlsPass": true
+}
