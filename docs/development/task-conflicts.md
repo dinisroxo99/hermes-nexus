@@ -172,6 +172,12 @@ d3-array saved time consistently across two processes. No strategy paid
 for profiling in the first batch. Reducing the number of checks alone
 does not establish an elapsed time saving or justify a scheduling change.
 
+The [Git read experiment](blob-evaluation.md) reused verified source
+bytes within one clone and batch. Every module lookup still checked the
+requested tree, path and mode. Each execution rebuilt the VM and module
+graph for its tree. Reuse saved time with full and selected checks on both
+libraries. These measurements do not change the live conflict policy.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

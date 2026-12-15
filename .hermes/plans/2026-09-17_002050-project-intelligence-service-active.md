@@ -131,11 +131,18 @@ d3-array won all 16 rounds and recovered setup after two and seven
 batches. Ramda, partial coverage and stale coverage showed no repeatable
 advantage. Keep contract selection offline.
 
-Next, isolate Git read costs in the disposable benchmark. Compare fresh
-reads with reuse of verified immutable blob bytes scoped to the repository
-and object ID on held-out suites in both libraries. Keep fresh VMs and
-recompute every verdict. Measure both full and selected checks, include
-setup, and preserve the textual oracle, serialization, scheduling and grants.
+The [Git read experiment](../../docs/development/blob-evaluation.md)
+reused verified blob bytes within a clone and batch. It won 60 of 64
+paired comparisons while retaining every observed failure. Full checks
+saved 5.5–6.8% on d3-array and 18.8–24.2% on Ramda. Selection showed
+no repeatable additional gain. Keep reuse offline.
+
+Next, measure bounded tree lookups against individual ls-tree calls
+in disposable fixtures. Compare both with and without blob reuse.
+Bind each entry to its repository, exact tree, path, mode and object ID.
+Test missing and ambiguous entries and fall back on incomplete evidence.
+Keep fresh VMs, recompute every verdict and preserve the textual oracle,
+serialization, scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
