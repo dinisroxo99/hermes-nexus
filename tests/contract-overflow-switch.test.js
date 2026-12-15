@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import { createSwitch } from "../scripts/benchmarks/contract-overflow-switch.mjs";
 import { switchReport } from "../scripts/benchmarks/check-overflow-switch.mjs";
 
-const load = (name) => JSON.parse(readFileSync(new URL("../docs/development/overflow-switch-" + name + ".json", import.meta.url)));
+const load = (name, prefix = "observed-") => JSON.parse(readFileSync(
+  new URL("../docs/development/overflow-switch-" + prefix + name + ".json", import.meta.url)));
 const binding = { project: "demo", revision: "a".repeat(40), tree: "b".repeat(40) };
 const source = "src/api.js";
 const suite = { entries: [source] };
@@ -56,9 +57,18 @@ test("probe reuses a complete 512-entry response but rejects an extra valid entr
   assert.equal(first.mode, "recursive");
   assert.equal(first.recursive.reader.git(["ls-tree", binding.tree, "--", source]), entry(source));
   assert.equal(first.recursive.stats.listings.calls, 1);
+  assert.equal(first.recursive.stats.listings.served, 1);
+  assert.equal(first.probe.listings.served, 0);
+  assert.equal(first.probe.listings.entries, 512);
   f.listTree = () => listing([entry(source), ...rows]);
-  assert.equal(policy.select(f, binding, suite).reason, "entries");
-  assert.equal(policy.select(f, binding, suite).probeNs, 0);
+  const rejected = policy.select(f, binding, suite);
+  assert.equal(rejected.reason, "entries");
+  assert.equal(rejected.probe.listings.calls, 1);
+  assert.equal(rejected.probe.listings.invalid, 1);
+  assert.equal(rejected.probe.overflow.entries, 1);
+  const reused = policy.select(f, binding, suite);
+  assert.equal(reused.probe, null);
+  assert.equal(reused.probeNs, 0);
   assert.equal(policy.select({ ...f, repo: f.repo + "/clone" }, binding, suite).reason, "entries");
 });
 
@@ -77,6 +87,8 @@ test("the detection byte cannot serve an entry or convert malformed data into an
   assert.equal(plan(Buffer.concat([over, Buffer.from([0])])).mode, "recursive");
   const switched = plan(over);
   assert.equal(switched.reason, "bytes");
+  assert.equal(switched.probe.overflow.bytes, 1);
+  assert.equal(switched.probe.listings.invalid, 1);
   assert.equal(switched.recursive, undefined);
 });
 
@@ -94,6 +106,24 @@ test("replay the raw processes and verify that the switch costs exactly one extr
       const expected = s.metrics[padded ? "two" : "recursive"];
       assert.equal(s.metrics.switch.calls, expected.calls + Number(padded));
       assert.equal(s.metrics.switch.rejected, Number(padded));
+      for (const round of session.rounds) {
+        const tasks = round.find((seq) => seq[0].arm === "switch");
+        let calls = 0, rejected = 0;
+        for (const sample of tasks) {
+          const { probe } = sample.decision;
+          if (probe?.listings.invalid) {
+            calls += probe.listings.calls;
+            rejected += probe.listings.invalid;
+          }
+          for (const op of ["listings", "ls-tree", "rev-parse", "write-tree", "blob"]) {
+            calls += sample[op].calls;
+          }
+          for (const count of Object.values(sample.discoveryCalls ?? {})) calls += count;
+          rejected += sample.listings.invalid;
+        }
+        assert.equal(calls, s.metrics.switch.calls);
+        assert.equal(rejected, s.metrics.switch.rejected);
+      }
       for (const [arm, actual] of Object.entries(s.results)) {
         const differences = totals(arm).map((value, k) => value - after[k]);
         assert.equal(actual.saving, differences.reduce((x, y) => x + y, 0));
@@ -109,6 +139,13 @@ test("reject free probes, repeated misses, incorrect switch reasons, order and r
   for (const mutate of [
     (s) => { s[0].decision.ns = 0; },
     (s) => { s[0].decision.probeNs = 0; },
+    (s) => { delete s[0].decision.probe; },
+    (s) => { s[0].decision.probe.listings.calls++; },
+    (s) => { s[0].decision.probe.listings.invalid = 0; },
+    (s) => { s[0].decision.probe.listings.ns--; },
+    (s) => { s[0].decision.probe.overflow.bytes = 0; },
+    (s) => { s[0].decision.probe.listings.served++; },
+    (s) => { s[1].decision.probe = s[0].decision.probe; },
     (s) => { s[1].decision.reason = "entries"; },
     (s) => { s[2].decision.probeNs = 1; },
     (s) => { s[3].hit = false; },
@@ -124,4 +161,10 @@ test("reject free probes, repeated misses, incorrect switch reasons, order and r
     assert.throws(() => switchReport(forward, reverse));
   }
   assert.throws(() => switchReport({ failure: {} }, {}), /Rejected/);
+});
+
+test("the initial observations cannot certify rejected probe counts", () => {
+  const initial = load("results", "");
+  assert.equal(initial.version, 1);
+  assert.throws(() => switchReport(load("forward", ""), load("reverse", "")), /probe counters/);
 });
