@@ -18,6 +18,13 @@ export function gitFixture(t, { committed = true } = {}) {
     GIT_TERMINAL_PROMPT: "0"
   });
   const git = (args, cwd = repo) => execFileSync("git", args, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 10000 }).trim();
+  // Blob comparisons require the exact bytes, including any final newline.
+  const readBlob = (oid, cwd = repo) => {
+    if (!/^[0-9a-f]{40}$/.test(oid)) throw new Error("Invalid fixture blob ID");
+    return execFileSync("git", ["cat-file", "blob", oid], {
+      cwd, env, stdio: ["ignore", "pipe", "pipe"], timeout: 10000, maxBuffer: 256 * 1024
+    });
+  };
   git(["init", "--initial-branch=main"]);
   const write = (file, contents, cwd = repo) => {
     fs.mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
@@ -38,5 +45,6 @@ export function gitFixture(t, { committed = true } = {}) {
     git(["worktree", "add", "--detach", location]);
     return location;
   };
-  return { root, repo, git, write, commit, worktree, project: { name: "fixture", projectId: "PrJ_Fixture", absolutePath: repo } };
+  return { root, repo, git, readBlob, write, commit, worktree,
+    project: { name: "fixture", projectId: "PrJ_Fixture", absolutePath: repo } };
 }
