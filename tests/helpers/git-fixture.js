@@ -21,10 +21,11 @@ export function gitFixture(t, { committed = true } = {}) {
   });
   const git = (args, cwd = repo) => execFileSync("git", args, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 10000 }).trim();
   // Preserve the NUL framing and reject overflows before parsing any paths.
-  const listTree = (tree, prefix, cwd = repo) => {
+  const listTree = (tree, prefix, cwd = repo, probe = false) => {
     if (!/^[0-9a-f]{40}$/.test(tree) || !["src", "source"].includes(prefix)) throw Error("Invalid tree lookup");
     return execFileSync("git", ["ls-tree", "-rz", "--full-tree", tree, "--", prefix + "/"], {
-      cwd, env, stdio: ["ignore", "pipe", "pipe"], timeout: 10000, maxBuffer: treeListingBytes
+      cwd, env, stdio: ["ignore", "pipe", "pipe"], timeout: 10000,
+      maxBuffer: treeListingBytes + (probe === true ? 1 : 0)
     });
   };
   const listPaths = (tree, names, cwd = repo) => {

@@ -38,7 +38,7 @@ export function stripPadding(f, dir, tree, prefix, paddingId) {
   return hashTree(top);
 }
 
-async function collect(f, item, progress) {
+export async function collectPolicy(f, item, progress, plan = schedule) {
   const { spec, padded, revision, limit, control, id } = item;
   const { prefix } = limit;
   let paddingId;
@@ -65,7 +65,7 @@ async function collect(f, item, progress) {
     }
     verifyTrees(item, ordered, visits);
   }
-  const result = await measureSequences(f, spec, progress, { ...schedule, verifyFixture });
+  const result = await measureSequences(f, spec, progress, { ...plan, verifyFixture });
   return { ...result, id, visits, cloneBytes: Buffer.byteLength(JSON.stringify(f.repo)) };
 }
 
@@ -78,7 +78,7 @@ if (process.argv[1] === import.meta.filename) {
   const cases = policyCases();
   for (const item of order === "forward" ? cases : cases.reverse()) {
     const ok = await captureProject(session, item.id, (progress) =>
-      inRepository(resolve(directory), item.spec, (f) => collect(f, item, progress)));
+      inRepository(resolve(directory), item.spec, (f) => collectPolicy(f, item, progress)));
     if (!ok) break;
   }
   console.log(JSON.stringify(session));

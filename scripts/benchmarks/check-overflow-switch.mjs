@@ -1,0 +1,109 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { checkSequence } from "./check-alternating-paths.mjs";
+import { checkRecursive, controls } from "./check-tree-policy.mjs";
+import { orders } from "./measure-overflow-switch.mjs";
+import { distribution } from "./timing-statistics.mjs";
+import { policyCases, schedule } from "./tree-policy-cases.mjs";
+
+const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const raw = readFileSync(new URL("../../docs/development/tree-policy-results.json", import.meta.url));
+const referenceSha256 = hash(raw);
+assert.equal(referenceSha256, "35783ab2526c3b92d12f7e8e27d87d7cfe64431be7c37006761b785fb8e909fb");
+const previous = JSON.parse(raw).results;
+const sum = (numbers) => numbers.reduce((a, b) => a + b, 0);
+const fixed = ["individual", "recursive", "two"];
+
+function normalized(item, arm, samples) {
+  assert.equal(samples.length, 5);
+  const mode = item.padded ? "two" : "recursive";
+  return samples.map((s, i) => {
+    assert.equal(s.arm, arm);
+    if (arm !== "switch") {
+      assert.equal(s.decision, undefined);
+      return s;
+    }
+    const { ns, probeNs, reason } = s.decision;
+    assert.equal(s.decision.mode, mode);
+    assert.equal(reason, item.padded && !i ? item.kind : null);
+    assert.ok(Number.isSafeInteger(ns) && ns > 0 && ns < s.total);
+    assert.ok(Number.isSafeInteger(probeNs) && probeNs >= 0 && ns > probeNs);
+    assert.equal(probeNs > 0, !item.padded || !i);
+    if (mode === "recursive") assert.ok(s.listings.ns > probeNs);
+    // Verify that the remaining time still covers the fixed reader's
+    // Git and discovery work. A successful probe is one of its listings.
+    const total = s.total - ns + (mode === "recursive" ? probeNs : 0);
+    return { ...s, arm: mode, total };
+  });
+}
+
+function comparison(before, after) {
+  const delta = before.map((n, i) => n - after[i]);
+  const saving = sum(delta);
+  const wins = delta.filter((n) => n > 0).length;
+  return { wins, medianSaving: distribution(delta).median, saving,
+    fraction: saving / sum(before), passes: wins >= 7 && saving > 0 };
+}
+
+function summarize(item, session, prior) {
+  assert.equal(session.id, prior.id);
+  for (const key of ["references", "graphs", "visits"]) assert.deepEqual(session[key], prior[key]);
+  const evidence = prior.samples[0][0].find((tasks) => tasks[0].arm === "individual").map((s) => s.evidence);
+  const expected = controls(item, session, evidence);
+  assert.deepEqual(session.rounds.map((r) => r.map((tasks) => tasks[0].arm)), orders);
+  const metrics = {}, times = {}, results = {};
+  for (const arm of [...fixed, "switch"]) {
+    const totals = [], decisions = [], probes = [], discovery = [];
+    let counts;
+    for (const round of session.rounds) {
+      const tasks = round.find((seq) => seq[0].arm === arm);
+      const samples = normalized(item, arm, tasks);
+      const mode = samples[0].arm;
+      const stats = mode === "recursive" ? checkRecursive(item, samples, expected) :
+        checkSequence(mode, samples, expected);
+      const extra = Number(arm === "switch" && item.padded);
+      const observed = {
+        calls: stats.totalCalls + extra, attempts: sum(samples.map((s) => s.listings.calls)) + extra,
+        rejected: sum(samples.map((s) => s.listings.invalid)) + extra,
+        exact: sum(samples.map((s) => s["ls-tree"].calls)), hits: stats.hits ?? 0,
+        peakBytes: stats.peakBytes ?? 0
+      };
+      counts ??= observed;
+      assert.deepEqual(observed, counts);
+      totals.push(sum(tasks.map((s) => s.total)));
+      decisions.push(sum(tasks.map((s) => s.decision?.ns ?? 0)));
+      probes.push(sum(tasks.map((s) => s.decision?.probeNs ?? 0)));
+      discovery.push(sum(tasks.map((s) => s.discovery ?? 0)));
+    }
+    times[arm] = totals;
+    metrics[arm] = { ...counts, total: distribution(totals), decision: distribution(decisions),
+      probe: distribution(probes), discovery: distribution(discovery) };
+  }
+  for (const arm of fixed) results[arm] = comparison(times[arm], times.switch);
+  return { metrics, results };
+}
+
+export function switchReport(forward, reverse) {
+  assert.ok(!forward.failure && !reverse.failure, "Rejected measurement");
+  assert.deepEqual([forward.order, reverse.order], ["forward", "reverse"]);
+  assert.deepEqual(forward.environment, reverse.environment);
+  const cases = policyCases();
+  for (const s of [forward, reverse]) assert.equal(s.results.length, cases.length);
+  const results = cases.map((item, i) => {
+    const sessions = [forward.results[i], reverse.results.at(-i - 1)];
+    const summaries = sessions.map((session) => summarize(item, session, previous[i]));
+    const repeatable = {};
+    for (const arm of fixed) repeatable[arm] = summaries.every((s) => s.results[arm].passes);
+    return { id: item.id, summaries, repeatable };
+  });
+  const sessionSha256 = [forward, reverse].map((s) => hash(JSON.stringify(s)));
+  return { version: 1, unit: "ns", referenceSha256, sessionSha256,
+    environment: forward.environment, byteLimit: schedule.policies.two.byteLimit, results, controlsPass: true };
+}
+
+if (process.argv[1] === import.meta.filename) {
+  assert.equal(process.argv.length, 4);
+  const inputs = process.argv.slice(2).map((name) => JSON.parse(readFileSync(name, "utf8")));
+  console.log(JSON.stringify(switchReport(...inputs), null, 1));
+}

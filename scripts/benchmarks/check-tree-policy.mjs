@@ -9,7 +9,7 @@ import { policyCases, referenceSha256, schedule, verifyTrees } from "./tree-poli
 const sum = (values) => values.reduce((a, b) => a + b, 0);
 const arms = ["individual", "recursive", "two"];
 
-function controls(item, session, evidence) {
+export function controls(item, session, evidence) {
   const { references, graphs, visits, cloneBytes } = session;
   const { spec, prior, revision, padded } = item;
   assert.equal(session.id, item.id);
@@ -33,7 +33,7 @@ function controls(item, session, evidence) {
   });
 }
 
-function checkRecursive(item, samples, expected) {
+export function checkRecursive(item, samples, expected) {
   assert.equal(samples.length, 5);
   const { kind, expectedShape, padded } = item;
   const accepted = padded ? 0 : 5;
