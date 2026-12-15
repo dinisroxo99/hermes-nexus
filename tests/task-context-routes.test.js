@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import http from "node:http";
 import { Readable } from "node:stream";
 import test from "node:test";
@@ -75,6 +76,39 @@ test("task context POST checks the selected stage without changing scope or exec
   assert.equal(complete.sections.documents.items[0].inputCheck.status, "covered");
   assert.deepEqual((await check(["tests", "design"])).payload.data, complete);
   assert.equal((await check(["bad/path"])).status, 400);
+});
+
+test("task context POST compares a stage artifact without selecting its path or expanding scope", {
+  skip: process.platform !== "linux" && "Source observations require Linux descriptor verification"
+}, async (t) => {
+  const f = taskContextFixture(t);
+  const stage = { id: "review", contextPath: "icm/review/CONTEXT.md", suppliedInputs: ["design"] };
+  const binding = { name: "design", path: "notes/plan.md", sha256: createHash("sha256").update("v1").digest("hex") };
+  f.write(stage.contextPath, "---\nstage: review\nrequiredInputs: [design]\n---\n# Review\n");
+  f.write(binding.path, "v1");
+  f.commit();
+  const body = { task: f.request.task, includeExecutionHints: true, limits: { diagnostics: 0 } };
+  const check = (ref) => dispatch(f, { ...body, workflowStage: { ...stage, inputReferences: [ref] } });
+  const prior = (await dispatch(f, { ...body, workflowStage: stage })).payload.data;
+  const result = await check(binding);
+  assert.equal(result.status, 200);
+  assert.equal(result.headers["cache-control"], "no-store");
+  const pack = result.payload.data;
+  assert.equal(pack.sections.documents.items[0].inputCheck.references[0].status, "match");
+  assert.notEqual(pack.contextPackId, prior.contextPackId);
+  assert.equal(JSON.stringify(pack).includes(binding.path), false);
+  for (const key of ["task", "files", "tests", "symbols", "references", "workspaces", "constraints", "policy"]) {
+    assert.deepEqual(pack.sections[key], prior.sections[key]);
+  }
+  f.write(binding.path, "v2");
+  const changed = (await check(binding)).payload.data;
+  assert.equal(changed.sections.documents.items[0].inputCheck.references[0].status, "mismatch");
+  assert.equal(changed.observation.incomplete, true);
+  const other = (await check({ ...binding, sha256: "0".repeat(64) })).payload.data;
+  assert.notEqual(other.contextPackId, changed.contextPackId);
+  const denied = await check({ ...binding, path: ".env.local" });
+  assert.equal(denied.status, 400);
+  assert.equal(JSON.stringify(denied.payload).includes(".env.local"), false);
 });
 
 test("task context route rejects malformed, oversized and identity-spoofing requests", async (t) => {
