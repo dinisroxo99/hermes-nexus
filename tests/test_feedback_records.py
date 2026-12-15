@@ -26,7 +26,7 @@ def records(size, phase="feedback"):
     raw, grades = [json.loads(d, object_pairs_hook=unique_fields) for d in (payload, results)]
     if sha(payload) != grades["proposalsSha256"] or raw["cohort"] != size or grades["cohort"] != size:
         raise ValueError("unmatched_feedback")
-    verify_schedule(raw, tasks(), select(phase == "feedback"))
+    verify_schedule(raw, tasks(), select(phase.startswith("feedback"), phase == "feedback-startup"))
     verify_inputs(raw, raw["observations"])
     return raw, grades
 
@@ -35,6 +35,7 @@ class FeedbackRecords(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.reports = [records(size) for size in ("1.5b", "7b")]
+        cls.startup = records("7b", "feedback-startup")
 
     def test_both_models_start_from_the_same_executed_failure(self):
         observations = self.reports[0][0]["observations"]
@@ -64,13 +65,15 @@ class FeedbackRecords(unittest.TestCase):
 
     def test_corrections_are_scored_against_original_grants_and_hidden_contracts(self):
         cases = tasks()
-        for raw, grades in self.reports:
+        for raw, grades in [*self.reports, self.startup]:
             for trial, row in zip(raw["rows"], grades["rows"], strict=True):
                 task = trial["task"]
-                for key in ("task", "arm", "execution", "sessionId", "usage", "repeat"):
+                for key in ("task", "arm", "execution", "sessionId", "repeat"):
                     self.assertEqual(trial[key], row[key])
+                self.assertEqual(trial.get("usage"), row["usage"])
                 if trial["execution"] == "trial_error":
                     self.assertEqual(trial["error"], "local_model_startup_timeout")
+                    self.assertNotIn("usage", trial)
                     self.assertFalse(row["nativeUsageVerified"] or row["nativePromptVerified"])
                     self.assertIsNone(row["totalTokens"])
                     self.assertNotIn("nativeSnapshot", trial)
@@ -119,3 +122,29 @@ class FeedbackRecords(unittest.TestCase):
                 self.assertEqual(group["feedbackMinusReview"], paired_outcomes(rows, *ARMS))
                 self.assertEqual(report["summary"][source], summarize(rows, ARMS))
         self.assertEqual(decision([r for _, r in self.reports]), "incomplete")
+
+    def test_longer_startup_preserves_inputs_and_cannot_complete_the_original_pairs(self):
+        initial, grades = self.reports[1]
+        raw, report = self.startup
+        self.assertEqual(raw["observations"], initial["observations"])
+        self.assertEqual(raw["runtime"], initial["runtime"])
+        self.assertEqual(report["controls"], grades["controls"])
+        pending = [r for r in initial["rows"] if r.get("error") == "local_model_startup_timeout"]
+        self.assertEqual(len(pending), 3)
+        self.assertEqual([r["score"] for r in report["rows"]], ["regression", "regression", "unchanged"])
+        for old, new, result in zip(pending, raw["rows"], report["rows"], strict=True):
+            self.assertEqual(new["execution"], "completed")
+            self.assertGreater(new["startupSeconds"], 0)
+            self.assertEqual(old["sessionId"], new["initialSessionId"])
+            self.assertEqual(old["sessionId"], result["initialSessionId"])
+            self.assertNotEqual(old["sessionId"], new["sessionId"])
+            for key in ("task", "arm", "promptSha256", "grammarSha256", "evidenceTokens"):
+                self.assertEqual(old[key], new[key])
+            self.assertEqual(result["startupSeconds"], new["startupSeconds"])
+        for source, group in report["corrections"].items():
+            rows = [r for r in report["rows"] if r["source"] == source]
+            self.assertEqual(group["feedbackMinusReview"], paired_outcomes(rows, *ARMS))
+            self.assertEqual(report["summary"][source], summarize(rows, ARMS))
+        self.assertFalse(report["complete"])
+        self.assertEqual(report["corrections"]["sameModel"]["feedbackMinusReview"]["scoredPairs"], 0)
+        self.assertEqual(decision([self.reports[0][1], report]), "incomplete")
