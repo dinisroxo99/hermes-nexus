@@ -178,6 +178,12 @@ requested tree, path and mode. Each execution rebuilt the VM and module
 graph for its tree. Reuse saved time with full and selected checks on both
 libraries. These measurements do not change the live conflict policy.
 
+The [tree lookup experiment](tree-evaluation.md) replaced per-module
+Git queries with one bounded listing at a time. Invalid listings and
+missing entries require individual queries. All four strategies used
+the same clone, tree, path, mode and blob evidence for each requested
+module and repeated the full contracts in fresh VMs per tree.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,
