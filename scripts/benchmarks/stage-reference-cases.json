@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "d3-array",
+      "releases": [
+        {
+          "tag": "v3.0.0",
+          "revision": "8e32738209fa2dd8a9903a23186e9d1205c4ede6",
+          "exclusive": "src/set.js"
+        },
+        {
+          "tag": "v3.2.4",
+          "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+          "exclusive": "src/rank.js"
+        }
+      ],
+      "changed": [
+        "src/ascending.js",
+        "src/median.js"
+      ],
+      "stable": "src/leastIndex.js"
+    },
+    {
+      "id": "ramda",
+      "releases": [
+        {
+          "tag": "v0.27.2",
+          "revision": "1a5d40bb143738d7366aa26e5e2957e42ecd7ce6",
+          "exclusive": "source/composeK.js"
+        },
+        {
+          "tag": "v0.30.1",
+          "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+          "exclusive": "source/addIndexRight.js"
+        }
+      ],
+      "changed": [
+        "source/mean.js",
+        "source/median.js"
+      ],
+      "stable": "source/T.js"
+    }
+  ]
+}
