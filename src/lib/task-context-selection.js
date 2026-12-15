@@ -6,6 +6,7 @@ import { isAnalyzerSymbolLabel } from "../analyzers/common/analyzer-provider-con
 import { AGENT_MANIFEST_LIMITS } from "./agent-manifest.js";
 import { isTestPath } from "./test-path.js";
 import { checkStageInputs } from "./workflow-stage-inputs.js";
+import { checkStageReferences } from "./workflow-stage-references.js";
 
 const within = (file, directory) => directory === "." || file === directory || file.startsWith(`${directory}/`);
 const stem = (file) => path.posix.basename(file).replace(/\.[^.]+$/, "").replace(/(?:\.(?:test|spec)|_test|Tests?)$/i, "").replace(/^test_/i, "").toLowerCase();
@@ -173,11 +174,19 @@ function describeStage(section, stage, selected, { indexed, byPath }) {
   if (!observed || !section.items.length || section.items[0].excerpt?.truncated) section.status = "partial";
   if (!stage.suppliedInputs) return;
   section.workflowStage.suppliedInputs = stage.suppliedInputs;
+  if (stage.inputReferences) {
+    section.workflowStage.inputReferencesSha256 = contextDigest(JSON.stringify(stage.inputReferences));
+  }
   if (!observed || !section.items.length) return;
   // Keep the result with its evidence so pack trimming cannot strand a positive check.
   const item = section.items[0];
   item.inputCheck = checkStageInputs(stage, byPath.get(contextPath).text, item.excerpt);
   if (item.inputCheck.status !== "covered") section.status = "partial";
+  if (stage.inputReferences && item.inputCheck.required) {
+    const checks = checkStageReferences(stage, item.inputCheck.required, byPath);
+    item.inputCheck.references = checks;
+    if (checks.some((check) => check.status !== "match")) section.status = "partial";
+  }
 }
 
 export function selectTaskContext(request, { sourceFiles, graph = { nodes: [], edges: [] }, icm = {} }) {

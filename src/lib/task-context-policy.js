@@ -1,6 +1,6 @@
 import { validateProjectId } from "./project-registry.js";
 import { matchWorkspaceScopes } from "./workspace-scope.js";
-import { isContextPathAllowed } from "./project-context-files.js";
+import { compareContextStrings, isContextPathAllowed } from "./project-context-files.js";
 
 export const TASK_CONTEXT_ANALYSIS_VERSION = "task-context-v1";
 export const TASK_CONTEXT_LIMITS = Object.freeze({
@@ -22,14 +22,33 @@ export function normalizeStageInputNames(names) {
   return [...unique].sort();
 }
 
+function normalizeReferences(references, supplied, invalid) {
+  if (!Array.isArray(references) || references.length > supplied.length) throw invalid();
+  const result = [];
+  const seen = new Set();
+  for (const ref of references) {
+    if (!record(ref) || Object.keys(ref).length !== 3
+        || !["name", "path", "sha256"].every((key) => Object.hasOwn(ref, key))) throw invalid();
+    const { name, path, sha256 } = ref;
+    if (!supplied.includes(name) || seen.has(name)) throw invalid();
+    if (!isContextPathAllowed(path) || boundedContextText(path, 4096) !== path) throw invalid();
+    if (typeof sha256 !== "string" || !/^[a-f0-9]{64}$/.test(sha256)) throw invalid();
+    result.push({ name, path, sha256 });
+    seen.add(name);
+  }
+  return result.sort((a, b) => compareContextStrings(a.name, b.name));
+}
+
 function normalizeWorkflowStage(stage, invalid) {
-  const { id, contextPath, suppliedInputs } = stage;
+  const { id, contextPath, suppliedInputs, inputReferences } = stage;
   if (typeof id !== "string" || !/^[a-z][a-z0-9-]{0,63}$/.test(id)) throw invalid();
   if (!isContextPathAllowed(contextPath) || !/(?:^|\/)CONTEXT\.md$/.test(contextPath)) throw invalid();
-  if (suppliedInputs === undefined) return { id, contextPath };
+  if (suppliedInputs === undefined && inputReferences === undefined) return { id, contextPath };
   const names = normalizeStageInputNames(suppliedInputs);
   if (!names) throw invalid();
-  return { id, contextPath, suppliedInputs: names };
+  const result = { id, contextPath, suppliedInputs: names };
+  if (inputReferences !== undefined) result.inputReferences = normalizeReferences(inputReferences, names, invalid);
+  return result;
 }
 
 export function normalizeTaskContextRequest(input) {
@@ -62,7 +81,7 @@ export function normalizeTaskContextRequest(input) {
   if (input.includeExecutionHints !== undefined && typeof input.includeExecutionHints !== "boolean") throw invalid();
   let workflowStage;
   if (input.workflowStage !== undefined) {
-    fields(input.workflowStage, ["id", "contextPath", "suppliedInputs"]);
+    fields(input.workflowStage, ["id", "contextPath", "suppliedInputs", "inputReferences"]);
     workflowStage = normalizeWorkflowStage(input.workflowStage, invalid);
   }
   let worktree;
