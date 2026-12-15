@@ -1,0 +1,524 @@
+{
+  "version": 1,
+  "casesSha256": "a167114f657d828c939909e47239f051021a972f26e7af7d9efa42877bf211a2",
+  "results": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "inputs": {
+        "target": {
+          "path": "src/leastIndex.js",
+          "sha256": "7657e7e08db054a405df2f3e8d7770781b544c23aeabe4d42e5cc2efa83ab29f"
+        },
+        "caller": {
+          "path": "src/scan.js",
+          "sha256": "65b776b9d7f643a9f99e16638a504a41e2c0ba9b90d5cfe5e71a558b9885ae7b"
+        },
+        "target-test": {
+          "path": "test/leastIndex-test.js",
+          "sha256": "db7e2c086077a1e94982bdde083d1368396d461a0978bc2338667fef60ea6484"
+        },
+        "caller-test": {
+          "path": "test/scan-test.js",
+          "sha256": "127bfe753ae44c891fe699e8cc3155cf79fa63d770b7971571c75dde045f5aa0"
+        }
+      },
+      "rows": [
+        {
+          "id": "missing-source",
+          "expected": "unknown",
+          "status": "unknown",
+          "reason": "unavailable",
+          "addedBytes": 94
+        },
+        {
+          "id": "mutual",
+          "expected": "declared",
+          "status": "declared",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "b62482a2d9dc421b519ff2db7d828ea221deb8b13ad78a1e793725eba8c53c2d",
+            "listed": true
+          },
+          "addedBytes": 358
+        },
+        {
+          "id": "self",
+          "expected": "declared",
+          "status": "declared",
+          "from": {
+            "id": "review",
+            "sha256": "f7b98e3ba3a3866b862f907f11e451452cca8973badf963dc3cb4727e2f68be1",
+            "listed": true
+          },
+          "to": {
+            "id": "review",
+            "sha256": "f7b98e3ba3a3866b862f907f11e451452cca8973badf963dc3cb4727e2f68be1",
+            "listed": true
+          },
+          "addedBytes": 358
+        },
+        {
+          "id": "reverse",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "verify",
+            "sha256": "b62482a2d9dc421b519ff2db7d828ea221deb8b13ad78a1e793725eba8c53c2d",
+            "reason": "missing_next_stages"
+          },
+          "to": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "reason": "missing_previous_stages"
+          },
+          "addedBytes": 393
+        },
+        {
+          "id": "source-excludes",
+          "expected": "contradicted",
+          "status": "contradicted",
+          "from": {
+            "id": "review",
+            "sha256": "1f18f68f271d64be9d4c4b5a7c1d062a76f7b18caaab1169880de02298702339",
+            "listed": false
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "b62482a2d9dc421b519ff2db7d828ea221deb8b13ad78a1e793725eba8c53c2d",
+            "listed": true
+          },
+          "addedBytes": 361
+        },
+        {
+          "id": "target-excludes",
+          "expected": "contradicted",
+          "status": "contradicted",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "6a88f634d57485f45e3ca9f4afe4c011be228af06bd821a054d9221d81baa242",
+            "listed": false
+          },
+          "addedBytes": 361
+        },
+        {
+          "id": "both-empty",
+          "expected": "contradicted",
+          "status": "contradicted",
+          "from": {
+            "id": "review",
+            "sha256": "aa298037b56489c0e41c0ce5a655c89d32d39dbbb4a8845873dac1ec033b0450",
+            "listed": false
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "ca4ca7fa71d615134a71a082a910256e1fc858e06ebe15105087b98b167f3855",
+            "listed": false
+          },
+          "addedBytes": 362
+        },
+        {
+          "id": "missing-list",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "6eabdff9bca313589a62c950dd938dbb4ea5de0f2a68ac3e605ee19c5316955d",
+            "reason": "missing_next_stages"
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "b62482a2d9dc421b519ff2db7d828ea221deb8b13ad78a1e793725eba8c53c2d",
+            "listed": true
+          },
+          "addedBytes": 372
+        },
+        {
+          "id": "partial-denial",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "aa298037b56489c0e41c0ce5a655c89d32d39dbbb4a8845873dac1ec033b0450",
+            "listed": false
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "24019b4c1d570002d108bdab534e8c8ff4adedd2ddec2357a7327fe31cdc8ff0",
+            "reason": "missing_previous_stages"
+          },
+          "addedBytes": 377
+        },
+        {
+          "id": "dependency-only",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "49ae1134d4ec51932ac7dbfc6647a6ffb2141eedd1d41ab4c190b2640a7d7402",
+            "reason": "missing_next_stages"
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "37210f10c92193dcf1ea879c78302d6908edc7e9fd813e4b0a021e52ecfc383f",
+            "reason": "missing_previous_stages"
+          },
+          "addedBytes": 393
+        },
+        {
+          "id": "missing-target",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "reason": "not_observed"
+          },
+          "addedBytes": 289
+        },
+        {
+          "id": "wrong-stage",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "8ea8b2af242d40d5c351d13d36d8d6af939630c88781b9fb531de93093a2a4af",
+            "reason": "stage_mismatch"
+          },
+          "addedBytes": 367
+        },
+        {
+          "id": "duplicate",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "b511f985b1a2254b8e4e6457de97489023236bf34ad5c34b19434dea11174670",
+            "reason": "invalid_declaration"
+          },
+          "addedBytes": 372
+        },
+        {
+          "id": "truncated",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "reason": "truncated_excerpt"
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "b62482a2d9dc421b519ff2db7d828ea221deb8b13ad78a1e793725eba8c53c2d",
+            "listed": true
+          },
+          "addedBytes": 296
+        },
+        {
+          "id": "omitted",
+          "expected": "unknown",
+          "status": "unknown",
+          "reason": "omitted",
+          "addedBytes": 94
+        },
+        {
+          "id": "ambiguous",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "reason": "ambiguous_path"
+          },
+          "addedBytes": 291
+        }
+      ]
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "inputs": {
+        "target": {
+          "path": "source/mean.js",
+          "sha256": "a62cf4f665061ebcd42c5987ed14bbf2af1debfb1cc460b2023ee19a6684933c"
+        },
+        "caller": {
+          "path": "source/median.js",
+          "sha256": "8a6f6f22319da6e6d57f09e1b5c2f0744b3087142d7af1b780461f2f2be1ef09"
+        },
+        "target-test": {
+          "path": "test/mean.js",
+          "sha256": "f3158ceae349a0bc85bfe5613147c62a39691f9877fd79ab88cb2d3c21329642"
+        },
+        "caller-test": {
+          "path": "test/median.js",
+          "sha256": "08a86e9f26767a5a8e8eaab2e2e863ba57d8413bd63f44a3c5bac63f087a9468"
+        }
+      },
+      "rows": [
+        {
+          "id": "missing-source",
+          "expected": "unknown",
+          "status": "unknown",
+          "reason": "unavailable",
+          "addedBytes": 94
+        },
+        {
+          "id": "mutual",
+          "expected": "declared",
+          "status": "declared",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "b62482a2d9dc421b519ff2db7d828ea221deb8b13ad78a1e793725eba8c53c2d",
+            "listed": true
+          },
+          "addedBytes": 358
+        },
+        {
+          "id": "self",
+          "expected": "declared",
+          "status": "declared",
+          "from": {
+            "id": "review",
+            "sha256": "f7b98e3ba3a3866b862f907f11e451452cca8973badf963dc3cb4727e2f68be1",
+            "listed": true
+          },
+          "to": {
+            "id": "review",
+            "sha256": "f7b98e3ba3a3866b862f907f11e451452cca8973badf963dc3cb4727e2f68be1",
+            "listed": true
+          },
+          "addedBytes": 358
+        },
+        {
+          "id": "reverse",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "verify",
+            "sha256": "b62482a2d9dc421b519ff2db7d828ea221deb8b13ad78a1e793725eba8c53c2d",
+            "reason": "missing_next_stages"
+          },
+          "to": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "reason": "missing_previous_stages"
+          },
+          "addedBytes": 393
+        },
+        {
+          "id": "source-excludes",
+          "expected": "contradicted",
+          "status": "contradicted",
+          "from": {
+            "id": "review",
+            "sha256": "1f18f68f271d64be9d4c4b5a7c1d062a76f7b18caaab1169880de02298702339",
+            "listed": false
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "b62482a2d9dc421b519ff2db7d828ea221deb8b13ad78a1e793725eba8c53c2d",
+            "listed": true
+          },
+          "addedBytes": 361
+        },
+        {
+          "id": "target-excludes",
+          "expected": "contradicted",
+          "status": "contradicted",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "6a88f634d57485f45e3ca9f4afe4c011be228af06bd821a054d9221d81baa242",
+            "listed": false
+          },
+          "addedBytes": 361
+        },
+        {
+          "id": "both-empty",
+          "expected": "contradicted",
+          "status": "contradicted",
+          "from": {
+            "id": "review",
+            "sha256": "aa298037b56489c0e41c0ce5a655c89d32d39dbbb4a8845873dac1ec033b0450",
+            "listed": false
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "ca4ca7fa71d615134a71a082a910256e1fc858e06ebe15105087b98b167f3855",
+            "listed": false
+          },
+          "addedBytes": 362
+        },
+        {
+          "id": "missing-list",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "6eabdff9bca313589a62c950dd938dbb4ea5de0f2a68ac3e605ee19c5316955d",
+            "reason": "missing_next_stages"
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "b62482a2d9dc421b519ff2db7d828ea221deb8b13ad78a1e793725eba8c53c2d",
+            "listed": true
+          },
+          "addedBytes": 372
+        },
+        {
+          "id": "partial-denial",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "aa298037b56489c0e41c0ce5a655c89d32d39dbbb4a8845873dac1ec033b0450",
+            "listed": false
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "24019b4c1d570002d108bdab534e8c8ff4adedd2ddec2357a7327fe31cdc8ff0",
+            "reason": "missing_previous_stages"
+          },
+          "addedBytes": 377
+        },
+        {
+          "id": "dependency-only",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "49ae1134d4ec51932ac7dbfc6647a6ffb2141eedd1d41ab4c190b2640a7d7402",
+            "reason": "missing_next_stages"
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "37210f10c92193dcf1ea879c78302d6908edc7e9fd813e4b0a021e52ecfc383f",
+            "reason": "missing_previous_stages"
+          },
+          "addedBytes": 393
+        },
+        {
+          "id": "missing-target",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "reason": "not_observed"
+          },
+          "addedBytes": 289
+        },
+        {
+          "id": "wrong-stage",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "8ea8b2af242d40d5c351d13d36d8d6af939630c88781b9fb531de93093a2a4af",
+            "reason": "stage_mismatch"
+          },
+          "addedBytes": 367
+        },
+        {
+          "id": "duplicate",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "b511f985b1a2254b8e4e6457de97489023236bf34ad5c34b19434dea11174670",
+            "reason": "invalid_declaration"
+          },
+          "addedBytes": 372
+        },
+        {
+          "id": "truncated",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "reason": "truncated_excerpt"
+          },
+          "to": {
+            "id": "verify",
+            "sha256": "b62482a2d9dc421b519ff2db7d828ea221deb8b13ad78a1e793725eba8c53c2d",
+            "listed": true
+          },
+          "addedBytes": 296
+        },
+        {
+          "id": "omitted",
+          "expected": "unknown",
+          "status": "unknown",
+          "reason": "omitted",
+          "addedBytes": 94
+        },
+        {
+          "id": "ambiguous",
+          "expected": "unknown",
+          "status": "unknown",
+          "from": {
+            "id": "review",
+            "sha256": "13c5485b2cbf5fa09ab63b7ccd5455a5edb00185b4194b7a14d1f100e1e826f5",
+            "listed": true
+          },
+          "to": {
+            "id": "verify",
+            "reason": "ambiguous_path"
+          },
+          "addedBytes": 291
+        }
+      ]
+    }
+  ]
+}

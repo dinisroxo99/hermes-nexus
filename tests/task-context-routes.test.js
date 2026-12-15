@@ -146,6 +146,37 @@ test("stage dependency checks are opt-in, scoped to indexed contracts and indepe
   assert.equal((await dispatch(f, { ...base, workflowStage: invalid })).status, 400);
 });
 
+test("the route compares declarations without advancing workflow or changing execution hints", {
+  skip: process.platform !== "linux" && "Source observations require Linux descriptor verification"
+}, async (t) => {
+  const f = taskContextFixture(t);
+  const from = { id: "plan", contextPath: "icm/01-plan/CONTEXT.md" };
+  const to = { id: "review", contextPath: "icm/02-review/CONTEXT.md" };
+  f.write(from.contextPath, "---\nstage: plan\nrequiredInputs: []\nnextStages: [review]\n---\n# Plan\n");
+  f.write(to.contextPath, "---\nstage: review\nrequiredInputs: []\npreviousStages: []\n---\nPrivate target\n");
+  f.commit();
+  const base = { task: f.request.task, includeExecutionHints: true, limits: { diagnostics: 0 } };
+  const control = (await dispatch(f, { ...base, workflowStage: from })).payload.data;
+  assert.equal(control.sections.documents.items[0].transitionCheck, undefined);
+  const proposed = { ...from, proposedTransition: to };
+  const result = await dispatch(f, { ...base, workflowStage: proposed });
+  assert.equal(result.status, 200);
+  const pack = result.payload.data;
+  assert.equal(pack.sections.documents.items[0].transitionCheck.status, "contradicted");
+  assert.equal(pack.observation.incomplete, true);
+  assert.notEqual(pack.contextPackId, control.contextPackId);
+  assert.equal(pack.observation.sourceDigest, control.observation.sourceDigest);
+  for (const key of ["task", "policy", "files", "tests", "workspaces", "constraints", "symbols", "references"]) {
+    assert.deepEqual(pack.sections[key], control.sections[key]);
+  }
+  assert.doesNotMatch(JSON.stringify(pack), /Private target|02-review/);
+  const omitted = await dispatch(f, { ...base, workflowStage: proposed, limits: { documents: 0 } });
+  assert.deepEqual(omitted.payload.data.sections.documents.items, []);
+  assert.doesNotMatch(JSON.stringify(omitted.payload.data), /"transitionCheck"/);
+  const bad = { ...from, proposedTransition: { ...to, executor: "admin" } };
+  assert.equal((await dispatch(f, { ...base, workflowStage: bad })).status, 400);
+});
+
 test("task context route rejects malformed, oversized and identity-spoofing requests", async (t) => {
   const f = taskContextFixture(t);
   for (const body of ["{bad", [], { task: { title: "task", paths: ["../other"] } }, { task: f.request.task, projectId: "PrJ_Other" }, { task: f.request.task, provider: "forbidden" }]) {

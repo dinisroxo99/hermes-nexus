@@ -43,6 +43,16 @@ const stageId = (id) => typeof id === "string" && /^[a-z][a-z0-9-]{0,63}$/.test(
 const stagePath = (path) => isContextPathAllowed(path) && /(?:^|\/)CONTEXT\.md$/.test(path);
 export const safeDependencyId = (id) => stageId(id) && boundedContextText(id) === id;
 
+function stageBinding(entry, invalid) {
+  if (!record(entry) || Object.keys(entry).length !== 2
+      || !Object.hasOwn(entry, "id") || !Object.hasOwn(entry, "contextPath")) throw invalid();
+  const { id, contextPath } = entry;
+  if (!safeDependencyId(id) || !stagePath(contextPath) || boundedContextText(contextPath, 4096) !== contextPath) {
+    throw invalid();
+  }
+  return { id, contextPath };
+}
+
 function normalizeDependencies(stage, invalid) {
   const stages = stage.dependencyStages;
   if (!safeDependencyId(stage.id) || !Array.isArray(stages) || stages.length > 15) throw invalid();
@@ -50,11 +60,8 @@ function normalizeDependencies(stage, invalid) {
   const paths = new Set([stage.contextPath]);
   const result = [];
   for (const entry of stages) {
-    if (!record(entry) || Object.keys(entry).length !== 2
-        || !Object.hasOwn(entry, "id") || !Object.hasOwn(entry, "contextPath")) throw invalid();
-    const { id, contextPath } = entry;
-    if (!safeDependencyId(id) || ids.has(id) || paths.has(contextPath)) throw invalid();
-    if (!stagePath(contextPath) || boundedContextText(contextPath, 4096) !== contextPath) throw invalid();
+    const { id, contextPath } = stageBinding(entry, invalid);
+    if (ids.has(id) || paths.has(contextPath)) throw invalid();
     ids.add(id);
     paths.add(contextPath);
     result.push({ id, contextPath });
@@ -67,6 +74,15 @@ function normalizeWorkflowStage(stage, invalid) {
   if (!stageId(id) || !stagePath(contextPath)) throw invalid();
   const result = { id, contextPath };
   if (stage.dependencyStages !== undefined) result.dependencyStages = normalizeDependencies(stage, invalid);
+  if (stage.proposedTransition !== undefined) {
+    if (!safeDependencyId(id) || boundedContextText(contextPath, 4096) !== contextPath) throw invalid();
+    const target = stageBinding(stage.proposedTransition, invalid);
+    // Sharing a binding is valid, including an explicit loop. Reinterpreting an ID or path is ambiguous.
+    for (const bound of [result, ...(result.dependencyStages ?? [])]) {
+      if ((target.id === bound.id) !== (target.contextPath === bound.contextPath)) throw invalid();
+    }
+    result.proposedTransition = target;
+  }
   if (suppliedInputs === undefined && inputReferences === undefined) return result;
   const names = normalizeStageInputNames(suppliedInputs);
   if (!names) throw invalid();
@@ -105,7 +121,9 @@ export function normalizeTaskContextRequest(input) {
   if (input.includeExecutionHints !== undefined && typeof input.includeExecutionHints !== "boolean") throw invalid();
   let workflowStage;
   if (input.workflowStage !== undefined) {
-    fields(input.workflowStage, ["id", "contextPath", "suppliedInputs", "inputReferences", "dependencyStages"]);
+    fields(input.workflowStage, [
+      "id", "contextPath", "suppliedInputs", "inputReferences", "dependencyStages", "proposedTransition"
+    ]);
     workflowStage = normalizeWorkflowStage(input.workflowStage, invalid);
   }
   let worktree;
