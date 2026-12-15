@@ -27,6 +27,17 @@ export function gitFixture(t, { committed = true } = {}) {
       cwd, env, stdio: ["ignore", "pipe", "pipe"], timeout: 10000, maxBuffer: treeListingBytes
     });
   };
+  const listPaths = (tree, names, cwd = repo) => {
+    if (!/^[0-9a-f]{40}$/.test(tree) || !Array.isArray(names) || !names.length || names.length > 96 ||
+        names.some((name) => typeof name !== "string" || name.length > 256 ||
+          !/^(?:src|source)\/(?:internal\/)?[a-zA-Z0-9_-]+\.js$/.test(name)) ||
+        new Set(names).size !== names.length || names.reduce((n, name) => n + name.length + 1, 0) > 16384) {
+      throw Error("Invalid literal module paths");
+    }
+    return execFileSync("git", ["--literal-pathspecs", "ls-tree", "-z", "--full-tree", tree, "--", ...names], {
+      cwd, env, stdio: ["ignore", "pipe", "pipe"], timeout: 10000, maxBuffer: treeListingBytes
+    });
+  };
   // Blob comparisons require the exact bytes, including any final newline.
   const readBlob = (oid, cwd = repo) => {
     if (!/^[0-9a-f]{40}$/.test(oid)) throw new Error("Invalid fixture blob ID");
@@ -54,6 +65,6 @@ export function gitFixture(t, { committed = true } = {}) {
     git(["worktree", "add", "--detach", location]);
     return location;
   };
-  return { root, repo, git, listTree, readBlob, write, commit, worktree,
+  return { root, repo, git, listTree, listPaths, readBlob, write, commit, worktree,
     project: { name: "fixture", projectId: "PrJ_Fixture", absolutePath: repo } };
 }

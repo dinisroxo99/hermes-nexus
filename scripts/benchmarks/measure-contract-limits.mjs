@@ -18,7 +18,7 @@ function shape(f, dir, tree, prefix) {
   return { entries: raw.split("\0").length - 1, bytes: Buffer.byteLength(raw) };
 }
 
-async function prepare(f, spec) {
+export async function prepareLimitCase(f, spec) {
   const { prefix, fixture, pair, suite } = spec;
   const original = shape(f, f.repo, fixture.revision, prefix);
   const { paths } = padding(spec, original);
@@ -43,10 +43,10 @@ async function prepare(f, spec) {
   return { reference, drafts, row };
 }
 
-export async function runLimitArm(f, { reference, drafts, row, groups, expected }, arm, progress) {
+export async function runLimitArm(f, { reference, drafts, row, groups, expected }, arm, progress, createReader = treeReader) {
   progress.arm = arm;
   const start = now();
-  const { reader, stats, overflow, finish } = treeReader(f, {
+  const { reader, stats, overflow, finish } = createReader(f, {
     reuse: true, indexed: arm !== "individual", rememberOverflow: arm === "once"
   });
   const results = [];
@@ -71,7 +71,7 @@ export async function runLimitArm(f, { reference, drafts, row, groups, expected 
 
 async function measure(f, spec, progress) {
   progress.phase = "reference";
-  const { reference, drafts, row } = await prepare(f, spec);
+  const { reference, drafts, row } = await prepareLimitCase(f, spec);
   progress.reference = reference;
   verifyReference(spec, reference);
   const expressions = Object.entries(spec.suite.expressions);

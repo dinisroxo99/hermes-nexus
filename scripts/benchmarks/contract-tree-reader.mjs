@@ -37,7 +37,7 @@ export function parseListing(bytes, prefix, onEntryLimit) {
   return entries;
 }
 
-export function treeReader(f, { reuse, indexed, rememberOverflow = false }) {
+export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths }) {
   const { reader, stats } = batchReader(f, reuse);
   const individual = reader.git;
   const evidence = createHash("sha256");
@@ -63,7 +63,7 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false }) {
     const start = now();
     let bytes;
     try {
-      bytes = f.listTree(tree, prefix, dir);
+      bytes = paths ? f.listPaths(tree, paths, dir) : f.listTree(tree, prefix, dir);
     } catch (error) {
       // An unavailable or oversized listing falls back to the exact lookup.
       if (error.code === "ENOBUFS") exceeded("bytes");
@@ -73,7 +73,7 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false }) {
       listings.ns += Number(now() - start);
     }
     const entries = parseListing(bytes, prefix, () => exceeded("entries"));
-    if (!entries) {
+    if (!entries || (paths && [...entries.keys()].some((path) => !paths.includes(path)))) {
       listings.invalid++;
       return null;
     }
