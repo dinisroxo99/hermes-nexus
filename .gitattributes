@@ -67,3 +67,4 @@ scripts/benchmarks/timing-cases.json text eol=lf
 docs/development/timing-results.json text eol=lf
 scripts/benchmarks/blob-cases.json text eol=lf
 docs/development/blob-results.json text eol=lf
+docs/development/tree-results.json text eol=lf
