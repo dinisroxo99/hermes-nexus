@@ -111,6 +111,41 @@ test("task context POST compares a stage artifact without selecting its path or 
   assert.equal(JSON.stringify(denied.payload).includes(".env.local"), false);
 });
 
+test("stage dependency checks are opt-in, scoped to indexed contracts and independent of runtime policy", {
+  skip: process.platform !== "linux" && "Source observations require Linux descriptor verification"
+}, async (t) => {
+  const f = taskContextFixture(t);
+  const stage = { id: "review", contextPath: "icm/review/CONTEXT.md", suppliedInputs: [] };
+  const build = { id: "build", contextPath: "icm/stage-build/CONTEXT.md" };
+  const base = { task: f.request.task, includeExecutionHints: true, limits: { diagnostics: 0 } };
+  f.write(stage.contextPath, "---\nstage: review\nrequiredInputs: []\ndependsOn: [build]\n---\n# Review\n");
+  f.write(build.contextPath, "---\nstage: build\nrequiredInputs: []\ndependsOn: [review]\n---\nPrivate body\n");
+  f.commit();
+  const plain = (await dispatch(f, { ...base, workflowStage: stage })).payload.data;
+  assert.equal(plain.sections.documents.items[0].dependencyCheck, undefined);
+  assert.equal(plain.sections.documents.items[0].inputCheck.status, "unknown");
+  const enabled = { ...base, workflowStage: { ...stage, dependencyStages: [build] } };
+  const result = await dispatch(f, enabled);
+  assert.equal(result.status, 200);
+  const pack = result.payload.data;
+  assert.equal(pack.observation.incomplete, true);
+  const [item] = pack.sections.documents.items;
+  assert.equal(item.inputCheck.status, "covered");
+  assert.deepEqual(item.dependencyCheck.cycle, ["review", "build", "review"]);
+  assert.equal(JSON.stringify(pack).includes("Private body"), false);
+  assert.equal(JSON.stringify(pack).includes(build.contextPath), false);
+  assert.notEqual(pack.contextPackId, plain.contextPackId);
+  for (const key of ["task", "policy", "files", "tests", "symbols", "references", "constraints", "workspaces"]) {
+    assert.deepEqual(pack.sections[key], plain.sections[key]);
+  }
+  const skipped = await dispatch(f, { ...enabled, limits: { documents: 0, diagnostics: 0 } });
+  assert.deepEqual(skipped.payload.data.sections.documents.items, []);
+  assert.equal(skipped.payload.data.observation.incomplete, true);
+  assert.equal(JSON.stringify(skipped.payload.data).includes("dependencyCheck"), false);
+  const invalid = { ...stage, dependencyStages: [build, build] };
+  assert.equal((await dispatch(f, { ...base, workflowStage: invalid })).status, 400);
+});
+
 test("task context route rejects malformed, oversized and identity-spoofing requests", async (t) => {
   const f = taskContextFixture(t);
   for (const body of ["{bad", [], { task: { title: "task", paths: ["../other"] } }, { task: f.request.task, projectId: "PrJ_Other" }, { task: f.request.task, provider: "forbidden" }]) {
