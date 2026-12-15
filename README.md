@@ -83,7 +83,8 @@ For a registered project, the service can:
   [Verified final edit intervals](docs/development/final-range-evaluation.md) ·
   [Executable contracts after clean merges](docs/development/merge-contract-evaluation.md) ·
   [Selecting checks from original coverage](docs/development/selection-evaluation.md) ·
-  [Fallback for incomplete coverage](docs/development/fallback-evaluation.md)
+  [Fallback for incomplete coverage](docs/development/fallback-evaluation.md) ·
+  [Contract selection timing and setup costs](docs/development/timing-evaluation.md)
 - Produce a reviewable patch in an isolated Hermes worker using explicit operator grants intersected with
   fresh scope results. An independent oracle verified a real locally selected edit.
   [Guarded worker](docs/development/hermes-guarded-worker.md)
