@@ -171,11 +171,12 @@ Two beat Recursive in 47 of 48 above the limits. Its advantage over
 individual reads on d3-array did not repeat. Keep this study offline.
 
 The [adaptive reader](../../docs/development/overflow-switch-evaluation.md)
-beat fixed path lists in all 32 rounds on original directories and
-recursive listings in 62 of 64 rounds at the overflow boundaries.
-All 86,400 contract outcomes matched. On padded d3-array, gains over
-individual reads missed the threshold. A change of base cleared the
-decision. A listing beyond 65,537 bytes still required exact fallback.
+beat fixed path lists in 31 of 32 rounds on original directories and
+recursive listings in all 64 rounds at the overflow boundaries.
+The repeat captured direct counters and matched all 86,400 contract
+outcomes. On d3-array at 65,537 bytes, gains over individual reads
+missed the threshold. A change of base cleared the decision. A larger
+listing still required exact fallback.
 
 Next, evaluate bounded confirmation for larger byte overflows in
 isolated copies. Include short and long module graphs, charge all

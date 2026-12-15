@@ -36,10 +36,11 @@ still count.
 ## Development checkpoint 2026-12-15
 
 The [adaptive Git reader](development/overflow-switch-evaluation.md)
-beat fixed path lists in all 32 paired rounds on original directories
-and recursive listings in 62 of 64 at the overflow boundaries. All
-86,400 contract outcomes matched. Gains over individual reads varied
-on padded d3-array. Responses beyond 65,537 bytes remain inconclusive.
+beat fixed path lists in 31 of 32 paired rounds on original directories
+and recursive listings in all 64 at the overflow boundaries. The repeat
+recorded probe counters directly and preserved all 86,400 contract
+outcomes. Gains over individual reads varied on padded d3-array.
+Responses beyond 65,537 bytes remain inconclusive.
 This comparison runs offline and leaves the installed plugin unchanged.
 
 In the [directory comparison](development/tree-policy-evaluation.md),

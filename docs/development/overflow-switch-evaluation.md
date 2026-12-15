@@ -1,26 +1,28 @@
 # When should a Git reader switch to path lists?
 
-**On the original directories, Switch beat Two in all 32 paired
-rounds. At the two overflow boundaries it beat Recursive in 62 of 64.**
+**On the original directories, Switch beat Two in 31 of 32 paired
+rounds. At the two overflow boundaries it beat Recursive in all 64.**
 On each original directory it used the same number of Git calls as
 Recursive. Above the limits it paid for one extra call per five tasks
 compared with starting directly with Two.
 
-Switch saved 13.6–21.8% over Recursive on padded d3-array and 31.9–40.6%
+Switch saved 16.8–21.6% over Recursive on padded d3-array and 32.7–39.8%
 on padded Ramda. It showed no repeatable gain over the strategy it
 selected in either condition. Against Individual, Switch met the
-predeclared threshold in every Ramda case and only the original
-d3-array case. On d3-array with 513 entries it saved 2.6% in the
-first process and cost 1.6% more in the second.
+predeclared threshold in five of six cases. On d3-array with 65,537
+bytes, Switch won only five of eight rounds in the first process,
+despite saving time overall in both. The 513-entry d3-array comparison
+passed in the repeat but had missed the threshold in the initial pair.
 
-All 1,920 timed batches preserved the reference outcomes across 86,400
-contract checks. These are repeated measurements of the same tasks.
-Keep the experiment offline. The benefit depends on the number of
-modules read, and a larger byte overflow can still force individual
-lookups on every visit.
+All 1,920 timed batches in the corrected pair preserved the reference
+outcomes across 86,400 contract checks. These are repeated measurements
+of the same tasks. The tables use only the two processes with direct
+probe counters. The [initial pair](#superseded-measurements) remains
+available separately. Keep the experiment offline. A larger byte
+overflow can still force individual lookups on every visit.
 
-[Protocol](overflow-switch-protocol.md) · [Results](overflow-switch-results.json) ·
-[Forward observations](overflow-switch-forward.json) · [Reverse observations](overflow-switch-reverse.json) ·
+[Protocol](overflow-switch-protocol.md) · [Results](overflow-switch-observed-results.json) ·
+[Forward observations](overflow-switch-observed-forward.json) · [Reverse observations](overflow-switch-observed-reverse.json) ·
 [Measurement](../../scripts/benchmarks/measure-overflow-switch.mjs) ·
 [Replay checks](../../scripts/benchmarks/check-overflow-switch.mjs)
 
@@ -79,12 +81,12 @@ slowest of eight observations in each process.
 
 | Project | Directory | Individual median | p95 | Recursive median | p95 | Two median | p95 | Switch median | p95 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| d3-array | Original | 339.7 / 471.5 | 443.3 / 515.1 | 286.7 / 427.7 | 322.4 / 469.1 | 326.7 / 467.2 | 402.1 / 509.8 | 291.9 / 397.9 | 325.1 / 465.9 |
-| d3-array | 513 entries | 361.5 / 438.8 | 452.8 / 526.1 | 438.8 / 515.4 | 580.6 / 579.6 | 354.2 / 428.0 | 430.0 / 450.5 | 356.5 / 456.3 | 386.6 / 520.0 |
-| d3-array | 65,537 bytes | 383.6 / 425.5 | 487.7 / 482.6 | 442.7 / 488.1 | 501.2 / 539.2 | 370.9 / 385.7 | 406.3 / 426.3 | 371.0 / 398.4 | 482.1 / 454.7 |
-| Ramda | Original | 2417.9 / 3795.9 | 2667.5 / 4167.4 | 1226.4 / 2409.2 | 1513.7 / 2541.9 | 1429.2 / 2679.3 | 1648.3 / 3048.3 | 1217.5 / 2333.0 | 1341.6 / 2545.5 |
-| Ramda | 513 entries | 3078.3 / 3163.8 | 3462.5 / 3346.3 | 3245.1 / 3046.8 | 3483.7 / 3344.1 | 2184.6 / 1985.8 | 2455.8 / 2474.1 | 2050.5 / 2045.4 | 2610.2 / 2266.1 |
-| Ramda | 65,537 bytes | 4090.8 / 2279.7 | 4585.1 / 2504.6 | 4279.6 / 2442.5 | 4543.2 / 2695.2 | 2980.4 / 1473.6 | 3134.2 / 1855.7 | 2934.3 / 1419.8 | 3293.5 / 1774.2 |
+| d3-array | Original | 330.3 / 469.1 | 362.6 / 560.2 | 290.6 / 385.7 | 351.2 / 488.6 | 342.0 / 448.2 | 380.8 / 486.1 | 286.4 / 394.6 | 337.1 / 481.6 |
+| d3-array | 513 entries | 361.1 / 467.6 | 402.2 / 538.2 | 452.8 / 521.5 | 486.7 / 634.3 | 354.2 / 426.4 | 378.1 / 477.8 | 344.5 / 421.7 | 400.1 / 526.5 |
+| d3-array | 65,537 bytes | 391.2 / 424.4 | 463.4 / 556.6 | 455.9 / 515.0 | 541.1 / 547.6 | 373.2 / 415.9 | 445.9 / 493.3 | 389.4 / 396.8 | 439.3 / 515.3 |
+| Ramda | Original | 2419.4 / 3938.9 | 2688.7 / 4134.0 | 1256.0 / 2382.6 | 1406.7 / 2743.6 | 1445.2 / 2720.7 | 1757.3 / 3218.9 | 1191.3 / 2300.4 | 1538.8 / 2700.2 |
+| Ramda | 513 entries | 3041.8 / 2973.6 | 3533.5 / 3343.7 | 3287.8 / 3102.9 | 3592.8 / 3453.3 | 2108.3 / 1991.0 | 2396.7 / 2244.4 | 2065.5 / 2151.1 | 2337.7 / 2401.1 |
+| Ramda | 65,537 bytes | 4063.7 / 2352.9 | 4456.0 / 2564.9 | 4241.9 / 2359.5 | 4625.0 / 2527.6 | 2922.7 / 1349.5 | 3298.9 / 1757.4 | 2775.5 / 1386.3 | 3116.4 / 1755.9 |
 
 ## Paired results
 
@@ -97,24 +99,24 @@ observations and uses only comparisons within the same round.
 
 | Project | Directory | Comparator | Switch wins | Median saving (ms) | Total saving (ms) | Total saving (%) | Pass |
 |---|---|---|---:|---:|---:|---:|---|
-| d3-array | Original | Individual | 8 / 7 | +50.5 / +71.7 | +530.9 / +558.4 | +18.6% / +14.8% | Yes |
-| d3-array | Original | Recursive | 2 / 5 | −3.6 / +22.3 | −15.7 / +182.4 | −0.7% / +5.4% | No |
-| d3-array | Original | Two | 8 / 8 | +43.8 / +59.6 | +400.5 / +539.8 | +14.7% / +14.4% | Yes |
-| d3-array | 513 entries | Individual | 5 / 3 | +2.8 / −16.6 | +76.8 / −58.5 | +2.6% / −1.6% | No |
-| d3-array | 513 entries | Recursive | 8 / 7 | +86.4 / +80.2 | +798.3 / +571.7 | +21.8% / +13.7% | Yes |
-| d3-array | 513 entries | Two | 4 / 2 | +1.0 / −21.2 | +94.5 / −191.4 | +3.2% / −5.6% | No |
-| d3-array | 65,537 bytes | Individual | 6 / 6 | +11.6 / +20.3 | +62.6 / +218.9 | +2.0% / +6.3% | No |
-| d3-array | 65,537 bytes | Recursive | 7 / 8 | +72.4 / +91.8 | +491.2 / +716.4 | +13.6% / +18.1% | Yes |
-| d3-array | 65,537 bytes | Two | 4 / 3 | −1.1 / −24.4 | −130.1 / −115.5 | −4.4% / −3.7% | No |
-| Ramda | Original | Individual | 8 / 8 | +1251.9 / +1498.2 | +9883.8 / +11879.3 | +50.7% / +38.9% | Yes |
-| Ramda | Original | Recursive | 4 / 5 | +29.7 / +11.5 | +282.4 / +181.4 | +2.9% / +1.0% | No |
-| Ramda | Original | Two | 8 / 8 | +229.5 / +348.6 | +1891.8 / +2799.2 | +16.4% / +13.1% | Yes |
-| Ramda | 513 entries | Individual | 8 / 8 | +999.1 / +1045.4 | +8095.5 / +8256.7 | +32.1% / +33.6% | Yes |
-| Ramda | 513 entries | Recursive | 8 / 8 | +1099.9 / +1091.4 | +8662.0 / +8618.1 | +33.6% / +34.6% | Yes |
-| Ramda | 513 entries | Two | 5 / 5 | +87.1 / +38.8 | −8.7 / +231.0 | −0.1% / +1.4% | No |
-| Ramda | 65,537 bytes | Individual | 8 / 8 | +1209.7 / +869.9 | +9770.2 / +6815.7 | +29.4% / +37.1% | Yes |
-| Ramda | 65,537 bytes | Recursive | 8 / 8 | +1380.2 / +1003.9 | +11004.1 / +7878.0 | +31.9% / +40.6% | Yes |
-| Ramda | 65,537 bytes | Two | 5 / 5 | +16.8 / +41.9 | +55.8 / +114.3 | +0.2% / +1.0% | No |
+| d3-array | Original | Individual | 8 / 7 | +43.7 / +64.7 | +334.8 / +548.9 | +12.6% / +14.3% | Yes |
+| d3-array | Original | Recursive | 4 / 4 | +2.7 / −0.6 | +30.8 / −92.5 | +1.3% / −2.9% | No |
+| d3-array | Original | Two | 8 / 7 | +47.9 / +55.7 | +373.2 / +334.5 | +13.8% / +9.3% | Yes |
+| d3-array | 513 entries | Individual | 7 / 8 | +14.8 / +21.9 | +113.5 / +335.4 | +3.9% / +8.8% | Yes |
+| d3-array | 513 entries | Recursive | 8 / 8 | +88.6 / +97.0 | +772.6 / +781.4 | +21.6% / +18.3% | Yes |
+| d3-array | 513 entries | Two | 5 / 4 | +10.5 / −0.5 | +27.4 / −15.0 | +1.0% / −0.4% | No |
+| d3-array | 65,537 bytes | Individual | 5 / 7 | +1.8 / +26.5 | +93.6 / +239.2 | +2.9% / +6.8% | No |
+| d3-array | 65,537 bytes | Recursive | 8 / 8 | +71.1 / +104.4 | +633.1 / +780.8 | +16.8% / +19.1% | Yes |
+| d3-array | 65,537 bytes | Two | 4 / 6 | −6.2 / +5.1 | −33.4 / +87.0 | −1.1% / +2.6% | No |
+| Ramda | Original | Individual | 8 / 8 | +1193.1 / +1581.4 | +9598.1 / +12300.9 | +49.8% / +39.8% | Yes |
+| Ramda | Original | Recursive | 5 / 6 | +33.0 / +75.3 | +75.1 / +538.8 | +0.8% / +2.8% | No |
+| Ramda | Original | Two | 8 / 8 | +240.5 / +457.0 | +2064.9 / +3541.4 | +17.6% / +16.0% | Yes |
+| Ramda | 513 entries | Individual | 8 / 8 | +1020.3 / +938.0 | +8397.4 / +7476.3 | +33.7% / +30.7% | Yes |
+| Ramda | 513 entries | Recursive | 8 / 8 | +1234.9 / +1021.6 | +9446.9 / +8179.8 | +36.4% / +32.7% | Yes |
+| Ramda | 513 entries | Two | 6 / 1 | +41.0 / −108.9 | +289.0 / −729.3 | +1.7% / −4.5% | No |
+| Ramda | 65,537 bytes | Individual | 8 / 8 | +1289.7 / +949.6 | +10154.2 / +7551.8 | +31.1% / +39.9% | Yes |
+| Ramda | 65,537 bytes | Recursive | 8 / 8 | +1485.0 / +921.8 | +11787.0 / +7513.4 | +34.4% / +39.8% | Yes |
+| Ramda | 65,537 bytes | Two | 5 / 6 | +28.0 / +17.8 | +761.9 / −35.9 | +3.3% / −0.3% | No |
 
 ## Git work per sequence
 
@@ -145,12 +147,12 @@ hit validation. All three columns show median milliseconds per sequence.
 
 | Project | Directory | Decision | Of which probe I/O | Discovery |
 |---|---|---:|---:|---:|
-| d3-array | Original | 11.8 / 18.0 | 11.3 / 16.4 | 0.0 / 0.0 |
-| d3-array | 513 entries | 2.7 / 3.6 | 2.3 / 3.1 | 44.6 / 57.3 |
-| d3-array | 65,537 bytes | 3.0 / 3.4 | 2.5 / 3.0 | 47.4 / 50.5 |
-| Ramda | Original | 17.2 / 18.3 | 15.7 / 16.8 | 0.0 / 0.0 |
-| Ramda | 513 entries | 3.5 / 3.5 | 3.0 / 2.9 | 314.6 / 295.3 |
-| Ramda | 65,537 bytes | 3.6 / 3.3 | 3.0 / 2.7 | 381.8 / 231.2 |
+| d3-array | Original | 11.8 / 18.4 | 11.2 / 17.8 | 0.0 / 0.0 |
+| d3-array | 513 entries | 2.8 / 3.7 | 2.3 / 3.2 | 42.6 / 55.8 |
+| d3-array | 65,537 bytes | 3.3 / 3.9 | 2.5 / 3.1 | 48.2 / 51.7 |
+| Ramda | Original | 16.6 / 18.7 | 14.8 / 17.2 | 0.0 / 0.0 |
+| Ramda | 513 entries | 3.5 / 3.1 | 3.0 / 2.7 | 297.8 / 305.8 |
+| Ramda | 65,537 bytes | 3.8 / 3.2 | 3.3 / 2.5 | 389.4 / 222.7 |
 
 ## Validation and limits
 
@@ -170,10 +172,30 @@ VM. [Further controls](../../tests/contract-overflow-switch.test.js)
 cover clone, project and prefix changes, exact boundaries, malformed
 late records, transient failures and altered accounting.
 
+### Superseded measurements
+
+The [initial forward](overflow-switch-forward.json) and
+[initial reverse](overflow-switch-reverse.json) sessions recorded the
+time and reason for each rejected probe. The [first report](overflow-switch-results.json)
+inferred one extra call from the fixture condition because the rejected
+reader's counters had been discarded. That pair showed 32 of 32 wins
+over Two on original directories and 62 of 64 over Recursive at the
+boundaries. It cannot certify the rejected call counts. Its results
+are excluded from the tables above.
+
+The second pair used the same protocol with a snapshot of the listing
+and overflow counters before reader reuse or disposal. The checker
+validates each snapshot and counts the rejected reader's measured
+calls and failed attempts separately. It requires the snapshot to be
+absent when the policy skips the probe. Tests reject the original
+records, missing probes, duplicate charges and altered counters.
+All observations remain available, including comparisons that missed
+the threshold.
+
 Two initial mock tests failed because their fixtures omitted the root
 used by the lookup digest. Supplying the root fixed the tests. The
-timed code and observations were unchanged. Neither timed process
-reported a failed batch.
+fixture correction did not change the timed code. None of the four
+processes reported a failed batch.
 
 The next test should cover byte overflows well beyond the single
 detection byte. Compare bounded confirmation with the current fallback,
@@ -202,8 +224,8 @@ To verify the published observations without repeating timings, run
 
 ```bash
 node scripts/benchmarks/check-overflow-switch.mjs \
-  docs/development/overflow-switch-{forward,reverse}.json | \
-  cmp - docs/development/overflow-switch-results.json
+  docs/development/overflow-switch-observed-{forward,reverse}.json | \
+  cmp - docs/development/overflow-switch-observed-results.json
 ```
 
 The tests replay stored observations and build a disposable Git fixture.
