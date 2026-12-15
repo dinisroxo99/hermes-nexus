@@ -58,7 +58,15 @@ export function prepareCases(f, project) {
     const left = side(a, edits);
     const right = side(b, edits);
     const shared = left.paths.filter((path) => right.paths.includes(path));
-    if (kind === "direct-import" || kind === "different") {
+    if (kind === "parallel-imports") {
+      assert.equal(shared.length, 0);
+      assert.equal(left.paths.length, 2);
+      assert.equal(right.paths.length, 2);
+      for (const [i, provider] of left.changes.entries()) {
+        assert.ok(imports(right.changes[i], provider), id);
+        assert.ok(!imports(right.changes[1 - i], provider), id);
+      }
+    } else if (kind === "direct-import" || kind === "different") {
       assert.equal(shared.length, 0);
       assert.equal(left.paths.length + right.paths.length, 2);
       assert.equal(imports(right.changes[0], left.changes[0]), kind === "direct-import", id);
