@@ -106,14 +106,22 @@ function merge(f, dir, ours, theirs) {
   return { exit, conflicts, tree };
 }
 
-export function mergeBothWays(f, pair, rightParent) {
+export function createDrafts(f, pair, rightParent) {
   const dir = join(f.root, pair.id + "-right");
   const other = join(f.root, pair.id + "-left");
   f.git(["clone", "--no-local", "--no-checkout", "--quiet", "--branch", "codex/base", f.repo, dir]);
   const left = commitSide(f, dir, pair.left, { branch: "codex/left" });
   const right = commitSide(f, dir, pair.right, { branch: "codex/right", parent: rightParent });
   f.git(["clone", "--no-local", "--quiet", "--branch", "codex/left", dir, other]);
+  return { dir, other, left, right };
+}
+
+export function mergeDrafts(f, { dir, other, left, right }) {
   const forward = merge(f, other, left, right);
   const reverse = merge(f, dir, right, left);
   return { left, right, forward, reverse };
+}
+
+export function mergeBothWays(f, pair, rightParent) {
+  return mergeDrafts(f, createDrafts(f, pair, rightParent));
 }
