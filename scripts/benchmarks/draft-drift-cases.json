@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "edits": {
+        "some-start": ["src/some.js","let index = -1;","let index = 0;"],
+        "some-end": ["src/some.js","return false;","return null;"],
+        "some-revised": ["src/some.js","return false;","return undefined;"],
+        "least-null": ["src/least.js","return min;","return min ?? null;"],
+        "least-zero": ["src/least.js","return min;","return min ?? 0;"],
+        "unique": ["src/union.js","return set;","return Array.from(set);"],
+        "frozen": ["src/union.js","return set;","return Object.freeze(set);"],
+        "extra-rank": ["src/rank.js","return R;","return Array.from(R);"],
+        "greatest-init": ["src/greatest.js","let max;","let max = null;"],
+        "greatest-tail": ["src/greatest.js","return max;","return max ?? null;"],
+        "disjoint-loop": ["src/disjoint.js","for (const v of values)","for (let v of values)"],
+        "disjoint-scan": ["src/disjoint.js","for (const v of values)","for (const v of Array.from(values))"],
+        "disjoint-end": ["src/disjoint.js","return true;","return 1;"],
+        "extra-intersection": ["src/intersection.js","return values;","return Array.from(values);"]
+      },
+      "pairs": [
+        ["stable-distant","separate-hunks",["some-start"],["some-end"]],
+        ["stable-equal","identical",["unique"],["unique","extra-rank"]],
+        ["stable-overlap","competing",["disjoint-loop"],["disjoint-scan"]],
+        ["omitted-conflict","different",["extra-rank"],["least-null"]],
+        ["omitted-clean","different",["extra-intersection"],["some-start"]],
+        ["moved-distant","separate-hunks",["disjoint-loop"],["disjoint-end"]],
+        ["moved-equal","identical",["unique"],["unique","extra-intersection"]],
+        ["revised-clean","separate-hunks",["some-start"],["some-end","extra-rank"]],
+        ["parent-shift","separate-hunks",["greatest-init"],["greatest-tail"]],
+        ["no-snapshot","separate-hunks",["greatest-init","extra-rank"],["greatest-tail"]],
+        ["unrelated","different",["extra-rank"],["extra-intersection"]],
+        ["late-omission","different",["extra-rank"],["disjoint-loop"]]
+      ],
+      "changes": {
+        "omitted-conflict": ["first","competing",["least-zero","extra-rank"],["least-null"]],
+        "omitted-clean": ["first","separate-hunks",["some-end","extra-intersection"],["some-start"]],
+        "moved-distant": ["first","competing",["disjoint-loop"],["disjoint-scan"]],
+        "moved-equal": ["last","competing",["unique"],["frozen","extra-intersection"]],
+        "revised-clean": ["last","separate-hunks",["some-start"],["some-revised","extra-rank"]],
+        "unrelated": ["first","different",["least-zero"],["extra-intersection"]],
+        "late-omission": ["last","competing",["disjoint-scan","extra-rank"],["disjoint-loop"]]
+      },
+      "controls": {
+        "parent-shift": "alternate_right_parent",
+        "no-snapshot": "unavailable_right"
+      }
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "edits": {
+        "drop-head": ["test/drop.js","eq(R.drop(3, ['a', 'b', 'c', 'd', 'e', 'f', 'g']), ['d', 'e', 'f', 'g']);","eq(R.drop(1, ['a', 'b']), ['b']);"],
+        "drop-zero": ["test/drop.js","eq(R.drop(0, [1, 2, 3]), [1, 2, 3]);","eq(R.drop(0, [1]), [1]);"],
+        "drop-empty": ["test/drop.js","eq(R.drop(0, [1, 2, 3]), [1, 2, 3]);","eq(R.drop(0, []), []);"],
+        "append-null": ["test/append.js","eq(R.append(1, []), [1]);","eq(R.append(null, []), [null]);"],
+        "append-zero": ["test/append.js","eq(R.append(1, []), [1]);","eq(R.append(0, []), [0]);"],
+        "constant-one": ["test/always.js","eq(theMeaning(10), 42);","eq(theMeaning(1), 42);"],
+        "constant-two": ["test/always.js","eq(theMeaning(10), 42);","eq(theMeaning(2), 42);"],
+        "extra-adjust": ["test/adjust.js","eq(R.adjust(4, R.add(1), list), list);","eq(R.adjust(10, R.add(1), list), list);"],
+        "add-example": ["test/add.js","eq(R.add(3, 7), 10);","eq(R.add(3, 8), 11);"],
+        "add-text": ["test/add.js","eq(R.add(1, '2'), 3);","eq(R.add(2, '2'), 4);"],
+        "and-numeric": ["test/and.js","eq(R.and(true, true), true);","eq(R.and(1, 2), 2);"],
+        "and-string": ["test/and.js","eq(R.and(true, true), true);","eq(R.and('x', 'y'), 'y');"],
+        "and-tail": ["test/and.js","eq(R.and(false, false), false);","eq(R.and(0, 0), 0);"],
+        "extra-all": ["test/allPass.js","eq(ok(7), true);","eq(ok(11), true);"]
+      },
+      "pairs": [
+        ["stable-distant","separate-hunks",["drop-head"],["drop-zero"]],
+        ["stable-equal","identical",["constant-one"],["constant-one","extra-adjust"]],
+        ["stable-overlap","competing",["and-numeric"],["and-string"]],
+        ["omitted-conflict","different",["extra-adjust"],["append-null"]],
+        ["omitted-clean","different",["extra-all"],["drop-head"]],
+        ["moved-distant","separate-hunks",["and-numeric"],["and-tail"]],
+        ["moved-equal","identical",["constant-one"],["constant-one","extra-all"]],
+        ["revised-clean","separate-hunks",["drop-head"],["drop-zero","extra-adjust"]],
+        ["parent-shift","separate-hunks",["add-example"],["add-text"]],
+        ["no-snapshot","separate-hunks",["add-example","extra-adjust"],["add-text"]],
+        ["unrelated","different",["extra-adjust"],["extra-all"]],
+        ["late-omission","different",["extra-adjust"],["and-numeric"]]
+      ],
+      "changes": {
+        "omitted-conflict": ["first","competing",["append-zero","extra-adjust"],["append-null"]],
+        "omitted-clean": ["first","separate-hunks",["drop-zero","extra-all"],["drop-head"]],
+        "moved-distant": ["first","competing",["and-numeric"],["and-string"]],
+        "moved-equal": ["last","competing",["constant-one"],["constant-two","extra-all"]],
+        "revised-clean": ["last","separate-hunks",["drop-head"],["drop-empty","extra-adjust"]],
+        "unrelated": ["first","different",["append-zero"],["extra-all"]],
+        "late-omission": ["last","competing",["and-string","extra-adjust"],["and-numeric"]]
+      },
+      "controls": {
+        "parent-shift": "alternate_right_parent",
+        "no-snapshot": "unavailable_right"
+      }
+    }
+  ]
+}

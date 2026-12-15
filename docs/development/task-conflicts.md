@@ -137,6 +137,12 @@ The endpoint accepts the same task intents as before. Keep proposed file
 contents out of the request. The experiment leaves all runtime decisions
 and serialization recommendations unchanged.
 
+A [follow-up draft study](draft-drift-evaluation.md) compared the declared
+files and proposed contents with the actual Git objects on each side.
+Rechecking the final commits recovered conflicts that an earlier draft
+could not reveal. This is a local benchmark. The endpoint does not receive
+drafts or inspect other tasks' branches.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

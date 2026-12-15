@@ -35,6 +35,15 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [draft drift experiment](development/draft-drift-evaluation.md)
+recovered both previously missed conflicts without adding clean reviews to
+the initial range comparison on those 20 pairs. On 24 new pairs the
+initial proposals identified four of ten conflicts, inspecting the first
+drafts found seven and rechecking the final commits found all ten. The
+last check added one clean review relative to the first inspection. Ten
+of 14 clean merges still triggered review. This offline experiment changes
+no runtime policy or permissions.
+
 The [offline range experiment](development/edit-range-evaluation.md)
 compared 68 pairs with 136 actual Git merges. Given both proposed edits,
 lowering priority for identical or separated changes reduced false alarms

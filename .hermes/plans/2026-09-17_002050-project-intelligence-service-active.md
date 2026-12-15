@@ -95,13 +95,19 @@ reduced clean-merge reviews by four, five and three on 32, 16 and 20 pairs.
 All 22 detected conflicts retained priority. Both methods missed the two
 undeclared competing writes. Keep the online shared-path advisory unchanged.
 
-Next, compare the declared and actual changed paths of isolated draft
-patches before assessing review priority. Test omitted files, stale bases
-and revisions of an initially identical or separated draft that later
-conflict. Measure the extra reviews and recovered conflicts against the
-same Git oracle. Keep proposals local and preserve the original alert
-when evidence is missing or changes. Keep grants, scheduling and execution
-with Hermes. Semantic providers still need separate ground truth.
+The [draft inspection study](../../docs/development/draft-drift-evaluation.md)
+recovered both undisclosed conflicts in 20 prior pairs. On 24 fresh
+pairs, rechecking the exact merge inputs detected three more conflicts
+and added one clean review over a single inspection. Ten clean merges
+still triggered review. Keep the comparison offline.
+
+Next, measure whether recomputing edit intervals from the final verified
+Git blobs can reduce clean reviews of revised and newly disclosed paths.
+Compare against the frozen recheck results and new multi-hunk cases,
+including repeated lines, boundary insertions and deletions. Require
+both final revisions to match and keep review priority for missing or
+unsupported evidence. Preserve serialization, scheduling, grants and
+execution boundaries. Semantic providers still need separate ground truth.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
