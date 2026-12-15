@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [tree lookup study](development/tree-evaluation.md) repeated the
+eight pairs with all checks. Bounded listings won 63 of 64 comparisons
+with individual Git queries. With blob reuse, the additional elapsed
+savings were 15.6–16.1% on d3-array and 51.3–55.5% on Ramda. Every
+requested entry and contract result matched. The timed trees fit both
+limits. Fallback cost remains unmeasured. Keep this experiment offline.
+
 The [Git read study](development/blob-evaluation.md) measured eight new
 pairs. Reusing verified bytes within one clone and batch won 60 of 64
 paired comparisons. With full checks, cumulative time fell by 5.5–6.8%

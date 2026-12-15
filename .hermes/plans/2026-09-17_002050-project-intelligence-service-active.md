@@ -137,12 +137,18 @@ paired comparisons while retaining every observed failure. Full checks
 saved 5.5–6.8% on d3-array and 18.8–24.2% on Ramda. Selection showed
 no repeatable additional gain. Keep reuse offline.
 
-Next, measure bounded tree lookups against individual ls-tree calls
-in disposable fixtures. Compare both with and without blob reuse.
-Bind each entry to its repository, exact tree, path, mode and object ID.
-Test missing and ambiguous entries and fall back on incomplete evidence.
-Keep fresh VMs, recompute every verdict and preserve the textual oracle,
-serialization, scheduling and grants.
+The [tree lookup experiment](../../docs/development/tree-evaluation.md)
+won 63 of 64 comparisons with individual queries. Listing reduced tree
+calls from 40 to 20 on d3-array and from 400 to 20 on Ramda. Ordered
+module evidence and every contract outcome matched. No timed listing
+exceeded either bound. Keep the experiment offline.
+
+Next, measure fallback costs around the entry and byte limits by adding
+unrelated paths in disposable copies. Compare individual queries, bounded
+listings and a strategy that avoids repeated unsuccessful listings. Keep
+clone and revision isolation, exact entry verification, fresh VMs and
+independently executed verdicts. Preserve the textual oracle, serialization,
+scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

@@ -64,7 +64,7 @@ export async function captureProject(session, project, collect) {
   }
 }
 
-async function measure(f, fixture, progress) {
+async function measure(f, fixture, progress, study) {
   progress.phase = "profile";
   const start = now();
   const profiling = batchReader(f, false);
@@ -85,17 +85,18 @@ async function measure(f, fixture, progress) {
 
   async function run(arm) {
     progress.arm = arm;
-    const { policy, reuse } = strategies[arm];
+    const strategy = study.strategies[arm];
     const start = now();
-    const { reader, stats } = batchReader(f, reuse);
-    const batch = await timedBatch(reader, state, trials, policy);
+    const { reader, stats, finish } = study.reader(f, strategy);
+    const batch = await timedBatch(reader, state, trials, strategy.policy);
+    finish?.();
     const total = Number(now() - start);
     return recordBatch(rows, batch, { arm, total, planning: batch.timing.planning, ...stats }, progress);
   }
 
-  for (const arm of Object.keys(strategies)) await run(arm);
+  for (const arm of Object.keys(study.strategies)) await run(arm);
   progress.phase = "measurement";
-  for (const order of orders) {
+  for (const order of study.orders) {
     const round = [];
     rounds.push(round);
     for (const arm of order) round.push(await run(arm));
@@ -103,7 +104,7 @@ async function measure(f, fixture, progress) {
   return { catalogue, rows, setup, rounds };
 }
 
-if (process.argv[1] === import.meta.filename) {
+export async function collectSession(study) {
   const [directory, order] = process.argv.slice(2);
   assert.ok(directory && ["forward", "reverse"].includes(order));
   const { projects } = blobCases();
@@ -112,9 +113,13 @@ if (process.argv[1] === import.meta.filename) {
   const session = { environment, order, results: [] };
   for (const fixture of order === "forward" ? projects : projects.reverse()) {
     const ok = await captureProject(session, fixture.project, (progress) =>
-      inRepository(resolve(directory), fixture, (f) => measure(f, fixture, progress)));
+      inRepository(resolve(directory), fixture, (f) => measure(f, fixture, progress, study)));
     if (!ok) break;
   }
   console.log(JSON.stringify(session));
   if (session.failure) process.exitCode = 1;
+}
+
+if (process.argv[1] === import.meta.filename) {
+  await collectSession({ strategies, orders, reader: (f, { reuse }) => batchReader(f, reuse) });
 }
