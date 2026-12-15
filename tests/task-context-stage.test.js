@@ -109,7 +109,7 @@ test("stage excerpts and document limits expose incomplete coverage", (t) => {
   assert.equal(omitted.observation.incomplete, true);
 });
 
-test("pack byte trimming preserves stage identity and reports document omission", (t) => {
+function largeStageFixture(t) {
   const f = taskContextFixture(t);
   f.write(workflowStage.contextPath, stageText);
   const reviewers = Array.from({ length: 20 }, (_, i) => "  - reviewer-" + "x".repeat(80) + "-" + i);
@@ -120,6 +120,11 @@ test("pack byte trimming preserves stage identity and reports document omission"
     ].join("\n"));
   }
   f.commit();
+  return f;
+}
+
+test("pack byte trimming preserves stage identity and reports document omission", (t) => {
+  const f = largeStageFixture(t);
   const pack = buildProjectTaskContext({ ...request, workflowStage, includeExecutionHints: true,
     limits: { maxBytes: 16_384, diagnostics: 0 } }, f.options);
   assert.ok(Buffer.byteLength(JSON.stringify(pack)) <= pack.limits.maxBytes);
@@ -153,4 +158,18 @@ test("pack byte trimming preserves stage identity and reports document omission"
   const reduced = buildProjectTaskContext({ ...graph, limits: { maxBytes: 16_384, diagnostics: 0 } }, f.options);
   assert.equal(reduced.sections.documents.status, "omitted");
   assert.doesNotMatch(JSON.stringify(reduced), /"dependencyCheck"|"cycle"/);
+});
+
+test("byte trimming removes the transition with its source document", (t) => {
+  const f = largeStageFixture(t);
+  const targets = "nextStages: [implementation]\npreviousStages: [implementation]\n";
+  f.write(workflowStage.contextPath, "---\nstage: implementation\nrequiredInputs: []\n" + targets + "---\n");
+  f.commit();
+  const pair = { ...request, includeExecutionHints: true, workflowStage: {
+    ...workflowStage, proposedTransition: workflowStage
+  } };
+  assert.equal(buildProjectTaskContext(pair, f.options).sections.documents.items[0].transitionCheck.status, "declared");
+  const compact = buildProjectTaskContext({ ...pair, limits: { maxBytes: 16_384, diagnostics: 0 } }, f.options);
+  assert.equal(compact.sections.documents.status, "omitted");
+  assert.doesNotMatch(JSON.stringify(compact), /"transitionCheck"/);
 });
