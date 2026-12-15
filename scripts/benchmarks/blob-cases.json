@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "edits": {
+        "set-left": ["src/superset.js", "if (Object.is(io, ivalue)) break;", "if (Object.is(ivalue, io)) break;"],
+        "set-bad": ["src/superset.js", "if (Object.is(io, ivalue)) break;", "if (io === ivalue) break;"],
+        "set-right": ["src/subset.js", "superset(other, values)", "superset(other, Array.from(values))"],
+        "grid-left": ["src/ticks.js", "return tickSpec(start, stop, count)[2];", "return tickSpec(start, stop, count).at(-1);"],
+        "grid-right": ["src/nice.js", "Math.floor(start / step) * step", "step * Math.floor(start / step)"],
+        "grid-bad": ["src/nice.js", "Math.floor(start / step) * step", "Math.ceil(start / step) * step"]
+      },
+      "checks": {
+        "sets": {
+          "entries": [
+            "src/superset.js",
+            "src/subset.js"
+          ],
+          "expressions": {
+            "empty": "api([], [])",
+            "absent": "!api([], [1])",
+            "duplicate": "api([4], [4,4])",
+            "nan": "api([NaN], [NaN])",
+            "dates": "api([new Date(5)], [new Date(5)])",
+            "subset": "caller([1,1], [1,2])",
+            "nan-subset": "caller([NaN], [NaN,2])",
+            "missing": "!caller([3],[2])",
+            "iterable": "caller(new Set([2]), [3,2])"
+          }
+        },
+        "grid": {
+          "entries": [
+            "src/ticks.js",
+            "src/nice.js"
+          ],
+          "expressions": {
+            "linear": "same(api(0, 4, 4), [0,1,2,3,4])",
+            "reverse": "same(api(1, 0, 2), [1,0.5,0])",
+            "empty": "same(api(0, 10, 0), [])",
+            "constant": "same(api(3,3,1), [3])",
+            "outwards": "same(caller(1,9,4), [0,10])",
+            "negative": "same(caller(-9,-1,4), [-10,0])",
+            "fraction": "same(caller(0.1,0.9,4), [0,1])",
+            "flat": "same(caller(3,3,2), [3,3])",
+            "aligned": "same(caller(0,5,5), [0,5])"
+          }
+        }
+      },
+      "pairs": [
+        {
+          "id": "sets-a",
+          "left": "set-left",
+          "right": "set-right",
+          "expected": "compatible"
+        },
+        {
+          "id": "sets-b",
+          "left": "set-bad",
+          "right": "set-right",
+          "expected": "left"
+        },
+        {
+          "id": "grid-a",
+          "left": "grid-left",
+          "right": "grid-right",
+          "expected": "compatible"
+        },
+        {
+          "id": "grid-b",
+          "left": "grid-left",
+          "right": "grid-bad",
+          "expected": "right"
+        }
+      ]
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "edits": {
+        "center-left": ["source/mean.js", "return sum(list) / list.length;", "return list.length === 1 ? list[0] : sum(list) / list.length;"],
+        "center-right": ["source/median.js", "}).slice(idx, idx + width));", "}).slice(idx, width + idx));"],
+        "center-string": ["source/median.js", "}).slice(idx, idx + width));", "}).slice(idx, idx + width).map(String));"],
+        "keys-left": ["source/prop.js", "return _isInteger(p) ? _nth(p, obj) : obj[p];", "return !_isInteger(p) ? obj[p] : _nth(p, obj);"],
+        "keys-right": ["source/pluck.js", "return map(prop(p), list);", "return map(item => prop(p, item), list);"],
+        "keys-bad": ["source/pluck.js", "return map(prop(p), list);", "return map(prop(String(p)), list);"]
+      },
+      "checks": {
+        "center": {
+          "entries": [
+            "source/mean.js",
+            "source/median.js"
+          ],
+          "expressions": {
+            "mean": "api([8,-2,6]) === 4",
+            "single": "api([4]) === 4",
+            "empty": "Number.isNaN(api([]))",
+            "curried": "typeof api() === 'function'",
+            "odd": "caller([9,2,7]) === 7",
+            "even": "caller([2,10,7,9]) === 8",
+            "median-empty": "Number.isNaN(caller([]))",
+            "negative": "caller([-5,-1,-3]) === -3",
+            "copy": "(() => {const a=[3,1,2];caller(a);return same(a,[3,1,2]);})()"
+          }
+        },
+        "keys": {
+          "entries": [
+            "source/prop.js",
+            "source/pluck.js"
+          ],
+          "expressions": {
+            "nullish": "api('key', null) === undefined",
+            "missing": "api('key', undefined) === undefined",
+            "named": "api('x',{x:0}) === 0",
+            "curried": "api('x')({x:1}) === 1",
+            "negative": "api(-1,[1,2]) === 2",
+            "empty": "same(caller('x',[]),[])",
+            "column": "same(caller('x',[{x:1},{x:2}]), [1,2])",
+            "last": "same(caller(-1, [[3,4],[5]]),[4,5])",
+            "strings": "same(caller(-1,['ab','xy']), ['b','y'])"
+          }
+        }
+      },
+      "pairs": [
+        {
+          "id": "center-a",
+          "left": "center-left",
+          "right": "center-right",
+          "expected": "compatible"
+        },
+        {
+          "id": "center-b",
+          "left": "center-left",
+          "right": "center-string",
+          "expected": "interaction"
+        },
+        {
+          "id": "keys-a",
+          "left": "keys-left",
+          "right": "keys-right",
+          "expected": "compatible"
+        },
+        {
+          "id": "keys-b",
+          "left": "keys-left",
+          "right": "keys-bad",
+          "expected": "right"
+        }
+      ]
+    }
+  ]
+}
