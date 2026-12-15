@@ -12,8 +12,9 @@ const now = process.hrtime.bigint;
 // One serial sequence. Only an overflow on the original tree can
 // change the policy. Edited trees cannot teach the next task anything.
 export function createSwitch({ arm = "switch", recordTransport = false } = {}) {
-  assert.ok(arm === "switch" || arm === "wide" || arm === "task");
+  assert.ok(["switch", "wide", "task", "collect"].includes(arm));
   const skipAfterBuffer = arm === "task";
+  const collectAfterBuffer = arm === "collect";
   let key, slot;
   function select(f, binding, suite) {
     const { project, revision, tree } = binding;
@@ -28,15 +29,16 @@ export function createSwitch({ arm = "switch", recordTransport = false } = {}) {
       slot = undefined;
     }
     if (slot) return { mode: "two", reason: null, probeNs: 0, probe: null, slot };
-    const recursive = treeReader(f, { reuse: true, indexed: true, skipAfterBuffer });
-    const transport = recordTransport || skipAfterBuffer ? { received: null, failure: null } : undefined;
+    const recursive = treeReader(f, { reuse: true, indexed: true, skipAfterBuffer, collectAfterBuffer });
+    const transport = recordTransport || skipAfterBuffer || collectAfterBuffer ? { received: null, failure: null } : undefined;
     const reason = recursive.prime(tree, prefix, { wide: arm !== "switch", transport });
     // Snapshot before either reusing the reader or dropping it on overflow.
     const probe = { listings: { ...recursive.stats.listings }, overflow: { ...recursive.overflow } };
     if (transport) probe.transport = transport;
     const probeNs = probe.listings.ns;
     if (!reason) {
-      const mode = skipAfterBuffer && transport.failure === "buffer" ? "exact" : "recursive";
+      const mode = recursive.stats.collection ? "collect" :
+        skipAfterBuffer && transport.failure === "buffer" ? "exact" : "recursive";
       return { mode, reason, probeNs, probe, recursive };
     }
     slot = pathSlot({ capacity: 2, byteLimit });
