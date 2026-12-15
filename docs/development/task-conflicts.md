@@ -213,6 +213,14 @@ when the directory fit. Above either limit all 25 attempts per sequence
 fell back to individual queries. Two path lists avoided those failed
 attempts while preserving exact reads for new imports.
 
+The [adaptive reader](overflow-switch-evaluation.md) used the first
+valid listing for the base visit. A confirmed overflow switched the
+sequence to two path lists, reducing rejected attempts from 25 to one.
+Changing the base discarded both lists and the decision. A real Git
+response beyond the detection buffer triggered individual lookups
+and a retry on the next task. The study leaves conflict scoring and
+Hermes scheduling unchanged.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,
