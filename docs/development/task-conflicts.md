@@ -202,6 +202,11 @@ module names and their identity key. Each task still read the requested
 trees and reran all checks. Reuse consistently saved time on Ramda only.
 Neither task scope nor conflict decisions use these experimental hints.
 
+When [tasks alternated between module graphs](alternating-path-evaluation.md),
+one slot evicted four times per sequence. Two slots served three hits
+and still used exact queries for new imports. The shared byte limit
+covers both the serialized identities and the original paths.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

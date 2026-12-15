@@ -160,11 +160,18 @@ retained only original paths and their identity across five tasks.
 Ramda saved 18.3–21.5% over fresh discovery and 38.0–40.2% over
 individual reads. Neither gain repeated on d3-array. Keep reuse offline.
 
-Next, alternate the two module entry sets. Compare one slot, two bounded
-slots and individual reads with a shared byte limit. Check eviction,
-changed imports, base changes and fallback. Require project, clone,
-revision, tree and ordered entry identity. Preserve independent reads,
-VMs and verdicts per task, the textual oracle, scheduling and grants.
+The [alternating experiment](../../docs/development/alternating-path-evaluation.md)
+gave both readers the same 2,048-byte budget. Two slots beat one in
+both projects. Ramda saved 40.4–41.3% over individual reads. The
+d3-array comparison missed the threshold. Keep the reader offline.
+
+Next, compare two bounded path lists with recursive listings and exact
+queries on the same alternating tasks. Test the original directories
+and the same edits with unrelated paths just above the listing limits.
+Include all discovery and failed listing costs. Require project, clone,
+revision, tree and ordered entry identity. Preserve exact fallback for
+new imports, independent task reads, VMs and verdicts, the textual
+oracle, scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

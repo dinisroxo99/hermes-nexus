@@ -89,7 +89,8 @@ For a registered project, the service can:
   [Bounded Git tree lookups](docs/development/tree-evaluation.md) ·
   [Fallback at Git listing limits](docs/development/limit-evaluation.md) ·
   [Cost of discovering module paths](docs/development/explicit-path-evaluation.md) ·
-  [Path reuse across tasks](docs/development/path-reuse-evaluation.md)
+  [Path reuse across tasks](docs/development/path-reuse-evaluation.md) ·
+  [Alternating tasks under a shared byte limit](docs/development/alternating-path-evaluation.md)
 - Produce a reviewable patch in an isolated Hermes worker using explicit operator grants intersected with
   fresh scope results. An independent oracle verified a real locally selected edit.
   [Guarded worker](docs/development/hermes-guarded-worker.md)
