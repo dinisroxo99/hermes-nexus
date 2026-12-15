@@ -145,4 +145,12 @@ test("pack byte trimming preserves stage identity and reports document omission"
   const omitted = buildProjectTaskContext({ ...bound, limits: { maxBytes: 16_384, diagnostics: 0 } }, f.options);
   assert.equal(omitted.sections.documents.status, "omitted");
   assert.doesNotMatch(JSON.stringify(omitted), /"inputCheck"|"mismatch"/);
+  f.write(workflowStage.contextPath, "---\nstage: implementation\nrequiredInputs: []\ndependsOn: [implementation]\n---\n");
+  f.commit();
+  const graph = { ...checked, workflowStage: { ...workflowStage, dependencyStages: [] } };
+  const documents = buildProjectTaskContext(graph, f.options).sections.documents;
+  assert.equal(documents.items[0].dependencyCheck.status, "cycle");
+  const reduced = buildProjectTaskContext({ ...graph, limits: { maxBytes: 16_384, diagnostics: 0 } }, f.options);
+  assert.equal(reduced.sections.documents.status, "omitted");
+  assert.doesNotMatch(JSON.stringify(reduced), /"dependencyCheck"|"cycle"/);
 });

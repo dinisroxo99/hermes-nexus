@@ -63,11 +63,17 @@ directions between two releases of each project. The optional digest check repor
 20 matches, eight mismatches and four unobserved files. Eight additional controls
 remained unknown. It reused the existing snapshot and preserved the name-only behavior.
 
-Next, validate explicit dependencies between ICM stage contracts against a bounded
-set of observed documents. Measure missing declarations and cycles using known
-acyclic, cyclic, ambiguous and incomplete cases. Keep an unobserved dependency
-distinct from a proven cycle. Preserve the source boundary, opt-in behavior and
-runtime ownership of execution, grants and transitions.
+The [dependency comparison](../../docs/development/stage-dependencies.md) found
+six reachable cycles, four acyclic graphs and 14 unknowns in 24 paired cases.
+Both mixed graphs retained the unresolved dependency beside the cycle. All
+512 directed three-stage graphs agreed with independent transitive closure.
+These checks do not determine whether a particular transition is valid.
+
+Next, evaluate proposed stage transitions against explicit contract declarations.
+Measure declared, contradicted and unknown pairs separately, including missing
+or ambiguous endpoints. Do not infer valid transitions from a dependency edge
+or an acyclic graph. Preserve the source boundary, opt-in behavior and runtime
+ownership of execution, grants and actual transitions.
 Semantic provider improvements and cross-task conflict accuracy still need separate ground truth.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).

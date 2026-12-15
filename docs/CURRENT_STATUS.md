@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [optional ICM dependency check](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#optional-stage-dependency-check)
+traces declared prerequisites inside the current observation. In
+[24 paired cases](development/stage-dependencies.md), six graphs contained a
+reachable cycle, four were acyclic and 14 had insufficient evidence. Two cyclic
+cases also had a missing binding. All 24 controls matched `60c3f7f`. The stage
+documents were controlled fixtures on real checkouts. No transition was executed.
+
 The [optional ICM reference check](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#optional-stage-reference-check)
 compares caller digests with the existing bounded project observation. In the
 [four-revision study](development/stage-references.md), 20 references matched,

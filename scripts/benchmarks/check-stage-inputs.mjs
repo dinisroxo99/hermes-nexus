@@ -36,7 +36,7 @@ function git(directory, ...args) {
   }).trim();
 }
 
-function checkout(root, projects, task) {
+export function checkoutStageFixture(root, projects, task) {
   const { revision, project, target, caller, tests } = task;
   const dir = join(root, "copy");
   git(root, "clone", "--no-local", "--no-checkout", "--quiet", join(projects, project), dir);
@@ -109,7 +109,7 @@ export function score(rows) {
 function evaluate(projects, task) {
   const root = mkdtempSync(join(tmpdir(), "stage-inputs-"));
   try {
-    const fixture = checkout(root, projects, task);
+    const fixture = checkoutStageFixture(root, projects, task);
     const rows = cases.map((row) => observe(fixture, row));
     const summary = score(rows);
     assert.equal(summary.falsePositives + summary.omissions, 0);

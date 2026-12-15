@@ -1,0 +1,690 @@
+{
+  "version": 1,
+  "casesSha256": "a167114f657d828c939909e47239f051021a972f26e7af7d9efa42877bf211a2",
+  "results": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "inputs": {
+        "target": {
+          "path": "src/leastIndex.js",
+          "sha256": "7657e7e08db054a405df2f3e8d7770781b544c23aeabe4d42e5cc2efa83ab29f"
+        },
+        "caller": {
+          "path": "src/scan.js",
+          "sha256": "65b776b9d7f643a9f99e16638a504a41e2c0ba9b90d5cfe5e71a558b9885ae7b"
+        },
+        "target-test": {
+          "path": "test/leastIndex-test.js",
+          "sha256": "db7e2c086077a1e94982bdde083d1368396d461a0978bc2338667fef60ea6484"
+        },
+        "caller-test": {
+          "path": "test/scan-test.js",
+          "sha256": "127bfe753ae44c891fe699e8cc3155cf79fa63d770b7971571c75dde045f5aa0"
+        }
+      },
+      "rows": [
+        {
+          "id": "leaf",
+          "expected": "acyclic",
+          "status": "acyclic",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "1de3b615e3de789985f0746a648c4c7fad908843c01fe2c08cfeef9c6d741e02",
+              "dependsOn": []
+            }
+          ],
+          "issues": [],
+          "issueCount": 0,
+          "issuesTruncated": false,
+          "addedBytes": 315
+        },
+        {
+          "id": "diamond",
+          "expected": "acyclic",
+          "status": "acyclic",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "plan",
+              "sha256": "11c009c32409116a6defd9cad778ff21dc75600bd81449554c72d764c4b402c6",
+              "dependsOn": []
+            },
+            {
+              "id": "prepare",
+              "sha256": "ef337be96db2a1082015941a355b5b09e04383207a7cbfcf12a8f4f365d2855b",
+              "dependsOn": [
+                "plan"
+              ]
+            },
+            {
+              "id": "review",
+              "sha256": "3bcd2ee4cbab2ef2bd31bc4e35c8068e729571864eb6c0e66b9cd11955b264d5",
+              "dependsOn": [
+                "prepare",
+                "verify"
+              ]
+            },
+            {
+              "id": "verify",
+              "sha256": "880e1a99b3701fb733d1ae8511b00b1cf3862afd27b542ec31f0af9d9902a3fc",
+              "dependsOn": [
+                "plan"
+              ]
+            }
+          ],
+          "issues": [],
+          "issueCount": 0,
+          "issuesTruncated": false,
+          "addedBytes": 665
+        },
+        {
+          "id": "self",
+          "expected": "cycle",
+          "status": "cycle",
+          "cycle": [
+            "review",
+            "review"
+          ],
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "f4d099a2ea0fb28e25fb9b0cce3769b86293c394321cb63030eb6b7d306d1bb9",
+              "dependsOn": [
+                "review"
+              ]
+            }
+          ],
+          "issues": [],
+          "issueCount": 0,
+          "issuesTruncated": false,
+          "addedBytes": 334
+        },
+        {
+          "id": "nested",
+          "expected": "cycle",
+          "status": "cycle",
+          "cycle": [
+            "prepare",
+            "verify",
+            "prepare"
+          ],
+          "evidence": [
+            {
+              "id": "prepare",
+              "sha256": "05d1094a1716ffb42e956c3af618fafd7d8b181a0d88f9f4de6c4e93e317581b",
+              "dependsOn": [
+                "verify"
+              ]
+            },
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            },
+            {
+              "id": "verify",
+              "sha256": "5821b359a4b3e7ec3e19320a884d555d038d2b298c90dbdcc997ca17d2adf445",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [],
+          "issueCount": 0,
+          "issuesTruncated": false,
+          "addedBytes": 578
+        },
+        {
+          "id": "mixed",
+          "expected": "cycle",
+          "status": "cycle",
+          "cycle": [
+            "prepare",
+            "verify",
+            "prepare"
+          ],
+          "evidence": [
+            {
+              "id": "prepare",
+              "sha256": "05d1094a1716ffb42e956c3af618fafd7d8b181a0d88f9f4de6c4e93e317581b",
+              "dependsOn": [
+                "verify"
+              ]
+            },
+            {
+              "id": "review",
+              "sha256": "5c126ffeed8755b95974aee13af332b9e7b79b4d26828dea4aea2de556659cb4",
+              "dependsOn": [
+                "absent",
+                "prepare"
+              ]
+            },
+            {
+              "id": "verify",
+              "sha256": "5821b359a4b3e7ec3e19320a884d555d038d2b298c90dbdcc997ca17d2adf445",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "absent",
+              "reason": "missing_binding"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 629
+        },
+        {
+          "id": "unbound",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "prepare",
+              "reason": "missing_binding"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 365
+        },
+        {
+          "id": "unobserved",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "9070e7f78d168fbdeffba38db20f7b169394231af5abc6d10db25e1637c36916",
+              "dependsOn": [
+                "absent"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "absent",
+              "reason": "not_observed"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 360
+        },
+        {
+          "id": "legacy",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "prepare",
+              "reason": "missing_dependencies"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 370
+        },
+        {
+          "id": "wrong-stage",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "prepare",
+              "reason": "stage_mismatch"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 364
+        },
+        {
+          "id": "duplicate",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "prepare",
+              "reason": "invalid_declaration"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 369
+        },
+        {
+          "id": "truncated",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [],
+          "issues": [
+            {
+              "id": "review",
+              "reason": "truncated_excerpt"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 253
+        },
+        {
+          "id": "ambiguous",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "prepare",
+              "reason": "ambiguous_path"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 364
+        }
+      ]
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "inputs": {
+        "target": {
+          "path": "source/mean.js",
+          "sha256": "a62cf4f665061ebcd42c5987ed14bbf2af1debfb1cc460b2023ee19a6684933c"
+        },
+        "caller": {
+          "path": "source/median.js",
+          "sha256": "8a6f6f22319da6e6d57f09e1b5c2f0744b3087142d7af1b780461f2f2be1ef09"
+        },
+        "target-test": {
+          "path": "test/mean.js",
+          "sha256": "f3158ceae349a0bc85bfe5613147c62a39691f9877fd79ab88cb2d3c21329642"
+        },
+        "caller-test": {
+          "path": "test/median.js",
+          "sha256": "08a86e9f26767a5a8e8eaab2e2e863ba57d8413bd63f44a3c5bac63f087a9468"
+        }
+      },
+      "rows": [
+        {
+          "id": "leaf",
+          "expected": "acyclic",
+          "status": "acyclic",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "1de3b615e3de789985f0746a648c4c7fad908843c01fe2c08cfeef9c6d741e02",
+              "dependsOn": []
+            }
+          ],
+          "issues": [],
+          "issueCount": 0,
+          "issuesTruncated": false,
+          "addedBytes": 315
+        },
+        {
+          "id": "diamond",
+          "expected": "acyclic",
+          "status": "acyclic",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "plan",
+              "sha256": "11c009c32409116a6defd9cad778ff21dc75600bd81449554c72d764c4b402c6",
+              "dependsOn": []
+            },
+            {
+              "id": "prepare",
+              "sha256": "ef337be96db2a1082015941a355b5b09e04383207a7cbfcf12a8f4f365d2855b",
+              "dependsOn": [
+                "plan"
+              ]
+            },
+            {
+              "id": "review",
+              "sha256": "3bcd2ee4cbab2ef2bd31bc4e35c8068e729571864eb6c0e66b9cd11955b264d5",
+              "dependsOn": [
+                "prepare",
+                "verify"
+              ]
+            },
+            {
+              "id": "verify",
+              "sha256": "880e1a99b3701fb733d1ae8511b00b1cf3862afd27b542ec31f0af9d9902a3fc",
+              "dependsOn": [
+                "plan"
+              ]
+            }
+          ],
+          "issues": [],
+          "issueCount": 0,
+          "issuesTruncated": false,
+          "addedBytes": 665
+        },
+        {
+          "id": "self",
+          "expected": "cycle",
+          "status": "cycle",
+          "cycle": [
+            "review",
+            "review"
+          ],
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "f4d099a2ea0fb28e25fb9b0cce3769b86293c394321cb63030eb6b7d306d1bb9",
+              "dependsOn": [
+                "review"
+              ]
+            }
+          ],
+          "issues": [],
+          "issueCount": 0,
+          "issuesTruncated": false,
+          "addedBytes": 334
+        },
+        {
+          "id": "nested",
+          "expected": "cycle",
+          "status": "cycle",
+          "cycle": [
+            "prepare",
+            "verify",
+            "prepare"
+          ],
+          "evidence": [
+            {
+              "id": "prepare",
+              "sha256": "05d1094a1716ffb42e956c3af618fafd7d8b181a0d88f9f4de6c4e93e317581b",
+              "dependsOn": [
+                "verify"
+              ]
+            },
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            },
+            {
+              "id": "verify",
+              "sha256": "5821b359a4b3e7ec3e19320a884d555d038d2b298c90dbdcc997ca17d2adf445",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [],
+          "issueCount": 0,
+          "issuesTruncated": false,
+          "addedBytes": 578
+        },
+        {
+          "id": "mixed",
+          "expected": "cycle",
+          "status": "cycle",
+          "cycle": [
+            "prepare",
+            "verify",
+            "prepare"
+          ],
+          "evidence": [
+            {
+              "id": "prepare",
+              "sha256": "05d1094a1716ffb42e956c3af618fafd7d8b181a0d88f9f4de6c4e93e317581b",
+              "dependsOn": [
+                "verify"
+              ]
+            },
+            {
+              "id": "review",
+              "sha256": "5c126ffeed8755b95974aee13af332b9e7b79b4d26828dea4aea2de556659cb4",
+              "dependsOn": [
+                "absent",
+                "prepare"
+              ]
+            },
+            {
+              "id": "verify",
+              "sha256": "5821b359a4b3e7ec3e19320a884d555d038d2b298c90dbdcc997ca17d2adf445",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "absent",
+              "reason": "missing_binding"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 629
+        },
+        {
+          "id": "unbound",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "prepare",
+              "reason": "missing_binding"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 365
+        },
+        {
+          "id": "unobserved",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "9070e7f78d168fbdeffba38db20f7b169394231af5abc6d10db25e1637c36916",
+              "dependsOn": [
+                "absent"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "absent",
+              "reason": "not_observed"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 360
+        },
+        {
+          "id": "legacy",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "prepare",
+              "reason": "missing_dependencies"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 370
+        },
+        {
+          "id": "wrong-stage",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "prepare",
+              "reason": "stage_mismatch"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 364
+        },
+        {
+          "id": "duplicate",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "prepare",
+              "reason": "invalid_declaration"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 369
+        },
+        {
+          "id": "truncated",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [],
+          "issues": [
+            {
+              "id": "review",
+              "reason": "truncated_excerpt"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 253
+        },
+        {
+          "id": "ambiguous",
+          "expected": "unknown",
+          "status": "unknown",
+          "cycle": null,
+          "evidence": [
+            {
+              "id": "review",
+              "sha256": "33317073ed2bed45208af8905d4c926bdfc87be198a9562ca5a6ff3f950442ee",
+              "dependsOn": [
+                "prepare"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "prepare",
+              "reason": "ambiguous_path"
+            }
+          ],
+          "issueCount": 1,
+          "issuesTruncated": false,
+          "addedBytes": 364
+        }
+      ]
+    }
+  ]
+}
