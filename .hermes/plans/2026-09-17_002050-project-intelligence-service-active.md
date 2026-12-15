@@ -69,12 +69,19 @@ Both mixed graphs retained the unresolved dependency beside the cycle. All
 512 directed three-stage graphs agreed with independent transitive closure.
 These checks do not determine whether a particular transition is valid.
 
-Next, evaluate proposed stage transitions against explicit contract declarations.
-Measure declared, contradicted and unknown pairs separately, including missing
-or ambiguous endpoints. Do not infer valid transitions from a dependency edge
-or an acyclic graph. Preserve the source boundary, opt-in behavior and runtime
-ownership of execution, grants and actual transitions.
-Semantic provider improvements and cross-task conflict accuracy still need separate ground truth.
+The [transition comparison](../../docs/development/stage-transitions.md) assessed
+32 directed pairs on the two pinned projects. Four were explicitly declared,
+six contradicted and 22 unknown. Four unknowns had no retained source item.
+The comparison preserved all 32 controls and all three previous ICM reports.
+These are controlled declaration checks. They do not measure scheduling or
+the safety of simultaneous changes.
+
+Next, measure [task conflict accuracy](../../docs/development/task-conflicts.md)
+on independently labelled pairs of changes in isolated checkouts. Separate
+shared writes, dependencies and distinct files. Record actual Git merge outcomes
+independently of scope overlap, including clean merges for disjoint edits to
+one file. Retain incomplete coverage and compare both task orders. Keep grants,
+scheduling and execution with Hermes. Semantic providers still need separate ground truth.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

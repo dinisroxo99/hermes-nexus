@@ -97,7 +97,8 @@ The caller decides whether the inputs are satisfied and the workflow may advance
 
 The optional top-level `workflowStage` selects one indexed `CONTEXT.md`
 independently of workspace ancestry. Supply `id` and `contextPath`. The optional
-fields `suppliedInputs`, `inputReferences` and `dependencyStages` enable the checks below.
+fields `suppliedInputs`, `inputReferences`, `dependencyStages` and
+`proposedTransition` enable the checks below.
 The ID is a caller-provided label matching `^[a-z][a-z0-9-]{0,63}$`. The path
 must be a canonical project-relative path ending in the exact filename
 `CONTEXT.md` and pass the same source-boundary checks as other context paths.
@@ -115,8 +116,9 @@ Unavailable or ambiguous stages and truncated excerpts mark the document
 section partial. Item or byte omissions set `truncated`. Each of these cases
 sets `observation.incomplete`, even when `limits.diagnostics` is zero.
 
-The stage label and path serve only document selection. Source selection,
-workspace matching and execution hints continue to use the task's own inputs.
+The stage label and path identify the contract for selection and optional
+checks. Source selection, workspace matching and execution hints continue
+to use the task's own inputs.
 The runtime owns execution and grants.
 
 ### Optional stage input check
@@ -155,7 +157,7 @@ identifiers only. Never include input contents or secrets. Invalid caller lists
 return HTTP 400. The request names appear in sorted order under
 `sections.documents.workflowStage.suppliedInputs` as untrusted request data.
 
-Without dependency checking, the first two `---` delimiter lines enclose a mapping
+With only input or reference checking, the first two `---` delimiter lines enclose a mapping
 with exactly `stage` and `requiredInputs`. The first delimiter begins the file. The 2,048-byte
 UTF-8 bound includes both delimiters and internal line endings. The stage must
 match the request ID. Anchors, aliases, tags, duplicate names or keys, parser
@@ -321,6 +323,79 @@ Cycles and unknowns mark the section partial and the observation incomplete.
 Input and reference checks remain separate. The result describes untrusted
 declarations only. Hermes retains responsibility for execution, grants and
 transitions. See the [paired dependency study](../development/stage-dependencies.md).
+
+### Optional stage transition check
+
+Set `workflowStage.proposedTransition` to a single destination binding. The
+selected stage is the source. For example, this fragment asks whether the
+two contracts explicitly declare a transition from review to verification.
+
+```json
+{
+  "workflowStage": {
+    "id": "review",
+    "contextPath": "icm/review/CONTEXT.md",
+    "proposedTransition": { "id": "verify", "contextPath": "icm/verify/CONTEXT.md" }
+  }
+}
+```
+
+In `icm/review/CONTEXT.md`, list the destination under `nextStages`.
+
+```markdown
+---
+stage: review
+requiredInputs: []
+nextStages: [verify]
+---
+# Review
+```
+
+In `icm/verify/CONTEXT.md`, list the source under `previousStages`.
+
+```markdown
+---
+stage: verify
+requiredInputs: []
+previousStages: [review]
+---
+# Verify
+```
+
+The optional lists use the same YAML restrictions, stage IDs and eight-entry
+bound as `dependsOn`. Each declaration still needs `stage` and `requiredInputs`.
+When checking a transition, the parser accepts all three list fields. Omitting
+the proposal preserves the existing strict field rules. A dependency never
+implies a transition. A proposal never adds a dependency binding.
+
+Only `id` and `contextPath` are accepted in the proposal. Both bindings must
+pass the existing path, ID and redaction rules. Reusing an ID or a path from
+the source or dependency bindings requires the exact same pair. This permits
+an explicit self-transition. Invalid requests return HTTP 400. Request metadata
+includes `proposedTransitionSha256`, the SHA-256 of compact JSON with keys in
+`id`, `contextPath` order. The proposal causes no additional file reads and
+does not select the target body.
+
+Inspect `transitionCheck` on the retained source item.
+
+| Status | Meaning |
+|---|---|
+| `declared` | Both directional lists explicitly include the other endpoint. |
+| `contradicted` | Both lists are available and at least one excludes the other endpoint. An empty list excludes every stage. |
+| `unknown` | At least one endpoint lacks sufficient evidence, even if the other endpoint explicitly excludes the transition. |
+
+`from` and `to` identify each endpoint and include its observed SHA-256 when
+available. Each reports either a Boolean `listed` or a `reason`. Missing lists
+produce `missing_next_stages` or `missing_previous_stages`. The same observation,
+ambiguity and declaration checks as for dependencies apply. A truncated source
+excerpt prevents a verdict. If the source item is unavailable, ambiguous or
+evicted, there is no `transitionCheck`. Inspect the section's `sourceStatus`
+and truncation metadata.
+
+Both `unknown` and `contradicted` make the section partial and the observation
+incomplete. A declared pair can coexist with a cycle, missing inputs or a
+stale reference. Only Hermes can advance the workflow or grant access. See the
+[paired transition study](../development/stage-transitions.md).
 
 ### Versioned output and provenance
 

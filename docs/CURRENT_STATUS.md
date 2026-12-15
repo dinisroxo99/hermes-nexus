@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [optional ICM transition check](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#optional-stage-transition-check)
+compares the source's outgoing list with the destination's incoming list.
+Across [32 controlled pairs](development/stage-transitions.md) on d3-array and
+Ramda, four transitions were declared, six contradicted and 22 unknown.
+The unknown count includes four cases without a retained source item. All
+32 opt-out controls matched `43c3f1c`. Hermes retains control of actual execution.
+
 The [optional ICM dependency check](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#optional-stage-dependency-check)
 traces declared prerequisites inside the current observation. In
 [24 paired cases](development/stage-dependencies.md), six graphs contained a
