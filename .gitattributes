@@ -80,3 +80,7 @@ docs/development/overflow-switch-reverse.json text eol=lf
 docs/development/overflow-switch-observed-results.json text eol=lf
 docs/development/overflow-switch-observed-forward.json text eol=lf
 docs/development/overflow-switch-observed-reverse.json text eol=lf
+docs/development/bounded-confirmation-reference.json text eol=lf
+docs/development/bounded-confirmation-results.json text eol=lf
+docs/development/bounded-confirmation-forward.json text eol=lf
+docs/development/bounded-confirmation-reverse.json text eol=lf
