@@ -76,12 +76,20 @@ The comparison preserved all 32 controls and all three previous ICM reports.
 These are controlled declaration checks. They do not measure scheduling or
 the safety of simultaneous changes.
 
-Next, measure [task conflict accuracy](../../docs/development/task-conflicts.md)
-on independently labelled pairs of changes in isolated checkouts. Separate
-shared writes, dependencies and distinct files. Record actual Git merge outcomes
-independently of scope overlap, including clean merges for disjoint edits to
-one file. Retain incomplete coverage and compare both task orders. Keep grants,
-scheduling and execution with Hermes. Semantic providers still need separate ground truth.
+The [parallel task study](../../docs/development/task-conflict-evaluation.md)
+compared 32 pairs in both orders against actual Git merges. Serialization
+identified five of ten conflicts at 55.6% precision. Every missed conflict
+lacked a severity. The shared-path baseline caught all ten at the same
+precision. A supplementary 128 KiB budget recovered three d3-array conflicts
+and flagged three extra clean merges. Preserve both measurements.
+
+Next, evaluate an explicitly labelled advisory for shared declared paths when
+scope evidence is unavailable. Separate unverified intent from corroborated
+writes. Test stale or mismatched bindings and absent files, keep revalidation
+mandatory and compare with the frozen cases and fresh holdouts. Count clean
+shared-file merges separately before considering any change in policy. Keep
+grants, scheduling and execution with Hermes. Semantic providers still need
+separate ground truth.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

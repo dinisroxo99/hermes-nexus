@@ -1,0 +1,850 @@
+{
+  "version": 1,
+  "casesSha256": "951006e6021d4be2506924f5789c689974972931c5a32111bdb577b9995674ed",
+  "results": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "rows": [
+        {
+          "id": "sentinel",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "adjacent",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "normalization",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "two-files",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit",
+                "output_byte_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "test-change",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "function-ends",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "exports",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "accumulator",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "same-fix",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit",
+                "output_byte_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "index-scan",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "order-index",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "variance-root",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quantile-median",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mean-count",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sum-variance",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scan-count",
+          "scopes": [
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            },
+            {
+              "status": "rejected",
+              "reasons": [
+                "scope_budget_exceeded"
+              ],
+              "source": [],
+              "output": [
+                "origin_limit"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "rows": [
+        {
+          "id": "mean-empty",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "median-empty",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "coercion",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "two-files",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "test-change",
+          "scopes": [
+            {
+              "status": "not_evaluated",
+              "reasons": [
+                "impact_not_evaluated"
+              ],
+              "source": [
+                "source_limit",
+                "source_unavailable"
+              ],
+              "output": []
+            },
+            {
+              "status": "not_evaluated",
+              "reasons": [
+                "impact_not_evaluated"
+              ],
+              "source": [
+                "source_limit",
+                "source_unavailable"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "median-branches",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "maximum",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "minimum",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "same-fix",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "mean-median",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "add-inc",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "add-dec",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "sum-mean",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "multiply-divide",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "max-min",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        },
+        {
+          "id": "inc-dec",
+          "scopes": [
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            },
+            {
+              "status": "incomplete",
+              "reasons": [
+                "pack_observation_incomplete",
+                "impact_observation_incomplete"
+              ],
+              "source": [
+                "source_limit"
+              ],
+              "output": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

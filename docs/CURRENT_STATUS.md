@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [parallel task study](development/task-conflict-evaluation.md) compared 32
+pairs with 64 actual Git merges. Nexus recommended serialization for five of
+ten conflicts, giving 55.6% precision and 50% recall. Four alerts were clean
+merges of shared files. All five missed conflicts had unevaluated scopes or
+rejections. A simple shared-path alert had the same precision and 100% recall
+on these fully specified paths. The separate 128 KiB experiment recovered
+three conflicts in d3-array and added three false alarms. Defaults are unchanged.
+
 The [optional ICM transition check](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#optional-stage-transition-check)
 compares the source's outgoing list with the destination's incoming list.
 Across [32 controlled pairs](development/stage-transitions.md) on d3-array and
