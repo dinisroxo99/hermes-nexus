@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "project": "d3-array",
+      "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "edits": {
+        "greatest-left": ["src/greatest.js", "let defined = false;", "let defined;"],
+        "greatest-pair": ["src/greatest.js", "if (defined\n          ? compare(value, max)", "if (defined !== false\n          ? compare(value, max)"],
+        "greatest-control": ["src/greatest.js", "if (defined\n          ? compare(value, max)", "if (defined === true\n          ? compare(value, max)"],
+        "greatest-single": ["src/greatest.js", "if (defined\n          ? compare(value, max)", "if (true\n          ? compare(value, max)"],
+        "greatest-text": ["src/greatest.js", "let defined = false;", "let defined = Boolean(0);"],
+        "greatest-index-left": ["src/maxIndex.js", "(value = valueof(value, ++index, values))", "(value = +valueof(value, ++index, values))"],
+        "greatest-index-pair": ["src/greatestIndex.js", "return maxIndex(values, compare);", "return maxIndex(values, v => compare(v) ?? null);"],
+        "greatest-index-control": ["src/greatestIndex.js", "return maxIndex(values, compare);", "return maxIndex(values, v => compare(v));"],
+        "greatest-index-single": ["src/greatestIndex.js", "return maxIndex(values, compare);", "return maxIndex(values, compare) + 1;"],
+        "deviation-left": ["src/variance.js", "(value = valueof(value, ++index, values))", "(value = +valueof(value, ++index, values))"],
+        "deviation-pair": ["src/deviation.js", "const v = variance(values, valueof);", "const v = variance(values, valueof ?? (x => x));"],
+        "deviation-control": ["src/deviation.js", "const v = variance(values, valueof);", "const v = valueof ? variance(values, valueof) : variance(values);"],
+        "deviation-single": ["src/deviation.js", "const v = variance(values, valueof);", "const v = variance(values, valueof) ?? 0;"]
+      },
+      "checks": {
+        "greatest": {
+          "entries": [
+            "src/greatest.js"
+          ],
+          "expressions": {
+            "empty": "api([]) === undefined",
+            "single": "api([4]) === 4",
+            "largest": "api([2,8,7]) === 8",
+            "custom": "api([2,9,3],(a,b) => b-a) === 2",
+            "accessor": "api([2,9], x => -x) === 2",
+            "mapped": "api([{v:4},{v:7}], x=>x.v).v === 7"
+          }
+        },
+        "greatest-index": {
+          "entries": [
+            "src/maxIndex.js",
+            "src/greatestIndex.js"
+          ],
+          "expressions": {
+            "maximum": "api([3,5,4]) === 1",
+            "empty": "api([]) === -1",
+            "key": "api([4,3], x=>-x) === 1",
+            "default": "caller([5,2]) === 0",
+            "comparator": "caller([5,2],(a,b)=>b-a) === 1",
+            "missing": "caller([{}, {n:-3}, {n:-6}], x=>x.n) === 1",
+            "tie": "caller([1,1], x=>x) === 0"
+          }
+        },
+        "deviation": {
+          "entries": [
+            "src/variance.js",
+            "src/deviation.js"
+          ],
+          "expressions": {
+            "constant": "api([2,2]) === 0",
+            "sparse": "api([1,null,3]) === 2",
+            "key": "api([1,2], x=>x*2) === 2",
+            "empty": "caller([]) === undefined",
+            "single": "caller([8]) === undefined",
+            "callback": "caller([{v:1},{v:3}], x=>x.v) === Math.sqrt(2)",
+            "missing": "caller([1,null,3]) === Math.sqrt(2)"
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "greatest-pair",
+          "kind": "separate-hunks",
+          "left": "greatest-left",
+          "right": "greatest-pair",
+          "suite": "greatest",
+          "expected": "interaction"
+        },
+        {
+          "id": "greatest-control",
+          "kind": "separate-hunks",
+          "left": "greatest-left",
+          "right": "greatest-control",
+          "suite": "greatest",
+          "expected": "compatible"
+        },
+        {
+          "id": "greatest-single",
+          "kind": "separate-hunks",
+          "left": "greatest-left",
+          "right": "greatest-single",
+          "suite": "greatest",
+          "expected": "right"
+        },
+        {
+          "id": "greatest-text",
+          "kind": "competing",
+          "left": "greatest-left",
+          "right": "greatest-text",
+          "suite": "greatest",
+          "expected": "textual"
+        },
+        {
+          "id": "greatest-index-pair",
+          "kind": "direct-import",
+          "left": "greatest-index-left",
+          "right": "greatest-index-pair",
+          "suite": "greatest-index",
+          "expected": "interaction"
+        },
+        {
+          "id": "greatest-index-control",
+          "kind": "direct-import",
+          "left": "greatest-index-left",
+          "right": "greatest-index-control",
+          "suite": "greatest-index",
+          "expected": "compatible"
+        },
+        {
+          "id": "greatest-index-single",
+          "kind": "direct-import",
+          "left": "greatest-index-left",
+          "right": "greatest-index-single",
+          "suite": "greatest-index",
+          "expected": "right"
+        },
+        {
+          "id": "deviation-pair",
+          "kind": "direct-import",
+          "left": "deviation-left",
+          "right": "deviation-pair",
+          "suite": "deviation",
+          "expected": "interaction"
+        },
+        {
+          "id": "deviation-control",
+          "kind": "direct-import",
+          "left": "deviation-left",
+          "right": "deviation-control",
+          "suite": "deviation",
+          "expected": "compatible"
+        },
+        {
+          "id": "deviation-single",
+          "kind": "direct-import",
+          "left": "deviation-left",
+          "right": "deviation-single",
+          "suite": "deviation",
+          "expected": "right"
+        }
+      ]
+    },
+    {
+      "project": "ramda",
+      "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+      "edits": {
+        "zip-left": ["source/zip.js", "var rv = Array(len);", "var rv = [];"],
+        "zip-pair": ["source/zip.js", "while (idx < len)", "while (idx < rv.length)"],
+        "zip-control": ["source/zip.js", "while (idx < len)", "while (idx < a.length && idx < b.length)"],
+        "zip-single": ["source/zip.js", "while (idx < len)", "while (idx <= len)"],
+        "zip-text": ["source/zip.js", "var rv = Array(len);", "var rv = new Array(len);"],
+        "binary-left": ["source/nAry.js", "case 2: return function(a0, a1) {return fn.call(this, a0, a1);};", "case 2: return function(a0, a1) {return fn.length ? fn.call(this, a0, a1) : fn.call(this);};"],
+        "binary-pair": ["source/binary.js", "return nAry(2, fn);", "return nAry(2, function(...xs) { return fn.apply(this, xs); });"],
+        "binary-control": ["source/binary.js", "return nAry(2, fn);", "return nAry(2, function(a,b) { return fn.call(this, a, b); });"],
+        "binary-single": ["source/binary.js", "return nAry(2, fn);", "return nAry(1, fn);"],
+        "last-left": ["source/drop.js", "Math.max(0, n)", "Math.abs(n)"],
+        "last-pair": ["source/takeLast.js", "return drop(n >= 0 ? xs.length - n : 0, xs);", "return drop(n >= 0 ? xs.length - n : n, xs);"],
+        "last-control": ["source/takeLast.js", "return drop(n >= 0 ? xs.length - n : 0, xs);", "return drop(n < 0 ? 0 : xs.length - n, xs);"],
+        "last-single": ["source/takeLast.js", "return drop(n >= 0 ? xs.length - n : 0, xs);", "return drop(n, xs);"]
+      },
+      "checks": {
+        "zip": {
+          "entries": [
+            "source/zip.js"
+          ],
+          "expressions": {
+            "empty": "same(api([],[]), [])",
+            "shorter": "same(api([1,2],['a']), [[1,'a']])",
+            "curried": "same(api(['x'])([3,4]), [['x',3]])",
+            "equal": "same(api([1,2],[3,4]),[[1,3],[2,4]])",
+            "blank": "same(api([1],[]), [])",
+            "partial": "typeof api([1,2]) === 'function'"
+          }
+        },
+        "binary": {
+          "entries": [
+            "source/nAry.js",
+            "source/binary.js"
+          ],
+          "expressions": {
+            "zero": "api(0,(...x)=>x.length)(1) === 0",
+            "unary": "api(1,(a)=>a)(4,2) === 4",
+            "ternary": "api(3,(a,b,c)=>a+b+c)(1,2,3) === 6",
+            "arity": "caller((a,b)=>a+b).length === 2",
+            "numeric": "caller((a,b)=>a+b)(2,5,9) === 7",
+            "context": "caller(function(a,b){return this.c+a+b;}).call({c:9},3,4) === 16",
+            "first": "caller((a,b)=>a)('x','y') === 'x'"
+          }
+        },
+        "last": {
+          "entries": [
+            "source/drop.js",
+            "source/takeLast.js"
+          ],
+          "expressions": {
+            "drop": "same(api(1,[2,3,4]), [3,4])",
+            "zero": "same(api(0,[3,4]), [3,4])",
+            "empty": "same(api(2,[]), [])",
+            "last": "same(caller(2,[1,2,3]),[2,3])",
+            "string": "caller(2,'abcdef') === 'ef'",
+            "negative": "same(caller(-1,[1,2,3]),[1,2,3])",
+            "curried": "same(caller(0)([1]),[])"
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "zip-pair",
+          "kind": "separate-hunks",
+          "left": "zip-left",
+          "right": "zip-pair",
+          "suite": "zip",
+          "expected": "interaction"
+        },
+        {
+          "id": "zip-control",
+          "kind": "separate-hunks",
+          "left": "zip-left",
+          "right": "zip-control",
+          "suite": "zip",
+          "expected": "compatible"
+        },
+        {
+          "id": "zip-single",
+          "kind": "separate-hunks",
+          "left": "zip-left",
+          "right": "zip-single",
+          "suite": "zip",
+          "expected": "right"
+        },
+        {
+          "id": "zip-text",
+          "kind": "competing",
+          "left": "zip-left",
+          "right": "zip-text",
+          "suite": "zip",
+          "expected": "textual"
+        },
+        {
+          "id": "binary-pair",
+          "kind": "direct-import",
+          "left": "binary-left",
+          "right": "binary-pair",
+          "suite": "binary",
+          "expected": "interaction"
+        },
+        {
+          "id": "binary-control",
+          "kind": "direct-import",
+          "left": "binary-left",
+          "right": "binary-control",
+          "suite": "binary",
+          "expected": "compatible"
+        },
+        {
+          "id": "binary-single",
+          "kind": "direct-import",
+          "left": "binary-left",
+          "right": "binary-single",
+          "suite": "binary",
+          "expected": "right"
+        },
+        {
+          "id": "last-pair",
+          "kind": "direct-import",
+          "left": "last-left",
+          "right": "last-pair",
+          "suite": "last",
+          "expected": "interaction"
+        },
+        {
+          "id": "last-control",
+          "kind": "direct-import",
+          "left": "last-left",
+          "right": "last-control",
+          "suite": "last",
+          "expected": "compatible"
+        },
+        {
+          "id": "last-single",
+          "kind": "direct-import",
+          "left": "last-left",
+          "right": "last-single",
+          "suite": "last",
+          "expected": "right"
+        }
+      ]
+    }
+  ]
+}
