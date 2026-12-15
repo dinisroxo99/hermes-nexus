@@ -143,12 +143,18 @@ calls from 40 to 20 on d3-array and from 400 to 20 on Ramda. Ordered
 module evidence and every contract outcome matched. No timed listing
 exceeded either bound. Keep the experiment offline.
 
-Next, measure fallback costs around the entry and byte limits by adding
-unrelated paths in disposable copies. Compare individual queries, bounded
-listings and a strategy that avoids repeated unsuccessful listings. Keep
-clone and revision isolation, exact entry verification, fresh VMs and
-independently executed verdicts. Preserve the textual oracle, serialization,
-scheduling and grants.
+The [listing limit experiment](../../docs/development/limit-evaluation.md)
+won 48 of 48 comparisons with individual queries at the exact limits
+and 10 of 48 above. Remembering an overflow halved failed attempts
+and beat retrying in 36 of 48 overflow rounds. Neither listing policy
+consistently beat individual queries beyond the caps. Keep it offline.
+
+Next, compare bounded Git queries for explicit paths from the original
+module graph against recursive listings and individual lookups. Include
+the cost of discovering candidate paths, oversized unrelated directories,
+changed imports and missing or stale candidates. Fall back to an exact
+lookup for uncovered modules. Preserve clone and tree isolation, fresh
+VMs, independent verdicts, the textual oracle, scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [listing limit study](development/limit-evaluation.md) added unrelated
+paths in disposable copies. Listings beat individual queries in 48 of 48
+paired rounds at the caps and 10 of 48 one entry or byte over. Remembering
+a size overflow for the exact clone, tree and directory halved failed
+attempts across two visits. It beat retrying in 36 of 48 overflow rounds
+without a repeatable advantage over individual queries. Keep it offline.
+
 The [tree lookup study](development/tree-evaluation.md) repeated the
 eight pairs with all checks. Bounded listings won 63 of 64 comparisons
 with individual Git queries. With blob reuse, the additional elapsed

@@ -184,6 +184,12 @@ missing entries require individual queries. All four strategies used
 the same clone, tree, path, mode and blob evidence for each requested
 module and repeated the full contracts in fresh VMs per tree.
 
+The [listing limit experiment](limit-evaluation.md) confirmed fallback
+one entry or byte above the limits. Remembering an overflow only removes
+the second listing attempt for the same clone, tree and source directory
+in that batch. The reader still checks each requested path in Git.
+All observed failures survived the split into independent check groups.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,
