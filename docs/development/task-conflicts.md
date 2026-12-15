@@ -197,6 +197,11 @@ whole listing. Including discovery, this beat both alternatives in four
 of six Ramda scenarios and none on d3-array. Conflict alerts, contract
 selection and worker grants remain unchanged.
 
+The [cross-task study](path-reuse-evaluation.md) retained only original
+module names and their identity key. Each task still read the requested
+trees and reran all checks. Reuse consistently saved time on Ramda only.
+Neither task scope nor conflict decisions use these experimental hints.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

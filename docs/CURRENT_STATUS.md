@@ -35,6 +35,12 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [path reuse experiment](development/path-reuse-evaluation.md) ran five
+distinct tasks per sequence. Reusing module names cut Ramda Git calls
+from 829 to 454 and saved 38.0–40.2% over individual reads. The gain
+did not repeat on d3-array. All 16,200 contract outcomes matched.
+The benchmark runs offline and retains no source bytes between tasks.
+
 The [explicit path study](development/explicit-path-evaluation.md)
 included the Git and VM cost of discovering original module paths.
 Literal queries consistently beat individual reads in five of six Ramda
