@@ -52,11 +52,17 @@ two distinct failing Examples patches. Five corrections finished. Neither review
 recovered a change. Three 7B startup timeouts left one primary pair incomplete. Keep the
 separate startup check out of that decision. Preserve Named, the current defaults and grants.
 
-Next, validate missing inputs for an [explicit ICM stage](../../docs/project-intelligence/04_ICM_AND_CONTEXT_PACK.md#explicit-workflow-context)
-on pinned projects. Compare declared requirements with supplied input names, including
-absent, ambiguous and truncated evidence. Measure false positives and omissions against
-known cases. Keep execution and grants with the caller. Semantic provider improvements,
-workflow transitions and cross-task conflict accuracy still need separate ground truth.
+The [stage input comparison](../../docs/development/stage-inputs.md) exercised the optional
+name check on two pinned projects with controlled ICM declarations. It found all 14
+missing names, with no false positives or omissions. Twelve cases lacked sufficient
+evidence. All 22 opt-out packs matched the previous revision. A name match alone
+cannot establish that the referenced artifact is current.
+
+Next, validate stale input references against known revisions. Compare caller-supplied
+digests with already observed project artifacts. Include changed, absent, ambiguous and
+excluded sources. Keep unknown evidence distinct from a proven mismatch. Preserve the
+source boundary, existing defaults and runtime ownership of grants and transitions.
+Semantic provider improvements and cross-task conflict accuracy still need separate ground truth.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

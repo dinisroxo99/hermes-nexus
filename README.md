@@ -84,6 +84,9 @@ For a registered project, the service can:
   [Project questions](docs/development/project-symbol-location.md) · [Run history](docs/development/run-history.md)
 - Request a bounded list of relevant symbols, affected files and candidate tests in one compact response.
   [Task brief](docs/development/task-brief.md)
+- Compare supplied input names with the requirements of an explicitly selected ICM stage.
+  [Request and response](docs/project-intelligence/04_ICM_AND_CONTEXT_PACK.md#optional-stage-input-check) ·
+  [Pinned comparison](docs/development/stage-inputs.md)
 - Sync a project's validated run history and observe API usage on selected Kanban workers.
   [Run history](docs/development/run-history.md) · [Worker usage](docs/development/worker-usage-observer.md)
 - Reproduce measured baseline/Nexus experiments and score deterministic questions against a frozen corpus.
