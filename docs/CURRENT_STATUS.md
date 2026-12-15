@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-15
 
+The [optional ICM input check](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#optional-stage-input-check)
+compares caller-supplied names with a bounded declaration in the selected stage.
+Across [22 controlled cases](development/stage-inputs.md) on pinned d3-array and Ramda
+checkouts, it reported all 14 missing names with zero false positives and withheld
+judgment in 12 cases. Without the option all 22 context packs matched `c8e42c9`.
+The stage documents were added for evaluation. Artifact freshness remains unverified.
+
 The [single correction study](development/paired-feedback-results.md) compared a review
 with and without the first observed public failure. Five of eight scheduled corrections
 reached the model. None passed. Both 1.5B d3-array answers repeated the original patch,

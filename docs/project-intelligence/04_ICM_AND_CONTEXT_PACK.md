@@ -96,7 +96,8 @@ inputs, a process and inspectable outputs. Nexus selects the requested contract.
 The caller decides whether the inputs are satisfied and the workflow may advance.
 
 The optional top-level `workflowStage` selects one indexed `CONTEXT.md`
-independently of workspace ancestry. Supply exactly `id` and `contextPath`.
+independently of workspace ancestry. Supply `id` and `contextPath`. The only
+optional stage field is `suppliedInputs`, described below.
 The ID is a caller-provided label matching `^[a-z][a-z0-9-]{0,63}$`. The path
 must be a canonical project-relative path ending in the exact filename
 `CONTEXT.md` and pass the same source-boundary checks as other context paths.
@@ -117,6 +118,74 @@ sets `observation.incomplete`, even when `limits.diagnostics` is zero.
 The stage label and path serve only document selection. Source selection,
 workspace matching and execution hints continue to use the task's own inputs.
 The runtime owns execution and grants.
+
+### Optional stage input check
+
+Pass `workflowStage.suppliedInputs` to compare names with a stage declaration.
+Omitting the field keeps the original response. An empty list explicitly
+declares that the caller supplied nothing. For example, a review request may use
+the following body.
+
+```json
+{
+  "task": { "title": "Review the return value", "paths": ["src/scan.js"] },
+  "workflowStage": {
+    "id": "review",
+    "contextPath": "icm/review/CONTEXT.md",
+    "suppliedInputs": ["design"]
+  }
+}
+```
+
+The document can opt into this Nexus convention with a leading YAML header.
+Existing prose needs no changes for ordinary selection.
+
+```markdown
+---
+stage: review
+requiredInputs: [design, tests]
+---
+# Review
+Check the effect on callers.
+```
+
+Both lists allow up to 16 distinct names matching `^[a-z][a-z0-9-]{0,47}$`.
+Names that would be redacted by the existing text policy are rejected. Send
+identifiers only. Never include input contents or secrets. Invalid caller lists
+return HTTP 400. The request names appear in sorted order under
+`sections.documents.workflowStage.suppliedInputs` as untrusted request data.
+
+The first two `---` delimiter lines enclose a mapping with exactly `stage`
+and `requiredInputs`. The first delimiter must begin the file. The 2,048-byte
+UTF-8 bound includes both delimiters and internal line endings. The stage must
+match the request ID. Anchors, aliases, tags, duplicate names or keys, parser
+warnings and unsupported fields invalidate the declaration. No additional
+file is read. The check uses the indexed document in the observed snapshot.
+
+Read `inputCheck` on the retained document with reason `requested_workflow_stage`.
+The example returns the following fields even with excerpts off.
+
+```json
+{ "status": "missing", "required": ["design", "tests"], "missing": ["tests"] }
+```
+
+| Result | Meaning |
+|---|---|
+| `covered` | All declared names were supplied, including the case of an explicit empty requirement list. |
+| `missing` | The sorted `missing` list names the unsupplied requirements. Additional caller names are allowed. |
+| `unknown` | Only a reason is returned. The declaration is absent, incomplete, invalid, mismatched or the requested excerpt was truncated. |
+| No stage item | No result is available. Inspect `sourceStatus` and document truncation for unavailable, ambiguous or omitted evidence. |
+
+Unknown reasons are `no_declaration`, `incomplete_header`, `invalid_declaration`,
+`stage_mismatch` and `truncated_excerpt`. Missing or unknown inputs mark the
+document section partial and the observation incomplete, even with no diagnostics.
+Removing the document for a count or byte limit also removes its check.
+Other sections may independently make the pack incomplete.
+
+The result inherits the stage document's path and SHA-256. It compares two
+untrusted declarations. The caller still verifies artifact existence, freshness,
+contents, permissions and whether work may proceed. See the
+[pinned comparison](../development/stage-inputs.md).
 
 ### Versioned output and provenance
 
