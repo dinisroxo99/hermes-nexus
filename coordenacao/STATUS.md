@@ -8,7 +8,7 @@
 
 **Concluída e aceite:** [NEX-ARCH-04](tarefas/NEX-ARCH-04.md#aceitação-do-operador) · 04 — Validação, revisão `e134e2d`. Mantêm-se registadas as 82 falhas da suite reproduzidas na base. Sem publicação ou rollout por esta decisão.
 
-**Corte D bloqueado pelo histórico:** [NEX-ARCH-05](tarefas/NEX-ARCH-05.md#checkpoint-m5) · 04 — Validação, [contrato M5](execucoes/NEX-ARCH-05.md) aprovado em `24b9cca`. A comparação intercalada passou. Validação local em `2e13fd0` mais delta B/C: 154/154 na seleção, check e verificador aprovados, suite sem falhas novas face à base corrigida. Na réplica do checkout superficial faltam os dois objetos históricos exigidos. O CI não foi alterado nem executado. A integração depende da decisão do operador sobre aprovisionamento.
+**Pronta para aceitação humana:** [NEX-ARCH-05](tarefas/NEX-ARCH-05.md#checkpoint-m5) · 04 — Validação em `7777bb3` mais delta do workflow. Histórico nativo da CI Lite conforme [adenda do operador](execucoes/NEX-ARCH-05.md#adenda-do-operador--corte-d), sem pack. Histórico 9/9, preflight rejeita ambas as omissões, replay local verificado, verificador com 1628 arestas e zero diagnósticos. Suite local sem novas falhas, SPEC conforme e QUALIDADE favorável com ressalva não bloqueante. Sem execução remota ou publicação.
 
 **Bloqueio de entrega, em paralelo:** o [plano ativo](../.hermes/plans/2026-09-17_002050-project-intelligence-service-active.md) mantém a [prova num segundo projeto e restantes critérios de entrega](../docs/development/hermes-development.md#release-criteria). O checkpoint de 16 de dezembro de 2026 em d3-array não substitui essa prova nem uma decisão de lançamento.
 

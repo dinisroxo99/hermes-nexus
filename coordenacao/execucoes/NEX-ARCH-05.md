@@ -1,6 +1,12 @@
 # NEX-ARCH-05 — Contrato de execução autónoma M5
 
-**Estado: proposta; não executar.** O operador autorizou apenas preparar documentação e registar a aceitação da NEX-ARCH-04. Só uma aprovação explícita posterior deste contrato e dos limites selecionados pode iniciar M5.
+## Adenda do operador — corte D
+
+O operador aprovou o contrato em `24b9cca` e, após os ensaios offline em `7777bb3`, rejeitou o versionamento do pack e a sua infraestrutura de distribuição. A decisão posterior autoriza **exclusivamente para a CI Lite** `fetch-depth: 0` no checkout existente, a chamada do verificador depois de `npm ci` e um preflight Git nativo antes do `npm test` original. A opção privilegia simplicidade e manutenção, não uma redução de transferência. Quando se reproduz um SHA anterior ao verificador, mantém-se a reprodução desse SHA e da seleção original sem tentar carregar um verificador inexistente.
+
+A restrição de profundidade dos pontos abaixo corresponde ao contrato original; esta adenda prevalece só nesse ponto. Mantêm-se `persist-credentials: false`, triggers, permissões, runner, instalação, testes, exclusões, reprodução manual por SHA, Git do Nexus só de leitura e a proibição de publicar, acionar CI remoto, tocar em serviços ou iniciar sucessores. Não se autorizam novos mecanismos de autenticação, dependências ou packs versionados. A decisão não constitui aceitação técnica ou humana do resultado.
+
+**Texto original de `24b9cca`:** os estados de proposta e as aprovações pendentes abaixo são históricos. A aprovação posterior e esta adenda delimitam a execução; não são aceitação da entrega.
 
 ## Objetivo, âmbito e retoma
 
