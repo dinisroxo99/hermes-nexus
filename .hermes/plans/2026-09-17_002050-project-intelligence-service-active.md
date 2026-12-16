@@ -205,12 +205,19 @@ comparisons against separate discovery. Neither library met the
 five-task threshold. All 86,400 outcomes matched. Ramda still spent
 44.3–44.7% of the last three tasks reading blobs.
 
-Next, compare bounded Git batch reads with individual blob reads
-within a single clone and task. Measure startup, transferred bytes,
-unrequested data and exact fallback, including truncated replies and
-changed imports. Verify object type, length, digest, ordered evidence
-and all outcomes. Preserve fresh VMs, independent contracts, the
-textual oracle, scheduling and grants. Keep the study offline.
+The [bounded blob study](../../docs/development/batch-blobs-evaluation.md)
+grouped up to 24 objects within a clone and task. On Ramda, Batch
+won all 16 comparisons with individual reads and saved 45.1–45.6%.
+The d3-array comparison missed the timing threshold. All 28,800
+outcomes matched. All 160 deliberately truncated batch replies
+triggered exact recovery. Every measured group member was requested.
+
+Next, measure discarded bytes when edits remove or replace imports
+but leave the original modules present. Compare group sizes with
+individual reads and include a real oversized Git response. Verify
+complete rejection and charge exact retries. Keep bytes within the
+current clone and task, preserve fresh VMs, independent contracts,
+the textual oracle, scheduling and grants. Keep this study offline.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
