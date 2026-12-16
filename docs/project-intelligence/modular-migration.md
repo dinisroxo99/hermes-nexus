@@ -53,7 +53,7 @@ Fixar amostras, limites de regressão e qualidade mínima antes dos ensaios. Nã
 
 ## Tarefas e dependências
 
-NEX-ARCH-03 tem ficha aberta, sem execução iniciada; NEX-ARCH-04 a NEX-ARCH-12 continuam propostas. P0: pré-requisito do primeiro corte ou de um contrato posterior; P1: extração e paridade; P2: adoção e extensão após as garantias anteriores. Cada tarefa segue Diagnóstico → Plano → Implementação → Validação quando aplicável, com autorizações separadas e autoria de produção do utilizador.
+O estado da NEX-ARCH-03 e da NEX-ARCH-04 está em [Coordenação](../../coordenacao/STATUS.md); NEX-ARCH-05 a NEX-ARCH-12 continuam propostas. P0: pré-requisito do primeiro corte ou de um contrato posterior; P1: extração e paridade; P2: adoção e extensão após as garantias anteriores. Cada tarefa segue Diagnóstico → Plano → Implementação → Validação quando aplicável, com autorizações separadas e autoria de produção do utilizador.
 
 | ID | Prioridade e entrega | Depende de | Critério de aceitação e fronteira |
 | --- | --- | --- | --- |
@@ -68,4 +68,4 @@ NEX-ARCH-03 tem ficha aberta, sem execução iniciada; NEX-ARCH-04 a NEX-ARCH-12
 | NEX-ARCH-11 | P2 · Adoção e reversão | NEX-ARCH-06, NEX-ARCH-10 | Adoção, diagnóstico e reversão reproduzíveis sem edição manual em série dos perfis nem alargamento das permissões por defeito. Instalação e execução exigem autorização. |
 | NEX-ARCH-12 | P2 · Referência Faturas | NEX-ARCH-11; NEX-ARCH-09 se o caso for multi-repositório | Acesso separado e cobertura necessária confirmados; aplicar o inventário da 06 e demonstrar um caso autorizado, com limitações explícitas. Não substituir automaticamente a prova de entrega existente. |
 
-**Sequência:** 02 aprovada → 03 por iniciar → 04 → 05. A definição do inventário 06a pode ser antecipada, e a sua recolha só avança com autorização; o seu resultado precede a decisão 06b. Depois da 05, 06 e 07 usam contratos acordados e não têm de esperar pela integração Hermes. Não fazer otimizações, composição de repositórios ou mudanças de predefinição no corte de retoma. O ponto de retoma está em `coordenacao/STATUS.md`.
+**Sequência de implementação:** contrato 02 aceite → referência 03 versionada e aceite → 04 autorizada → 05. A definição do inventário 06a pode ser antecipada, e a sua recolha só avança com autorização; o seu resultado precede a decisão 06b. Depois da 05, 06 e 07 usam contratos acordados e não têm de esperar pela integração Hermes. Não fazer otimizações, composição de repositórios ou mudanças de predefinição no corte de retoma.

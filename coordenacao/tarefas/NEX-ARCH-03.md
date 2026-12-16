@@ -1,21 +1,33 @@
 # NEX-ARCH-03 — Base documental reproduzível para a retoma a frio
 
-- **Estado e etapa:** aberta, P0, [01 — Diagnóstico](../../docs/workflows/icm/01-diagnostico/CONTEXT.md) por iniciar. A abertura da ficha não autoriza a sua execução.
+- **Estado e etapa:** P0, [04 — Validação documental](../../docs/workflows/icm/04-validacao/CONTEXT.md). Critérios documentais verificados em M5 exclusivamente a partir de Git; aguarda aceitação do operador.
 - **Responsável e área:** coordenação do projeto; referência documental ICM do Nexus.
-- **Dependência satisfeita:** [parecer independente definitivo e aprovação da NEX-ARCH-02](NEX-ARCH-02.md#passagem-de-trabalho). A referência a preparar ainda não está fixada; `ea5fb2d` é a revisão observada sem catálogo ICM versionado, não a referência positiva.
+- **Dependência satisfeita:** [parecer independente definitivo e aprovação da NEX-ARCH-02](NEX-ARCH-02.md#passagem-de-trabalho). Referência positiva `b299cc822d4b2a000381fd3ec67e1e429c1bf541`; controlo negativo `ea5fb2d624ac29af313d54fbff3ff0ad78f0f65e`.
 
 ## Pedido e limites
 
-Preparar, quando autorizado, uma referência documental versionada e identificável para o caso `NEX-ARCH-01`, conforme o [contrato aprovado](../../docs/project-intelligence/icm-task-resumption.md#exemplos-de-aceitação). O objetivo é permitir a retoma a frio noutro checkout sem histórico de conversa nem artefactos locais. Não implementar o motor, escolher transporte ou armazenamento, executar testes, criar recibos retroativos, alterar runtime ou publicar no âmbito da abertura desta ficha.
+Preparar a referência para a retoma a frio de `NEX-ARCH-01`, conforme o [contrato aprovado](../../docs/project-intelligence/icm-task-resumption.md#exemplos-de-aceitação). O M5 autorizou diagnóstico, plano, alterações e validação documentais; não autorizou implementação do motor, execução de testes, alterações de runtime ou operações Git mutáveis.
 
 ## Critérios de aceitação
 
-| Critério | Verificação futura pela coordenação |
+| Critério | Evidência e estado |
 | --- | --- |
-| Referência positiva reproduzível | Identificar uma revisão ou referência versionada aprovada. Num checkout dessa base, localizar por ID a ficha, o contrato de Plano e as fontes explícitas de pedido, diagnóstico e decisão, com os metadados lógicos exigidos pelo contrato. |
-| Controlo sem catálogo | Demonstrar documentalmente a diferença entre a base de referência e `ea5fb2d`: nesta última falta a fonte canónica em Git; não confundir fonte indisponível com ID inexistente. |
-| Independência da execução | O percurso documental funciona sem sessão, modelo, Context Pack ou `.icm-runs/`. A decisão tem âmbito de orientação arquitetural e não equivale a recibo técnico ou autorização de implementação. |
+| Referência positiva reproduzível | **Verificada só com Git.** `git archive` de `b299cc82` materializou, em memória, os três documentos abaixo; os bytes coincidiram com `git show` e os três blobs coincidiram com os já verificados. A igualdade reaproveita a conferência de ID, etapa, estado, entradas, dependências, aprovação e âncoras. Não se leu a árvore de trabalho nem o índice para esta prova. |
+| Controlo sem catálogo | **Verificado só com Git.** `git ls-tree -r --name-only ea5fb2d -- coordenacao/tarefas/` devolveu zero caminhos. Resposta esperada: `source_unavailable`, não `task_not_found`. |
+| Independência da execução | **Verificada para os documentos observados.** A referência usa as secções de pedido e diagnóstico admitidas pelo contrato de Plano. Não lê `.icm-runs/`; não existe recibo técnico no exemplo. A decisão registada tem âmbito de orientação arquitetural, não de execução. Nenhum motor foi executado. |
+
+## Reprodução só Git após o primeiro microcommit
+
+Usar `git ls-tree <commit> -- <caminho>` para comparar os três blobs abaixo e `git show <commit>:<caminho>` para ler os bytes sem filtros. A verificação em `b299cc82` confirmou também zero caminhos em `git ls-tree -r --name-only <commit> -- .icm-runs/`. Uma alteração de blob invalida a reutilização desta evidência para outra base.
+
+| Papel | Caminho relativo | Blob confirmado |
+| --- | --- | --- |
+| Ficha, pedido e diagnóstico | `coordenacao/tarefas/NEX-ARCH-01.md` | `31790f960695bfa34027e1e6f836655315ef2890` |
+| Contrato de Plano | `docs/workflows/icm/02-plano/CONTEXT.md` | `57415e4b8fdcf5f146235bbe03b44e7c9d575952` |
+| Decisão de orientação | `docs/project-intelligence/03_TARGET_ARCHITECTURE.md` | `6ede320f09d558c2bd67a57da30297be01969159` |
 
 ## Passagem de trabalho
 
-Última evidência: contrato de retoma aprovado em M4 na ficha anterior. Nenhum diagnóstico, checkout de prova ou validação foi executado para esta tarefa. **Próxima ação, quando autorizada:** iniciar o Diagnóstico para delimitar a referência positiva e o controlo negativo. A NEX-ARCH-04 depende da referência reproduzível aceite e de autorização explícita de implementação.
+**Parecer independente:** favorável sobre a candidata documental. Mantém-se aplicável porque a referência Git contém os mesmos três blobs. O revisor confirmou o bloco estruturado e as fontes admitidas na etapa Plano; a coordenação confirmou agora a equivalência dos blobs no commit. Nenhuma destas verificações substitui a aceitação do operador.
+
+**Passagem:** referência entregue para aceitação pelo SHA integral acima. O [plano NEX-ARCH-04](NEX-ARCH-04.md) tem parecer independente favorável para autorização condicional. Implementação só após aceitação da referência e autorização explícita.

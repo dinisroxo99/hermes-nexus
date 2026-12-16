@@ -9,5 +9,6 @@
 | [NEX-ARCH-01](tarefas/NEX-ARCH-01.md) | Como evoluir o Nexus para inteligência determinística por projeto sem quebrar a integração instalada? |
 | [NEX-ARCH-02](tarefas/NEX-ARCH-02.md) | Que contrato permite retomar uma tarefa por ID sem Hermes, modelo ou memória da conversa? |
 | [NEX-ARCH-03](tarefas/NEX-ARCH-03.md) | Que referência documental permite reproduzir a retoma a frio da NEX-ARCH-01? |
+| [NEX-ARCH-04](tarefas/NEX-ARCH-04.md) | Como implementar e verificar o motor local de retoma sem depender do Hermes? |
 
 Este índice não substitui o plano ativo nem enumera todo o trabalho histórico. Para procurar ou criar uma ficha, usar o [fluxo](WORKFLOW.md).
