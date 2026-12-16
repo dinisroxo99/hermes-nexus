@@ -212,12 +212,18 @@ The d3-array comparison missed the timing threshold. All 28,800
 outcomes matched. All 160 deliberately truncated batch replies
 triggered exact recovery. Every measured group member was requested.
 
-Next, measure discarded bytes when edits remove or replace imports
-but leave the original modules present. Compare group sizes with
-individual reads and include a real oversized Git response. Verify
-complete rejection and charge exact retries. Keep bytes within the
-current clone and task, preserve fresh VMs, independent contracts,
-the textual oracle, scheduling and grants. Keep this study offline.
+The [shrinking graph study](../../docs/development/shrinking-graphs-evaluation.md)
+halved unused bytes when groups fit. Trim missed the timing threshold
+against Batch in every case. The largest replies overflowed even with
+groups of four on d3-array. All 17,280 contract results matched despite
+288 real buffer failures and 1,712 individual retries.
+
+Next, compare grouping by byte size against fixed object counts. Read
+sizes from Git during each visit, include framing and charge metadata
+costs. Keep the 256 KiB output limit. Check missing or inconsistent
+metadata and exact fallback. Preserve clone and task isolation, fresh
+VMs, independent contracts, the textual oracle, scheduling and grants.
+Keep this study offline.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

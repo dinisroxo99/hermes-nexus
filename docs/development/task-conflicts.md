@@ -253,6 +253,13 @@ to the VM. The reader retried requested IDs individually. All 28,800
 contract outcomes matched. No change was made to the Git merge oracle
 or the conflict predictor.
 
+The [shrinking graph study](shrinking-graphs-evaluation.md) used clean
+merges that removed imports on one side and broke contracts on the
+other. It retained every negative result across both merge directions.
+Stopping speculative reads in the affected clone halved unused bytes
+for batches that fit. The timing advantage over fixed groups of 24
+did not repeat. The reader remains an offline experiment.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,
