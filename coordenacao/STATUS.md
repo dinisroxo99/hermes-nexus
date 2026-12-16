@@ -4,9 +4,9 @@
 
 **Contrato concluído:** [NEX-ARCH-02](tarefas/NEX-ARCH-02.md#passagem-de-trabalho) · 02 — Plano. Parecer independente favorável definitivo e aprovação formal do contrato lógico pelo operador. Não é aprovação de implementação.
 
-**Validação documental concluída:** [NEX-ARCH-03](tarefas/NEX-ARCH-03.md) · referência `b299cc82` reproduzida exclusivamente a partir de Git; aguarda aceitação do operador.
+**Concluída e aceite:** [NEX-ARCH-03](tarefas/NEX-ARCH-03.md#passagem-de-trabalho) · referência `b299cc82` reproduzida exclusivamente a partir de Git e aceite pelo operador. Os dois microcommits de preparação e evidência estão confirmados; não há bloqueio de Git nessa entrega.
 
-**Plano revisto:** [NEX-ARCH-04](tarefas/NEX-ARCH-04.md) · 02 — Plano, parecer independente favorável à prontidão documental. Implementação bloqueada até à aceitação da NEX-ARCH-03 e à autorização explícita de desenvolvimento.
+**Próxima ficha:** [NEX-ARCH-04](tarefas/NEX-ARCH-04.md#reversão-e-autorização) · 02 — Plano, preparada para execução autónoma supervisionada, com parecer independente favorável. Aguardar autorização explícita para iniciar pelo corte A (A0 apenas se necessário). A implementação não começou.
 
 **Bloqueio de entrega, em paralelo:** o [plano ativo](../.hermes/plans/2026-09-17_002050-project-intelligence-service-active.md) mantém a [prova num segundo projeto e restantes critérios de entrega](../docs/development/hermes-development.md#release-criteria). O checkpoint de 16 de dezembro de 2026 em d3-array não substitui essa prova nem uma decisão de lançamento.
 

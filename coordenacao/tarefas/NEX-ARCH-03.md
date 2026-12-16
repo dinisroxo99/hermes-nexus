@@ -1,6 +1,6 @@
 # NEX-ARCH-03 — Base documental reproduzível para a retoma a frio
 
-- **Estado e etapa:** P0, [04 — Validação documental](../../docs/workflows/icm/04-validacao/CONTEXT.md). Critérios documentais verificados em M5 exclusivamente a partir de Git; aguarda aceitação do operador.
+- **Estado e etapa:** concluída e aceite pelo operador após [04 — Validação documental](../../docs/workflows/icm/04-validacao/CONTEXT.md), com os critérios verificados exclusivamente a partir de Git.
 - **Responsável e área:** coordenação do projeto; referência documental ICM do Nexus.
 - **Dependência satisfeita:** [parecer independente definitivo e aprovação da NEX-ARCH-02](NEX-ARCH-02.md#passagem-de-trabalho). Referência positiva `b299cc822d4b2a000381fd3ec67e1e429c1bf541`; controlo negativo `ea5fb2d624ac29af313d54fbff3ff0ad78f0f65e`.
 
@@ -30,4 +30,6 @@ Usar `git ls-tree <commit> -- <caminho>` para comparar os três blobs abaixo e `
 
 **Parecer independente:** favorável sobre a candidata documental. Mantém-se aplicável porque a referência Git contém os mesmos três blobs. O revisor confirmou o bloco estruturado e as fontes admitidas na etapa Plano; a coordenação confirmou agora a equivalência dos blobs no commit. Nenhuma destas verificações substitui a aceitação do operador.
 
-**Passagem:** referência entregue para aceitação pelo SHA integral acima. O [plano NEX-ARCH-04](NEX-ARCH-04.md) tem parecer independente favorável para autorização condicional. Implementação só após aceitação da referência e autorização explícita.
+**Aceitação do operador:** NEX-ARCH-03 formalmente aceite na referência `b299cc822d4b2a000381fd3ec67e1e429c1bf541`. O microcommit `1030aecfc333c59a681bdd99d6becac8df61e147` registou a evidência e o plano sucessor; não é a revisão da referência positiva.
+
+**Passagem:** a [NEX-ARCH-04](NEX-ARCH-04.md) tem a dependência documental satisfeita e o plano revisto. Aguardar autorização explícita para iniciar os cortes; esta aceitação não autoriza implementação nem testes.

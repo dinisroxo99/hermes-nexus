@@ -28,10 +28,11 @@ supersedes fixed specialist profiles as product direction, not as the existing
 delivery baseline. [NEX-ARCH-02](../../coordenacao/tarefas/NEX-ARCH-02.md) completed
 Plan in M4: the operator reported a favourable final independent review and
 approved the [logical contract](../../docs/project-intelligence/icm-task-resumption.md).
-[NEX-ARCH-03](../../coordenacao/tarefas/NEX-ARCH-03.md) has a commit-only verified
-reference (`b299cc82`); operator acceptance remains pending.
-[NEX-ARCH-04](../../coordenacao/tarefas/NEX-ARCH-04.md) has a technical plan, not
-implementation authorisation. See the [coordination status](../../coordenacao/STATUS.md).
+[NEX-ARCH-03](../../coordenacao/tarefas/NEX-ARCH-03.md) is complete: the operator
+accepted the commit-only verified reference (`b299cc82`).
+[NEX-ARCH-04](../../coordenacao/tarefas/NEX-ARCH-04.md) has a reviewed plan for
+supervised autonomous execution, not implementation authorisation. See the
+[coordination status](../../coordenacao/STATUS.md).
 The [modular migration and task sequence](../../docs/project-intelligence/modular-migration.md)
 do not renumber the historical steps below. Concrete mechanisms, code, tests,
 installation, measurements and external-project access remain separately gated.
