@@ -12,14 +12,14 @@ const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 // Reconstruct each process request from an exact, untimed import trace.
 // Only demanded objects enter the model's per-clone store. A prefetched
 // object left over at the end of one visit must be requested again.
-function predict(ref, arm, width) {
+export function predictGraphRequests(ref, arm, width) {
   const digest = createHash("sha256");
   const stores = new Map(), disabled = new Set(), failures = [];
   const t = { width, layout: [], groups: [], sent: 0, received: 0, removed: 0,
     rejected: 0, fallback: 0, exact: 0, exactBytes: 0, served: 0, servedBytes: 0,
     unused: 0, unusedBytes: 0 };
   if (arm === "trim") t.individualVisits = 0;
-  if (arm === "sized") {
+  if (["sized", "fence", "demand"].includes(arm)) {
     const bytes = 5 * sum(ref.graph.paths.map((name) => Buffer.byteLength(name) + 62));
     t.sizing = { calls: 5, bytes, invalid: 0, splits: 0, planned: [], mismatches: 0, blocked: 0 };
   }
@@ -34,10 +34,19 @@ function predict(ref, arm, width) {
     if (disabled.has(clone)) t.individualVisits++;
     t.layout.push(fresh.map((entry) => used.has(entry) ? entry[1] : null));
     const groups = new Map();
-    for (let i = 0; i < fresh.length;) {
+    const large = ([, n]) => n >= 65536;
+    const queue = arm === "demand" ? fresh.filter((entry) => !large(entry)) : fresh;
+    if (arm === "demand") {
+      for (const entry of fresh.filter(large)) groups.set(entry, [entry]);
+    }
+    for (let i = 0; i < queue.length;) {
       // Start with a full-width prefix and shorten it against the
       // independent reference, without trusting the measured planner.
-      const group = fresh.slice(i, i + step);
+      const group = queue.slice(i, i + step);
+      if (arm === "fence") {
+        const stop = group.findIndex(large);
+        if (stop >= 0) group.length = Math.max(1, stop);
+      }
       if (t.sizing) {
         const before = group.length;
         while (group.length > 1 && sum(group.map(([, n]) => n + 48 + String(n).length)) > 262144) group.pop();
@@ -47,7 +56,7 @@ function predict(ref, arm, width) {
       i += group.length;
     }
     const record = (ids) => digest.update(JSON.stringify([clone, ids]) + "\n");
-    const attempted = new Set();
+    const attempted = new Set(), blocked = new Set(), pending = new Set();
     requested += needed.length;
     for (const entry of needed) {
       const [id, length] = entry;
@@ -55,7 +64,17 @@ function predict(ref, arm, width) {
       seen.add(id);
       const group = groups.get(entry);
       const size = sum(group.map(([, n]) => n + 48 + String(n).length));
+      // Reconstruct the unconsumed portion of earlier replies from
+      // demand order. The pending cap counts payload only. Once blocked,
+      // a group stays individual for the rest of this visit.
+      if (t.sizing && group.length > 1 && !attempted.has(group) &&
+          sum([...pending, ...group].map(([, n]) => n)) > 262144) {
+        attempted.add(group);
+        blocked.add(group);
+        t.sizing.blocked++;
+      }
       if (group.length > 1 && !attempted.has(group)) {
+        if (arm === "fence" || arm === "demand") assert.ok(!group.some(large));
         attempted.add(group);
         record(group.map(([oid]) => oid));
         t.groups.push(group.length);
@@ -70,18 +89,20 @@ function predict(ref, arm, width) {
           if (arm === "trim") disabled.add(clone);
         } else {
           t.received += size;
+          if (t.sizing) for (const member of group) pending.add(member);
           const unused = group.filter((member) => !used.has(member));
           t.unused += unused.length;
           t.unusedBytes += sum(unused.map(([, n]) => n));
           if (arm === "trim" && unused.length) disabled.add(clone);
         }
       }
-      if (group.length === 1 || size > 262144) {
+      if (group.length === 1 || size > 262144 || blocked.has(group)) {
         record([id]);
-        t.fallback += Number(group.length > 1);
+        t.fallback += Number(group.length > 1 && !blocked.has(group));
         t.exact++;
         t.exactBytes += length;
       } else {
+        pending.delete(entry);
         t.served++;
         t.servedBytes += length;
       }
@@ -127,12 +148,18 @@ function check(ref, arm, prediction, s, includeListings) {
     blobNs: exactNs + batchNs, total: s.total, ...listing };
 }
 
+// A diagnostic can check one real execution without fabricating a
+// timing session or adding it to a frozen comparison.
+export function checkGraphSample(ref, arm, width, sample) {
+  return check(ref, arm, predictGraphRequests(ref, arm, width), sample, true);
+}
+
 function summarize(session, ref, study) {
   assert.equal(session.id, ref.id);
   assert.deepEqual(session.rounds.map((r) => r.map((s) => s.arm)), study.orders);
   const metrics = {}, totals = {};
   for (const [arm, width] of Object.entries(study.widths)) {
-    const prediction = predict(ref, arm, width);
+    const prediction = predictGraphRequests(ref, arm, width);
     const samples = session.rounds.map((r) =>
       check(ref, arm, prediction, r.find((s) => s.arm === arm), study.includeListings));
     totals[arm] = samples.map((s) => s.total);
@@ -160,10 +187,11 @@ export function compareGraphs(forward, reverse, study) {
   for (const key of ["git", "node", "v8", "platform", "arch"]) {
     assert.ok(typeof forward.environment[key] === "string" && forward.environment[key].length);
   }
-  const cases = frozenCases();
+  const cases = study.cases ?? frozenCases();
+  const digest = study.referenceSha256 ?? referenceSha256;
   for (const s of [forward, reverse]) {
     assert.ok(!s.failure, "Rejected measurement");
-    assert.equal(s.referenceSha256, referenceSha256);
+    assert.equal(s.referenceSha256, digest);
     assert.equal(s.results.length, cases.length);
   }
   const results = cases.map(({ reference }, i) => {
@@ -176,7 +204,7 @@ export function compareGraphs(forward, reverse, study) {
   });
   const sessionSha256 = [forward, reverse].map((s) =>
     createHash("sha256").update(JSON.stringify(s)).digest("hex"));
-  return { version: 1, unit: "ns", referenceSha256, sessionSha256,
+  return { version: 1, unit: "ns", referenceSha256: digest, sessionSha256,
     environment: forward.environment, widths: study.widths, results, controlsPass: true };
 }
 
