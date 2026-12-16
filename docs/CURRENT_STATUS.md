@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-16
 
+The [shrinking graph study](development/shrinking-graphs-evaluation.md)
+removed imports while keeping the files in Git. Switching to individual
+reads in a clone after waste or rejection halved unused content when
+batches fit. It missed the timing threshold against groups of 24 in
+all six cases. All 17,280 outcomes matched despite 288 real output
+buffer failures. With 132 KiB of padding per file, groups of four
+avoided overflow on Ramda but still overflowed on d3-array.
+
 The [bounded Git batch study](development/batch-blobs-evaluation.md)
 grouped up to 24 uncached objects in each clone and task. On Ramda,
 calls fell from 413 to 172 and elapsed time fell by 45.1–45.6% over
