@@ -4,7 +4,7 @@ import { compareProbes } from "./check-bounded-confirmation.mjs";
 import { checkReads } from "./check-path-reuse.mjs";
 import { orders } from "./measure-task-paths.mjs";
 
-function checkCollected(samples, expected) {
+export function checkCollected(samples, expected) {
   const calls = samples.map((s, i) => {
     const { graph, task, base } = expected[i];
     const names = graph.paths;

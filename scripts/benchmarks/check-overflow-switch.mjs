@@ -21,17 +21,19 @@ function normalized(item, arm, samples, budget) {
   const interrupted = budget !== undefined && bytes > budget;
   const confirmed = item.padded && !interrupted;
   const exactOnly = arm === "task" && interrupted;
-  const collecting = arm === "collect" && interrupted;
+  const collecting = (arm === "collect" || arm === "seed") && interrupted;
+  const seeded = arm === "seed" && confirmed;
   const mode = confirmed ? "two" : "recursive";
   return samples.map((s, i) => {
     assert.equal(s.arm, arm);
-    if (!collecting) assert.equal(s.collection, undefined);
-    if (!["switch", "wide", "task", "collect"].includes(arm)) {
+    if (!collecting && !(seeded && i < 2)) assert.equal(s.collection, undefined);
+    if (!seeded) assert.equal(s.seedTiming, undefined);
+    if (!["switch", "wide", "task", "collect", "seed"].includes(arm)) {
       assert.equal(s.decision, undefined);
       return s;
     }
     const { ns, probeNs, probe, reason } = s.decision;
-    assert.equal(s.decision.mode, collecting ? "collect" : exactOnly ? "exact" : mode);
+    assert.equal(s.decision.mode, seeded ? "seed" : collecting ? "collect" : exactOnly ? "exact" : mode);
     assert.equal(reason, confirmed && !i ? item.kind : null);
     assert.ok(Number.isSafeInteger(ns) && ns > 0 && ns < s.total);
     assert.ok(Number.isSafeInteger(probeNs) && probeNs >= 0 && ns > probeNs);
@@ -56,7 +58,7 @@ function normalized(item, arm, samples, budget) {
   });
 }
 
-function comparison(before, after) {
+export function comparison(before, after) {
   const delta = before.map((n, i) => n - after[i]);
   const saving = sum(delta);
   const wins = delta.filter((n) => n > 0).length;
@@ -81,13 +83,14 @@ export function summarizeSwitch(item, session, prior, study) {
       const mode = samples[0].arm;
       const interrupted = budget !== undefined && item.expectedShape.bytes > budget;
       const exactOnly = arm === "task" && interrupted;
-      const stats = arm === "collect" && interrupted ? study.checkCollected(samples, expected) :
+      const stats = (arm === "collect" || arm === "seed") && interrupted ? study.checkCollected(samples, expected) :
+        arm === "seed" && mode === "two" ? study.checkSeeded(samples, expected) :
         mode === "recursive" ? checkRecursive(item, samples, expected, { interrupted, exactOnly }) :
         checkSequence(mode, samples, expected);
       // The recursive reader already includes its own successful probe.
       // Only a discarded reader has separate listing work.
       const discarded = tasks.flatMap(({ decision }) =>
-        decision?.mode === "two" && decision.probe ? [decision.probe.listings] : []);
+        ["two", "seed"].includes(decision?.mode) && decision.probe ? [decision.probe.listings] : []);
       const extra = sum(discarded.map((listing) => listing.calls));
       const observed = {
         calls: stats.totalCalls + extra, attempts: sum(samples.map((s) => s.listings.calls)) + extra,
@@ -101,10 +104,10 @@ export function summarizeSwitch(item, session, prior, study) {
         observed.interrupted = probes.filter((p) => p.transport.failure === "buffer").length;
         observed.completeBytes = sum(probes.map((p) => p.transport.received ?? 0));
       }
-      if (study.candidate === "task" || study.candidate === "collect") {
+      if (["task", "collect", "seed"].includes(study.candidate)) {
         observed.skipped = sum(samples.map((s) => s.overflow.skipped));
       }
-      if (arm === "collect") {
+      if (arm === "collect" || arm === "seed") {
         const traces = samples.flatMap((s) => s.collection ? [s.collection] : []);
         for (const key of ["literalCalls", "baseReads", "laterExact"]) {
           observed[key] = sum(traces.map((s) => s[key]));
@@ -122,7 +125,7 @@ export function summarizeSwitch(item, session, prior, study) {
     times[arm] = totals;
     metrics[arm] = { ...counts, total: distribution(totals), decision: distribution(decisions),
       probe: distribution(probes), discovery: distribution(discovery) };
-    if (arm === "collect") metrics[arm].collection = distribution(collection);
+    if (arm === "collect" || arm === "seed") metrics[arm].collection = distribution(collection);
   }
   for (const arm of study.comparators) results[arm] = comparison(times[arm], times[study.candidate]);
   return { metrics, results };
