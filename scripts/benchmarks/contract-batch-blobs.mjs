@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { isUtf8 } from "node:buffer";
 import { batchObjects, batchOutputBytes } from "../../tests/helpers/git-fixture.js";
-import { sizedGroups, sizedListing } from "./contract-sized-blobs.mjs";
+import { framedBytes, sizedGroups, sizedListing } from "./contract-sized-blobs.mjs";
 import { parseListing } from "./contract-tree-reader.mjs";
 import { blobId } from "./select-merge-checks.mjs";
 
@@ -34,7 +34,7 @@ export const widths = { single: 1, four: 4, batch: 24, cut: 24, trim: 24,
 
 // Wrap only the fixture calls made on cache misses. The existing reader
 // still checks each requested object and owns the per-clone byte cache.
-export function blobTransport(f, arm) {
+export function blobTransport(f, arm, { reconsider = false } = {}) {
   assert.ok(Object.hasOwn(widths, arm));
   const width = widths[arm];
   const stats = { width, layout: [], groups: [], sent: 0, received: 0, removed: 0,
@@ -44,6 +44,8 @@ export function blobTransport(f, arm) {
   const sizing = ["sized", "fence", "demand", "ends"].includes(arm) ? { calls: 0, bytes: 0, invalid: 0, splits: 0,
     planned: [], mismatches: 0, blocked: 0 } : null;
   if (sizing) stats.sizing = sizing;
+  assert.ok(!reconsider || sizing, "Reconsideration requires a sized listing");
+  if (reconsider) stats.reconsider = { blockedGroups: 0, recovered: 0, peak: 0 };
   // Only this task can stop grouping, and only in the affected clone.
   const suspended = arm === "trim" ? new Set() : null;
   if (suspended) stats.individualVisits = 0;
@@ -138,6 +140,10 @@ export function blobTransport(f, arm) {
     for (const bytes of blobs.values()) size += bytes.length;
     if (active.bytes + size > batchOutputBytes) return false;
     active.bytes += size;
+    if (reconsider) {
+      stats.reconsider.peak = Math.max(stats.reconsider.peak, active.bytes);
+      if (group.deferred) stats.reconsider.recovered++;
+    }
     for (const [id, bytes] of blobs) active.pending.set(id, bytes);
     return true;
   }
@@ -148,8 +154,20 @@ export function blobTransport(f, arm) {
     const group = slot?.group;
     if (group && group.ids.length > 1 && !group.attempted) {
       if (sizing && active.bytes + group.payload > batchOutputBytes) {
-        group.attempted = true;
         sizing.blocked++;
+        if (reconsider) {
+          // No batch was sent. Remove only the object read individually
+          // and leave the remaining slots pointing at the smaller group.
+          if (!group.deferred) stats.reconsider.blockedGroups++;
+          group.deferred = true;
+          group.ids = group.ids.filter((member) => member !== id);
+          const length = active.lengths.get(id);
+          group.payload -= length;
+          group.bytes -= framedBytes(id, length);
+          slot.group = undefined;
+        } else {
+          group.attempted = true;
+        }
       } else if (!request(group)) {
         group.failed = true;
         active.failed = true;
