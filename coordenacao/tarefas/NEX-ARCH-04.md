@@ -1,7 +1,7 @@
 # NEX-ARCH-04 — Motor local de retoma ICM por ID
 
-- **Estado e etapa:** P0, [02 — Plano](../../docs/workflows/icm/02-plano/CONTEXT.md) preparado para execução autónoma supervisionada. Parecer independente favorável; aguarda autorização explícita para iniciar. Sem implementação nem testes iniciados ou autorizados.
-- **Responsáveis:** utilizador — código de produção; coordenação — sequência, documentação e integração de evidência; revisor independente — contrato, fronteira de leitura e paridade. Ensaios apenas por executor e âmbito explicitamente autorizados.
+- **Estado e etapa:** [04 — Validação](../../docs/workflows/icm/04-validacao/CONTEXT.md) em M5. O operador autorizou explicitamente os cortes A0 (se necessário), A, B e C, incluindo a escrita de código pelo agente no âmbito desta ficha, os ensaios locais enumerados e a revisão independente. A aceitação final permanece com o operador.
+- **Responsáveis:** coordenação — implementação, sequência, documentação e integração da evidência; revisor independente — especificação e qualidade. Sem publicação, alteração ao Git ou aos serviços, instalação ou avanço para outras tarefas.
 - **Entradas:** [contrato lógico aprovado](../../docs/project-intelligence/icm-task-resumption.md), [referência NEX-ARCH-03 aceite](NEX-ARCH-03.md#passagem-de-trabalho) (`b299cc822d4b2a000381fd3ec67e1e429c1bf541`) e [regras arquiteturais](../../docs/project-intelligence/03_TARGET_ARCHITECTURE.md#automated-boundary-checks). Base observada ao preparar o plano: `b35cb78`; plano registado em `1030aec`. Confirmar a base efetiva ao retomar, sem confundir o `HEAD` com a referência documental.
 
 ## Resultado e limites
@@ -10,7 +10,7 @@ Dado um ID literal e uma capacidade de leitura já atribuída para um único rep
 
 ## Módulos e contratos da primeira entrega
 
-Os ficheiros seguintes são **propostos**; não existem nem devem ser criados nesta fase documental.
+Fronteiras aprovadas para a implementação; o estado observado fica no checkpoint abaixo.
 
 | Módulo | Contrato e fronteira |
 | --- | --- |
@@ -28,16 +28,16 @@ Os ficheiros seguintes são **propostos**; não existem nem devem ser criados ne
 
 **Reutilização com paridade.** `src/lib/workflow-stage-inputs.js` importa validação de `task-context-policy.js`; `checkStageInputs` não verifica a existência de artefactos. Não importar o percurso inteiro. Se a reutilização exigir extração, fazer o corte opcional A0 antes de ligar o primeiro consumidor novo, conservando o export existente e todos os motivos/limites, sem mudanças semânticas. NEX-ARCH-05 continua dona da verificação transversal e do CI.
 
-## Cortes de implementação futura
+## Cortes aprovados para a implementação
 
 | Ordem | Entrega e ficheiros | Prova exigida antes de avançar |
 | --- | --- | --- |
-| A0 — Extração opcional | O utilizador extrai a parte pura da declaração de etapa para `src/icm/stage-declaration.js` e adapta `src/lib/workflow-stage-inputs.js`, preservando o export. Só fazer se houver reutilização efetiva. | Paridade dos consumidores atuais antes de ligar a retoma; reversão autónoma deste corte. |
-| A — Núcleo e declarações | Utilizador implementa `src/icm/task-declarations.js` e `src/icm/task-resumption.js`; regressões propostas em `tests/icm-task-resumption.test.js`. Fixar o contrato interno e usar observações em memória, sem Git, Hermes ou relógio. | Caso positivo e motivos decididos pelo núcleo ou pelo leitor de declarações; os casos de aquisição reais ficam em B. Mesma entrada ⇒ mesma projeção. A revisão estática do grafo não mostra dependências proibidas. |
-| B — Leitura local | Utilizador implementa `src/projects/icm-task-source.js`; regressões propostas em `tests/icm-task-resumption-local.test.js`. Fixar os dois SHAs como dados do ensaio, com o positivo aceite pela 03, e exercitar o construtor e a fonte Git reais, sem mudar a worktree. | Sob o mesmo `HEAD`, duas concessões efetivas distintas, uma para cada SHA, produzem os casos positivo e negativo. O ensaio real não substitui os ensaios controlados de revogação, de base e conteúdo mutável. |
+| A0 — Extração opcional | Extrair a parte pura da declaração de etapa para `src/icm/stage-declaration.js` e adaptar `src/lib/workflow-stage-inputs.js`, preservando o export. Só fazer se houver reutilização efetiva. | Paridade dos consumidores atuais antes de ligar a retoma; reversão autónoma deste corte. |
+| A — Núcleo e declarações | Implementar `src/icm/task-declarations.js` e `src/icm/task-resumption.js`; regressões em `tests/icm-task-resumption.test.js`. Fixar o contrato interno e usar observações em memória, sem Git, Hermes ou relógio. | Caso positivo e motivos decididos pelo núcleo ou pelo leitor de declarações; os casos de aquisição reais ficam em B. Mesma entrada ⇒ mesma projeção. A revisão estática do grafo não mostra dependências proibidas. |
+| B — Leitura local | Implementar `src/projects/icm-task-source.js`; regressões em `tests/icm-task-resumption-local.test.js`. Fixar os dois SHAs como dados do ensaio, com o positivo aceite pela 03, e exercitar o construtor e a fonte Git reais, sem mudar a worktree. | Sob o mesmo `HEAD`, duas concessões efetivas distintas, uma para cada SHA, produzem os casos positivo e negativo. O ensaio real não substitui os ensaios controlados de revogação, de base e conteúdo mutável. |
 | C — Compatibilidade e aceitação | Coordenação confere o diff, revisor separado confirma SPEC/QUALIDADE e operador aceita os resultados autorizados. | A retoma é opt-in e não muda operações existentes; comparar seleção atual, saída e recusas da etapa sem ICM. Sem aprovação de rollout ou lançamento. |
 
-## Matriz de verificação futura
+## Matriz de verificação
 
 | Grupo | Casos e observável |
 | --- | --- |
@@ -48,7 +48,7 @@ Os ficheiros seguintes são **propostos**; não existem nem devem ser criados ne
 | Grafo e limites | Dependência opcional em falta, obrigatório inexistente/incompleto/não verificável, ciclo obrigatório e ciclo só opcional; limites de bytes, documentos, referências e profundidade no limiar e acima. Nunca tratar prefixo truncado como prova completa. |
 | Revalidação e independência | Em B, alterações de `HEAD`, worktree ou conteúdo com o mesmo `HEAD` na fronteira controlada. Mudança da base + recibo obsoleto com acesso ainda válido → `base_changed`. Em ensaios separados, revogação, mudança ou impossibilidade de confirmar acesso a meio da leitura (também combinadas com mudança da base) → `access_changed`, sem fontes, base ou diagnósticos, e cessam novas leituras. Observar I/O para excluir escrita, rede, modelos, Context Pack e análise global. |
 
-**Comandos futuros, não executados.** O operador é o executor por defeito, após autorização de testes do corte respetivo; outra pessoa ou agente só mediante autorização explícita. Guardar revisão, seleção, resultado e exclusões; usar apenas fontes locais e fakes controlados, sem serviços ou dependências novas.
+**Comandos autorizados neste M5.** O coordenador executa a seleção local e regista revisão, seleção, resultado e exclusões. Usar apenas fontes locais e controlos de teste, sem novos serviços ou dependências; a aceitação é do operador.
 
 - **A0, se aplicável:** `node --test tests/task-context-stage.test.js tests/task-context-references.test.js`, na base e após a extração.
 - **A:** `node --test tests/icm-task-resumption.test.js`, sem depender de B.
@@ -59,6 +59,6 @@ Os ficheiros seguintes são **propostos**; não existem nem devem ser criados ne
 
 Os cortes A/B entram aditivamente e não são ligados a HTTP, CLI ou Hermes. Reverter primeiro qualquer consumidor interno de B e os seus testes; depois B e só então módulos/testes de A. Se A0 existir, só reverter após retirar os novos consumidores: restaurar a implementação anterior e o export existente, remover o módulo extraído e revalidar a paridade no próprio corte. Preservar a ficha de referência e as interfaces atuais. Sem migração de dados, instalação ou mudança de predefinições.
 
-**Revisão independente M5:** o revisor aceitou a correção dos quatro achados (classificação e proveniência; concessão e SHA histórico; evidência e precedência; ensaios e reversão), sem bloqueadores documentais residuais. A condição relativa à referência NEX-ARCH-03 está satisfeita; falta autorização para iniciar. O parecer não é validação de código nem aceitação em nome do operador.
+**Revisão independente do plano (histórico):** o revisor aceitou a correção dos quatro achados (classificação e proveniência; concessão e SHA histórico; evidência e precedência; ensaios e reversão), sem bloqueadores documentais residuais. O parecer não é validação de código nem aceitação em nome do operador.
 
-**Ponto de paragem:** aguardar autorização explícita para coordenar os cortes A–C, preparar as regressões previstas e organizar a revisão independente. Quando autorizado, começar pelo corte A; A0 precede-o apenas se for necessário para reutilizar o parser com paridade. O código de produção é do utilizador. Execução de testes, aceitação, operações Git, serviços e alterações de runtime continuam a exigir autorizações próprias. Nenhum corte de implementação começou.
+**Checkpoint M5:** base `b682213270bbca9fc36f4559fd5866c904cab630` em `main`; referência aceite `b299cc822d4b2a000381fd3ec67e1e429c1bf541`. A0 (paridade 12/12 antes e depois), A e B implementados. A revisão inicial identificou cinco casos funcionais e a instrumentação dos ensaios Git; a revisão do delta isolou a releitura adicional quando mudava o OID. O último delta recusa a alteração de OID/tamanho antes de consumir a reserva. Revisão independente final **SPEC e QUALIDADE aprovadas**, seis achados fechados. `npm run check` aprovado; seleção integrada A0+A+B **36/36**. Suite final: **1710 aprovados, 82 falhas** com os mesmos nomes do controlo com o wrapper legado da base, **18 exclusões**. Sem instalação no checkout, rede externa ou alteração ao serviço. Aguardar aceitação do operador; não publicar nem iniciar a NEX-ARCH-05 neste M5.
