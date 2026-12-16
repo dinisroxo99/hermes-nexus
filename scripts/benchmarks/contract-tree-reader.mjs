@@ -144,5 +144,15 @@ export function treeReader(f, { reuse, indexed, rememberOverflow = false, paths,
     }
     return overflow.bytes ? "bytes" : overflow.entries ? "entries" : null;
   }
-  return { reader, stats, overflow, prime, finish() { stats.evidence = evidence.digest("hex"); } };
+  // The sequence already confirmed overflow. Use the actual base visit
+  // for discovery without issuing another directory listing.
+  function collectBase(tree, prefix) {
+    assert.ok(indexed && !paths && !rememberOverflow && !active);
+    assert.match(tree, /^[0-9a-f]{40}$/);
+    assert.ok(prefix === "src" || prefix === "source");
+    active = { dir: f.repo, tree, prefix, entries: null };
+    collected = taskPaths(prefix);
+    stats.collection = collected.stats;
+  }
+  return { reader, stats, overflow, prime, collectBase, finish() { stats.evidence = evidence.digest("hex"); } };
 }

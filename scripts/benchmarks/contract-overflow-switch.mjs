@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { isAbsolute } from "node:path";
 import { pathReader } from "./contract-path-reader.mjs";
+import { seededBatch } from "./contract-confirmed-paths.mjs";
 import { pathSlot } from "./contract-path-slot.mjs";
 import { treeReader } from "./contract-tree-reader.mjs";
 import { byteLimit } from "./measure-alternating-paths.mjs";
@@ -12,9 +13,10 @@ const now = process.hrtime.bigint;
 // One serial sequence. Only an overflow on the original tree can
 // change the policy. Edited trees cannot teach the next task anything.
 export function createSwitch({ arm = "switch", recordTransport = false } = {}) {
-  assert.ok(["switch", "wide", "task", "collect"].includes(arm));
+  assert.ok(["switch", "wide", "task", "collect", "seed"].includes(arm));
   const skipAfterBuffer = arm === "task";
-  const collectAfterBuffer = arm === "collect";
+  const collectAfterBuffer = arm === "collect" || arm === "seed";
+  const confirmedMode = arm === "seed" ? "seed" : "two";
   let key, slot;
   function select(f, binding, suite) {
     const { project, revision, tree } = binding;
@@ -28,7 +30,7 @@ export function createSwitch({ arm = "switch", recordTransport = false } = {}) {
       key = identity;
       slot = undefined;
     }
-    if (slot) return { mode: "two", reason: null, probeNs: 0, probe: null, slot };
+    if (slot) return { mode: confirmedMode, reason: null, probeNs: 0, probe: null, slot };
     const recursive = treeReader(f, { reuse: true, indexed: true, skipAfterBuffer, collectAfterBuffer });
     const transport = recordTransport || skipAfterBuffer || collectAfterBuffer ? { received: null, failure: null } : undefined;
     const reason = recursive.prime(tree, prefix, { wide: arm !== "switch", transport });
@@ -42,7 +44,7 @@ export function createSwitch({ arm = "switch", recordTransport = false } = {}) {
       return { mode, reason, probeNs, probe, recursive };
     }
     slot = pathSlot({ capacity: 2, byteLimit });
-    return { mode: "two", reason, probeNs, probe, slot };
+    return { mode: confirmedMode, reason, probeNs, probe, slot };
   }
 
   async function run(f, binding, suite, trial, progress, original, start = now()) {
@@ -51,7 +53,9 @@ export function createSwitch({ arm = "switch", recordTransport = false } = {}) {
     const decision = { mode, reason, probeNs, probe, ns: Number(now() - start) };
     progress.decision = decision;
     let sample;
-    if (mode !== "two") {
+    if (mode === "seed") {
+      sample = await seededBatch(f, binding, suite, trial, progress, original, paths);
+    } else if (mode !== "two") {
       // The primed reader serves the original visit, including exact fallback
       // if the response was unusable. Its first listing is already counted.
       sample = await runLimitArm(f, trial, arm, progress, () => recursive);
