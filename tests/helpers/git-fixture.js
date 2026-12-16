@@ -5,6 +5,8 @@ import { execFileSync } from "node:child_process";
 
 export const treeListingBytes = 64 * 1024;
 export const confirmationBytes = 72 * 1024;
+export const batchOutputBytes = 256 * 1024;
+export const batchObjects = 24;
 
 export function listingBudget(probe) {
   if (probe === "wide") return confirmationBytes;
@@ -52,6 +54,17 @@ export function gitFixture(t, { committed = true } = {}) {
       cwd, env, stdio: ["ignore", "pipe", "pipe"], timeout: 10000, maxBuffer: 256 * 1024
     });
   };
+  const readBlobs = (ids, cwd = repo) => {
+    if (!Array.isArray(ids) || ids.length < 2 || ids.length > batchObjects ||
+        new Set(ids).size !== ids.length ||
+        !ids.every((id) => typeof id === "string" && /^[0-9a-f]{40}$/.test(id))) {
+      throw Error("Invalid fixture blob batch");
+    }
+    return execFileSync("git", ["cat-file", "--batch"], {
+      cwd, env, input: ids.join("\n") + "\n", stdio: ["pipe", "pipe", "pipe"],
+      timeout: 10000, maxBuffer: batchOutputBytes
+    });
+  };
   git(["init", "--initial-branch=main"]);
   const write = (file, contents, cwd = repo) => {
     fs.mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
@@ -72,6 +85,6 @@ export function gitFixture(t, { committed = true } = {}) {
     git(["worktree", "add", "--detach", location]);
     return location;
   };
-  return { root, repo, git, listTree, listPaths, readBlob, write, commit, worktree,
+  return { root, repo, git, listTree, listPaths, readBlob, readBlobs, write, commit, worktree,
     project: { name: "fixture", projectId: "PrJ_Fixture", absolutePath: repo } };
 }

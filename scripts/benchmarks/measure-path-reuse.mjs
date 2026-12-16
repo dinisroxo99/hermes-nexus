@@ -108,7 +108,7 @@ export async function measureSequences(f, spec, progress, experiment) {
     let slot;
     for (const [i, { id, binding, suite, trial }] of inputs.entries()) {
       progress.task = id;
-      if (["switch", "wide", "task", "collect", "seed"].includes(arm)) {
+      if (["switch", "wide", "task", "collect", "seed"].includes(arm) || experiment?.switchArms?.includes(arm)) {
         const start = process.hrtime.bigint();
         slot ??= experiment.createSwitch({ arm });
         samples.push(await slot.run(f, binding, suite, trial, progress, graphs[i], start));
@@ -134,7 +134,7 @@ export async function measureSequences(f, spec, progress, experiment) {
     return samples;
   }
   progress.phase = "warm-up";
-  for (const arm of schedule[0]) await sequence(arm);
+  for (const arm of experiment?.warmup ?? schedule[0]) await sequence(arm);
   progress.phase = "measurement";
   for (const order of schedule) {
     const round = [];
