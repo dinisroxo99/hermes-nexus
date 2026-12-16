@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-16
 
+The [static import order study](development/import-order-evaluation.md)
+replayed four policies on seven overlapping PDF.js graphs. Demand
+predicted 144 object reads across the 28 primary cases and Fence 152.
+Fence required 11 reads against 17 for Demand on the largest graph.
+All 112 primary predictions matched synthetic transport controls.
+The study used only stored metadata and simulated visit orders.
+No PDF.js module ran and the reader's permissions remain unchanged.
+
 The [public source inventory](development/natural-graphs-evaluation.md)
 found 17 large files among 1,402 JavaScript source paths across five
 additional revisions. Of 25 roots reaching two large objects, seven

@@ -249,12 +249,20 @@ roots resolved within the volume limits. They all share the same two
 large objects and use unsupported nested paths. No root met the
 existing reader's criteria. No upstream module was evaluated.
 
-Next, replay Sized, Ends, Fence and Demand on the seven bounded PDF.js
-graphs using the saved IDs, sizes and static edges. Compare explicitly
-defined visit orders and record sensitivity to order. Keep predictions
-separate from observed execution. Do not expand path permissions or
-execute upstream modules. Preserve the 256 KiB output and pending
-limits, isolation, contracts, textual oracle, scheduling and grants.
+The [static order study](../../docs/development/import-order-evaluation.md)
+compared Sized, Ends, Fence and Demand on the seven bounded PDF.js
+graphs with four primary orders and 64 variations per root. Demand
+predicted 144 reads against 152 for Fence in the primary cases.
+On the 29-path graph one blocked Demand group cost 13 extra reads.
+All 112 primary predictions matched synthetic transport controls.
+No upstream code ran.
+
+Next, compare the current decision to keep a blocked group individual
+with reconsidering its remaining members after serving the triggering
+object alone. Reuse the same static orders. Check peak pending bytes,
+extra reads and pipe traffic against the frozen baseline. Keep the
+study offline. Preserve path permissions, the 256 KiB reply and
+pending limits, isolation, contracts, scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
