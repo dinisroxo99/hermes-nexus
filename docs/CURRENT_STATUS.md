@@ -35,6 +35,15 @@ still count.
 
 ## Development checkpoint 2026-12-16
 
+The current priority is [Hermes development integration](development/hermes-development.md)
+and delivery on a real project. The installed host dispatched Context
+and Impact in an isolated profile for a linked d3-array checkout.
+The CLI checks the task echo and origin paths before reporting a
+shared snapshot. A real scope exceeded the default 64 KiB envelope.
+The offline audit now uses the supported 128 KiB envelope and still
+requires exact WRITE evidence. The worker blocked an overlapping task.
+The integration guide lists the remaining release checks.
+
 The [blocked group comparison](development/reconsider-groups-evaluation.md)
 reduced object reads in 929 of 1,904 paired static replays, with 975
 ties. Git reproduced all 112 primary pairs using inert synthetic files.
