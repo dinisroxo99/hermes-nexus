@@ -33,6 +33,17 @@ operations. This page does not invent `dirty: false` or opaque IDs. Untracked
 `__pycache__` is not Nexus dirty. Other untracked paths and all tracked dirt
 still count.
 
+## Development checkpoint 2026-12-16
+
+The [confirmed overflow study](development/confirmed-paths-evaluation.md)
+collected reusable module names during the first successful contract
+run for each entry set. At 73,728 bytes the first Ramda task saved
+17.5–20.8% over separate discovery. Across five tasks Git calls fell
+from 455 to 413 on Ramda and from 114 to 108 on d3-array. Neither
+sequence met the timing threshold against the previous adaptive reader.
+All 86,400 contract outcomes matched, including 6,144 negative results.
+The installed plugin remains unchanged.
+
 ## Development checkpoint 2026-12-15
 
 The [within-task path study](development/task-paths-evaluation.md)
