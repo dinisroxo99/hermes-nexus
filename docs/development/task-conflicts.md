@@ -274,6 +274,13 @@ large objects saved bytes on shrinking graphs and added calls in the
 timed cases. The additional Ramda probe shows why replay must account
 for pending bytes from earlier replies in the same visit.
 
+The [object position study](blob-position-evaluation.md) moved large
+objects to the ends of the packing order without changing tree
+listings, demand or contract evidence. This avoided pending payload
+blocks in the padded Ramda cases. Neither pinned project had a
+regular JavaScript source file at the cutoff without padding.
+Conflict scoring and the installed plugin remain unchanged.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,
