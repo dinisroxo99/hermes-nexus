@@ -2,7 +2,16 @@
 
 ## Current checkpoint
 
-On 2026-12-16 the active slice is Step 9, paired evaluation on real repositories.
+On 2026-12-16 the active priority moved to completing the local
+Hermes integration and validating delivery on real projects.
+Use the [development release criteria](../../docs/development/hermes-development.md#release-criteria).
+Check actual profile registration, the service revision and task handoff
+before extending functionality. Verify the complete path from a real
+assignment to a tested patch, including negative checks and independent
+review. Preserve existing grants, profile exclusions and deployment
+boundaries. Defer secondary optimizations until the release checks pass.
+
+The earlier Step 9 comparisons are retained as evidence.
 See the [current evidence and gaps](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-12-16)
 and [paired results](../../docs/development/paired-repository-results.md). The initial scope covers
 30 dependency and test-selection questions on two revisions, a five-question Hermes subset,
@@ -264,7 +273,7 @@ increased peak pending payload in 457 comparisons. An additional
 three-group test raised the call count from five to seven when
 recovering one group displaced another. Keep this option off by default.
 
-Next, measure this regression on independently generated visits with
+Deferred experiment after the release checks. Measure this regression on independently generated visits with
 three or more groups. Compare fixed and progressive admission with
 reserving capacity for another untouched group. Count regressions
 and lost savings on the generated cases and frozen orders separately.

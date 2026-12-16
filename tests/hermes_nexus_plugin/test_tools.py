@@ -381,6 +381,26 @@ class RegistrationTests(unittest.TestCase):
     def setUp(self):
         self.plugin = _load_package()
 
+    def test_scoped_host_defaults_every_member_to_cli_including_optional_scope(self):
+        class ScopedContext(FakeContext):
+            def register_tool(self, *, default_platforms=(), **kwargs):
+                return super().register_tool(default_platforms=default_platforms, **kwargs)
+
+        for enabled in (False, True):
+            with self.subTest(scope_enabled=enabled):
+                ctx = ScopedContext()
+                ctx.config["scope_enabled"] = enabled
+                self.plugin.register(ctx)
+                self.assertEqual(len(ctx.registry), 3 if enabled else 2)
+                for registration in ctx.registry.values():
+                    self.assertEqual(registration["default_platforms"], ("cli",))
+
+    def test_older_host_receives_no_unknown_registration_options(self):
+        ctx = FakeContext()
+        self.plugin.register(ctx)
+        for registration in ctx.registry.values():
+            self.assertNotIn("default_platforms", registration)
+
     def test_registers_exactly_two_async_nonoverride_tools_without_network(self):
         ctx = FakeContext()
         self.plugin.register(ctx)

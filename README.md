@@ -70,6 +70,11 @@ WRITE / RESERVED / WATCH / IMPACT · Conflict Intelligence · Project Expert.
 
 ## Current status
 
+For an installed Hermes development profile, see
+[running a revision-bound task through Context and Impact](docs/development/hermes-development.md).
+The command uses the selected profile's real tool dispatcher without
+a model call. The same guide covers guarded delivery and release checks.
+
 For a registered project, the service can:
 
 - Observe file creates, moves and complete directory transfers using real source and destination evidence.

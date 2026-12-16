@@ -49,6 +49,13 @@ models/providers, dispatch, worktrees and execution; Nexus owns project evidence
 
 ## Verify local registration before installation
 
+Use the [development integration check](development/hermes-development.md)
+after installation. On Hermes versions that support tool registration
+with `default_platforms`, the current plugin defaults every member
+of its toolset to CLI. Check saved choices and other platforms on
+each host. Continue to apply the explicit exclusion procedure below
+on versions without native support.
+
 On a Linux host with Hermes Agent in `~/.hermes/hermes-agent`, run
 these checks from the Nexus repository root using the Hermes interpreter.
 They use temporary copies and isolated registries. No live profile needs

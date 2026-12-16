@@ -6,7 +6,7 @@ import { isContextPathAllowed } from "./project-context-files.js";
 import { resolveProjectConfig } from "./project-config.js";
 import { getConfiguredProjectRoots } from "./project-roots.js";
 import { resolveProjectWorktree } from "./projects.js";
-import { captureDiffBaseline } from "./task-diff-audit.js";
+import { AUDIT_SCOPE_BYTES, captureDiffBaseline } from "./task-diff-audit.js";
 import { buildProjectTaskContext } from "./task-context.js";
 
 const sha256 = /^[a-f0-9]{64}$/;
@@ -23,7 +23,8 @@ function checkPeerTasks(location, scope, peers, dataDir, roots) {
   if (ids.includes(scope.task.id) || new Set(ids).size !== ids.length) fail("invalid_guard_peers");
   const build = createEffectiveTaskScopeBuilder({ getProjectConfig: () => ({ dataDir }), getConfiguredProjectRoots: () => roots });
   const primary = build(normalizeEffectiveTaskScopeRequest({ ...location, task: scope.task,
-    expectedRevision: scope.revision, includeTests: true, changeSemantics: { category: "local_implementation" } }));
+    expectedRevision: scope.revision, includeTests: true, limits: { compactBytes: AUDIT_SCOPE_BYTES },
+    changeSemantics: { category: "local_implementation" } }));
   return requests.map((r) => {
     const result = compareObservedTaskEvidence(primary, build(r));
     if (result.severity === "high") fail("guard_peer_conflict");
