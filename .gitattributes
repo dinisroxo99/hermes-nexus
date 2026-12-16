@@ -92,3 +92,6 @@ docs/development/task-paths-controls.json text eol=lf
 docs/development/task-paths-results.json text eol=lf
 docs/development/task-paths-forward.json text eol=lf
 docs/development/task-paths-reverse.json text eol=lf
+docs/development/confirmed-paths-results.json text eol=lf
+docs/development/confirmed-paths-forward.json text eol=lf
+docs/development/confirmed-paths-reverse.json text eol=lf
