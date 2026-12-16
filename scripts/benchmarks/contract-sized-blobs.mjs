@@ -35,13 +35,17 @@ function moveLargeToEnds(ids, lengths) {
 
 // The default batch header is "<sha1> blob <size>\n". Git emits one
 // more LF after each payload, even when the file ends in a newline.
+export function framedBytes(id, size) {
+  return Buffer.byteLength(id + " blob " + size + "\n") + size + 1;
+}
+
 export function sizedGroups(ids, lengths, arm = "sized") {
   const groups = [];
   let splits = 0, group;
   const order = arm === "ends" ? moveLargeToEnds(ids, lengths) : ids;
   for (const id of order) {
     const size = lengths.get(id);
-    const bytes = Buffer.byteLength(id + " blob " + size + "\n") + size + 1;
+    const bytes = framedBytes(id, size);
     if ((arm === "demand" || arm === "fence") && size >= batchOutputBytes / 4) {
       // Singletons are fetched only on demand. Leave the current small
       // group open across this gap unless the boundary ends the group.

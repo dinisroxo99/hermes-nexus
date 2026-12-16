@@ -103,7 +103,8 @@ For a registered project, the service can:
   [Reading large Git objects on demand](docs/development/demand-blobs-evaluation.md) ·
   [When Git object positions affect timing](docs/development/blob-position-evaluation.md) ·
   [Finding naturally large imports](docs/development/natural-graphs-evaluation.md) ·
-  [How import order affects predicted reads](docs/development/import-order-evaluation.md)
+  [How import order affects predicted reads](docs/development/import-order-evaluation.md) ·
+  [Reconsidering blocked Git object groups](docs/development/reconsider-groups-evaluation.md)
 - Produce a reviewable patch in an isolated Hermes worker using explicit operator grants intersected with
   fresh scope results. An independent oracle verified a real locally selected edit.
   [Guarded worker](docs/development/hermes-guarded-worker.md)

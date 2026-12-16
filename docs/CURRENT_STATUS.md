@@ -35,6 +35,13 @@ still count.
 
 ## Development checkpoint 2026-12-16
 
+The [blocked group comparison](development/reconsider-groups-evaluation.md)
+reduced object reads in 929 of 1,904 paired static replays, with 975
+ties. Git reproduced all 112 primary pairs using inert synthetic files.
+A separate test increased reads from five to seven when recovering one
+group blocked another. The change remains opt-in in the benchmark.
+It adds no production behavior or measured runtime improvement.
+
 The [static import order study](development/import-order-evaluation.md)
 replayed four policies on seven overlapping PDF.js graphs. Demand
 predicted 144 object reads across the 28 primary cases and Fence 152.
