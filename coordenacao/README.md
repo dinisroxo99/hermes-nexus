@@ -1,0 +1,13 @@
+# Coordenação do Hermes Nexus
+
+[Entrada ICM](CONTEXT.md) · [Retoma](STATUS.md) · [Exemplos](prompts/00-GUIA-RAPIDO.md)
+
+## Fichas transversais
+
+| ID | Pergunta de trabalho |
+| --- | --- |
+| [NEX-ARCH-01](tarefas/NEX-ARCH-01.md) | Como evoluir o Nexus para inteligência determinística por projeto sem quebrar a integração instalada? |
+| [NEX-ARCH-02](tarefas/NEX-ARCH-02.md) | Que contrato permite retomar uma tarefa por ID sem Hermes, modelo ou memória da conversa? |
+| [NEX-ARCH-03](tarefas/NEX-ARCH-03.md) | Que referência documental permite reproduzir a retoma a frio da NEX-ARCH-01? |
+
+Este índice não substitui o plano ativo nem enumera todo o trabalho histórico. Para procurar ou criar uma ficha, usar o [fluxo](WORKFLOW.md).

@@ -4,7 +4,7 @@ The user writes the production code.
 
 Agents may:
 - plan work
-- delegate to specialist profiles
+- assign temporary specialist roles within the authorized scope
 - review diffs
 - suggest branches
 - suggest micro-commits
@@ -18,23 +18,22 @@ Agents must not:
 - change behavior while adding comments
 - mix unrelated changes in one commit
 
-The main orchestrator profile is `orchestrator`.
+## Project coordination and ICM
 
-For specialist work, use the existing Hermes delegation and Kanban
-workflow with the profiles available in the current runtime:
+In M0 use only the conversation, without tools. When inspection is allowed,
+start at [ICM entry](coordenacao/CONTEXT.md) and follow only the relevant route.
+For resumption, follow [status](coordenacao/STATUS.md) to the task record and
+verify the current revision, evidence, blockers and next authorized action.
+[Modes M0–M7](coordenacao/prompts/02-MODOS-DE-EXECUCAO.md) define who acts and
+where to stop; [stage contracts](docs/workflows/icm/CONTEXT.md) define inputs
+and outputs. Neither a plan nor an example grants execution permissions.
 
-- architect
-- implementer
-- tester
-- reviewer
-- documenter
-
-The former `project-map-*` names are historical references, not current
-profile names or required commands. Do not assume that historical aliases
-or delegation tool names are available in the current session.
-
-This naming clarification does not change implementation permissions,
-project boundaries, task authorization, or plugin exposure rules.
+The current project agent coordinates. Architecture, implementation, testing,
+review and documentation are temporary roles, not required profile names.
+When authorized and useful, delegate bounded tasks with distinct file owners,
+an explicit supported route and a clear handoff. Keep independent review separate
+from implementation. Do not assume Kanban or specialist profiles are available.
+This workflow does not change runtime allowlists, plugin exposure or permissions.
 
 ## Project Intelligence development
 

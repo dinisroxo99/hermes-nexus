@@ -2,8 +2,10 @@
 
 ## Current checkpoint
 
-On 2026-12-16 the active priority moved to completing the local
-Hermes integration and validating delivery on real projects.
+### Existing delivery track
+
+The 2026-12-16 priority remains completing the local Hermes integration and
+validating delivery on real projects. This is separate from architecture design.
 Use the [development release criteria](../../docs/development/hermes-development.md#release-criteria).
 Check actual profile registration, the service revision and task handoff
 before extending functionality. Verify the complete path from a real
@@ -18,6 +20,23 @@ assignment-to-patch flow on a second real project without changing
 profile settings. Record which handoffs require operator action. Include
 stale identity, competing intent and out-of-scope checks. Keep deployment
 and unattended runtime enforcement separate from these development proofs.
+
+### Architecture evolution — NEX-ARCH-01 / NEX-ARCH-02
+
+The [approved direction](../../docs/project-intelligence/03_TARGET_ARCHITECTURE.md#approved-direction--nex-arch-01)
+supersedes fixed specialist profiles as product direction, not as the existing
+delivery baseline. [NEX-ARCH-02](../../coordenacao/tarefas/NEX-ARCH-02.md) completed
+Plan in M4: the operator reported a favourable final independent review and
+approved the [logical contract](../../docs/project-intelligence/icm-task-resumption.md).
+[NEX-ARCH-03](../../coordenacao/tarefas/NEX-ARCH-03.md) is open but not started;
+its reference baseline precedes the first separately authorised implementation.
+The [modular migration and task sequence](../../docs/project-intelligence/modular-migration.md)
+do not renumber the historical steps below. Concrete mechanisms, code, tests,
+installation, measurements and external-project access remain separately gated.
+The missing second-project receipt blocks existing delivery, not this design
+task; the design task cannot replace it or the remaining release criteria.
+
+### Historical evaluation and implementation evidence
 
 The earlier Step 9 comparisons are retained as evidence.
 See the [current evidence and gaps](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-12-16)
@@ -862,6 +881,11 @@ Canonical runtime contract: `docs/project-intelligence/19_ANALYZER_PROVIDER_LAYE
 Build/enablement guide: `docker/serena-python/README.md`.
 
 ## Current development frontier
+
+The original numbered step records below are retained for their technical
+contracts and acceptance history. They do not override the two tracks in the
+[current checkpoint](#current-checkpoint). For later implemented slices, use
+[Current status](../../docs/CURRENT_STATUS.md) and the relevant source contract.
 
 <a id="step-3--impact-v2-implemented-pending-independent-mc10-acceptance"></a>
 
