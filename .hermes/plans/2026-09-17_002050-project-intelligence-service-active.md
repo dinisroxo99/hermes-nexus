@@ -242,12 +242,19 @@ There was no repeatable win at 96 KiB or with large objects already
 at the ends. None of the 419 regular JavaScript source files across
 the two unpadded public revisions reached the 64 KiB cutoff.
 
-Next, check additional public revisions for naturally large objects
-that occur together on reachable import paths. Record exclusions and
-eligible graphs before timing contracts. Keep source discovery
-read-only and separate from execution. Preserve the 256 KiB output
-and pending limits, clone and task isolation, fresh VMs, independent
-contracts, textual oracle, scheduling and grants. Keep the study offline.
+The [public graph inventory](../../docs/development/natural-graphs-evaluation.md)
+found 17 naturally large files among 1,402 paths on five additional
+public revisions. Twenty-five roots reached a pair. Seven PDF.js
+roots resolved within the volume limits. They all share the same two
+large objects and use unsupported nested paths. No root met the
+existing reader's criteria. No upstream module was evaluated.
+
+Next, replay Sized, Ends, Fence and Demand on the seven bounded PDF.js
+graphs using the saved IDs, sizes and static edges. Compare explicitly
+defined visit orders and record sensitivity to order. Keep predictions
+separate from observed execution. Do not expand path permissions or
+execute upstream modules. Preserve the 256 KiB output and pending
+limits, isolation, contracts, textual oracle, scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
