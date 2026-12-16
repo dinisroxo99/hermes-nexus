@@ -257,12 +257,19 @@ On the 29-path graph one blocked Demand group cost 13 extra reads.
 All 112 primary predictions matched synthetic transport controls.
 No upstream code ran.
 
-Next, compare the current decision to keep a blocked group individual
-with reconsidering its remaining members after serving the triggering
-object alone. Reuse the same static orders. Check peak pending bytes,
-extra reads and pipe traffic against the frozen baseline. Keep the
-study offline. Preserve path permissions, the 256 KiB reply and
-pending limits, isolation, contracts, scheduling and grants.
+The [blocked group experiment](../../docs/development/reconsider-groups-evaluation.md)
+saved calls in 929 paired comparisons and tied in 975. All 112
+primary pairs matched disposable Git controls. The progressive reader
+increased peak pending payload in 457 comparisons. An additional
+three-group test raised the call count from five to seven when
+recovering one group displaced another. Keep this option off by default.
+
+Next, measure this regression on independently generated visits with
+three or more groups. Compare fixed and progressive admission with
+reserving capacity for another untouched group. Count regressions
+and lost savings on the generated cases and frozen orders separately.
+Keep the study offline. Preserve path permissions, the 256 KiB reply
+and pending limits, isolation, contracts, scheduling and grants.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

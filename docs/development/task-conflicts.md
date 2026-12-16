@@ -294,6 +294,13 @@ order changed which policy predicted the fewest reads. The replay
 uses only saved metadata. It adds no observed execution, contract
 outcome or conflict evidence to a task.
 
+The [blocked group experiment](reconsider-groups-evaluation.md)
+reconsidered the remaining objects after an individual read. The
+four packing policies all saved calls on the saved orders. An
+additional test shows that admitting one group can block another.
+This option stays off by default. Each visit keeps its own pending
+objects and no contract result is reused.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,
