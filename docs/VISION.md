@@ -28,8 +28,10 @@ of this service.
 A task could involve an architect, an implementer, a tester and a reviewer
 rather than one long coding conversation. These responsibilities needed to be
 reusable across projects without tying each role to one model or provider.
-That led to **Profile != Model**: the role expresses responsibilities;
-model/provider selection, execution and fallbacks belong to Hermes runtime policy.
+That led to **Profile != Model**. Profiles originally represented reusable
+roles; in the approved direction, a profile isolates a project and a temporary
+role expresses the responsibility. Model/provider selection, execution and
+fallbacks still belong to Hermes runtime policy.
 
 ```mermaid
 flowchart LR
@@ -103,8 +105,10 @@ It now consumes normalized analyzer providers, retaining capability and coverage
 limits rather than assuming all observed languages were analyzed. Native
 analysis is structural, not compiler-grade semantic truth.
 
-Impact v2 is next and not started. Effective scopes, concurrent-task conflicts
-and validated historical retrieval remain planned.
+The [implementation checkpoints](CURRENT_STATUS.md) record later deliveries of
+Impact v2, effective scope, conflict comparison and project questions using
+validated history. Those bounded deliveries do not establish automatic runtime
+enforcement or the full target described here.
 
 The direction is to provide:
 
@@ -118,6 +122,21 @@ The direction is to provide:
    without becoming their scheduler.
 5. **Project knowledge:** retain validated, project-scoped history and eventually
    expose a read-only Project Expert that checks it against current evidence.
+
+## A deterministic platform for projects
+
+The [approved direction](project-intelligence/03_TARGET_ARCHITECTURE.md#approved-direction--nex-arch-01)
+goes beyond collecting context for Hermes. Nexus should resolve ICM tasks, stages,
+dependencies and evidence across authorised repositories, and support resumption
+without an agent session or a model. Hermes is a consumer, not a dependency of
+the deterministic engine.
+
+Explicit module contracts should make it possible to extend analysis for the
+languages and frameworks found in an authorised project inventory. Incremental
+indexing, selective invalidation and context budgets per task and specialisation
+should reduce repeated work without weakening evidence. Repeatable installation
+and adoption should make that capability available to new projects. Nexus is the
+first proving ground; Faturas is a reference for later authorised validation.
 
 ## Complement Hermes, do not replace it
 

@@ -5,6 +5,8 @@
 
 
 This document extracts the final decisions that survived the architecture discussions.
+It also preserves the historical basis for later changes. For the current
+project-oriented direction, see [NEX-ARCH-01](03_TARGET_ARCHITECTURE.md#approved-direction--nex-arch-01).
 
 ## 1. `hermes-nexus` remains an external/shared tool
 
@@ -54,7 +56,9 @@ Hermes owns:
 
 ## 3. PROFILE != MODEL
 
-**DECISION**
+**HISTORICAL DESIGN.** Model selection still belongs to Hermes. The profile-as-role
+mapping below is superseded as product direction by the
+[project-oriented architecture](03_TARGET_ARCHITECTURE.md#approved-direction--nex-arch-01).
 
 A profile expresses role/capability.
 
@@ -86,7 +90,9 @@ A stage must not hard-code a provider such as OpenAI/Anthropic.
 
 ## 4. Agents are global by function, not duplicated per project
 
-**DECISION**
+**HISTORICAL DESIGN.** Reuse specialist responsibilities, not fixed specialist
+profiles, in the [approved direction](03_TARGET_ARCHITECTURE.md#approved-direction--nex-arch-01).
+This does not change installed profiles or release criteria.
 
 Do not create:
 
@@ -371,3 +377,6 @@ D-015 retrieval-first Project Expert
 ```
 
 If a decision changes, mark it `SUPERSEDED` rather than rewriting history silently.
+`D-004` and the profile-as-role mapping associated with `D-003` are superseded by
+the [approved direction](03_TARGET_ARCHITECTURE.md#approved-direction--nex-arch-01).
+The separation of profile and model in `D-003` still applies.

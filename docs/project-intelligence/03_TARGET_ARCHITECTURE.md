@@ -3,6 +3,99 @@
 > **Roundtable review v4:** REVISED — approved with refinements — 2026-09-17  
 > Companion review: `reviews/03_TARGET_ARCHITECTURE_ROUNDTABLE.md`
 
+## Approved direction — NEX-ARCH-01
+
+Approved in M4 as architectural direction only. This is not approval of a concrete
+mechanism, implementation, installation, test run or deployment.
+
+1. **ICM is the source of coordination.** Versioned project documents own task
+   intent, stages, dependencies and declared inputs. The engine resolves a task
+   by ID, checks evidence and derives readiness without conversation history.
+   Keep declared status, observed evidence, human approval and runtime state
+   distinct. An index is a rebuildable projection, not a second task system.
+2. **Project isolation and independent execution.** Nexus is a shared,
+   deterministic service independently usable without Hermes or AI models. A
+   Hermes profile isolates one logical project; Advanced Delegation supplies
+   temporary roles, not a fixed fleet of specialist profiles. Hermes owns model
+   selection, credentials, permissions, dispatch and runtime state. A
+   multi-repository workspace explicitly groups registered members without
+   merging their identities, revisions or worktrees. Neither a profile name nor
+   workspace membership grants data access or permission to write.
+3. **Modular extension.** Modules have explicit contracts and dependency
+   directions. Language and framework support enters through registered
+   extensions with versioned capabilities, evidence and coverage, not new
+   language-specific branches in the core. Inventory languages, frameworks and
+   required capabilities only in projects later authorised by the operator;
+   detection is not proof of coverage. Make installation and adoption repeatable
+   for new projects without creating a fleet of profiles or changing the default
+   deployment surface.
+4. **Adoption order.** Use Nexus itself first to prove cold, read-only task
+   resumption without Hermes or a model. Use Faturas as a real external reference
+   only within a separately authorised scope. Preserve the existing delivery
+   track and integration until equivalent behaviour and rollback have been
+   demonstrated.
+5. **Bounded context and safe reuse.** Set context budgets per task and temporary
+   specialisation; preserve provenance and incomplete/unknown states when the
+   budget is exhausted. Share verified observations within a request before
+   reusing derived data across requests. Aim for incremental indexing and
+   selective invalidation from explicit dependencies; rebuild or refuse when
+   freshness or authority cannot be shown. Measure calls, tokens, cost and
+   end-to-end time per accepted task before claiming savings.
+
+### Module boundaries — NEX-ARCH-02
+
+M4 accepted the direction and incremental migration, not implementation.
+The [target layout and migration map](modular-migration.md) elaborate these
+boundaries without introducing a new deployment unit.
+
+| Module | Responsibility and dependencies |
+| --- | --- |
+| Identity and access | Resolve registry members, revision and worktree from trusted observations; enforce the read boundary before collecting sources. |
+| ICM and task resumption | Read versioned declarations and check linked evidence; derive stage, dependencies, missing inputs and readiness from authorised observations. No dispatch. |
+| Snapshot analysis | Collect bounded sources and run registered language/framework extensions through the same evidence contract; report coverage by member and capability. |
+| Project intelligence | Compose context, impact, scope and conflict evidence from available observations. ICM enriches operations that can use it; missing ICM does not disable independent operations. Missing cross-repository evidence remains unknown; a scope is not a grant. |
+| Derived state and evidence | Maintain provenance and reusable indexes under revision, source and policy boundaries; never promote stale history or reuse approvals as cached authority. |
+| Interfaces and runtime adapters | Expose the service to local and external consumers. The Hermes adapter consumes evidence; model calls and execution remain outside the deterministic core. |
+
+The [ICM support levels and task-resumption contract](icm-task-resumption.md)
+define what can be asserted about observed ICM capabilities.
+
+### Automated boundary checks
+
+These are target rules for NEX-ARCH-05, not installed checks. NEX-ARCH-04 proves
+the resumption boundary in its own slice; the rest of the code converges one
+module at a time.
+
+| Rule | Condition to verify |
+| --- | --- |
+| Isolated ICM core | The resumption decision operates on authorised data. It cannot reach Context Pack, routes, concrete analyzers, Hermes, models, filesystem, processes or network, directly or transitively. Actual observation belongs at the read boundary. |
+| Independent identity and analysis | Identity/revision resolution does not import detectors or compilers. The selector and analysis contract do not import concrete producers; composition binds them. Producers do not import routes, runtime adapters or Intelligence use cases. |
+| One-way composition | Intelligence does not import HTTP or runtime adapters. Scope consumes Context/Impact contracts; Conflicts consumes Scope/Impact observations, without reverse edges. Optional inputs such as ICM do not become prerequisites for independent operations. Routes translate results; they do not supply decisions to the core. |
+| Transition without shortcuts | Reexports and `src/lib/` paths cannot hide forbidden dependencies. Do not introduce forbidden edges or cycles between modules. Record each legacy exception with origin, target, reason, owner and removal task; exceptions do not waive the rules for the new path. |
+
+Check resolved imports, reexports and identifiable loading edges, including
+literal dynamic imports. Unresolved loads in the protected area are not proof
+of no dependency. The automated check must fail with the import chain, rule
+and origin. Acceptance covers an allowed edge, a forbidden direct edge, a
+transitive edge through a reexport, a cycle and misuse of a legacy exception.
+Also verify independent behaviour without ICM: a missing import does not
+prove that property. Checker selection and CI wiring remain out of this M4.
+
+### Open decisions
+
+| Decision still open | What it gates |
+| --- | --- |
+| Client authentication, project/workspace binding, and member-level access policy | Shared multi-project exposure and the Hermes adapter; not the design of single-repository local resumption. |
+| Persisted task/receipt syntax, transport, storage and concrete observation mechanism | The logical resumption contract is approved. The first implementation still requires the NEX-ARCH-03 reference baseline and separate authorisation. |
+| Inventory scope and authorisation; extension registration, trust boundary and framework coverage priorities after inventory | Closing the extension contract and loading new extensions. |
+| Index storage, dependency keys, invalidation and context-budget defaults | Cross-request reuse and promotion of compact context; first prove equivalence and safe refusal. |
+| Architecture checker and CI wiring; benchmark fixtures, acceptance thresholds and permission to measure | Enforcing the boundaries and promoting optimisations on comparable evidence. |
+| Installation and migration mechanism, compatibility window and rollback | Adoption and any change of defaults. No concrete mechanism or Faturas access was approved in M4. |
+
+> **Historical design below:** retained from the earlier architecture baseline.
+> Its diagrams, profile model and then-current statuses are not the approved
+> direction above or a live capability inventory. See [Current status](../CURRENT_STATUS.md)
+> for dated implementation and operational evidence.
 
 ## Goal
 
