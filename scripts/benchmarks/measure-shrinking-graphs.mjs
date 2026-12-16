@@ -28,7 +28,7 @@ export function frozenCases() {
 
 // Observe actual process requests independently of the object cache.
 // Keep the partial stdout count on ENOBUFS, never the rejected bytes.
-function observedReader(f, arm, binding, graph) {
+export function observedReader(f, arm, binding, graph) {
   const digest = createHash("sha256");
   const errors = [];
   function record(dir, ids) {
@@ -56,7 +56,7 @@ function observedReader(f, arm, binding, graph) {
   } };
 }
 
-async function measure(f, item, expected, progress) {
+async function measure(f, item, expected, progress, schedule) {
   progress.phase = "reference";
   const { reference, trial, binding, graph } = await prepareShrinking(f, item);
   assert.deepEqual(reference, expected);
@@ -68,9 +68,9 @@ async function measure(f, item, expected, progress) {
     return sample;
   }
   progress.phase = "warm-up";
-  for (const arm of orders[0]) await run(arm);
+  for (const arm of schedule[0]) await run(arm);
   progress.phase = "measurement";
-  for (const order of orders) {
+  for (const order of schedule) {
     const round = [];
     rounds.push(round);
     for (const arm of order) round.push(await run(arm));
@@ -78,8 +78,7 @@ async function measure(f, item, expected, progress) {
   return { id: item.id, rounds };
 }
 
-if (process.argv[1] === import.meta.filename) {
-  const [directory, order] = process.argv.slice(2);
+export async function measureGraphs([directory, order], schedule) {
   assert.ok(directory && ["forward", "reverse"].includes(order));
   const environment = { git: execFileSync("git", ["--version"], { encoding: "utf8" }).trim(),
     node: process.version, v8: process.versions.v8, platform: process.platform, arch: process.arch };
@@ -87,9 +86,11 @@ if (process.argv[1] === import.meta.filename) {
   const cases = frozenCases();
   for (const { item, reference } of order === "forward" ? cases : cases.reverse()) {
     const ok = await captureProject(session, item.id, (progress) =>
-      inRepository(resolve(directory), item, (f) => measure(f, item, reference, progress)));
+      inRepository(resolve(directory), item, (f) => measure(f, item, reference, progress, schedule)));
     if (!ok) break;
   }
   console.log(JSON.stringify(session));
   if (session.failure) process.exitCode = 1;
 }
+
+if (process.argv[1] === import.meta.filename) await measureGraphs(process.argv.slice(2), orders);

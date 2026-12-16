@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { isUtf8 } from "node:buffer";
 import { batchObjects, batchOutputBytes } from "../../tests/helpers/git-fixture.js";
+import { sizedGroups, sizedListing } from "./contract-sized-blobs.mjs";
 import { parseListing } from "./contract-tree-reader.mjs";
 import { blobId } from "./select-merge-checks.mjs";
 
@@ -28,7 +29,7 @@ export function decodeBlobs(ids, raw) {
   return offset === raw.length ? blobs : null;
 }
 
-export const widths = { single: 1, four: 4, batch: 24, cut: 24, trim: 24 };
+export const widths = { single: 1, four: 4, batch: 24, cut: 24, trim: 24, sized: 24 };
 
 // Wrap only the fixture calls made on cache misses. The existing reader
 // still checks each requested object and owns the per-clone byte cache.
@@ -39,6 +40,9 @@ export function blobTransport(f, arm) {
     rejected: 0, fallback: 0, exact: 0, exactBytes: 0, served: 0, servedBytes: 0,
     unused: 0, unusedBytes: 0, batchNs: 0, exactNs: 0 };
   const seen = new Map();
+  const sizing = arm === "sized" ? { calls: 0, bytes: 0, invalid: 0, splits: 0,
+    planned: [], mismatches: 0, blocked: 0 } : null;
+  if (sizing) stats.sizing = sizing;
   // Only this task can stop grouping, and only in the affected clone.
   const suspended = arm === "trim" ? new Set() : null;
   if (suspended) stats.individualVisits = 0;
@@ -53,14 +57,43 @@ export function blobTransport(f, arm) {
 
   function listPaths(tree, names, dir = f.repo) {
     close();
-    const raw = f.listPaths(tree, names, dir);
+    let raw, lengths;
+    if (sizing) {
+      sizing.calls++;
+      let long;
+      try {
+        long = f.listPaths(tree, names, dir, true);
+      } catch (error) {
+        sizing.invalid++;
+        if (Buffer.isBuffer(error.stdout)) sizing.bytes += error.stdout.length;
+        throw error;
+      }
+      if (Buffer.isBuffer(long)) sizing.bytes += long.length;
+      const listing = sizedListing(long, names);
+      if (!listing) {
+        sizing.invalid++;
+        return null;
+      }
+      ({ raw, lengths } = listing);
+    } else {
+      raw = f.listPaths(tree, names, dir);
+    }
     const entries = parseListing(raw, names[0].split("/")[0], () => {});
     if (!entries || [...entries.keys()].some((p) => !names.includes(p))) return raw;
     const ids = [...new Set([...entries.values()].map((line) => line.slice(12, 52)))]
       .filter((id) => !seen.get(dir)?.has(id));
     const sizes = Array(ids.length).fill(null);
     stats.layout.push(sizes);
-    active = { dir, pending: new Map(), bytes: 0, groups: new Map(), failed: false };
+    active = { dir, pending: new Map(), bytes: 0, groups: new Map(), failed: false, lengths };
+    if (sizing) {
+      const { groups, splits } = sizedGroups(ids, lengths);
+      sizing.splits += splits;
+      let index = 0;
+      for (const group of groups) {
+        for (const id of group.ids) active.groups.set(id, { group, sizes, index: index++ });
+      }
+      return raw;
+    }
     const step = suspended?.has(dir) ? 1 : width;
     if (suspended && step === 1) stats.individualVisits++;
     for (let i = 0; i < ids.length; i += step) {
@@ -73,6 +106,7 @@ export function blobTransport(f, arm) {
   function request(group) {
     group.attempted = true;
     const { ids } = group;
+    if (sizing) sizing.planned.push(group.bytes);
     stats.groups.push(ids.length);
     stats.sent += 41 * ids.length;
     const start = now();
@@ -93,6 +127,10 @@ export function blobTransport(f, arm) {
     }
     const blobs = decodeBlobs(ids, raw);
     if (!blobs) return false;
+    if (sizing && ids.some((id) => blobs.get(id).length !== active.lengths.get(id))) {
+      sizing.mismatches++;
+      return false;
+    }
     let size = 0;
     for (const bytes of blobs.values()) size += bytes.length;
     if (active.bytes + size > batchOutputBytes) return false;
@@ -105,10 +143,15 @@ export function blobTransport(f, arm) {
     if (active && active.dir !== dir) close();
     const slot = active?.groups.get(id);
     const group = slot?.group;
-    if (group && group.ids.length > 1 && !group.attempted && !request(group)) {
-      group.failed = true;
-      active.failed = true;
-      stats.rejected++;
+    if (group && group.ids.length > 1 && !group.attempted) {
+      if (sizing && active.bytes + group.payload > batchOutputBytes) {
+        group.attempted = true;
+        sizing.blocked++;
+      } else if (!request(group)) {
+        group.failed = true;
+        active.failed = true;
+        stats.rejected++;
+      }
     }
     let bytes = active?.pending.get(id);
     if (bytes) {

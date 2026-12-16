@@ -36,14 +36,14 @@ export function gitFixture(t, { committed = true } = {}) {
       maxBuffer: listingBudget(probe)
     });
   };
-  const listPaths = (tree, names, cwd = repo) => {
+  const listPaths = (tree, names, cwd = repo, sizes = false) => {
     if (!/^[0-9a-f]{40}$/.test(tree) || !Array.isArray(names) || !names.length || names.length > 96 ||
         names.some((name) => typeof name !== "string" || name.length > 256 ||
           !/^(?:src|source)\/(?:internal\/)?[a-zA-Z0-9_-]+\.js$/.test(name)) ||
         new Set(names).size !== names.length || names.reduce((n, name) => n + name.length + 1, 0) > 16384) {
       throw Error("Invalid literal module paths");
     }
-    return execFileSync("git", ["--literal-pathspecs", "ls-tree", "-z", "--full-tree", tree, "--", ...names], {
+    return execFileSync("git", ["--literal-pathspecs", "ls-tree", sizes ? "-lz" : "-z", "--full-tree", tree, "--", ...names], {
       cwd, env, stdio: ["ignore", "pipe", "pipe"], timeout: 10000, maxBuffer: treeListingBytes
     });
   };
