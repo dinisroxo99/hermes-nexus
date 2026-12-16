@@ -1,6 +1,6 @@
 # NEX-ARCH-05 — Fronteiras e baseline determinística
 
-- **Estado:** proposta na etapa [02 — Plano](../../docs/workflows/icm/02-plano/CONTEXT.md); sem implementação, medições ou testes desta tarefa. [Contrato M5 proposto](../execucoes/NEX-ARCH-05.md).
+- **Estado:** [03 — Implementação](../../docs/workflows/icm/03-implementacao/CONTEXT.md), corte A bloqueado; ver [checkpoint](#checkpoint-m5). O operador aprovou o [contrato M5](../execucoes/NEX-ARCH-05.md) em `24b9cca`.
 - **Dependência satisfeita:** [NEX-ARCH-04 aceite](NEX-ARCH-04.md#aceitação-do-operador) em `e134e2d2b49d72431fd9ccd4f74ab9b53d0b1fce`. As suas falhas de suite são evidência histórica, não um resultado da NEX-ARCH-05.
 - **Fontes:** [fronteiras aprovadas](../../docs/project-intelligence/03_TARGET_ARCHITECTURE.md#automated-boundary-checks), [migração modular](../../docs/project-intelligence/modular-migration.md#mapa-de-migração) e [protocolo de baseline](../../docs/project-intelligence/modular-migration.md#baselines-antes-de-otimizar). Não mudar essas decisões neste corte.
 
@@ -35,4 +35,11 @@ A eventual exceção de transição requer **origem, alvo, regra, razão, dono e
 
 Se houver regressão, retirar primeiro a ligação nova ao CI, depois reverter a extração mantendo os exports legados e, por fim, retirar o verificador/política se forem o corte afetado. Preservar a baseline como evidência histórica. Nenhuma reversão implica executar Git mutável sem autorização. Não há migração de dados, publicação, otimização, rollout ou arranque das NEX-ARCH-06/07.
 
-A base que contém a entrega aceite foi observada em `main` (`e134e2d`). Confirmar o SHA de execução depois dos microcommits documentais; a eventual diferença não pode ocultar alterações de código, fixtures, políticas ou ambiente. Decisões de execução pendentes constam apenas do [contrato M5](../execucoes/NEX-ARCH-05.md#decisões-e-aprovação-pendentes).
+A base que contém a entrega aceite foi observada em `main` (`e134e2d`). Confirmar o SHA de execução depois dos microcommits documentais; a eventual diferença não pode ocultar alterações de código, fixtures, políticas ou ambiente.
+
+## Checkpoint M5
+
+- **Revisão:** `24b9ccae9d42ce46108756307e9426e19160e05e`; os commits desde `e134e2d` só alteram documentação. Foram preservados os finais de linha existentes no checkout WSL.
+- **Evidência do corte A:** os dois commits históricos estão disponíveis localmente. Na sandbox offline, a seleção focada passou **121/121** e a regressão nova de Context sem documentos ICM passou **1/1** sobre a produção de base. `npm test -- --test-reporter=tap` devolveu saída `1` (**1723 passaram, 69 falharam, 18 ignorados** de 1810). Este é o controlo local para comparar o candidato, distinto das 82 falhas históricas da NEX-ARCH-04.
+- **Bloqueio:** `src/icm/stage-declaration.js:1,18` usa `yaml@2.9.1`. No módulo instalado, o percurso de `parseDocument` chega a `dist/parse/parser.js:178–179` e `dist/compose/composer.js:139–140`, que leem variáveis de ambiente e podem emitir conteúdo do documento na consola. A evidência é estática; não se ativaram as flags nem se observou fuga. Uma exceção silenciosa não provaria a fronteira.
+- **Próxima ação:** o operador decidir como tratar a fronteira de parsing, preservando a gramática e impedindo essa saída. Não houve medição de baseline, alterações à produção, integração do CI nem parecer independente de implementação. Recibos locais em `.icm-runs/nex-arch-05/status.md`.
