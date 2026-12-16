@@ -226,10 +226,19 @@ already fit. All 17,280 timed outcomes and 810 control outcomes
 matched. Sized still discarded 293,722 bytes per task on Ramda with
 132 KiB of padding per file.
 
-Next, compare Sized with reading large objects individually on demand
-while grouping smaller objects. Measure unused payload, total bytes,
-physical calls and time on both shrinking and unchanged graphs.
-Charge metadata, validation and retries. Keep the 256 KiB output limit,
+The [on-demand read study](../../docs/development/demand-blobs-evaluation.md)
+reduced pipe traffic by 14.3% on d3-array and 30.9% on Ramda in the
+largest shrinking cases. Demand added two calls per task and took more
+time than Sized in both processes. All 34,560 timed results matched.
+Moving the large files into the middle of the Ramda listing caused
+three pending payload blocks per Sized task. After correcting replay,
+Demand used 19 versus 43 calls with a dropped import and 21 versus 54
+with all imports retained. This diagnostic did not measure speed.
+
+Next, time matched cases with large objects at the ends and in the
+interior of the listing on shrinking and unchanged graphs. Count
+blocked groups, unused payload, total bytes and calls. Charge metadata,
+validation and retries. Preserve the 256 KiB output and pending limits,
 clone and task isolation, fresh VMs, independent contracts, textual
 oracle, scheduling and grants. Keep the study offline.
 
