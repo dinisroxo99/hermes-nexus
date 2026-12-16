@@ -8,6 +8,45 @@ import { distribution } from "./timing-statistics.mjs";
 
 const widths = { single: 1, four: 4, batch: 24, trim: 24 };
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+const large = ([, n]) => n >= 65536;
+
+// Reuse the reference partition for independent admission checks.
+export function predictedGroups(fresh, arm, step, sized) {
+  assert.ok(Number.isInteger(step) && step > 0);
+  let splits = 0;
+  const groups = new Map();
+  let queue = fresh;
+  if (arm === "ends") {
+    // Stable rank from the independent object lengths. Keep a lone
+    // large object in its original slot, including on later visits.
+    const big = fresh.filter(large);
+    if (big.length > 1) {
+      const rank = (entry) => entry === big[0] ? -1 : entry === big.at(-1) ? 1 : 0;
+      queue = [...fresh].sort((a, b) => rank(a) - rank(b));
+    }
+  }
+  if (arm === "demand") {
+    queue = fresh.filter((entry) => !large(entry));
+    for (const entry of fresh.filter(large)) groups.set(entry, [entry]);
+  }
+  for (let i = 0; i < queue.length;) {
+    // Start with a full-width prefix and shorten it against the
+    // independent reference, without trusting the measured planner.
+    const group = queue.slice(i, i + step);
+    if (arm === "fence") {
+      const stop = group.findIndex(large);
+      if (stop >= 0) group.length = Math.max(1, stop);
+    }
+    if (sized) {
+      const before = group.length;
+      while (group.length > 1 && sum(group.map(([, n]) => n + 48 + String(n).length)) > 262144) group.pop();
+      if (group.length < before) splits++;
+    }
+    for (const entry of group) groups.set(entry, group);
+    i += group.length;
+  }
+  return { groups, splits };
+}
 
 // Reconstruct each process request from an exact, untimed import trace.
 // Only demanded objects enter the model's per-clone store. A prefetched
@@ -35,38 +74,8 @@ export function predictGraphRequests(ref, arm, width) {
     const step = disabled.has(clone) ? 1 : width;
     if (disabled.has(clone)) t.individualVisits++;
     t.layout.push(fresh.map((entry) => used.has(entry) ? entry[1] : null));
-    const groups = new Map();
-    const large = ([, n]) => n >= 65536;
-    let queue = fresh;
-    if (arm === "ends") {
-      // Stable rank from the independent object lengths. Keep a lone
-      // large object in its original slot, including on later visits.
-      const big = fresh.filter(large);
-      if (big.length > 1) {
-        const rank = (entry) => entry === big[0] ? -1 : entry === big.at(-1) ? 1 : 0;
-        queue = [...fresh].sort((a, b) => rank(a) - rank(b));
-      }
-    }
-    if (arm === "demand") {
-      queue = fresh.filter((entry) => !large(entry));
-      for (const entry of fresh.filter(large)) groups.set(entry, [entry]);
-    }
-    for (let i = 0; i < queue.length;) {
-      // Start with a full-width prefix and shorten it against the
-      // independent reference, without trusting the measured planner.
-      const group = queue.slice(i, i + step);
-      if (arm === "fence") {
-        const stop = group.findIndex(large);
-        if (stop >= 0) group.length = Math.max(1, stop);
-      }
-      if (t.sizing) {
-        const before = group.length;
-        while (group.length > 1 && sum(group.map(([, n]) => n + 48 + String(n).length)) > 262144) group.pop();
-        if (group.length < before) t.sizing.splits++;
-      }
-      for (const entry of group) groups.set(entry, group);
-      i += group.length;
-    }
+    const { groups, splits } = predictedGroups(fresh, arm, step, Boolean(t.sizing));
+    if (t.sizing) t.sizing.splits += splits;
     const record = (ids) => digest.update(JSON.stringify([clone, ids]) + "\n");
     const attempted = new Set(), blocked = new Set(), pending = new Set();
     requested += needed.length;
