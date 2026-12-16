@@ -29,7 +29,8 @@ export function decodeBlobs(ids, raw) {
   return offset === raw.length ? blobs : null;
 }
 
-export const widths = { single: 1, four: 4, batch: 24, cut: 24, trim: 24, sized: 24, fence: 24, demand: 24 };
+export const widths = { single: 1, four: 4, batch: 24, cut: 24, trim: 24,
+  sized: 24, fence: 24, demand: 24, ends: 24 };
 
 // Wrap only the fixture calls made on cache misses. The existing reader
 // still checks each requested object and owns the per-clone byte cache.
@@ -40,7 +41,7 @@ export function blobTransport(f, arm) {
     rejected: 0, fallback: 0, exact: 0, exactBytes: 0, served: 0, servedBytes: 0,
     unused: 0, unusedBytes: 0, batchNs: 0, exactNs: 0 };
   const seen = new Map();
-  const sizing = ["sized", "fence", "demand"].includes(arm) ? { calls: 0, bytes: 0, invalid: 0, splits: 0,
+  const sizing = ["sized", "fence", "demand", "ends"].includes(arm) ? { calls: 0, bytes: 0, invalid: 0, splits: 0,
     planned: [], mismatches: 0, blocked: 0 } : null;
   if (sizing) stats.sizing = sizing;
   // Only this task can stop grouping, and only in the affected clone.
@@ -88,7 +89,7 @@ export function blobTransport(f, arm) {
     if (sizing) {
       const { groups, splits } = sizedGroups(ids, lengths, arm);
       sizing.splits += splits;
-      // Demand may group non-adjacent objects. Keep the original
+      // Demand and Ends may group non-adjacent objects. Keep the original
       // listing order in the evidence even for skipped singletons.
       const positions = new Map(ids.map((id, i) => [id, i]));
       for (const group of groups) {

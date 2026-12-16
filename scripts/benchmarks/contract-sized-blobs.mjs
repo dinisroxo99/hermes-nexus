@@ -22,12 +22,24 @@ export function sizedListing(raw, names) {
   return missing.size ? null : { raw: Buffer.from(records.join("")), lengths };
 }
 
+// Only the packing order changes. Keep the original path and evidence
+// order, and do not infer future demand from an earlier contract run.
+function moveLargeToEnds(ids, lengths) {
+  const large = (id) => lengths.get(id) >= batchOutputBytes / 4;
+  const first = ids.findIndex(large);
+  const last = ids.findLastIndex(large);
+  if (first === last || (first === 0 && last === ids.length - 1)) return ids;
+  const middle = ids.filter((_, i) => i !== first && i !== last);
+  return [ids[first], ...middle, ids[last]];
+}
+
 // The default batch header is "<sha1> blob <size>\n". Git emits one
 // more LF after each payload, even when the file ends in a newline.
 export function sizedGroups(ids, lengths, arm = "sized") {
   const groups = [];
   let splits = 0, group;
-  for (const id of ids) {
+  const order = arm === "ends" ? moveLargeToEnds(ids, lengths) : ids;
+  for (const id of order) {
     const size = lengths.get(id);
     const bytes = Buffer.byteLength(id + " blob " + size + "\n") + size + 1;
     if ((arm === "demand" || arm === "fence") && size >= batchOutputBytes / 4) {
