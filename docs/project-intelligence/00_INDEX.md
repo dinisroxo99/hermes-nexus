@@ -12,7 +12,8 @@ For the public story, begin with [Vision](../VISION.md) and [Concepts](../CONCEP
 commit-pinned [current status](../CURRENT_STATUS.md) for the public capability
 snapshot, then check the source and relevant contract. Steps 1, 2 and 2.5 are
 complete. Optional snapshot-only Serena/Python semantic execution is implemented
-and verified with real Docker tests. Step 3 — Impact v2 is **NOT STARTED**.
+and verified with real Docker tests at its recorded checkpoint. For subsequent
+Impact v2, scope and conflict checkpoints, use [Current status](../CURRENT_STATUS.md).
 
 For implementation, follow [AGENTS.md](../../AGENTS.md): read its active
 implementation plan first, then current state, decisions, target architecture
@@ -27,18 +28,20 @@ are an audit trail, not required context for normal implementation work.
 
 1. [Current-state checkpoints](01_CURRENT_STATE.md) — revision-specific evidence;
    historical records below a checkpoint do not become current facts.
-2. [Architecture decisions](02_DECISIONS_FROM_CHATS.md) — responsibility boundaries
-   and accepted design principles.
-3. [Target architecture](03_TARGET_ARCHITECTURE.md) — the intended system.
+2. [Architecture decisions from conversations](02_DECISIONS_FROM_CHATS.md) —
+   historical decision record and pointers to superseding decisions.
+3. [Target architecture](03_TARGET_ARCHITECTURE.md#approved-direction--nex-arch-01) —
+   approved project-oriented direction and open decisions; not a delivery claim.
 4. [ICM and Context Pack](04_ICM_AND_CONTEXT_PACK.md) — implemented Step 2 contract,
-   additive Step 2.5 provider metadata and longer-term designs.
+    additive Step 2.5 provider metadata and longer-term designs.
+4a. [Optional ICM and task resumption by ID](icm-task-resumption.md) — support
+    levels and approved logical contract; implementation not authorised.
 5. [Hermes integration](05_HERMES_INTEGRATION.md) — client/guard boundary.
 6. [Scope, impact and conflicts](06_SCOPE_IMPACT_CONFLICTS.md) — planned coordination
    semantics: WRITE / RESERVED / WATCH / IMPACT. Historical target design;
-   the current Step 4 entry contract is item 6a.
-6a. [Step 4 entry contract](38_STEP4_ENTRY_CONTRACT.md) — PREPARED / NOT
-   IMPLEMENTED Effective Task Scope first-slice contract
-   (`effective-task-scope-v2`). Code is not started.
+   the original Step 4 entry contract is item 6a.
+6a. [Step 4 entry contract](38_STEP4_ENTRY_CONTRACT.md) — historical first-slice
+   Effective Task Scope contract; see Current status for subsequent deliveries.
 7. [Memory and Project Expert](07_MEMORY_HONCHO_AND_PROJECT_EXPERT.md) — separate
    current project evidence, experiential memory and a future read-only expert.
 8. [Observability and learning](08_OBSERVABILITY_AND_LEARNING.md) — target telemetry
@@ -72,7 +75,9 @@ are an audit trail, not required context for normal implementation work.
   runtime policy; this service supplies project evidence, not model execution.
 - [Deployment and operations](23_24_7_DEPLOYMENT_AND_OPERATIONS.md).
 - [External component reuse](24_EXTERNAL_COMPONENT_REUSE_MATRIX.md).
-- [Current-to-target migration](25_CURRENT_TO_TARGET_MIGRATION.md).
+- [NEX-ARCH-02 modular migration](modular-migration.md) — target layout, baseline
+  protocol and proposed tasks; [earlier migration design](25_CURRENT_TO_TARGET_MIGRATION.md)
+  retained as historical context for this work.
 - [Project Expert data pipeline](26_PROJECT_EXPERT_DATA_PIPELINE.md).
 - [Design memory and idea lifecycle](27_DESIGN_MEMORY_AND_IDEA_LIFECYCLE.md).
 - [Knowledge precedence and drift](28_KNOWLEDGE_PRECEDENCE_AND_DRIFT.md).

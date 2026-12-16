@@ -10,7 +10,9 @@ ICM provides a human-readable, versionable process layer.
 
 Project Intelligence provides machine-derived knowledge of the current codebase.
 
-The Context Pack joins both.
+The Context Pack can join both. ICM is optional: see the proposed
+[support levels and standalone task resumption](icm-task-resumption.md).
+The implemented Context Pack contract below is not a task-ID resolver.
 
 ## Implemented Step 2 contract
 
