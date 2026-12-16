@@ -235,12 +235,19 @@ three pending payload blocks per Sized task. After correcting replay,
 Demand used 19 versus 43 calls with a dropped import and 21 versus 54
 with all imports retained. This diagnostic did not measure speed.
 
-Next, time matched cases with large objects at the ends and in the
-interior of the listing on shrinking and unchanged graphs. Count
-blocked groups, unused payload, total bytes and calls. Charge metadata,
-validation and retries. Preserve the 256 KiB output and pending limits,
-clone and task isolation, fresh VMs, independent contracts, textual
-oracle, scheduling and grants. Keep the study offline.
+The [object position study](../../docs/development/blob-position-evaluation.md)
+matched all 34,560 timed results. Ends prevented three blocked groups
+and saved 39.5–44.1% against Sized in the two primary Ramda cases.
+There was no repeatable win at 96 KiB or with large objects already
+at the ends. None of the 419 regular JavaScript source files across
+the two unpadded public revisions reached the 64 KiB cutoff.
+
+Next, check additional public revisions for naturally large objects
+that occur together on reachable import paths. Record exclusions and
+eligible graphs before timing contracts. Keep source discovery
+read-only and separate from execution. Preserve the 256 KiB output
+and pending limits, clone and task isolation, fresh VMs, independent
+contracts, textual oracle, scheduling and grants. Keep the study offline.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

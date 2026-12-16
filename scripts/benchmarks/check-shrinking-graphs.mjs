@@ -19,7 +19,7 @@ export function predictGraphRequests(ref, arm, width) {
     rejected: 0, fallback: 0, exact: 0, exactBytes: 0, served: 0, servedBytes: 0,
     unused: 0, unusedBytes: 0 };
   if (arm === "trim") t.individualVisits = 0;
-  if (["sized", "fence", "demand"].includes(arm)) {
+  if (["sized", "fence", "demand", "ends"].includes(arm)) {
     const bytes = 5 * sum(ref.graph.paths.map((name) => Buffer.byteLength(name) + 62));
     t.sizing = { calls: 5, bytes, invalid: 0, splits: 0, planned: [], mismatches: 0, blocked: 0 };
   }
@@ -35,8 +35,18 @@ export function predictGraphRequests(ref, arm, width) {
     t.layout.push(fresh.map((entry) => used.has(entry) ? entry[1] : null));
     const groups = new Map();
     const large = ([, n]) => n >= 65536;
-    const queue = arm === "demand" ? fresh.filter((entry) => !large(entry)) : fresh;
+    let queue = fresh;
+    if (arm === "ends") {
+      // Stable rank from the independent object lengths. Keep a lone
+      // large object in its original slot, including on later visits.
+      const big = fresh.filter(large);
+      if (big.length > 1) {
+        const rank = (entry) => entry === big[0] ? -1 : entry === big.at(-1) ? 1 : 0;
+        queue = [...fresh].sort((a, b) => rank(a) - rank(b));
+      }
+    }
     if (arm === "demand") {
+      queue = fresh.filter((entry) => !large(entry));
       for (const entry of fresh.filter(large)) groups.set(entry, [entry]);
     }
     for (let i = 0; i < queue.length;) {

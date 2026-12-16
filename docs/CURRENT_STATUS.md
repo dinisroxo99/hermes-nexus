@@ -35,6 +35,16 @@ still count.
 
 ## Development checkpoint 2026-12-16
 
+The [object position study](development/blob-position-evaluation.md)
+timed the two Ramda cases where pending bytes blocked three groups.
+Reordering the two large objects before grouping reduced time by
+39.5–44.1% against listing order. All 34,560 timed results matched.
+The timing benefit did not repeat with smaller files or with large
+objects already at the ends. None of the 419 original JavaScript
+files in the two pinned source trees reached the 64 KiB cutoff.
+Keep the reader offline and check whether other public projects
+have eligible import graphs without padding.
+
 The [on-demand read study](development/demand-blobs-evaluation.md)
 cut Git pipe traffic by 14.3% on d3-array and 30.9% on Ramda in
 the largest shrinking cases. It added two calls per task and took
