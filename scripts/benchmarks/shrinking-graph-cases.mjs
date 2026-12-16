@@ -40,12 +40,15 @@ function edits(f, item) {
     assert.ok(comparator.startsWith("export default function ascending("));
     return {
       left: [api, "let minIndex = -1;", "let minIndex = 0;"],
-      right: [caller, 'import ascending from "./ascending.js";', comparator.slice("export default ".length)]
+      right: [caller, 'import ascending from "./ascending.js";', item.retain
+        ? 'import compareValues from "./ascending.js";\nconst ascending = compareValues;'
+        : comparator.slice("export default ".length)]
     };
   }
   return {
-    left: [api, "import sum from './sum.js';",
-      "function sum(xs) { return Array.prototype.reduce.call(xs, (total, x) => total + Number(x), 0); }"],
+    left: [api, "import sum from './sum.js';", item.retain
+      ? "import sumValues from './sum.js';\nconst sum = sumValues;"
+      : "function sum(xs) { return Array.prototype.reduce.call(xs, (total, x) => total + Number(x), 0); }"],
     right: [caller, ".slice(idx, idx + width)", ".slice(idx, idx + 1)"]
   };
 }
@@ -106,7 +109,7 @@ export async function prepareShrinking(f, item) {
   const { id, project, suite } = item;
   // Read the original function before adding inert comments.
   const changes = edits(f, item);
-  const revision = pad(f, item);
+  const revision = pad(f, item.retain ? { ...item, id: item.baseId } : item);
   const [pair] = prepareCases(f, { edits: changes, pairs: [[id, "direct-import", ["left"], ["right"]]] });
   const drafts = createDrafts(f, pair);
   const observed = [drafts.left, drafts.right].map((oid) => observeDraft(f, drafts.dir, oid));
@@ -122,7 +125,7 @@ export async function prepareShrinking(f, item) {
 
 export function verifyShrinking(item, ref) {
   const d3 = item.project === "d3-array";
-  const n = d3 ? 3 : 18, small = d3 ? 2 : 4;
+  const n = d3 ? 3 : 18, small = item.retain ? n : (d3 ? 2 : 4);
   assert.equal(ref.id, item.id);
   assert.equal(ref.parent, item.revision);
   assert.equal(ref.kib, item.kib);
