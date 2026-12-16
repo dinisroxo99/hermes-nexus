@@ -15,13 +15,15 @@ const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 export function predictGraphRequests(ref, arm, width) {
   const digest = createHash("sha256");
   const stores = new Map(), disabled = new Set(), failures = [];
+  const pressure = { triggers: [], individual: 0, peak: 0 };
   const t = { width, layout: [], groups: [], sent: 0, received: 0, removed: 0,
     rejected: 0, fallback: 0, exact: 0, exactBytes: 0, served: 0, servedBytes: 0,
     unused: 0, unusedBytes: 0 };
   if (arm === "trim") t.individualVisits = 0;
   if (["sized", "fence", "demand", "ends"].includes(arm)) {
-    const bytes = 5 * sum(ref.graph.paths.map((name) => Buffer.byteLength(name) + 62));
-    t.sizing = { calls: 5, bytes, invalid: 0, splits: 0, planned: [], mismatches: 0, blocked: 0 };
+    const calls = ref.visits.length;
+    const bytes = calls * sum(ref.graph.paths.map((name) => Buffer.byteLength(name) + 62));
+    t.sizing = { calls, bytes, invalid: 0, splits: 0, planned: [], mismatches: 0, blocked: 0 };
   }
   let requested = 0;
   for (const { clone, objects, demand } of ref.visits) {
@@ -82,6 +84,7 @@ export function predictGraphRequests(ref, arm, width) {
         attempted.add(group);
         blocked.add(group);
         t.sizing.blocked++;
+        pressure.triggers.push(id);
       }
       if (group.length > 1 && !attempted.has(group)) {
         if (arm === "fence" || arm === "demand") assert.ok(!group.some(large));
@@ -99,7 +102,10 @@ export function predictGraphRequests(ref, arm, width) {
           if (arm === "trim") disabled.add(clone);
         } else {
           t.received += size;
-          if (t.sizing) for (const member of group) pending.add(member);
+          if (t.sizing) {
+            for (const member of group) pending.add(member);
+            pressure.peak = Math.max(pressure.peak, sum([...pending].map(([, n]) => n)));
+          }
           const unused = group.filter((member) => !used.has(member));
           t.unused += unused.length;
           t.unusedBytes += sum(unused.map(([, n]) => n));
@@ -108,6 +114,7 @@ export function predictGraphRequests(ref, arm, width) {
       }
       if (group.length === 1 || size > 262144 || blocked.has(group)) {
         record([id]);
+        if (blocked.has(group)) pressure.individual++;
         t.fallback += Number(group.length > 1 && !blocked.has(group));
         t.exact++;
         t.exactBytes += length;
@@ -118,7 +125,7 @@ export function predictGraphRequests(ref, arm, width) {
       }
     }
   }
-  return { t, requests: digest.digest("hex"), requested, failures };
+  return { t, requests: digest.digest("hex"), requested, failures, pressure };
 }
 
 function check(ref, arm, prediction, s, includeListings) {
