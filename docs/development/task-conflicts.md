@@ -239,6 +239,13 @@ mixed control it recovered those 68 calls. Each task discarded the
 list after use. New imports still required exact queries. No change
 was made to conflict scoring or scheduling.
 
+The [confirmed overflow study](confirmed-paths-evaluation.md) reused
+the base paths across tasks only after a complete overflow and a
+successful batch. A failed check against the reference forced the
+retry to collect paths again. This reduced the first Ramda task from
+105 to 86 Git calls. Neither library met the timing threshold for
+five alternating tasks against the previous adaptive reader.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

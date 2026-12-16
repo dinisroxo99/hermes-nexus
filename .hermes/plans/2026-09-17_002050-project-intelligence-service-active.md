@@ -2,8 +2,8 @@
 
 ## Current checkpoint
 
-On 2026-12-15 the active slice is Step 9, paired evaluation on real repositories.
-See the [current evidence and gaps](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-12-15)
+On 2026-12-16 the active slice is Step 9, paired evaluation on real repositories.
+See the [current evidence and gaps](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-12-16)
 and [paired results](../../docs/development/paired-repository-results.md). The initial scope covers
 30 dependency and test-selection questions on two revisions, a five-question Hermes subset,
 an opt-in static import brief and explicit ICM context selection. Preserve the earlier fixture
@@ -198,12 +198,19 @@ recovered the 68 calls lost in the mixed Ramda control. The comparison
 with two reusable lists missed the threshold. All 86,400 timed contract
 outcomes matched.
 
-Next, compare collecting paths during the first exact base visit after
-a complete validated overflow with paying for separate discovery.
-Measure cold and alternating tasks, including changed imports. Keep
-interrupted probes inconclusive. Charge all validation, discovery and
-exact fallback. Preserve independent reads, VMs and verdicts, the
-textual oracle, scheduling and grants. Keep the experiment offline.
+The [confirmed overflow study](../../docs/development/confirmed-paths-evaluation.md)
+collected paths during contract execution and admitted them after
+successful grading. At 73,728 bytes the first Ramda task won 15 of 16
+comparisons against separate discovery. Neither library met the
+five-task threshold. All 86,400 outcomes matched. Ramda still spent
+44.3–44.7% of the last three tasks reading blobs.
+
+Next, compare bounded Git batch reads with individual blob reads
+within a single clone and task. Measure startup, transferred bytes,
+unrequested data and exact fallback, including truncated replies and
+changed imports. Verify object type, length, digest, ordered evidence
+and all outcomes. Preserve fresh VMs, independent contracts, the
+textual oracle, scheduling and grants. Keep the study offline.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated
