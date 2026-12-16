@@ -32,8 +32,16 @@ approved the [logical contract](../../docs/project-intelligence/icm-task-resumpt
 accepted the commit-only verified reference (`b299cc82`).
 [NEX-ARCH-04](../../coordenacao/tarefas/NEX-ARCH-04.md#aceitação-do-operador) is
 implemented and formally accepted at `e134e2d`, with 82 baseline suite failures
-retained on record. Follow the [coordination status](../../coordenacao/STATUS.md)
-for successor plans and separate execution gates.
+retained on record.
+[NEX-ARCH-05](../../coordenacao/tarefas/NEX-ARCH-05.md#aceitação-do-operador) is
+complete and formally accepted for cuts A–D at `f5f94db`, based on local
+validation and independent review. The local suite retains eight pre-existing
+failures; remote CI Lite validation remains pending. No publication or rollout.
+The [NEX-ARCH-06 handoff](../../coordenacao/tarefas/NEX-ARCH-05.md#passagem-de-trabalho-para-a-nex-arch-06)
+is prepared but not started. A new authorization is needed to begin 06a;
+collecting evidence on real projects requires explicit project scope. Use the
+inventory before reviewing the provider contract or migrating providers. Follow
+the [coordination status](../../coordenacao/STATUS.md) for separate gates.
 The [modular migration and task sequence](../../docs/project-intelligence/modular-migration.md)
 do not renumber the historical steps below. Concrete mechanisms, code, tests,
 installation, measurements and external-project access remain separately gated.
