@@ -15,6 +15,10 @@ import { getProjectByIdForIntelligence, getNestedProjectPaths, resolveProjectWor
 const FORMAT = "task-diff-baseline-v1";
 const MAX_PATHS = 256;
 export const MAX_RECEIPT_BYTES = 131072;
+// Offline composition can use the full supported scope envelope. A public
+// module with many importers may need more than the default 64 KiB. Keep
+// the receipt small and require complete, revision-bound WRITE evidence.
+export const AUDIT_SCOPE_BYTES = 128 * 1024;
 const HEX = /^[a-f0-9]{64}$/;
 const fail = (code) => { throw Object.assign(new Error(code), { code }); };
 const exact = (value, keys) => value && typeof value === "object" && !Array.isArray(value)
@@ -129,7 +133,8 @@ function observe(location, registry) {
 }
 
 function taskRequest(location, task, revision) {
-  const request = normalizeEffectiveTaskScopeRequest({ ...location, task, expectedRevision: revision, includeTests: false });
+  const request = normalizeEffectiveTaskScopeRequest({ ...location, task, expectedRevision: revision,
+    includeTests: false, limits: { compactBytes: AUDIT_SCOPE_BYTES } });
   if (request.task.symbols.length) fail("diff_file_tasks_only");
   return request;
 }
