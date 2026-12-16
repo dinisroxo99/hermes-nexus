@@ -28,7 +28,7 @@ export function decodeBlobs(ids, raw) {
   return offset === raw.length ? blobs : null;
 }
 
-export const widths = { single: 1, four: 4, batch: 24, cut: 24 };
+export const widths = { single: 1, four: 4, batch: 24, cut: 24, trim: 24 };
 
 // Wrap only the fixture calls made on cache misses. The existing reader
 // still checks each requested object and owns the per-clone byte cache.
@@ -39,11 +39,15 @@ export function blobTransport(f, arm) {
     rejected: 0, fallback: 0, exact: 0, exactBytes: 0, served: 0, servedBytes: 0,
     unused: 0, unusedBytes: 0, batchNs: 0, exactNs: 0 };
   const seen = new Map();
+  // Only this task can stop grouping, and only in the affected clone.
+  const suspended = arm === "trim" ? new Set() : null;
+  if (suspended) stats.individualVisits = 0;
   let active;
   function close() {
     if (!active) return;
     stats.unused += active.pending.size;
     stats.unusedBytes += active.bytes;
+    if (active.pending.size || active.failed) suspended?.add(active.dir);
     active = undefined;
   }
 
@@ -56,9 +60,11 @@ export function blobTransport(f, arm) {
       .filter((id) => !seen.get(dir)?.has(id));
     const sizes = Array(ids.length).fill(null);
     stats.layout.push(sizes);
-    active = { dir, pending: new Map(), bytes: 0, groups: new Map() };
-    for (let i = 0; i < ids.length; i += width) {
-      const group = { ids: ids.slice(i, i + width), attempted: false, failed: false };
+    active = { dir, pending: new Map(), bytes: 0, groups: new Map(), failed: false };
+    const step = suspended?.has(dir) ? 1 : width;
+    if (suspended && step === 1) stats.individualVisits++;
+    for (let i = 0; i < ids.length; i += step) {
+      const group = { ids: ids.slice(i, i + step), attempted: false, failed: false };
       for (const [j, id] of group.ids.entries()) active.groups.set(id, { group, sizes, index: i + j });
     }
     return raw;
@@ -101,6 +107,7 @@ export function blobTransport(f, arm) {
     const group = slot?.group;
     if (group && group.ids.length > 1 && !group.attempted && !request(group)) {
       group.failed = true;
+      active.failed = true;
       stats.rejected++;
     }
     let bytes = active?.pending.get(id);
