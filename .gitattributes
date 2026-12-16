@@ -107,3 +107,7 @@ docs/development/sized-blobs-results.json text eol=lf
 docs/development/sized-blobs-forward.json text eol=lf
 docs/development/sized-blobs-reverse.json text eol=lf
 docs/development/sized-blobs-controls.json text eol=lf
+docs/development/demand-blobs-results.json text eol=lf
+docs/development/demand-blobs-forward.json text eol=lf
+docs/development/demand-blobs-reverse.json text eol=lf
+docs/development/demand-blobs-reference.json text eol=lf
