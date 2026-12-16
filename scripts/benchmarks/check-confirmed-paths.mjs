@@ -9,7 +9,7 @@ import { distribution } from "./timing-statistics.mjs";
 
 const sum = (values) => values.reduce((a, b) => a + b, 0);
 
-function checkSeeded(samples, expected) {
+export function checkSeeded(samples, expected) {
   const peakBytes = expected[0].size + expected[1].size;
   assert.ok(peakBytes <= 2048);
   const calls = samples.map((s, i) => {
