@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: ${{ github.event_name == 'workflow_dispatch' && inputs.main_commit != '' && '0' || '1' }}
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Select exact main revision for manual replay
@@ -48,6 +48,18 @@ jobs:
 
       - name: npm ci
         run: npm ci
+
+      - name: Check architecture boundaries
+        env:
+          MANUAL_REPLAY: ${{ github.event_name == 'workflow_dispatch' && inputs.main_commit != '' }}
+        run: |
+          set -euo pipefail
+          # A replay predating the verifier keeps its original test selection.
+          if [[ "$MANUAL_REPLAY" == true ]] && git merge-base --is-ancestor HEAD 2e13fd06f1e5d41a0783924293944f158158b97c; then
+            echo 'Architecture verifier not applicable: replay predates the verifier'
+          else
+            node scripts/check-architecture-boundaries.mjs
+          fi
 
       - name: Run plugin unittests (discover filtered, exclude host-hermes tests)
         run: |
@@ -130,6 +142,56 @@ jobs:
           python -B -m unittest discover -s tests -p 'test_once*.py'
           python -B -m unittest discover -s tests -p 'test_examples*.py'
           python -B -m unittest discover -s tests -p 'test_feedback*.py'
+
+      - name: Check historical ICM test inputs
+        run: |
+          set -euo pipefail
+          # Validate local objects only. Never fetch to satisfy the check.
+          export GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL='' GIT_OPTIONAL_LOCKS=0
+          readonly positive=b299cc822d4b2a000381fd3ec67e1e429c1bf541
+          readonly negative=ea5fb2d624ac29af313d54fbff3ff0ad78f0f65e
+
+          fail() {
+            printf 'ICM history: %s\n' "$1" >&2
+            exit 1
+          }
+
+          local_git() {
+            git --no-replace-objects --literal-pathspecs -c protocol.allow=never "$@"
+          }
+
+          require_object() {
+            local kind=$1 object=$2 type
+            if ! type=$(local_git cat-file -t "$object" 2>/dev/null) || [[ "$type" != "$kind" ]]; then
+              fail "required $kind unavailable: $object"
+            fi
+          }
+
+          root_tree() {
+            local commit=$1 body header tree
+            require_object commit "$commit"
+            body=$(local_git cat-file commit "$commit") || fail "cannot read commit: $commit"
+            header=${body%%$'\n'*}
+            [[ "$header" =~ ^tree\ ([0-9a-f]{40})$ ]] || fail "invalid root tree in commit: $commit"
+            tree=${BASH_REMATCH[1]}
+            require_object tree "$tree"
+            printf '%s\n' "$tree"
+          }
+
+          positive_tree=$(root_tree "$positive")
+          negative_tree=$(root_tree "$negative")
+          for document in \
+            coordenacao/tarefas/NEX-ARCH-01.md \
+            docs/workflows/icm/02-plano/CONTEXT.md \
+            docs/project-intelligence/03_TARGET_ARCHITECTURE.md; do
+            object="$positive_tree:$document"
+            require_object blob "$object"
+            local_git cat-file blob "$object" >/dev/null || fail "cannot read historical document: $document"
+          done
+
+          catalogue=$(local_git ls-tree --full-tree "$negative_tree" -- coordenacao) || fail "cannot inspect negative root: $negative_tree"
+          [[ -z "$catalogue" ]] || fail "unexpected catalogue in negative revision: $negative"
+          printf '%s\n' 'ICM history: verified both commits, their root trees, three documents, and catalogue absence'
 
       - name: Run npm test (Serena/Docker tests must stay skipped)
         env:
