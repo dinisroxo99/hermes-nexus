@@ -121,26 +121,41 @@ local help on 2026-09-24.
    The retained Option L baseline uses HTTPX 0.28.1; record HTTPX/httpcore/AnyIO
    and interpreter versions and assess drift. Missing dependencies are not
    permission to install/update them or substitute a transport.
-4. Use profile-pinned CLI operations, never YAML hand edits, a global profile
-   switch, provider/model changes, or an override grant. `<profile>` below is a
-   placeholder for exactly one approved fleet member, not a literal argument:
+4. Use profile-pinned CLI operations. Preserve the active profile, credentials,
+   providers and unrelated settings. The following procedure applies to a
+   **new** Nexus entry on a host with native platform defaults. First confirm
+   that the plugin is absent from both saved plugin lists, no override grant
+   exists, and no toolset veto or conflicting name is present. Stop and
+   reconcile any existing installation or restriction before proceeding.
+
+   **Use explicit selectors.** On the tested Hermes host, the general plugin
+   enable command added `project_intelligence` to eight saved messaging
+   selections as well as CLI. A tool override denial does not prevent this.
+   The plugin's default platforms only apply where a saved choice does not
+   already enable the toolset. Save the two lists below as complete JSON
+   arrays, preserving the original order and all other entries. With no
+   saved CLI list verify the host's default CLI composite before naming it.
+   Replace the placeholders with the actual profile, local endpoint and
+   per-profile lists.
 
    ```text
    hermes -p <profile> config get plugins.entries.hermes-nexus.settings.base_url --json
    hermes -p <profile> config get platform_toolsets.cli --json
    hermes -p <profile> config get known_plugin_toolsets --json
    hermes -p <profile> config get agent.disabled_toolsets --json
-   hermes -p <profile> config set plugins.entries.hermes-nexus.settings.base_url http://127.0.0.1:8770
-   hermes -p <profile> plugins enable hermes-nexus --no-allow-tool-override
+   hermes -p <profile> config get plugins.enabled --json
+   hermes -p <profile> config get plugins.disabled --json
+   hermes -p <profile> config set plugins.entries.hermes-nexus.settings.base_url http://127.0.0.1:<port>
    hermes -p <profile> config set platform_toolsets.cli '<complete preserved list plus project_intelligence once>'
+   hermes -p <profile> config set plugins.entries.hermes-nexus.allow_tool_override false
+   hermes -p <profile> config set plugins.enabled '<complete preserved list plus hermes-nexus once>'
    ```
 
-   The final argument must be replaced with the actual serialized list; it is not
-   a fixed fleet-wide default. Preserve all unrelated selectors and restrictions.
-   Capture/read back changes to `plugins.enabled`, `plugins.disabled`, the plugin
-   entry (including override state), and affected toolset keys. Resolve any
-   pre-existing override permission explicitly rather than assuming enable removed
-   it. Do not copy the historical architect selector list to other profiles.
+   Compare the persisted configuration to a private backup. Verify the
+   plugin entry, exact selector additions and every unchanged platform.
+   If a channel acquired this toolset, restore its original list through
+   `hermes -p <profile> config set platform_toolsets.<channel> '<saved JSON list>'`
+   and verify all surfaces again before activating another profile.
 5. **Omission is not reliable exclusion.** The verified runtime automatically
    includes unknown plugin toolsets unless default-off or already recorded as
    known for that platform and omitted from its saved list. Preserve/reconcile
