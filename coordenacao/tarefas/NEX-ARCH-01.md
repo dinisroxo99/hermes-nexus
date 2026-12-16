@@ -4,6 +4,33 @@
 - **Responsável e área:** coordenação do projeto; arquitetura transversal e ICM.
 - **Base inspecionada:** `main` em `ea5fb2d`, com ICM ainda local no checkout. O registo abaixo é o resumo canónico de M1 e M2; não há execução local nem recibo técnico dessas etapas.
 
+## Metadados de retoma
+
+Declaração estruturada do caso de referência da NEX-ARCH-03. O perfil `nexus-icm-task/v1` identifica este recorte local em JSON, não um formato público ou obrigatório para outros projetos. `orientacao_aprovada` descreve apenas o âmbito da aprovação desta ficha. A ausência de referência a uma execução anterior não é um recibo.
+
+```json
+{
+  "schema": "nexus-icm-task/v1",
+  "taskId": "NEX-ARCH-01",
+  "stage": {
+    "id": "plano",
+    "contract": "docs/workflows/icm/02-plano/CONTEXT.md"
+  },
+  "state": "orientacao_aprovada",
+  "inputs": {
+    "pedido": "coordenacao/tarefas/NEX-ARCH-01.md#pedido-original",
+    "diagnostico": "coordenacao/tarefas/NEX-ARCH-01.md#diagnóstico-m1"
+  },
+  "dependencies": [],
+  "approval": {
+    "decision": "aprovada",
+    "scope": "orientacao_arquitetural",
+    "source": "docs/project-intelligence/03_TARGET_ARCHITECTURE.md#approved-direction--nex-arch-01"
+  },
+  "nextTaskId": "NEX-ARCH-02"
+}
+```
+
 ## Pedido original
 
 Resumo canónico do pedido, não um `pedido.md` de execução: em M1, analisar em leitura o estado do Nexus e identificar o que preservar, reestruturar, eliminar ou acrescentar. Em M2, propor a evolução incremental para inteligência determinística por projeto, com retoma ICM e preservação dos contratos de entrega existentes. O resultado pedido é diagnóstico e proposta, não implementação, instalação ou execução.
