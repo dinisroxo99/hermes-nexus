@@ -1,4 +1,5 @@
-import { isMap, isScalar, isSeq, parseDocument } from "yaml";
+// The same yaml release ships a runtime-neutral build without Node's environment-driven token logging.
+import { isMap, isScalar, isSeq, parseDocument } from "../../node_modules/yaml/browser/index.js";
 
 const HEADER_BYTES = 2048;
 
@@ -15,7 +16,9 @@ function stageList(node, safeDependencyId) {
 
 // Inspect supported fields directly. Never materialize aliases or traverse arbitrary nested values.
 function declaration(header, id, options, { normalizeStageInputNames, safeDependencyId }) {
-  const doc = parseDocument(header, { schema: "core", uniqueKeys: true, merge: false, prettyErrors: false });
+  const doc = parseDocument(header, {
+    schema: "core", uniqueKeys: true, merge: false, prettyErrors: false, logLevel: "error"
+  });
   const fields = doc.contents;
   if (doc.errors.length || doc.warnings.length || !isMap(fields) || !plainNode(fields)
       || !fields.items.every(({ key }) => literal(key))) {
