@@ -246,6 +246,13 @@ retry to collect paths again. This reduced the first Ramda task from
 105 to 86 Git calls. Neither library met the timing threshold for
 five alternating tasks against the previous adaptive reader.
 
+The [bounded batch study](batch-blobs-evaluation.md) grouped Git object
+reads within each clone and task. It reduced Ramda blob invocations
+from 308 to 67 across five tasks. A damaged batch supplied no bytes
+to the VM. The reader retried requested IDs individually. All 28,800
+contract outcomes matched. No change was made to the Git merge oracle
+or the conflict predictor.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

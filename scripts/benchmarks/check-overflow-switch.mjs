@@ -15,7 +15,7 @@ const previous = JSON.parse(raw).results;
 const sum = (numbers) => numbers.reduce((a, b) => a + b, 0);
 const fixed = ["individual", "recursive", "two"];
 
-function normalized(item, arm, samples, budget) {
+export function normalized(item, arm, samples, budget) {
   assert.equal(samples.length, 5);
   const { entries, bytes } = item.expectedShape;
   const interrupted = budget !== undefined && bytes > budget;

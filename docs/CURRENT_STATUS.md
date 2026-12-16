@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-16
 
+The [bounded Git batch study](development/batch-blobs-evaluation.md)
+grouped up to 24 uncached objects in each clone and task. On Ramda,
+calls fell from 413 to 172 and elapsed time fell by 45.1–45.6% over
+five tasks. The d3-array comparison missed the timing threshold.
+All 28,800 contract outcomes matched. All 160 deliberately truncated
+replies triggered exact recovery. Both cases requested every prefetched
+object. Keep the study offline pending checks on shrinking graphs.
+
 The [confirmed overflow study](development/confirmed-paths-evaluation.md)
 collected reusable module names during the first successful contract
 run for each entry set. At 73,728 bytes the first Ramda task saved
