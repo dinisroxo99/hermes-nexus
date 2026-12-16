@@ -6,3 +6,4 @@ data/projects.json
 # Local project registry state
 data/discovered-projects.json
 /data/collect-forward-log.jsonl
+/.icm-runs/
