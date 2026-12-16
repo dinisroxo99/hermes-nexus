@@ -1,0 +1,676 @@
+{
+ "version": 1,
+ "node": "v22.22.2",
+ "inventorySha256": "d9483ea484659e3b786d826cb2a0aedea712e91f559f2ac7152fa4c06f22b698",
+ "results": [
+  {
+   "repo": "openlayers/openlayers",
+   "revision": "072200668c0d58e598df6c28f5798b9b468713f0",
+   "tree": "147de63e942c6c37c4771b98135c2ba870b765b6",
+   "files": 361,
+   "nonregular": 0,
+   "distinct": 361,
+   "large": [
+    [
+     "src/ol/View.js",
+     72546
+    ],
+    [
+     "src/ol/format/KML.js",
+     96665
+    ]
+   ],
+   "unreadable": {},
+   "roots": 361,
+   "closed": 324,
+   "together": 0,
+   "resolved": 0,
+   "bounded": 0,
+   "eligible": 0,
+   "excluded": {},
+   "candidates": []
+  },
+  {
+   "repo": "mrdoob/three.js",
+   "revision": "0af9729d0c143a86a1d725d6e2c3ad83301f3f34",
+   "tree": "3142d44c747f730863ebb156255a423e95b44c35",
+   "files": 709,
+   "nonregular": 1,
+   "distinct": 708,
+   "large": [
+    [
+     "src/nodes/core/NodeBuilder.js",
+     67247
+    ],
+    [
+     "src/renderers/WebGLRenderer.js",
+     102861
+    ],
+    [
+     "src/renderers/common/Renderer.js",
+     81366
+    ],
+    [
+     "src/renderers/webgl-fallback/WebGLBackend.js",
+     66208
+    ],
+    [
+     "src/renderers/webgl/WebGLTextures.js",
+     66805
+    ]
+   ],
+   "unreadable": {},
+   "roots": 709,
+   "closed": 660,
+   "together": 8,
+   "resolved": 0,
+   "bounded": 0,
+   "eligible": 0,
+   "excluded": {
+    "mode": 8,
+    "pathCount": 8,
+    "nameBytes": 2,
+    "literalPath": 8
+   },
+   "candidates": [
+    {
+     "root": "src/Three.WebGPU.Nodes.js",
+     "paths": 540,
+     "objects": 540,
+     "nameBytes": 18411,
+     "listingBytes": 51351,
+     "payload": 3404814,
+     "large": [
+      "src/nodes/core/NodeBuilder.js",
+      "src/renderers/common/Renderer.js",
+      "src/renderers/webgl-fallback/WebGLBackend.js"
+     ],
+     "split": false,
+     "issues": [
+      "mode"
+     ],
+     "limits": [
+      "pathCount",
+      "nameBytes"
+     ],
+     "unsupported": 538
+    },
+    {
+     "root": "src/Three.WebGPU.js",
+     "paths": 542,
+     "objects": 542,
+     "nameBytes": 18487,
+     "listingBytes": 51549,
+     "payload": 3413735,
+     "large": [
+      "src/nodes/core/NodeBuilder.js",
+      "src/renderers/common/Renderer.js",
+      "src/renderers/webgl-fallback/WebGLBackend.js"
+     ],
+     "split": false,
+     "issues": [
+      "mode"
+     ],
+     "limits": [
+      "pathCount",
+      "nameBytes"
+     ],
+     "unsupported": 540
+    },
+    {
+     "root": "src/Three.js",
+     "paths": 382,
+     "objects": 381,
+     "nameBytes": 15561,
+     "listingBytes": 38863,
+     "payload": 2085827,
+     "large": [
+      "src/renderers/WebGLRenderer.js",
+      "src/renderers/webgl/WebGLTextures.js"
+     ],
+     "split": false,
+     "issues": [
+      "mode"
+     ],
+     "limits": [
+      "pathCount"
+     ],
+     "unsupported": 379
+    },
+    {
+     "root": "src/renderers/WebGLRenderer.js",
+     "paths": 215,
+     "objects": 214,
+     "nameBytes": 10451,
+     "listingBytes": 23566,
+     "payload": 1226388,
+     "large": [
+      "src/renderers/WebGLRenderer.js",
+      "src/renderers/webgl/WebGLTextures.js"
+     ],
+     "split": false,
+     "issues": [
+      "mode"
+     ],
+     "limits": [
+      "pathCount"
+     ],
+     "unsupported": 213
+    },
+    {
+     "root": "src/renderers/common/Renderer.js",
+     "paths": 307,
+     "objects": 307,
+     "nameBytes": 10300,
+     "listingBytes": 29027,
+     "payload": 1976011,
+     "large": [
+      "src/nodes/core/NodeBuilder.js",
+      "src/renderers/common/Renderer.js"
+     ],
+     "split": false,
+     "issues": [
+      "mode"
+     ],
+     "limits": [
+      "pathCount"
+     ],
+     "unsupported": 305
+    },
+    {
+     "root": "src/renderers/webgl-fallback/WebGLBackend.js",
+     "paths": 261,
+     "objects": 261,
+     "nameBytes": 8933,
+     "listingBytes": 24854,
+     "payload": 1779798,
+     "large": [
+      "src/nodes/core/NodeBuilder.js",
+      "src/renderers/webgl-fallback/WebGLBackend.js"
+     ],
+     "split": false,
+     "issues": [
+      "mode"
+     ],
+     "limits": [
+      "pathCount"
+     ],
+     "unsupported": 259
+    },
+    {
+     "root": "src/renderers/webgpu/WebGPURenderer.Nodes.js",
+     "paths": 364,
+     "objects": 364,
+     "nameBytes": 12636,
+     "listingBytes": 34840,
+     "payload": 2525627,
+     "large": [
+      "src/nodes/core/NodeBuilder.js",
+      "src/renderers/common/Renderer.js",
+      "src/renderers/webgl-fallback/WebGLBackend.js"
+     ],
+     "split": false,
+     "issues": [
+      "mode"
+     ],
+     "limits": [
+      "pathCount"
+     ],
+     "unsupported": 362
+    },
+    {
+     "root": "src/renderers/webgpu/WebGPURenderer.js",
+     "paths": 392,
+     "objects": 392,
+     "nameBytes": 13760,
+     "listingBytes": 37672,
+     "payload": 2660577,
+     "large": [
+      "src/nodes/core/NodeBuilder.js",
+      "src/renderers/common/Renderer.js",
+      "src/renderers/webgl-fallback/WebGLBackend.js"
+     ],
+     "split": false,
+     "issues": [
+      "mode"
+     ],
+     "limits": [
+      "pathCount"
+     ],
+     "unsupported": 390
+    }
+   ]
+  },
+  {
+   "repo": "mozilla/pdf.js",
+   "revision": "f56dc86014bb00c5a239680df53d2010e9aad0f8",
+   "tree": "4f29ed7d59cda7b1f37daf86f0ff5f656685ec9e",
+   "files": 193,
+   "nonregular": 0,
+   "distinct": 193,
+   "large": [
+    [
+     "src/core/annotation.js",
+     157754
+    ],
+    [
+     "src/core/evaluator.js",
+     170765
+    ],
+    [
+     "src/core/fonts.js",
+     114943
+    ],
+    [
+     "src/core/glyphlist.js",
+     120384
+    ],
+    [
+     "src/core/jbig2.js",
+     71392
+    ],
+    [
+     "src/core/xfa/template.js",
+     171200
+    ],
+    [
+     "src/display/annotation_layer.js",
+     117680
+    ],
+    [
+     "src/display/api.js",
+     105280
+    ],
+    [
+     "src/display/canvas.js",
+     97805
+    ],
+    [
+     "src/display/editor/tools.js",
+     72106
+    ]
+   ],
+   "unreadable": {},
+   "roots": 193,
+   "closed": 168,
+   "together": 17,
+   "resolved": 7,
+   "bounded": 7,
+   "eligible": 0,
+   "excluded": {
+    "outside": 8,
+    "pathCount": 5,
+    "literalPath": 17,
+    "external": 2
+   },
+   "candidates": [
+    {
+     "root": "src/core/annotation.js",
+     "paths": 98,
+     "objects": 98,
+     "nameBytes": 2372,
+     "listingBytes": 8350,
+     "payload": 2084970,
+     "large": [
+      "src/core/annotation.js",
+      "src/core/evaluator.js",
+      "src/core/fonts.js",
+      "src/core/glyphlist.js",
+      "src/core/jbig2.js",
+      "src/core/xfa/template.js"
+     ],
+     "split": true,
+     "issues": [
+      "outside"
+     ],
+     "limits": [
+      "pathCount"
+     ],
+     "unsupported": 98
+    },
+    {
+     "root": "src/core/default_appearance.js",
+     "paths": 63,
+     "objects": 63,
+     "nameBytes": 1517,
+     "listingBytes": 5360,
+     "payload": 1450287,
+     "large": [
+      "src/core/evaluator.js",
+      "src/core/fonts.js",
+      "src/core/glyphlist.js",
+      "src/core/jbig2.js"
+     ],
+     "split": true,
+     "issues": [
+      "outside"
+     ],
+     "limits": [],
+     "unsupported": 63
+    },
+    {
+     "root": "src/core/document.js",
+     "paths": 107,
+     "objects": 107,
+     "nameBytes": 2594,
+     "listingBytes": 9121,
+     "payload": 2242130,
+     "large": [
+      "src/core/annotation.js",
+      "src/core/evaluator.js",
+      "src/core/fonts.js",
+      "src/core/glyphlist.js",
+      "src/core/jbig2.js",
+      "src/core/xfa/template.js"
+     ],
+     "split": true,
+     "issues": [
+      "outside"
+     ],
+     "limits": [
+      "pathCount"
+     ],
+     "unsupported": 107
+    },
+    {
+     "root": "src/core/evaluator.js",
+     "paths": 62,
+     "objects": 62,
+     "nameBytes": 1486,
+     "listingBytes": 5268,
+     "payload": 1435289,
+     "large": [
+      "src/core/evaluator.js",
+      "src/core/fonts.js",
+      "src/core/glyphlist.js",
+      "src/core/jbig2.js"
+     ],
+     "split": true,
+     "issues": [
+      "outside"
+     ],
+     "limits": [],
+     "unsupported": 62
+    },
+    {
+     "root": "src/core/fonts.js",
+     "paths": 44,
+     "objects": 44,
+     "nameBytes": 1029,
+     "listingBytes": 3713,
+     "payload": 940857,
+     "large": [
+      "src/core/fonts.js",
+      "src/core/glyphlist.js",
+      "src/core/jbig2.js"
+     ],
+     "split": false,
+     "issues": [
+      "outside"
+     ],
+     "limits": [],
+     "unsupported": 44
+    },
+    {
+     "root": "src/core/pdf_manager.js",
+     "paths": 109,
+     "objects": 109,
+     "nameBytes": 2645,
+     "listingBytes": 9294,
+     "payload": 2263755,
+     "large": [
+      "src/core/annotation.js",
+      "src/core/evaluator.js",
+      "src/core/fonts.js",
+      "src/core/glyphlist.js",
+      "src/core/jbig2.js",
+      "src/core/xfa/template.js"
+     ],
+     "split": true,
+     "issues": [
+      "outside"
+     ],
+     "limits": [
+      "pathCount"
+     ],
+     "unsupported": 109
+    },
+    {
+     "root": "src/core/worker.js",
+     "paths": 113,
+     "objects": 113,
+     "nameBytes": 2739,
+     "listingBytes": 9632,
+     "payload": 2325427,
+     "large": [
+      "src/core/annotation.js",
+      "src/core/evaluator.js",
+      "src/core/fonts.js",
+      "src/core/glyphlist.js",
+      "src/core/jbig2.js",
+      "src/core/xfa/template.js"
+     ],
+     "split": true,
+     "issues": [
+      "outside"
+     ],
+     "limits": [
+      "pathCount"
+     ],
+     "unsupported": 113
+    },
+    {
+     "root": "src/display/annotation_layer.js",
+     "paths": 15,
+     "objects": 15,
+     "nameBytes": 423,
+     "listingBytes": 1338,
+     "payload": 378021,
+     "large": [
+      "src/display/annotation_layer.js",
+      "src/display/editor/tools.js"
+     ],
+     "split": false,
+     "issues": [],
+     "limits": [],
+     "unsupported": 15
+    },
+    {
+     "root": "src/display/api.js",
+     "paths": 29,
+     "objects": 29,
+     "nameBytes": 824,
+     "listingBytes": 2593,
+     "payload": 617172,
+     "large": [
+      "src/display/api.js",
+      "src/display/canvas.js",
+      "src/display/editor/tools.js"
+     ],
+     "split": false,
+     "issues": [
+      "external"
+     ],
+     "limits": [],
+     "unsupported": 29
+    },
+    {
+     "root": "src/display/editor/annotation_editor_layer.js",
+     "paths": 29,
+     "objects": 29,
+     "nameBytes": 917,
+     "listingBytes": 2686,
+     "payload": 622860,
+     "large": [
+      "src/display/annotation_layer.js",
+      "src/display/editor/tools.js"
+     ],
+     "split": false,
+     "issues": [],
+     "limits": [],
+     "unsupported": 29
+    },
+    {
+     "root": "src/display/editor/freetext.js",
+     "paths": 17,
+     "objects": 17,
+     "nameBytes": 489,
+     "listingBytes": 1526,
+     "payload": 413711,
+     "large": [
+      "src/display/annotation_layer.js",
+      "src/display/editor/tools.js"
+     ],
+     "split": false,
+     "issues": [],
+     "limits": [],
+     "unsupported": 17
+    },
+    {
+     "root": "src/display/editor/highlight.js",
+     "paths": 20,
+     "objects": 20,
+     "nameBytes": 607,
+     "listingBytes": 1827,
+     "payload": 449336,
+     "large": [
+      "src/display/annotation_layer.js",
+      "src/display/editor/tools.js"
+     ],
+     "split": false,
+     "issues": [],
+     "limits": [],
+     "unsupported": 20
+    },
+    {
+     "root": "src/display/editor/ink.js",
+     "paths": 20,
+     "objects": 20,
+     "nameBytes": 587,
+     "listingBytes": 1807,
+     "payload": 447459,
+     "large": [
+      "src/display/annotation_layer.js",
+      "src/display/editor/tools.js"
+     ],
+     "split": false,
+     "issues": [],
+     "limits": [],
+     "unsupported": 20
+    },
+    {
+     "root": "src/display/editor/signature.js",
+     "paths": 23,
+     "objects": 23,
+     "nameBytes": 701,
+     "listingBytes": 2104,
+     "payload": 483546,
+     "large": [
+      "src/display/annotation_layer.js",
+      "src/display/editor/tools.js"
+     ],
+     "split": false,
+     "issues": [],
+     "limits": [],
+     "unsupported": 23
+    },
+    {
+     "root": "src/display/editor/stamp.js",
+     "paths": 16,
+     "objects": 16,
+     "nameBytes": 451,
+     "listingBytes": 1427,
+     "payload": 403726,
+     "large": [
+      "src/display/annotation_layer.js",
+      "src/display/editor/tools.js"
+     ],
+     "split": false,
+     "issues": [],
+     "limits": [],
+     "unsupported": 16
+    },
+    {
+     "root": "src/pdf.js",
+     "paths": 48,
+     "objects": 48,
+     "nameBytes": 1444,
+     "listingBytes": 4372,
+     "payload": 996538,
+     "large": [
+      "src/display/annotation_layer.js",
+      "src/display/api.js",
+      "src/display/canvas.js",
+      "src/display/editor/tools.js"
+     ],
+     "split": false,
+     "issues": [
+      "external"
+     ],
+     "limits": [],
+     "unsupported": 47
+    },
+    {
+     "root": "src/pdf.worker.js",
+     "paths": 114,
+     "objects": 114,
+     "nameBytes": 2757,
+     "listingBytes": 9711,
+     "payload": 2326173,
+     "large": [
+      "src/core/annotation.js",
+      "src/core/evaluator.js",
+      "src/core/fonts.js",
+      "src/core/glyphlist.js",
+      "src/core/jbig2.js",
+      "src/core/xfa/template.js"
+     ],
+     "split": true,
+     "issues": [
+      "outside"
+     ],
+     "limits": [
+      "pathCount"
+     ],
+     "unsupported": 114
+    }
+   ]
+  },
+  {
+   "repo": "Leaflet/Leaflet",
+   "revision": "d15112c9e8ac339f0f74f563959d0423d291308d",
+   "tree": "e1ae5506b445d1cbd085700837108a0d781a9c68",
+   "files": 81,
+   "nonregular": 2,
+   "distinct": 81,
+   "large": [],
+   "unreadable": {},
+   "roots": 81,
+   "closed": 1,
+   "together": 0,
+   "resolved": 0,
+   "bounded": 0,
+   "eligible": 0,
+   "excluded": {},
+   "candidates": []
+  },
+  {
+   "repo": "d3/d3-geo",
+   "revision": "8c53a90ae70c94bace73ecb02f2c792c649c86ba",
+   "tree": "d2aad18636128116b1750eba6524196739d52cef",
+   "files": 58,
+   "nonregular": 0,
+   "distinct": 58,
+   "large": [],
+   "unreadable": {},
+   "roots": 58,
+   "closed": 23,
+   "together": 0,
+   "resolved": 0,
+   "bounded": 0,
+   "eligible": 0,
+   "excluded": {},
+   "candidates": []
+  }
+ ]
+}

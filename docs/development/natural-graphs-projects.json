@@ -1,0 +1,27 @@
+[
+  {
+    "repo": "openlayers/openlayers",
+    "tag": "v10.6.1",
+    "revision": "072200668c0d58e598df6c28f5798b9b468713f0"
+  },
+  {
+    "repo": "mrdoob/three.js",
+    "tag": "r180",
+    "revision": "0af9729d0c143a86a1d725d6e2c3ad83301f3f34"
+  },
+  {
+    "repo": "mozilla/pdf.js",
+    "tag": "v5.4.296",
+    "revision": "f56dc86014bb00c5a239680df53d2010e9aad0f8"
+  },
+  {
+    "repo": "Leaflet/Leaflet",
+    "tag": "v1.9.4",
+    "revision": "d15112c9e8ac339f0f74f563959d0423d291308d"
+  },
+  {
+    "repo": "d3/d3-geo",
+    "tag": "v3.1.1",
+    "revision": "8c53a90ae70c94bace73ecb02f2c792c649c86ba"
+  }
+]

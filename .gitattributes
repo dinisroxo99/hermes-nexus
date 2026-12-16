@@ -116,3 +116,7 @@ docs/development/blob-position-results.json text eol=lf
 docs/development/blob-position-forward.json text eol=lf
 docs/development/blob-position-reverse.json text eol=lf
 docs/development/blob-position-reference.json text eol=lf
+docs/development/natural-graphs-projects.json text eol=lf
+docs/development/natural-graphs-inventory.json text eol=lf
+docs/development/natural-graphs-results.json text eol=lf
+scripts/benchmarks/prepare-natural-graphs.sh text eol=lf

@@ -101,7 +101,8 @@ For a registered project, the service can:
   [When an edit drops an import](docs/development/shrinking-graphs-evaluation.md) ·
   [Sizing Git blob groups](docs/development/sized-blobs-evaluation.md) ·
   [Reading large Git objects on demand](docs/development/demand-blobs-evaluation.md) ·
-  [When Git object positions affect timing](docs/development/blob-position-evaluation.md)
+  [When Git object positions affect timing](docs/development/blob-position-evaluation.md) ·
+  [Finding naturally large imports](docs/development/natural-graphs-evaluation.md)
 - Produce a reviewable patch in an isolated Hermes worker using explicit operator grants intersected with
   fresh scope results. An independent oracle verified a real locally selected edit.
   [Guarded worker](docs/development/hermes-guarded-worker.md)

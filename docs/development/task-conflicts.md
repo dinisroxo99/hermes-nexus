@@ -281,6 +281,13 @@ blocks in the padded Ramda cases. Neither pinned project had a
 regular JavaScript source file at the cutoff without padding.
 Conflict scoring and the installed plugin remain unchanged.
 
+The [public graph inventory](natural-graphs-evaluation.md) inspects
+bare Git stores without linking or evaluating upstream modules.
+Seven PDF.js roots reached a shared large pair within the volume
+limits. Their nested paths are outside the current contract grammar.
+Static reachability alone does not establish a conflict, an observed
+read order or a passing contract.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

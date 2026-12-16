@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-16
 
+The [public source inventory](development/natural-graphs-evaluation.md)
+found 17 large files among 1,402 JavaScript source paths across five
+additional revisions. Of 25 roots reaching two large objects, seven
+PDF.js roots resolved within the volume limits. All seven share one
+pair and use paths outside the contract reader's grammar. No root
+qualified for timed execution. The Node and TypeScript parsers agreed
+on all 5,627 static requests. No upstream module was evaluated.
+
 The [object position study](development/blob-position-evaluation.md)
 timed the two Ramda cases where pending bytes blocked three groups.
 Reordering the two large objects before grouping reduced time by
