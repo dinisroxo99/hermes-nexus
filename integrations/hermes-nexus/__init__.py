@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib
+from inspect import signature
 
 from .client import NexusClientError, validate_base_url
 from .effective_task_scope import compose_effective_task_scope
@@ -43,6 +44,11 @@ def register(ctx) -> None:
         return True
 
     handles = []
+    # Hermes scopes a toolset only when every member names its default
+    # platforms. Older hosts need explicit per-platform configuration.
+    platform_options = {}
+    if "default_platforms" in signature(ctx.register_tool).parameters:
+        platform_options["default_platforms"] = ("cli",)
     registrations = (
         (_TOOL_NAMES[0], PROJECT_TASK_CONTEXT_SCHEMA, task_context),
         (_TOOL_NAMES[1], PROJECT_IMPACT_SCHEMA, impact),
@@ -58,6 +64,7 @@ def register(ctx) -> None:
                 is_async=True,
                 override=False,
                 description=schema["description"],
+                **platform_options,
             )
             # The real PluginContext returns None when a scoped name is already
             # owned. Minimal capability-probe contexts historically return None
@@ -79,6 +86,7 @@ def register(ctx) -> None:
                 is_async=True,
                 override=False,
                 description=EFFECTIVE_TASK_SCOPE_SCHEMA["description"],
+                **platform_options,
             )
             if handle is None and hasattr(ctx, "_manager"):
                 raise RuntimeError("Hermes Nexus tool registration was refused.")
