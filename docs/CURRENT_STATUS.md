@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-16
 
+The [development installation](development/hermes-development.md#installed-development-checkpoint-2026-12-16)
+at `704d428` matched all ten plugin files in each of six Hermes profiles.
+Each profile dispatched Context and Impact. An independent native tester
+session invoked both tools once and identified the same d3-array test.
+The assigned edit passed all 12 independent checks and preserved 529
+upstream passes with one pending. The service recovered from a controlled
+stop. Production enforcement and automatic use remain unverified.
+
 The current priority is [Hermes development integration](development/hermes-development.md)
 and delivery on a real project. The installed host dispatched Context
 and Impact in an isolated profile for a linked d3-array checkout.

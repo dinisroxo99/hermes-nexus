@@ -11,6 +11,14 @@ assignment to a tested patch, including negative checks and independent
 review. Preserve existing grants, profile exclusions and deployment
 boundaries. Defer secondary optimizations until the release checks pass.
 
+The [installed development checkpoint](../../docs/development/hermes-development.md#installed-development-checkpoint-2026-12-16)
+records six verified profiles, a native Kanban tester session, a guarded
+patch and independent acceptance on d3-array. Verify the whole
+assignment-to-patch flow on a second real project without changing
+profile settings. Record which handoffs require operator action. Include
+stale identity, competing intent and out-of-scope checks. Keep deployment
+and unattended runtime enforcement separate from these development proofs.
+
 The earlier Step 9 comparisons are retained as evidence.
 See the [current evidence and gaps](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-12-16)
 and [paired results](../../docs/development/paired-repository-results.md). The initial scope covers

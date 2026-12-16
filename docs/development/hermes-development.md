@@ -130,6 +130,46 @@ linked checkout with its pinned receipt and reported one change
 inside WRITE and no outside paths. Reversing the exact patch restored
 the clean checkout. No upstream change was published.
 
+## Installed development checkpoint, 2026-12-16
+
+The local development service runs the reviewed code from
+`704d4289cfce2f54209040e62b304acd1274212e` on loopback. It uses
+a separate registry and a pinned checkout. The original services,
+default Hermes profile, production gateways and private project
+installations were left alone. There was no existing profile named
+`orchestrator` on this host. The profile was created without copying
+credentials, connecting a messaging channel or selecting a model.
+This proves tool dispatch and makes no claim about model access.
+
+The flat ten-file plugin matched the release on all six development
+profiles. Private pre-install backups were retained. Fresh processes
+verified the two selected CLI tools and checked every registered
+platform, saved platform selection and an unknown platform. All other
+checked surfaces excluded `project_intelligence`. All six actual
+Context and Impact pairs matched the baseline revision, repository,
+worktree, snapshot and first test path. Each pair reported partial
+coverage. The installed plugin has no edit tools.
+
+The first profile exposed a host-specific issue. The general enable
+command also saved the toolset on eight messaging platforms. The
+operator restored every affected list and verified the corrected
+selection before continuing with explicit CLI configuration. The
+final six configuration comparisons matched their backups with only
+the intended Nexus entry, enabled plugin and CLI toolset additions.
+Each role received an appended usage note. See the corrected
+[installation steps](../hermes-plugin-installation.md#revision-pinned-installation-and-configuration).
+
+A separate live Kanban task assigned to the tester called the native
+tools. The exact worker session contained one Context and one Impact
+call. The task's reported first candidate and snapshot prefix matched
+the independent receipt. This was an explicitly requested tool use
+in a fresh worker. Automatic use on every assignment is unverified.
+
+The candidate command rejected an incorrect commit and an unavailable
+service. After restarting the development service, the original
+request returned the same snapshot. The user service was enabled
+for future user sessions. Boot recovery has not been demonstrated.
+
 ## Release criteria
 
 1. Verify installed plugin bytes, saved CLI selection, excluded
