@@ -260,6 +260,13 @@ Stopping speculative reads in the affected clone halved unused bytes
 for batches that fit. The timing advantage over fixed groups of 24
 did not repeat. The reader remains an offline experiment.
 
+The [byte sizing study](sized-blobs-evaluation.md) used live Git tree
+metadata to bound each batch including its framing. The new reader
+avoided output overflow in all six cases. Incomplete listings forced
+exact path resolution. Mismatched sizes invalidated the whole batch.
+The same module evidence and verdicts were preserved in both merge
+directions. The Git merge oracle and conflict scoring remain unchanged.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

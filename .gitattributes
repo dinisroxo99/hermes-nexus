@@ -103,3 +103,7 @@ docs/development/shrinking-graphs-results.json text eol=lf
 docs/development/shrinking-graphs-forward.json text eol=lf
 docs/development/shrinking-graphs-reverse.json text eol=lf
 docs/development/shrinking-graphs-reference.json text eol=lf
+docs/development/sized-blobs-results.json text eol=lf
+docs/development/sized-blobs-forward.json text eol=lf
+docs/development/sized-blobs-reverse.json text eol=lf
+docs/development/sized-blobs-controls.json text eol=lf

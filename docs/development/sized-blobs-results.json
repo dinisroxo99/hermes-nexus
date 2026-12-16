@@ -1,0 +1,2426 @@
+{
+ "version": 1,
+ "unit": "ns",
+ "referenceSha256": "b1bd391b9d182f49aebdb7b6502d88be6ad324ac89493c9a506bcc4b0fee6097",
+ "sessionSha256": [
+  "44d25fe0c43b800e867fafcc1e582cb1aca8fcc6f30c3aa15df3a950fdd9afb9",
+  "a4d469fa582565c4d53b4eeab0a7176243c1d238e08f5211edd843df92fd9d66"
+ ],
+ "environment": {
+  "git": "git version 2.43.0",
+  "node": "v22.22.2",
+  "v8": "12.4.254.21-node.39",
+  "platform": "linux",
+  "arch": "x64"
+ },
+ "widths": {
+  "single": 1,
+  "four": 4,
+  "batch": 24,
+  "sized": 24
+ },
+ "results": [
+  {
+   "id": "d3-array-0",
+   "summaries": [
+    {
+     "metrics": {
+      "single": {
+       "calls": 20,
+       "blobCalls": 10,
+       "batches": 0,
+       "exact": 10,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 4592,
+       "neededBytes": 4592,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 4592,
+        "max": 4592,
+        "sum": 36736
+       },
+       "blobNs": {
+        "median": 21010563.5,
+        "p95": 28081876
+       },
+       "total": {
+        "median": 61795262,
+        "p95": 76136041
+       },
+       "listingNs": {
+        "median": 12105125,
+        "p95": 15952299
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 254,
+       "sent": 451,
+       "accepted": 4868,
+       "exactBytes": 539,
+       "neededBytes": 4592,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 5407,
+        "max": 5407,
+        "sum": 43256
+       },
+       "blobNs": {
+        "median": 12451582.5,
+        "p95": 14368378
+       },
+       "total": {
+        "median": 54919649,
+        "p95": 61074307
+       },
+       "listingNs": {
+        "median": 12993271.5,
+        "p95": 15030766
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 254,
+       "sent": 451,
+       "accepted": 4868,
+       "exactBytes": 539,
+       "neededBytes": 4592,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 5407,
+        "max": 5407,
+        "sum": 43256
+       },
+       "blobNs": {
+        "median": 11234824.5,
+        "p95": 13594846
+       },
+       "total": {
+        "median": 52120456,
+        "p95": 56019221
+       },
+       "listingNs": {
+        "median": 12558145,
+        "p95": 12929754
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 254,
+       "sent": 451,
+       "accepted": 4868,
+       "exactBytes": 539,
+       "neededBytes": 4592,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 5407,
+        "max": 5407,
+        "sum": 43256
+       },
+       "blobNs": {
+        "median": 10978001.5,
+        "p95": 12936320
+       },
+       "total": {
+        "median": 51119049.5,
+        "p95": 59278848
+       },
+       "listingNs": {
+        "median": 12038108,
+        "p95": 14893261
+       },
+       "listingBytes": 1170,
+       "splits": 0,
+       "largestPlan": 1401
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 8,
+       "medianSaving": 13803402,
+       "saving": 109127421,
+       "fraction": 0.20887573537629106,
+       "passes": true
+      },
+      "four": {
+       "wins": 6,
+       "medianSaving": 1444648.5,
+       "saving": 21387910,
+       "fraction": 0.04920019533305061,
+       "passes": false
+      },
+      "batch": {
+       "wins": 5,
+       "medianSaving": 772799.5,
+       "saving": 1182098,
+       "fraction": 0.002851823066141756,
+       "passes": false
+      }
+     }
+    },
+    {
+     "metrics": {
+      "single": {
+       "calls": 20,
+       "blobCalls": 10,
+       "batches": 0,
+       "exact": 10,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 4592,
+       "neededBytes": 4592,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 4592,
+        "max": 4592,
+        "sum": 36736
+       },
+       "blobNs": {
+        "median": 24216046,
+        "p95": 33628064
+       },
+       "total": {
+        "median": 72254492.5,
+        "p95": 87024600
+       },
+       "listingNs": {
+        "median": 16511109,
+        "p95": 18673106
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 254,
+       "sent": 451,
+       "accepted": 4868,
+       "exactBytes": 539,
+       "neededBytes": 4592,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 5407,
+        "max": 5407,
+        "sum": 43256
+       },
+       "blobNs": {
+        "median": 13453210.5,
+        "p95": 22524800
+       },
+       "total": {
+        "median": 59596870.5,
+        "p95": 76645012
+       },
+       "listingNs": {
+        "median": 16096711.5,
+        "p95": 19217989
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 254,
+       "sent": 451,
+       "accepted": 4868,
+       "exactBytes": 539,
+       "neededBytes": 4592,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 5407,
+        "max": 5407,
+        "sum": 43256
+       },
+       "blobNs": {
+        "median": 13529678.5,
+        "p95": 16363135
+       },
+       "total": {
+        "median": 61475784,
+        "p95": 77046454
+       },
+       "listingNs": {
+        "median": 16364553.5,
+        "p95": 19955072
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 254,
+       "sent": 451,
+       "accepted": 4868,
+       "exactBytes": 539,
+       "neededBytes": 4592,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 5407,
+        "max": 5407,
+        "sum": 43256
+       },
+       "blobNs": {
+        "median": 13692215.5,
+        "p95": 16498761
+       },
+       "total": {
+        "median": 61326110,
+        "p95": 81206288
+       },
+       "listingNs": {
+        "median": 17211513.5,
+        "p95": 19883026
+       },
+       "listingBytes": 1170,
+       "splits": 0,
+       "largestPlan": 1401
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 7,
+       "medianSaving": 11500479,
+       "saving": 84186420,
+       "fraction": 0.14265878876724475,
+       "passes": true
+      },
+      "four": {
+       "wins": 3,
+       "medianSaving": -1157143,
+       "saving": 8266542,
+       "fraction": 0.016076372363157964,
+       "passes": false
+      },
+      "batch": {
+       "wins": 6,
+       "medianSaving": 1185154.5,
+       "saving": -1343215,
+       "fraction": -0.0026619682157568527,
+       "passes": false
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "single": true,
+    "four": false,
+    "batch": false
+   }
+  },
+  {
+   "id": "d3-array-96",
+   "summaries": [
+    {
+     "metrics": {
+      "single": {
+       "calls": 20,
+       "blobCalls": 10,
+       "batches": 0,
+       "exact": 10,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 594416,
+       "neededBytes": 594416,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 594416,
+        "max": 594416,
+        "sum": 4755328
+       },
+       "blobNs": {
+        "median": 27413255,
+        "p95": 28761141
+       },
+       "total": {
+        "median": 81675553.5,
+        "p95": 92460206
+       },
+       "listingNs": {
+        "median": 13573395,
+        "p95": 24372322
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 196862,
+       "sent": 451,
+       "accepted": 791316,
+       "exactBytes": 539,
+       "neededBytes": 594416,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 791855,
+        "max": 791855,
+        "sum": 6334840
+       },
+       "blobNs": {
+        "median": 13346306.5,
+        "p95": 14611365
+       },
+       "total": {
+        "median": 65210311,
+        "p95": 70115811
+       },
+       "listingNs": {
+        "median": 13498991,
+        "p95": 14843721
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 196862,
+       "sent": 451,
+       "accepted": 791316,
+       "exactBytes": 539,
+       "neededBytes": 594416,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 791855,
+        "max": 791855,
+        "sum": 6334840
+       },
+       "blobNs": {
+        "median": 12421880.5,
+        "p95": 13457023
+       },
+       "total": {
+        "median": 59900859,
+        "p95": 69549195
+       },
+       "listingNs": {
+        "median": 12467503.5,
+        "p95": 14323178
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 196862,
+       "sent": 451,
+       "accepted": 791316,
+       "exactBytes": 539,
+       "neededBytes": 594416,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 791855,
+        "max": 791855,
+        "sum": 6334840
+       },
+       "blobNs": {
+        "median": 14330482.5,
+        "p95": 17111681
+       },
+       "total": {
+        "median": 65715755,
+        "p95": 81757838
+       },
+       "listingNs": {
+        "median": 13430618.5,
+        "p95": 18469966
+       },
+       "listingBytes": 1170,
+       "splits": 0,
+       "largestPlan": 198013
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 7,
+       "medianSaving": 9054245.5,
+       "saving": 112683586,
+       "fraction": 0.174566718874676,
+       "passes": true
+      },
+      "four": {
+       "wins": 3,
+       "medianSaving": -1218427.5,
+       "saving": -31706002,
+       "fraction": -0.0632709329766236,
+       "passes": false
+      },
+      "batch": {
+       "wins": 1,
+       "medianSaving": -3551100.5,
+       "saving": -52373334,
+       "fraction": -0.10900948726997707,
+       "passes": false
+      }
+     }
+    },
+    {
+     "metrics": {
+      "single": {
+       "calls": 20,
+       "blobCalls": 10,
+       "batches": 0,
+       "exact": 10,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 594416,
+       "neededBytes": 594416,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 594416,
+        "max": 594416,
+        "sum": 4755328
+       },
+       "blobNs": {
+        "median": 26507066.5,
+        "p95": 28415628
+       },
+       "total": {
+        "median": 79489390.5,
+        "p95": 85829422
+       },
+       "listingNs": {
+        "median": 16056367,
+        "p95": 18211791
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 196862,
+       "sent": 451,
+       "accepted": 791316,
+       "exactBytes": 539,
+       "neededBytes": 594416,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 791855,
+        "max": 791855,
+        "sum": 6334840
+       },
+       "blobNs": {
+        "median": 13745068.5,
+        "p95": 19645776
+       },
+       "total": {
+        "median": 68593297,
+        "p95": 85786717
+       },
+       "listingNs": {
+        "median": 15803280,
+        "p95": 19389330
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 196862,
+       "sent": 451,
+       "accepted": 791316,
+       "exactBytes": 539,
+       "neededBytes": 594416,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 791855,
+        "max": 791855,
+        "sum": 6334840
+       },
+       "blobNs": {
+        "median": 13593355,
+        "p95": 17257664
+       },
+       "total": {
+        "median": 66626054,
+        "p95": 76046649
+       },
+       "listingNs": {
+        "median": 16193338.5,
+        "p95": 18783756
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 9,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 2,
+       "unusedBytes": 196862,
+       "sent": 451,
+       "accepted": 791316,
+       "exactBytes": 539,
+       "neededBytes": 594416,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 791855,
+        "max": 791855,
+        "sum": 6334840
+       },
+       "blobNs": {
+        "median": 13840331,
+        "p95": 19996572
+       },
+       "total": {
+        "median": 67259928,
+        "p95": 89551264
+       },
+       "listingNs": {
+        "median": 15769843,
+        "p95": 21867241
+       },
+       "listingBytes": 1170,
+       "splits": 0,
+       "largestPlan": 198013
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 7,
+       "medianSaving": 13736645,
+       "saving": 83487286,
+       "fraction": 0.13032864255846005,
+       "passes": true
+      },
+      "four": {
+       "wins": 6,
+       "medianSaving": 2194180,
+       "saving": 18411210,
+       "fraction": 0.03199087683630139,
+       "passes": false
+      },
+      "batch": {
+       "wins": 4,
+       "medianSaving": 145310,
+       "saving": -11466955,
+       "fraction": -0.021015750886012468,
+       "passes": false
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "single": true,
+    "four": false,
+    "batch": false
+   }
+  },
+  {
+   "id": "d3-array-132",
+   "summaries": [
+    {
+     "metrics": {
+      "single": {
+       "calls": 20,
+       "blobCalls": 10,
+       "batches": 0,
+       "exact": 10,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 815600,
+       "neededBytes": 815600,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 815600,
+        "max": 815600,
+        "sum": 6524800
+       },
+       "blobNs": {
+        "median": 25927088,
+        "p95": 32796744
+       },
+       "total": {
+        "median": 79346876,
+        "p95": 97064883
+       },
+       "listingNs": {
+        "median": 14735387,
+        "p95": 16792286
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 24,
+       "blobCalls": 14,
+       "batches": 4,
+       "exact": 10,
+       "served": 0,
+       "fallback": 9,
+       "rejected": 4,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 451,
+       "accepted": 0,
+       "exactBytes": 815600,
+       "neededBytes": 815600,
+       "rejectedFull": 1086236,
+       "captured": {
+        "min": 1081558,
+        "max": 1086236,
+        "sum": 8685210
+       },
+       "stdout": {
+        "min": 1897158,
+        "max": 1901836,
+        "sum": 15210010
+       },
+       "blobNs": {
+        "median": 38643069.5,
+        "p95": 57440072
+       },
+       "total": {
+        "median": 95504647.5,
+        "p95": 117800526
+       },
+       "listingNs": {
+        "median": 13828815,
+        "p95": 15511443
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 24,
+       "blobCalls": 14,
+       "batches": 4,
+       "exact": 10,
+       "served": 0,
+       "fallback": 9,
+       "rejected": 4,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 451,
+       "accepted": 0,
+       "exactBytes": 815600,
+       "neededBytes": 815600,
+       "rejectedFull": 1086236,
+       "captured": {
+        "min": 1076879,
+        "max": 1086236,
+        "sum": 8675853
+       },
+       "stdout": {
+        "min": 1892479,
+        "max": 1901836,
+        "sum": 15200653
+       },
+       "blobNs": {
+        "median": 36637427,
+        "p95": 41448885
+       },
+       "total": {
+        "median": 91886076,
+        "p95": 105537860
+       },
+       "listingNs": {
+        "median": 13682842,
+        "p95": 16139354
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 18,
+       "blobCalls": 8,
+       "batches": 3,
+       "exact": 5,
+       "served": 5,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 1,
+       "unusedBytes": 135295,
+       "sent": 246,
+       "accepted": 407673,
+       "exactBytes": 543537,
+       "neededBytes": 815600,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 951210,
+        "max": 951210,
+        "sum": 7609680
+       },
+       "blobNs": {
+        "median": 21271076,
+        "p95": 24975393
+       },
+       "total": {
+        "median": 76712694,
+        "p95": 84737446
+       },
+       "listingNs": {
+        "median": 13722309,
+        "p95": 16276718
+       },
+       "listingBytes": 1170,
+       "splits": 4,
+       "largestPlan": 135939
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 6,
+       "medianSaving": 2973827.5,
+       "saving": 49547315,
+       "fraction": 0.07511085116749924,
+       "passes": false
+      },
+      "four": {
+       "wins": 8,
+       "medianSaving": 18894685,
+       "saving": 163870789,
+       "fraction": 0.211725011906939,
+       "passes": true
+      },
+      "batch": {
+       "wins": 8,
+       "medianSaving": 16202906,
+       "saving": 133183251,
+       "fraction": 0.17918029936185723,
+       "passes": true
+      }
+     }
+    },
+    {
+     "metrics": {
+      "single": {
+       "calls": 20,
+       "blobCalls": 10,
+       "batches": 0,
+       "exact": 10,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 815600,
+       "neededBytes": 815600,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 815600,
+        "max": 815600,
+        "sum": 6524800
+       },
+       "blobNs": {
+        "median": 25439573.5,
+        "p95": 26676392
+       },
+       "total": {
+        "median": 79726064,
+        "p95": 81524160
+       },
+       "listingNs": {
+        "median": 14208503,
+        "p95": 16014090
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 24,
+       "blobCalls": 14,
+       "batches": 4,
+       "exact": 10,
+       "served": 0,
+       "fallback": 9,
+       "rejected": 4,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 451,
+       "accepted": 0,
+       "exactBytes": 815600,
+       "neededBytes": 815600,
+       "rejectedFull": 1086236,
+       "captured": {
+        "min": 1081558,
+        "max": 1086236,
+        "sum": 8685208
+       },
+       "stdout": {
+        "min": 1897158,
+        "max": 1901836,
+        "sum": 15210008
+       },
+       "blobNs": {
+        "median": 40618205,
+        "p95": 47525778
+       },
+       "total": {
+        "median": 95841307,
+        "p95": 115178382
+       },
+       "listingNs": {
+        "median": 15108116,
+        "p95": 18531133
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 24,
+       "blobCalls": 14,
+       "batches": 4,
+       "exact": 10,
+       "served": 0,
+       "fallback": 9,
+       "rejected": 4,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 451,
+       "accepted": 0,
+       "exactBytes": 815600,
+       "neededBytes": 815600,
+       "rejectedFull": 1086236,
+       "captured": {
+        "min": 1081557,
+        "max": 1086236,
+        "sum": 8680531
+       },
+       "stdout": {
+        "min": 1897157,
+        "max": 1901836,
+        "sum": 15205331
+       },
+       "blobNs": {
+        "median": 39328521,
+        "p95": 47176703
+       },
+       "total": {
+        "median": 94876414.5,
+        "p95": 108627778
+       },
+       "listingNs": {
+        "median": 14606833,
+        "p95": 17732745
+       },
+       "listingBytes": 1050,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 18,
+       "blobCalls": 8,
+       "batches": 3,
+       "exact": 5,
+       "served": 5,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 1,
+       "unusedBytes": 135295,
+       "sent": 246,
+       "accepted": 407673,
+       "exactBytes": 543537,
+       "neededBytes": 815600,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 951210,
+        "max": 951210,
+        "sum": 7609680
+       },
+       "blobNs": {
+        "median": 22454939,
+        "p95": 25732815
+       },
+       "total": {
+        "median": 76236769,
+        "p95": 84333512
+       },
+       "listingNs": {
+        "median": 15093692,
+        "p95": 16211927
+       },
+       "listingBytes": 1170,
+       "splits": 4,
+       "largestPlan": 135939
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 5,
+       "medianSaving": 277698.5,
+       "saving": 4535470,
+       "fraction": 0.007343580593481233,
+       "passes": false
+      },
+      "four": {
+       "wins": 8,
+       "medianSaving": 21550693.5,
+       "saving": 182961321,
+       "fraction": 0.2298405072284085,
+       "passes": true
+      },
+      "batch": {
+       "wins": 8,
+       "medianSaving": 17881185,
+       "saving": 145580296,
+       "fraction": 0.19189262352810102,
+       "passes": true
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "single": false,
+    "four": true,
+    "batch": true
+   }
+  },
+  {
+   "id": "ramda-0",
+   "summaries": [
+    {
+     "metrics": {
+      "single": {
+       "calls": 52,
+       "blobCalls": 42,
+       "batches": 0,
+       "exact": 42,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 30955,
+       "neededBytes": 30955,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 30955,
+        "max": 30955,
+        "sum": 247640
+       },
+       "blobNs": {
+        "median": 92629010,
+        "p95": 100589540
+       },
+       "total": {
+        "median": 146446606.5,
+        "p95": 161442402
+       },
+       "listingNs": {
+        "median": 14167288.5,
+        "p95": 16803493
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 25,
+       "blobCalls": 15,
+       "batches": 14,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 10,
+       "unusedBytes": 8567,
+       "sent": 2091,
+       "accepted": 41606,
+       "exactBytes": 530,
+       "neededBytes": 30955,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 42136,
+        "max": 42136,
+        "sum": 337088
+       },
+       "blobNs": {
+        "median": 35120944.5,
+        "p95": 40555927
+       },
+       "total": {
+        "median": 84852947.5,
+        "p95": 93273572
+       },
+       "listingNs": {
+        "median": 14915801,
+        "p95": 16684969
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 28,
+       "unusedBytes": 24242,
+       "sent": 2829,
+       "accepted": 58206,
+       "exactBytes": 530,
+       "neededBytes": 30955,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 58736,
+        "max": 58736,
+        "sum": 469888
+       },
+       "blobNs": {
+        "median": 12805283,
+        "p95": 14141093
+       },
+       "total": {
+        "median": 60898937,
+        "p95": 64359404
+       },
+       "listingNs": {
+        "median": 15019135,
+        "p95": 15854846
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 28,
+       "unusedBytes": 24242,
+       "sent": 2829,
+       "accepted": 58206,
+       "exactBytes": 530,
+       "neededBytes": 30955,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 58736,
+        "max": 58736,
+        "sum": 469888
+       },
+       "blobNs": {
+        "median": 12354663,
+        "p95": 15150218
+       },
+       "total": {
+        "median": 60259566.5,
+        "p95": 66688633
+       },
+       "listingNs": {
+        "median": 15311779.5,
+        "p95": 16975208
+       },
+       "listingBytes": 7700,
+       "splits": 0,
+       "largestPlan": 14906
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 8,
+       "medianSaving": 86513756.5,
+       "saving": 694997954,
+       "fraction": 0.5883390122916622,
+       "passes": true
+      },
+      "four": {
+       "wins": 8,
+       "medianSaving": 25466427,
+       "saving": 198495824,
+       "fraction": 0.2898654371939024,
+       "passes": true
+      },
+      "batch": {
+       "wins": 5,
+       "medianSaving": 2983455,
+       "saving": -1279891,
+       "fraction": -0.0026388939778405696,
+       "passes": false
+      }
+     }
+    },
+    {
+     "metrics": {
+      "single": {
+       "calls": 52,
+       "blobCalls": 42,
+       "batches": 0,
+       "exact": 42,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 30955,
+       "neededBytes": 30955,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 30955,
+        "max": 30955,
+        "sum": 247640
+       },
+       "blobNs": {
+        "median": 96884454.5,
+        "p95": 109635228
+       },
+       "total": {
+        "median": 165077588,
+        "p95": 180468710
+       },
+       "listingNs": {
+        "median": 14542243,
+        "p95": 15383677
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 25,
+       "blobCalls": 15,
+       "batches": 14,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 10,
+       "unusedBytes": 8567,
+       "sent": 2091,
+       "accepted": 41606,
+       "exactBytes": 530,
+       "neededBytes": 30955,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 42136,
+        "max": 42136,
+        "sum": 337088
+       },
+       "blobNs": {
+        "median": 41406345.5,
+        "p95": 48717114
+       },
+       "total": {
+        "median": 106688526.5,
+        "p95": 121692674
+       },
+       "listingNs": {
+        "median": 16463488.5,
+        "p95": 17827560
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 28,
+       "unusedBytes": 24242,
+       "sent": 2829,
+       "accepted": 58206,
+       "exactBytes": 530,
+       "neededBytes": 30955,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 58736,
+        "max": 58736,
+        "sum": 469888
+       },
+       "blobNs": {
+        "median": 14537153.5,
+        "p95": 17458952
+       },
+       "total": {
+        "median": 75262285,
+        "p95": 102242747
+       },
+       "listingNs": {
+        "median": 16245117.5,
+        "p95": 34687094
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 28,
+       "unusedBytes": 24242,
+       "sent": 2829,
+       "accepted": 58206,
+       "exactBytes": 530,
+       "neededBytes": 30955,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 58736,
+        "max": 58736,
+        "sum": 469888
+       },
+       "blobNs": {
+        "median": 13702415.5,
+        "p95": 14441513
+       },
+       "total": {
+        "median": 72595666.5,
+        "p95": 79003133
+       },
+       "listingNs": {
+        "median": 15943640,
+        "p95": 18645479
+       },
+       "listingBytes": 7700,
+       "splits": 0,
+       "largestPlan": 14906
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 8,
+       "medianSaving": 91074898.5,
+       "saving": 743134885,
+       "fraction": 0.5639141403130693,
+       "passes": true
+      },
+      "four": {
+       "wins": 8,
+       "medianSaving": 38390589.5,
+       "saving": 295915495,
+       "fraction": 0.33989979649235114,
+       "passes": true
+      },
+      "batch": {
+       "wins": 6,
+       "medianSaving": 4154306.5,
+       "saving": 43524111,
+       "fraction": 0.0704040229795272,
+       "passes": false
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "single": true,
+    "four": true,
+    "batch": false
+   }
+  },
+  {
+   "id": "ramda-96",
+   "summaries": [
+    {
+     "metrics": {
+      "single": {
+       "calls": 52,
+       "blobCalls": 42,
+       "batches": 0,
+       "exact": 42,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 424171,
+       "neededBytes": 424171,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 424171,
+        "max": 424171,
+        "sum": 3393368
+       },
+       "blobNs": {
+        "median": 94074620,
+        "p95": 103262246
+       },
+       "total": {
+        "median": 157884857.5,
+        "p95": 171030085
+       },
+       "listingNs": {
+        "median": 15247675,
+        "p95": 16170587
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 25,
+       "blobCalls": 15,
+       "batches": 14,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 10,
+       "unusedBytes": 106871,
+       "sent": 2091,
+       "accepted": 533136,
+       "exactBytes": 530,
+       "neededBytes": 424171,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 533666,
+        "max": 533666,
+        "sum": 4269328
+       },
+       "blobNs": {
+        "median": 41029194.5,
+        "p95": 44568934
+       },
+       "total": {
+        "median": 100186412,
+        "p95": 142680402
+       },
+       "listingNs": {
+        "median": 16472454,
+        "p95": 18962145
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 28,
+       "unusedBytes": 417458,
+       "sent": 2829,
+       "accepted": 844654,
+       "exactBytes": 530,
+       "neededBytes": 424171,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 845184,
+        "max": 845184,
+        "sum": 6761472
+       },
+       "blobNs": {
+        "median": 14385466.5,
+        "p95": 18924142
+       },
+       "total": {
+        "median": 71554615,
+        "p95": 96884071
+       },
+       "listingNs": {
+        "median": 15566923.5,
+        "p95": 19377237
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 28,
+       "unusedBytes": 417458,
+       "sent": 2829,
+       "accepted": 844654,
+       "exactBytes": 530,
+       "neededBytes": 424171,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 845184,
+        "max": 845184,
+        "sum": 6761472
+       },
+       "blobNs": {
+        "median": 14028736,
+        "p95": 16632391
+       },
+       "total": {
+        "median": 70893524.5,
+        "p95": 82593699
+       },
+       "listingNs": {
+        "median": 16018185.5,
+        "p95": 18394999
+       },
+       "listingBytes": 7700,
+       "splits": 0,
+       "largestPlan": 211518
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 8,
+       "medianSaving": 83904593,
+       "saving": 673985386,
+       "fraction": 0.5366837461531712,
+       "passes": true
+      },
+      "four": {
+       "wins": 8,
+       "medianSaving": 32085977,
+       "saving": 253644663,
+       "fraction": 0.3035869290060823,
+       "passes": true
+      },
+      "batch": {
+       "wins": 3,
+       "medianSaving": -1941423.5,
+       "saving": 18904626,
+       "fraction": 0.03146823503968388,
+       "passes": false
+      }
+     }
+    },
+    {
+     "metrics": {
+      "single": {
+       "calls": 52,
+       "blobCalls": 42,
+       "batches": 0,
+       "exact": 42,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 424171,
+       "neededBytes": 424171,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 424171,
+        "max": 424171,
+        "sum": 3393368
+       },
+       "blobNs": {
+        "median": 97145876.5,
+        "p95": 118257970
+       },
+       "total": {
+        "median": 160259609.5,
+        "p95": 184948610
+       },
+       "listingNs": {
+        "median": 13900882,
+        "p95": 15951348
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 25,
+       "blobCalls": 15,
+       "batches": 14,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 10,
+       "unusedBytes": 106871,
+       "sent": 2091,
+       "accepted": 533136,
+       "exactBytes": 530,
+       "neededBytes": 424171,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 533666,
+        "max": 533666,
+        "sum": 4269328
+       },
+       "blobNs": {
+        "median": 37786121,
+        "p95": 41731898
+       },
+       "total": {
+        "median": 93750546,
+        "p95": 126889671
+       },
+       "listingNs": {
+        "median": 14296731.5,
+        "p95": 19755469
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 28,
+       "unusedBytes": 417458,
+       "sent": 2829,
+       "accepted": 844654,
+       "exactBytes": 530,
+       "neededBytes": 424171,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 845184,
+        "max": 845184,
+        "sum": 6761472
+       },
+       "blobNs": {
+        "median": 13498034,
+        "p95": 18982326
+       },
+       "total": {
+        "median": 69851219,
+        "p95": 99946428
+       },
+       "listingNs": {
+        "median": 14011848,
+        "p95": 21068978
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 15,
+       "blobCalls": 5,
+       "batches": 4,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 28,
+       "unusedBytes": 417458,
+       "sent": 2829,
+       "accepted": 844654,
+       "exactBytes": 530,
+       "neededBytes": 424171,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 845184,
+        "max": 845184,
+        "sum": 6761472
+       },
+       "blobNs": {
+        "median": 14951361,
+        "p95": 17125036
+       },
+       "total": {
+        "median": 72540881,
+        "p95": 91008136
+       },
+       "listingNs": {
+        "median": 15276321.5,
+        "p95": 19905540
+       },
+       "listingBytes": 7700,
+       "splits": 0,
+       "largestPlan": 211518
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 8,
+       "medianSaving": 89533589.5,
+       "saving": 710101387,
+       "fraction": 0.5402032690631001,
+       "passes": true
+      },
+      "four": {
+       "wins": 8,
+       "medianSaving": 19859094,
+       "saving": 178923308,
+       "fraction": 0.22841379977488074,
+       "passes": true
+      },
+      "batch": {
+       "wins": 3,
+       "medianSaving": -1950819,
+       "saving": -15622224,
+       "fraction": -0.026533024254584845,
+       "passes": false
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "single": true,
+    "four": true,
+    "batch": false
+   }
+  },
+  {
+   "id": "ramda-132",
+   "summaries": [
+    {
+     "metrics": {
+      "single": {
+       "calls": 52,
+       "blobCalls": 42,
+       "batches": 0,
+       "exact": 42,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 571627,
+       "neededBytes": 571627,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 571627,
+        "max": 571627,
+        "sum": 4573016
+       },
+       "blobNs": {
+        "median": 97429186,
+        "p95": 102254151
+       },
+       "total": {
+        "median": 167290135.5,
+        "p95": 181034449
+       },
+       "listingNs": {
+        "median": 15004487.5,
+        "p95": 16888184
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 25,
+       "blobCalls": 15,
+       "batches": 14,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 10,
+       "unusedBytes": 143735,
+       "sent": 2091,
+       "accepted": 717461,
+       "exactBytes": 530,
+       "neededBytes": 571627,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 717991,
+        "max": 717991,
+        "sum": 5743928
+       },
+       "blobNs": {
+        "median": 37205773.5,
+        "p95": 42379456
+       },
+       "total": {
+        "median": 103082664,
+        "p95": 113799973
+       },
+       "listingNs": {
+        "median": 16398059,
+        "p95": 18135285
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 56,
+       "blobCalls": 46,
+       "batches": 4,
+       "exact": 42,
+       "served": 0,
+       "fallback": 41,
+       "rejected": 4,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 2829,
+       "accepted": 0,
+       "exactBytes": 571627,
+       "neededBytes": 571627,
+       "rejectedFull": 1139574,
+       "captured": {
+        "min": 1125999,
+        "max": 1139574,
+        "sum": 9084917
+       },
+       "stdout": {
+        "min": 1697626,
+        "max": 1711201,
+        "sum": 13657933
+       },
+       "blobNs": {
+        "median": 112281103.5,
+        "p95": 129086809
+       },
+       "total": {
+        "median": 183039362,
+        "p95": 205537217
+       },
+       "listingNs": {
+        "median": 15132938.5,
+        "p95": 16851768
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 17,
+       "blobCalls": 7,
+       "batches": 4,
+       "exact": 3,
+       "served": 39,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 26,
+       "unusedBytes": 293722,
+       "sent": 2665,
+       "accepted": 596974,
+       "exactBytes": 271722,
+       "neededBytes": 571627,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 868696,
+        "max": 868696,
+        "sum": 6949568
+       },
+       "blobNs": {
+        "median": 19277402,
+        "p95": 22067397
+       },
+       "total": {
+        "median": 84049069.5,
+        "p95": 94974128
+       },
+       "listingNs": {
+        "median": 16486901.5,
+        "p95": 17283534
+       },
+       "listingBytes": 7700,
+       "splits": 4,
+       "largestPlan": 149598
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 8,
+       "medianSaving": 83904673.5,
+       "saving": 651213000,
+       "fraction": 0.48817824818590283,
+       "passes": true
+      },
+      "four": {
+       "wins": 8,
+       "medianSaving": 18824613.5,
+       "saving": 153254429,
+       "fraction": 0.1833171490599272,
+       "passes": true
+      },
+      "batch": {
+       "wins": 8,
+       "medianSaving": 102060252,
+       "saving": 811841373,
+       "fraction": 0.5431852237190242,
+       "passes": true
+      }
+     }
+    },
+    {
+     "metrics": {
+      "single": {
+       "calls": 52,
+       "blobCalls": 42,
+       "batches": 0,
+       "exact": 42,
+       "served": 0,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 0,
+       "accepted": 0,
+       "exactBytes": 571627,
+       "neededBytes": 571627,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 571627,
+        "max": 571627,
+        "sum": 4573016
+       },
+       "blobNs": {
+        "median": 95831045.5,
+        "p95": 143963714
+       },
+       "total": {
+        "median": 156028768,
+        "p95": 211329037
+       },
+       "listingNs": {
+        "median": 14373286.5,
+        "p95": 20566474
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "four": {
+       "calls": 25,
+       "blobCalls": 15,
+       "batches": 14,
+       "exact": 1,
+       "served": 41,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 10,
+       "unusedBytes": 143735,
+       "sent": 2091,
+       "accepted": 717461,
+       "exactBytes": 530,
+       "neededBytes": 571627,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 717991,
+        "max": 717991,
+        "sum": 5743928
+       },
+       "blobNs": {
+        "median": 36724655,
+        "p95": 46774693
+       },
+       "total": {
+        "median": 94343714.5,
+        "p95": 110240607
+       },
+       "listingNs": {
+        "median": 13894001,
+        "p95": 18918054
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "batch": {
+       "calls": 56,
+       "blobCalls": 46,
+       "batches": 4,
+       "exact": 42,
+       "served": 0,
+       "fallback": 41,
+       "rejected": 4,
+       "individualVisits": 0,
+       "unused": 0,
+       "unusedBytes": 0,
+       "sent": 2829,
+       "accepted": 0,
+       "exactBytes": 571627,
+       "neededBytes": 571627,
+       "rejectedFull": 1139574,
+       "captured": {
+        "min": 1130524,
+        "max": 1139574,
+        "sum": 9093966
+       },
+       "stdout": {
+        "min": 1702151,
+        "max": 1711201,
+        "sum": 13666982
+       },
+       "blobNs": {
+        "median": 105985890,
+        "p95": 146501753
+       },
+       "total": {
+        "median": 169182282,
+        "p95": 215174408
+       },
+       "listingNs": {
+        "median": 13092691,
+        "p95": 16476190
+       },
+       "listingBytes": 6980,
+       "splits": 0,
+       "largestPlan": 0
+      },
+      "sized": {
+       "calls": 17,
+       "blobCalls": 7,
+       "batches": 4,
+       "exact": 3,
+       "served": 39,
+       "fallback": 0,
+       "rejected": 0,
+       "individualVisits": 0,
+       "unused": 26,
+       "unusedBytes": 293722,
+       "sent": 2665,
+       "accepted": 596974,
+       "exactBytes": 271722,
+       "neededBytes": 571627,
+       "rejectedFull": 0,
+       "captured": {
+        "min": 0,
+        "max": 0,
+        "sum": 0
+       },
+       "stdout": {
+        "min": 868696,
+        "max": 868696,
+        "sum": 6949568
+       },
+       "blobNs": {
+        "median": 19331610,
+        "p95": 21190982
+       },
+       "total": {
+        "median": 71533585.5,
+        "p95": 79868280
+       },
+       "listingNs": {
+        "median": 14380273,
+        "p95": 16530037
+       },
+       "listingBytes": 7700,
+       "splits": 4,
+       "largestPlan": 149598
+      }
+     },
+     "results": {
+      "single": {
+       "wins": 8,
+       "medianSaving": 82206509.5,
+       "saving": 709514539,
+       "fraction": 0.5495792279922034,
+       "passes": true
+      },
+      "four": {
+       "wins": 8,
+       "medianSaving": 18305125.5,
+       "saving": 175660190,
+       "fraction": 0.2319988443442946,
+       "passes": true
+      },
+      "batch": {
+       "wins": 8,
+       "medianSaving": 92438426.5,
+       "saving": 791197073,
+       "fraction": 0.576381588244953,
+       "passes": true
+      }
+     }
+    }
+   ],
+   "repeatable": {
+    "single": true,
+    "four": true,
+    "batch": true
+   }
+  }
+ ],
+ "controlsPass": true,
+ "controlsSha256": "c6f3eaf5cb11e98dfc1ad6179813d6f0f3f4c971f0de08f6dd5ca8f613e35c1e"
+}

@@ -218,12 +218,20 @@ against Batch in every case. The largest replies overflowed even with
 groups of four on d3-array. All 17,280 contract results matched despite
 288 real buffer failures and 1,712 individual retries.
 
-Next, compare grouping by byte size against fixed object counts. Read
-sizes from Git during each visit, include framing and charge metadata
-costs. Keep the 256 KiB output limit. Check missing or inconsistent
-metadata and exact fallback. Preserve clone and task isolation, fresh
-VMs, independent contracts, the textual oracle, scheduling and grants.
-Keep this study offline.
+The [byte sizing study](../../docs/development/sized-blobs-evaluation.md)
+used live tree listings to bound framed Git replies. In the largest
+cases Sized won all 32 rounds against fixed groups of 24 and avoided
+every overflow. Its timing advantage did not repeat where groups
+already fit. All 17,280 timed outcomes and 810 control outcomes
+matched. Sized still discarded 293,722 bytes per task on Ramda with
+132 KiB of padding per file.
+
+Next, compare Sized with reading large objects individually on demand
+while grouping smaller objects. Measure unused payload, total bytes,
+physical calls and time on both shrinking and unchanged graphs.
+Charge metadata, validation and retries. Keep the 256 KiB output limit,
+clone and task isolation, fresh VMs, independent contracts, textual
+oracle, scheduling and grants. Keep the study offline.
 
 For the November implementation, see the [verified roadmap checkpoint](../../docs/CURRENT_STATUS.md#development-checkpoint-2026-11-09).
 It records file and directory operation evidence, cross-revision task comparisons, project-bound isolated

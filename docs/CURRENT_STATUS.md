@@ -35,6 +35,14 @@ still count.
 
 ## Development checkpoint 2026-12-16
 
+The [byte sizing study](development/sized-blobs-evaluation.md)
+used object lengths from each Git tree to keep framed batch replies
+within 256 KiB. With 132 KiB added to each of two files, Sized beat
+fixed groups of 24 in all 32 rounds. It showed no repeatable advantage
+over that strategy where groups already fit. All 17,280 timed results
+and 810 outcomes with faulty metadata matched the references. Unused
+payload remained substantial. Keep the study offline.
+
 The [shrinking graph study](development/shrinking-graphs-evaluation.md)
 removed imports while keeping the files in Git. Switching to individual
 reads in a clone after waste or rejection halved unused content when
