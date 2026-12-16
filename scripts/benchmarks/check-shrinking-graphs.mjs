@@ -12,14 +12,17 @@ const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 // Reconstruct each process request from an exact, untimed import trace.
 // Only demanded objects enter the model's per-clone store. A prefetched
 // object left over at the end of one visit must be requested again.
-function predict(ref, arm) {
-  const width = widths[arm];
+function predict(ref, arm, width) {
   const digest = createHash("sha256");
   const stores = new Map(), disabled = new Set(), failures = [];
   const t = { width, layout: [], groups: [], sent: 0, received: 0, removed: 0,
     rejected: 0, fallback: 0, exact: 0, exactBytes: 0, served: 0, servedBytes: 0,
     unused: 0, unusedBytes: 0 };
   if (arm === "trim") t.individualVisits = 0;
+  if (arm === "sized") {
+    const bytes = 5 * sum(ref.graph.paths.map((name) => Buffer.byteLength(name) + 62));
+    t.sizing = { calls: 5, bytes, invalid: 0, splits: 0, planned: [], mismatches: 0, blocked: 0 };
+  }
   let requested = 0;
   for (const { clone, objects, demand } of ref.visits) {
     if (!stores.has(clone)) stores.set(clone, new Set());
@@ -31,9 +34,17 @@ function predict(ref, arm) {
     if (disabled.has(clone)) t.individualVisits++;
     t.layout.push(fresh.map((entry) => used.has(entry) ? entry[1] : null));
     const groups = new Map();
-    for (let i = 0; i < fresh.length; i += step) {
+    for (let i = 0; i < fresh.length;) {
+      // Start with a full-width prefix and shorten it against the
+      // independent reference, without trusting the measured planner.
       const group = fresh.slice(i, i + step);
+      if (t.sizing) {
+        const before = group.length;
+        while (group.length > 1 && sum(group.map(([, n]) => n + 48 + String(n).length)) > 262144) group.pop();
+        if (group.length < before) t.sizing.splits++;
+      }
       for (const entry of group) groups.set(entry, group);
+      i += group.length;
     }
     const record = (ids) => digest.update(JSON.stringify([clone, ids]) + "\n");
     const attempted = new Set();
@@ -49,6 +60,10 @@ function predict(ref, arm) {
         record(group.map(([oid]) => oid));
         t.groups.push(group.length);
         t.sent += group.length * 41;
+        if (t.sizing) {
+          assert.ok(size <= 262144);
+          t.sizing.planned.push(size);
+        }
         if (size > 262144) {
           failures.push(size);
           t.rejected++;
@@ -75,7 +90,7 @@ function predict(ref, arm) {
   return { t, requests: digest.digest("hex"), requested, failures };
 }
 
-function check(ref, arm, prediction, s) {
+function check(ref, arm, prediction, s, includeListings) {
   const { t, requests, requested, failures } = prediction;
   assert.equal(s.requests, requests);
   assert.equal(s.errors.length, failures.length);
@@ -100,26 +115,31 @@ function check(ref, arm, prediction, s) {
   assert.deepEqual(s.listings, { calls: 5, ns: s.listings.ns, invalid: 0, missing: 0, served: requested,
     entries: 5 * names.length, bytes: 5 * sum(names.map((name) => Buffer.byteLength(name) + 54)) });
   const blobCalls = t.exact + t.groups.length;
+  const listing = includeListings ? {
+    listingNs: s.listings.ns, listingBytes: t.sizing?.bytes ?? s.listings.bytes,
+    splits: t.sizing?.splits ?? 0, largestPlan: Math.max(0, ...(t.sizing?.planned ?? []))
+  } : {};
   return { calls: logical - entries + blobCalls, blobCalls, batches: t.groups.length,
     exact: t.exact, served: t.served, fallback: t.fallback, rejected: t.rejected,
     individualVisits: t.individualVisits ?? 0, unused: t.unused, unusedBytes: t.unusedBytes,
     sent: t.sent, accepted: t.received, exactBytes: t.exactBytes, neededBytes: bytes,
     rejectedFull: sum(failures), captured, stdout: t.received + captured + t.exactBytes,
-    blobNs: exactNs + batchNs, total: s.total };
+    blobNs: exactNs + batchNs, total: s.total, ...listing };
 }
 
-function summarize(session, ref) {
+function summarize(session, ref, study) {
   assert.equal(session.id, ref.id);
-  assert.deepEqual(session.rounds.map((r) => r.map((s) => s.arm)), orders);
+  assert.deepEqual(session.rounds.map((r) => r.map((s) => s.arm)), study.orders);
   const metrics = {}, totals = {};
-  for (const arm of Object.keys(widths)) {
-    const prediction = predict(ref, arm);
-    const samples = session.rounds.map((r) => check(ref, arm, prediction, r.find((s) => s.arm === arm)));
+  for (const [arm, width] of Object.entries(study.widths)) {
+    const prediction = predict(ref, arm, width);
+    const samples = session.rounds.map((r) =>
+      check(ref, arm, prediction, r.find((s) => s.arm === arm), study.includeListings));
     totals[arm] = samples.map((s) => s.total);
     const metric = {};
     for (const key of Object.keys(samples[0])) {
       const values = samples.map((s) => s[key]);
-      if (["total", "blobNs"].includes(key)) metric[key] = distribution(values);
+      if (["total", "blobNs", "listingNs"].includes(key)) metric[key] = distribution(values);
       else if (["captured", "stdout"].includes(key)) {
         metric[key] = { min: Math.min(...values), max: Math.max(...values), sum: sum(values) };
       } else {
@@ -129,12 +149,12 @@ function summarize(session, ref) {
     }
     metrics[arm] = metric;
   }
-  const results = { trimVsBatch: comparison(totals.batch, totals.trim) };
-  for (const arm of ["four", "batch", "trim"]) results[arm] = comparison(totals.single, totals[arm]);
+  const results = {};
+  for (const [key, before, after] of study.comparisons) results[key] = comparison(totals[before], totals[after]);
   return { metrics, results };
 }
 
-export function shrinkingReport(forward, reverse) {
+export function compareGraphs(forward, reverse, study) {
   assert.deepEqual([forward.order, reverse.order], ["forward", "reverse"]);
   assert.deepEqual(forward.environment, reverse.environment);
   for (const key of ["git", "node", "v8", "platform", "arch"]) {
@@ -147,7 +167,7 @@ export function shrinkingReport(forward, reverse) {
     assert.equal(s.results.length, cases.length);
   }
   const results = cases.map(({ reference }, i) => {
-    const summaries = [forward.results[i], reverse.results.at(-i - 1)].map((s) => summarize(s, reference));
+    const summaries = [forward.results[i], reverse.results.at(-i - 1)].map((s) => summarize(s, reference, study));
     const repeatable = {};
     for (const key of Object.keys(summaries[0].results)) {
       repeatable[key] = summaries.every((s) => s.results[key].passes);
@@ -157,7 +177,13 @@ export function shrinkingReport(forward, reverse) {
   const sessionSha256 = [forward, reverse].map((s) =>
     createHash("sha256").update(JSON.stringify(s)).digest("hex"));
   return { version: 1, unit: "ns", referenceSha256, sessionSha256,
-    environment: forward.environment, widths, results, controlsPass: true };
+    environment: forward.environment, widths: study.widths, results, controlsPass: true };
+}
+
+export function shrinkingReport(forward, reverse) {
+  const comparisons = [["trimVsBatch", "batch", "trim"]];
+  for (const arm of ["four", "batch", "trim"]) comparisons.push([arm, "single", arm]);
+  return compareGraphs(forward, reverse, { orders, widths, comparisons });
 }
 
 if (process.argv[1] === import.meta.filename) {
