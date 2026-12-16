@@ -1,0 +1,278 @@
+[
+ {
+  "id": "ramda-132-gaps",
+  "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+  "padded": [
+   "source/internal/_createReduce.js",
+   "source/internal/_xwrap.js"
+  ],
+  "evidence": "1051a8461aa684f7015065ec2de5fd8b08e6ac23d1ee5a141806a9080f011f65",
+  "runs": {
+   "base": {
+    "tree": "29edb0bdb46386c9caf9a73acd82aabfa2540391",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": true,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "left": {
+    "tree": "c72893cf1a301514ef71d5c1ac2e15f03137b743",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": true,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "right": {
+    "tree": "2828151c7639f691e87dd578113f2b1f2f23e1ee",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "forward": {
+    "tree": "f2710fe4344651f231d34d1cb393f23fb494da8a",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "reverse": {
+    "tree": "f2710fe4344651f231d34d1cb393f23fb494da8a",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   }
+  },
+  "metrics": {
+   "sized": {
+    "requests": "0cd1dc298b81638b32f79948076fc83a2a5a224a48ac47063439b03b4dd80f80",
+    "calls": 43,
+    "groups": [
+     5,
+     5,
+     5,
+     4
+    ],
+    "exact": 29,
+    "neededBytes": 571627,
+    "unusedBytes": 276906,
+    "sent": 779,
+    "stdout": 849518,
+    "blocked": 3,
+    "listingBytes": 7700
+   },
+   "fence": {
+    "requests": "409cf5057845d45fb8af50ed7c49e5603e9c9a4f85f355cadf35435a81b4b47a",
+    "calls": 24,
+    "groups": [
+     4,
+     9,
+     3,
+     4,
+     9,
+     4,
+     9,
+     3,
+     3
+    ],
+    "exact": 5,
+    "neededBytes": 571627,
+    "unusedBytes": 11122,
+    "sent": 1968,
+    "stdout": 585211,
+    "blocked": 0,
+    "listingBytes": 7700
+   },
+   "demand": {
+    "requests": "cd761ae20ec78dd47e0b757ea1502957052ff3391d8d204de4c9b0e9129d86ab",
+    "calls": 19,
+    "groups": [
+     16,
+     16,
+     16,
+     13
+    ],
+    "exact": 5,
+    "neededBytes": 571627,
+    "unusedBytes": 21734,
+    "sent": 2501,
+    "stdout": 596492,
+    "blocked": 0,
+    "listingBytes": 7700
+   }
+  }
+ },
+ {
+  "id": "ramda-132-gaps-retained",
+  "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+  "padded": [
+   "source/internal/_createReduce.js",
+   "source/internal/_xwrap.js"
+  ],
+  "evidence": "c18a0f36db9eeef4be672f3b3ee78177dcd3e7ae94aa9e4e52bd7d06883ffa08",
+  "runs": {
+   "base": {
+    "tree": "29edb0bdb46386c9caf9a73acd82aabfa2540391",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": true,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "left": {
+    "tree": "1241f7a3a49c76ede3eecb36319100a123c838f8",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": true,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "right": {
+    "tree": "2828151c7639f691e87dd578113f2b1f2f23e1ee",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "forward": {
+    "tree": "ec6cd416e464200d875f11b060f3064dc0813fc3",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "reverse": {
+    "tree": "ec6cd416e464200d875f11b060f3064dc0813fc3",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   }
+  },
+  "metrics": {
+   "sized": {
+    "requests": "e3be10820c816e58103b47432d9e5f1b34c16e9822eed0f35a50b18b506f9d87",
+    "calls": 54,
+    "groups": [
+     5,
+     5,
+     5
+    ],
+    "exact": 41,
+    "neededBytes": 854004,
+    "unusedBytes": 0,
+    "sent": 615,
+    "stdout": 854781,
+    "blocked": 3,
+    "listingBytes": 7700
+   },
+   "fence": {
+    "requests": "709f487d3cdab9dbe4663207f2968b1e9ce55d0d0f4ed2285acd766127f2df0d",
+    "calls": 27,
+    "groups": [
+     4,
+     9,
+     3,
+     4,
+     9,
+     3,
+     4,
+     9,
+     3
+    ],
+    "exact": 8,
+    "neededBytes": 854004,
+    "unusedBytes": 0,
+    "sent": 1968,
+    "stdout": 856467,
+    "blocked": 0,
+    "listingBytes": 7700
+   },
+   "demand": {
+    "requests": "a3fcc53a62ab0655ff78651e2d646e7ce4ef3ff7da02d99d4cab9390d77bcff1",
+    "calls": 21,
+    "groups": [
+     16,
+     16,
+     16
+    ],
+    "exact": 8,
+    "neededBytes": 854004,
+    "unusedBytes": 0,
+    "sent": 1968,
+    "stdout": 856467,
+    "blocked": 0,
+    "listingBytes": 7700
+   }
+  }
+ }
+]

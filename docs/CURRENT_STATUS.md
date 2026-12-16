@@ -35,6 +35,15 @@ still count.
 
 ## Development checkpoint 2026-12-16
 
+The [on-demand read study](development/demand-blobs-evaluation.md)
+cut Git pipe traffic by 14.3% on d3-array and 30.9% on Ramda in
+the largest shrinking cases. It added two calls per task and took
+more time in both processes. All 34,560 timed results matched.
+Moving the large files into the middle of the Ramda listing exposed
+a missing pending payload check in replay. The corrected calculation
+reproduced the diagnostic and all earlier measurements. Keep the
+reader offline pending a timing comparison across file positions.
+
 The [byte sizing study](development/sized-blobs-evaluation.md)
 used object lengths from each Git tree to keep framed batch replies
 within 256 KiB. With 132 KiB added to each of two files, Sized beat

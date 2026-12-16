@@ -78,13 +78,12 @@ async function measure(f, item, expected, progress, schedule) {
   return { id: item.id, rounds };
 }
 
-export async function measureGraphs([directory, order], schedule) {
+export async function measureGraphs([directory, order], schedule, corpus = frozenCases(), digest = referenceSha256) {
   assert.ok(directory && ["forward", "reverse"].includes(order));
   const environment = { git: execFileSync("git", ["--version"], { encoding: "utf8" }).trim(),
     node: process.version, v8: process.versions.v8, platform: process.platform, arch: process.arch };
-  const session = { environment, order, referenceSha256, results: [] };
-  const cases = frozenCases();
-  for (const { item, reference } of order === "forward" ? cases : cases.reverse()) {
+  const session = { environment, order, referenceSha256: digest, results: [] };
+  for (const { item, reference } of order === "forward" ? corpus : [...corpus].reverse()) {
     const ok = await captureProject(session, item.id, (progress) =>
       inRepository(resolve(directory), item, (f) => measure(f, item, reference, progress, schedule)));
     if (!ok) break;

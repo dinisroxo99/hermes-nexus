@@ -1,0 +1,2630 @@
+[
+ {
+  "id": "d3-array-0-retained",
+  "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+  "kib": 0,
+  "graph": {
+   "project": "d3-array",
+   "revision": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+   "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+   "paths": [
+    "src/ascending.js",
+    "src/leastIndex.js",
+    "src/minIndex.js"
+   ]
+  },
+  "git": {
+   "left": "4fdd3230ebea17a8a3d7ebbda654955dcef0be23",
+   "right": "fd511c6b96f38bdf79f9a641d4c8f11ed7662c25",
+   "forward": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "15efffc780d503ad2ef8dac42ee06984a8b2a6e9"
+   },
+   "reverse": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "15efffc780d503ad2ef8dac42ee06984a8b2a6e9"
+   }
+  },
+  "observed": [
+   {
+    "commit": "4fdd3230ebea17a8a3d7ebbda654955dcef0be23",
+    "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+    "files": [
+     {
+      "path": "src/minIndex.js",
+      "before": "5c07d1ead978be18312c5fd4cdb22852d452a56e",
+      "after": "63b1a7c0dc7ccff5dbe484ff46ab646479a56d42"
+     }
+    ]
+   },
+   {
+    "commit": "fd511c6b96f38bdf79f9a641d4c8f11ed7662c25",
+    "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+    "files": [
+     {
+      "path": "src/leastIndex.js",
+      "before": "ee3542be8bd1ec4c6e88da86ccd7a1d7b8244bea",
+      "after": "87f22ffd2f4d6a46c906433f70c96011d63f9686"
+     }
+    ]
+   }
+  ],
+  "visits": [
+   {
+    "clone": "main",
+    "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+    "objects": [
+     [
+      "7527ea79703483bb2c94615882089b83808886cf",
+      127
+     ],
+     [
+      "ee3542be8bd1ec4c6e88da86ccd7a1d7b8244bea",
+      467
+     ],
+     [
+      "5c07d1ead978be18312c5fd4cdb22852d452a56e",
+      582
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-0-retained-left",
+    "tree": "03444f6aa01d269c8331cd9dc4199dfe63f8edf3",
+    "objects": [
+     [
+      "7527ea79703483bb2c94615882089b83808886cf",
+      127
+     ],
+     [
+      "ee3542be8bd1ec4c6e88da86ccd7a1d7b8244bea",
+      467
+     ],
+     [
+      "63b1a7c0dc7ccff5dbe484ff46ab646479a56d42",
+      581
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-0-retained-right",
+    "tree": "043a19b885fa6d6e59c8d5bc8c0818f481ec9e0a",
+    "objects": [
+     [
+      "7527ea79703483bb2c94615882089b83808886cf",
+      127
+     ],
+     [
+      "87f22ffd2f4d6a46c906433f70c96011d63f9686",
+      504
+     ],
+     [
+      "5c07d1ead978be18312c5fd4cdb22852d452a56e",
+      582
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-0-retained-left",
+    "tree": "15efffc780d503ad2ef8dac42ee06984a8b2a6e9",
+    "objects": [
+     [
+      "7527ea79703483bb2c94615882089b83808886cf",
+      127
+     ],
+     [
+      "87f22ffd2f4d6a46c906433f70c96011d63f9686",
+      504
+     ],
+     [
+      "63b1a7c0dc7ccff5dbe484ff46ab646479a56d42",
+      581
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-0-retained-right",
+    "tree": "15efffc780d503ad2ef8dac42ee06984a8b2a6e9",
+    "objects": [
+     [
+      "7527ea79703483bb2c94615882089b83808886cf",
+      127
+     ],
+     [
+      "87f22ffd2f4d6a46c906433f70c96011d63f9686",
+      504
+     ],
+     [
+      "63b1a7c0dc7ccff5dbe484ff46ab646479a56d42",
+      581
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   }
+  ],
+  "runs": {
+   "base": {
+    "tree": "21e93082fd37d88786b59642765d10bf05a9d4b7",
+    "results": {
+     "empty": true,
+     "minimum": true,
+     "invalid": true,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": true,
+     "iterable": true
+    }
+   },
+   "left": {
+    "tree": "03444f6aa01d269c8331cd9dc4199dfe63f8edf3",
+    "results": {
+     "empty": false,
+     "minimum": true,
+     "invalid": false,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": false,
+     "iterable": true
+    }
+   },
+   "right": {
+    "tree": "043a19b885fa6d6e59c8d5bc8c0818f481ec9e0a",
+    "results": {
+     "empty": true,
+     "minimum": true,
+     "invalid": true,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": true,
+     "iterable": true
+    }
+   },
+   "forward": {
+    "tree": "15efffc780d503ad2ef8dac42ee06984a8b2a6e9",
+    "results": {
+     "empty": false,
+     "minimum": true,
+     "invalid": false,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": false,
+     "iterable": true
+    }
+   },
+   "reverse": {
+    "tree": "15efffc780d503ad2ef8dac42ee06984a8b2a6e9",
+    "results": {
+     "empty": false,
+     "minimum": true,
+     "invalid": false,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": false,
+     "iterable": true
+    }
+   }
+  },
+  "evidence": "d56c55bac6a6b3611d07b45438fb312ffd412e66b009d936801fb4cb920041ed"
+ },
+ {
+  "id": "d3-array-96-retained",
+  "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+  "kib": 96,
+  "graph": {
+   "project": "d3-array",
+   "revision": "803c9c597023a3c6f83668a98d67fb5a24d646c4",
+   "tree": "faa593e8e5d51fe3e97dc280eb8e6297361cfcd3",
+   "paths": [
+    "src/ascending.js",
+    "src/leastIndex.js",
+    "src/minIndex.js"
+   ]
+  },
+  "git": {
+   "left": "6320af4755955366bf5cc4db8bb7c00fece29435",
+   "right": "1718c83684b8abbd608aa7297b9238cf890808e3",
+   "forward": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "11682cb1e3ed94bea4cf4833aa310809da3cad6e"
+   },
+   "reverse": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "11682cb1e3ed94bea4cf4833aa310809da3cad6e"
+   }
+  },
+  "observed": [
+   {
+    "commit": "6320af4755955366bf5cc4db8bb7c00fece29435",
+    "parent": "803c9c597023a3c6f83668a98d67fb5a24d646c4",
+    "files": [
+     {
+      "path": "src/minIndex.js",
+      "before": "09a13c871790dcbacc7eb2d751fafa00083a9574",
+      "after": "1ec1f65dc0fa902a69a2148c6891a8a007f35172"
+     }
+    ]
+   },
+   {
+    "commit": "1718c83684b8abbd608aa7297b9238cf890808e3",
+    "parent": "803c9c597023a3c6f83668a98d67fb5a24d646c4",
+    "files": [
+     {
+      "path": "src/leastIndex.js",
+      "before": "ee3542be8bd1ec4c6e88da86ccd7a1d7b8244bea",
+      "after": "87f22ffd2f4d6a46c906433f70c96011d63f9686"
+     }
+    ]
+   }
+  ],
+  "visits": [
+   {
+    "clone": "main",
+    "tree": "faa593e8e5d51fe3e97dc280eb8e6297361cfcd3",
+    "objects": [
+     [
+      "4721e8d23b62bb88539d1e8d958d9d91f5f86ca2",
+      98431
+     ],
+     [
+      "ee3542be8bd1ec4c6e88da86ccd7a1d7b8244bea",
+      467
+     ],
+     [
+      "09a13c871790dcbacc7eb2d751fafa00083a9574",
+      98886
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-96-retained-left",
+    "tree": "3fc6ddcf51811a63bee76e241a9aa07f8e49746e",
+    "objects": [
+     [
+      "4721e8d23b62bb88539d1e8d958d9d91f5f86ca2",
+      98431
+     ],
+     [
+      "ee3542be8bd1ec4c6e88da86ccd7a1d7b8244bea",
+      467
+     ],
+     [
+      "1ec1f65dc0fa902a69a2148c6891a8a007f35172",
+      98885
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-96-retained-right",
+    "tree": "bc17369de29fa8904216d4c45310c634a8bddcb4",
+    "objects": [
+     [
+      "4721e8d23b62bb88539d1e8d958d9d91f5f86ca2",
+      98431
+     ],
+     [
+      "87f22ffd2f4d6a46c906433f70c96011d63f9686",
+      504
+     ],
+     [
+      "09a13c871790dcbacc7eb2d751fafa00083a9574",
+      98886
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-96-retained-left",
+    "tree": "11682cb1e3ed94bea4cf4833aa310809da3cad6e",
+    "objects": [
+     [
+      "4721e8d23b62bb88539d1e8d958d9d91f5f86ca2",
+      98431
+     ],
+     [
+      "87f22ffd2f4d6a46c906433f70c96011d63f9686",
+      504
+     ],
+     [
+      "1ec1f65dc0fa902a69a2148c6891a8a007f35172",
+      98885
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-96-retained-right",
+    "tree": "11682cb1e3ed94bea4cf4833aa310809da3cad6e",
+    "objects": [
+     [
+      "4721e8d23b62bb88539d1e8d958d9d91f5f86ca2",
+      98431
+     ],
+     [
+      "87f22ffd2f4d6a46c906433f70c96011d63f9686",
+      504
+     ],
+     [
+      "1ec1f65dc0fa902a69a2148c6891a8a007f35172",
+      98885
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   }
+  ],
+  "runs": {
+   "base": {
+    "tree": "faa593e8e5d51fe3e97dc280eb8e6297361cfcd3",
+    "results": {
+     "empty": true,
+     "minimum": true,
+     "invalid": true,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": true,
+     "iterable": true
+    }
+   },
+   "left": {
+    "tree": "3fc6ddcf51811a63bee76e241a9aa07f8e49746e",
+    "results": {
+     "empty": false,
+     "minimum": true,
+     "invalid": false,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": false,
+     "iterable": true
+    }
+   },
+   "right": {
+    "tree": "bc17369de29fa8904216d4c45310c634a8bddcb4",
+    "results": {
+     "empty": true,
+     "minimum": true,
+     "invalid": true,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": true,
+     "iterable": true
+    }
+   },
+   "forward": {
+    "tree": "11682cb1e3ed94bea4cf4833aa310809da3cad6e",
+    "results": {
+     "empty": false,
+     "minimum": true,
+     "invalid": false,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": false,
+     "iterable": true
+    }
+   },
+   "reverse": {
+    "tree": "11682cb1e3ed94bea4cf4833aa310809da3cad6e",
+    "results": {
+     "empty": false,
+     "minimum": true,
+     "invalid": false,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": false,
+     "iterable": true
+    }
+   }
+  },
+  "evidence": "1d9dc7a29da0b2c487a72fe3806be5bf14b1f4d05a5f57f216bf2e4b0d6a59a1"
+ },
+ {
+  "id": "d3-array-132-retained",
+  "parent": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+  "kib": 132,
+  "graph": {
+   "project": "d3-array",
+   "revision": "c54f4460a88dc1605e42805804a9c0872c281fc1",
+   "tree": "e7f89b6a11d70733c3719b0b125ada5ba90cc2b9",
+   "paths": [
+    "src/ascending.js",
+    "src/leastIndex.js",
+    "src/minIndex.js"
+   ]
+  },
+  "git": {
+   "left": "8169571050dff075fb6ef0378b6900103af78e82",
+   "right": "87554c6f7ef49189cac1504513c1c25f71554e12",
+   "forward": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "354eab7b1005f829f75c14cc772461fec14348a0"
+   },
+   "reverse": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "354eab7b1005f829f75c14cc772461fec14348a0"
+   }
+  },
+  "observed": [
+   {
+    "commit": "8169571050dff075fb6ef0378b6900103af78e82",
+    "parent": "c54f4460a88dc1605e42805804a9c0872c281fc1",
+    "files": [
+     {
+      "path": "src/minIndex.js",
+      "before": "79735074702fe6e98131f85b9644896eb9e94e92",
+      "after": "34fc0e12ef77ab6023c160093bf664bc035d5021"
+     }
+    ]
+   },
+   {
+    "commit": "87554c6f7ef49189cac1504513c1c25f71554e12",
+    "parent": "c54f4460a88dc1605e42805804a9c0872c281fc1",
+    "files": [
+     {
+      "path": "src/leastIndex.js",
+      "before": "ee3542be8bd1ec4c6e88da86ccd7a1d7b8244bea",
+      "after": "87f22ffd2f4d6a46c906433f70c96011d63f9686"
+     }
+    ]
+   }
+  ],
+  "visits": [
+   {
+    "clone": "main",
+    "tree": "e7f89b6a11d70733c3719b0b125ada5ba90cc2b9",
+    "objects": [
+     [
+      "93941da67fba00d1df214d0158e48fc7197edd00",
+      135295
+     ],
+     [
+      "ee3542be8bd1ec4c6e88da86ccd7a1d7b8244bea",
+      467
+     ],
+     [
+      "79735074702fe6e98131f85b9644896eb9e94e92",
+      135750
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-132-retained-left",
+    "tree": "2c89896c94ecd555df441be2ab1a23c0c8b2ba6b",
+    "objects": [
+     [
+      "93941da67fba00d1df214d0158e48fc7197edd00",
+      135295
+     ],
+     [
+      "ee3542be8bd1ec4c6e88da86ccd7a1d7b8244bea",
+      467
+     ],
+     [
+      "34fc0e12ef77ab6023c160093bf664bc035d5021",
+      135749
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-132-retained-right",
+    "tree": "22fb9018a00ff130a150b52f83c97ea5b4affe61",
+    "objects": [
+     [
+      "93941da67fba00d1df214d0158e48fc7197edd00",
+      135295
+     ],
+     [
+      "87f22ffd2f4d6a46c906433f70c96011d63f9686",
+      504
+     ],
+     [
+      "79735074702fe6e98131f85b9644896eb9e94e92",
+      135750
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-132-retained-left",
+    "tree": "354eab7b1005f829f75c14cc772461fec14348a0",
+    "objects": [
+     [
+      "93941da67fba00d1df214d0158e48fc7197edd00",
+      135295
+     ],
+     [
+      "87f22ffd2f4d6a46c906433f70c96011d63f9686",
+      504
+     ],
+     [
+      "34fc0e12ef77ab6023c160093bf664bc035d5021",
+      135749
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "clone": "d3-array-132-retained-right",
+    "tree": "354eab7b1005f829f75c14cc772461fec14348a0",
+    "objects": [
+     [
+      "93941da67fba00d1df214d0158e48fc7197edd00",
+      135295
+     ],
+     [
+      "87f22ffd2f4d6a46c906433f70c96011d63f9686",
+      504
+     ],
+     [
+      "34fc0e12ef77ab6023c160093bf664bc035d5021",
+      135749
+     ]
+    ],
+    "demand": [
+     2,
+     1,
+     0
+    ]
+   }
+  ],
+  "runs": {
+   "base": {
+    "tree": "e7f89b6a11d70733c3719b0b125ada5ba90cc2b9",
+    "results": {
+     "empty": true,
+     "minimum": true,
+     "invalid": true,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": true,
+     "iterable": true
+    }
+   },
+   "left": {
+    "tree": "2c89896c94ecd555df441be2ab1a23c0c8b2ba6b",
+    "results": {
+     "empty": false,
+     "minimum": true,
+     "invalid": false,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": false,
+     "iterable": true
+    }
+   },
+   "right": {
+    "tree": "22fb9018a00ff130a150b52f83c97ea5b4affe61",
+    "results": {
+     "empty": true,
+     "minimum": true,
+     "invalid": true,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": true,
+     "iterable": true
+    }
+   },
+   "forward": {
+    "tree": "354eab7b1005f829f75c14cc772461fec14348a0",
+    "results": {
+     "empty": false,
+     "minimum": true,
+     "invalid": false,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": false,
+     "iterable": true
+    }
+   },
+   "reverse": {
+    "tree": "354eab7b1005f829f75c14cc772461fec14348a0",
+    "results": {
+     "empty": false,
+     "minimum": true,
+     "invalid": false,
+     "access": true,
+     "default": true,
+     "descending": true,
+     "none": true,
+     "shared": false,
+     "iterable": true
+    }
+   }
+  },
+  "evidence": "eba3306290ed403de7a382bafc1cc4b6987bfb3b381760922e8c2467038b5cbf"
+ },
+ {
+  "id": "ramda-0-retained",
+  "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+  "kib": 0,
+  "graph": {
+   "project": "ramda",
+   "revision": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+   "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+   "paths": [
+    "source/add.js",
+    "source/bind.js",
+    "source/internal/_arity.js",
+    "source/internal/_createReduce.js",
+    "source/internal/_curry1.js",
+    "source/internal/_curry2.js",
+    "source/internal/_curry3.js",
+    "source/internal/_isArray.js",
+    "source/internal/_isArrayLike.js",
+    "source/internal/_isPlaceholder.js",
+    "source/internal/_isString.js",
+    "source/internal/_xArrayReduce.js",
+    "source/internal/_xReduce.js",
+    "source/internal/_xwrap.js",
+    "source/mean.js",
+    "source/median.js",
+    "source/reduce.js",
+    "source/sum.js"
+   ]
+  },
+  "git": {
+   "left": "2533f0a8bcdec67bc759efcb969c08d602242be7",
+   "right": "2623252389659f2bf7aaec7e4912b31e71373d01",
+   "forward": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "867e1d9e72e120b490ee1a2445c3235fa1a2e7cd"
+   },
+   "reverse": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "867e1d9e72e120b490ee1a2445c3235fa1a2e7cd"
+   }
+  },
+  "observed": [
+   {
+    "commit": "2533f0a8bcdec67bc759efcb969c08d602242be7",
+    "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+    "files": [
+     {
+      "path": "source/mean.js",
+      "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+      "after": "18f7e0ac9cdd3684e411724e49c3867f195f25f5"
+     }
+    ]
+   },
+   {
+    "commit": "2623252389659f2bf7aaec7e4912b31e71373d01",
+    "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+    "files": [
+     {
+      "path": "source/median.js",
+      "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+      "after": "3c29d50509a584696a5fa3819cae2ad152493b9d"
+     }
+    ]
+   }
+  ],
+  "visits": [
+   {
+    "clone": "main",
+    "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+    "objects": [
+     [
+      "804d145df0d937c04ed2d216f75749a1647cb2f7",
+      433
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+      461
+     ],
+     [
+      "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+      743
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "2e1cc80839bf3995b3f0bf135a0bacf12af13fdf",
+      428
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-0-retained-left",
+    "tree": "665f2f8ad7a3b31a7929cf32f6becdb86a71980a",
+    "objects": [
+     [
+      "804d145df0d937c04ed2d216f75749a1647cb2f7",
+      433
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "18f7e0ac9cdd3684e411724e49c3867f195f25f5",
+      490
+     ],
+     [
+      "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+      743
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "2e1cc80839bf3995b3f0bf135a0bacf12af13fdf",
+      428
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-0-retained-right",
+    "tree": "ab830924763835b60ab086bd13236d7714b90890",
+    "objects": [
+     [
+      "804d145df0d937c04ed2d216f75749a1647cb2f7",
+      433
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+      461
+     ],
+     [
+      "3c29d50509a584696a5fa3819cae2ad152493b9d",
+      739
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "2e1cc80839bf3995b3f0bf135a0bacf12af13fdf",
+      428
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-0-retained-left",
+    "tree": "867e1d9e72e120b490ee1a2445c3235fa1a2e7cd",
+    "objects": [
+     [
+      "804d145df0d937c04ed2d216f75749a1647cb2f7",
+      433
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "18f7e0ac9cdd3684e411724e49c3867f195f25f5",
+      490
+     ],
+     [
+      "3c29d50509a584696a5fa3819cae2ad152493b9d",
+      739
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "2e1cc80839bf3995b3f0bf135a0bacf12af13fdf",
+      428
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-0-retained-right",
+    "tree": "867e1d9e72e120b490ee1a2445c3235fa1a2e7cd",
+    "objects": [
+     [
+      "804d145df0d937c04ed2d216f75749a1647cb2f7",
+      433
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "18f7e0ac9cdd3684e411724e49c3867f195f25f5",
+      490
+     ],
+     [
+      "3c29d50509a584696a5fa3819cae2ad152493b9d",
+      739
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "2e1cc80839bf3995b3f0bf135a0bacf12af13fdf",
+      428
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   }
+  ],
+  "runs": {
+   "base": {
+    "tree": "03ff298f4a0d9263441f1d9d82951c30a5e53a5e",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": true,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "left": {
+    "tree": "665f2f8ad7a3b31a7929cf32f6becdb86a71980a",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": true,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "right": {
+    "tree": "ab830924763835b60ab086bd13236d7714b90890",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "forward": {
+    "tree": "867e1d9e72e120b490ee1a2445c3235fa1a2e7cd",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "reverse": {
+    "tree": "867e1d9e72e120b490ee1a2445c3235fa1a2e7cd",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   }
+  },
+  "evidence": "e9cdd130f0a02cdb4ba60b13e00fa35ec1d32ff29180992c078720acfc692044"
+ },
+ {
+  "id": "ramda-96-retained",
+  "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+  "kib": 96,
+  "graph": {
+   "project": "ramda",
+   "revision": "a49f3859ee5b6a2502dba26b9c39636a72105a7c",
+   "tree": "f8a01ab0fb7d518db5814620f64f6e8aff9d932a",
+   "paths": [
+    "source/add.js",
+    "source/bind.js",
+    "source/internal/_arity.js",
+    "source/internal/_createReduce.js",
+    "source/internal/_curry1.js",
+    "source/internal/_curry2.js",
+    "source/internal/_curry3.js",
+    "source/internal/_isArray.js",
+    "source/internal/_isArrayLike.js",
+    "source/internal/_isPlaceholder.js",
+    "source/internal/_isString.js",
+    "source/internal/_xArrayReduce.js",
+    "source/internal/_xReduce.js",
+    "source/internal/_xwrap.js",
+    "source/mean.js",
+    "source/median.js",
+    "source/reduce.js",
+    "source/sum.js"
+   ]
+  },
+  "git": {
+   "left": "a239f909704a0d8b2f6087c808fc871665856b86",
+   "right": "d1877796937323f0c29d1fae32b2f9e78c678b72",
+   "forward": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "f015f1a9dedb2bb97c9cc88114b3c9ccc2ceaa21"
+   },
+   "reverse": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "f015f1a9dedb2bb97c9cc88114b3c9ccc2ceaa21"
+   }
+  },
+  "observed": [
+   {
+    "commit": "a239f909704a0d8b2f6087c808fc871665856b86",
+    "parent": "a49f3859ee5b6a2502dba26b9c39636a72105a7c",
+    "files": [
+     {
+      "path": "source/mean.js",
+      "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+      "after": "18f7e0ac9cdd3684e411724e49c3867f195f25f5"
+     }
+    ]
+   },
+   {
+    "commit": "d1877796937323f0c29d1fae32b2f9e78c678b72",
+    "parent": "a49f3859ee5b6a2502dba26b9c39636a72105a7c",
+    "files": [
+     {
+      "path": "source/median.js",
+      "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+      "after": "3c29d50509a584696a5fa3819cae2ad152493b9d"
+     }
+    ]
+   }
+  ],
+  "visits": [
+   {
+    "clone": "main",
+    "tree": "f8a01ab0fb7d518db5814620f64f6e8aff9d932a",
+    "objects": [
+     [
+      "7a587c78e353760d638e6eff6c7f2a42e9c85fd0",
+      98737
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+      461
+     ],
+     [
+      "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+      743
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "50f4032ada187bf7dc0a7aad34a6eb0cfbf68732",
+      98732
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-96-retained-left",
+    "tree": "d66db66a1b20a84029831570a757eebec6a808b9",
+    "objects": [
+     [
+      "7a587c78e353760d638e6eff6c7f2a42e9c85fd0",
+      98737
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "18f7e0ac9cdd3684e411724e49c3867f195f25f5",
+      490
+     ],
+     [
+      "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+      743
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "50f4032ada187bf7dc0a7aad34a6eb0cfbf68732",
+      98732
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-96-retained-right",
+    "tree": "2af5441f1f0417fab5e09b2156b29894483a8b6b",
+    "objects": [
+     [
+      "7a587c78e353760d638e6eff6c7f2a42e9c85fd0",
+      98737
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+      461
+     ],
+     [
+      "3c29d50509a584696a5fa3819cae2ad152493b9d",
+      739
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "50f4032ada187bf7dc0a7aad34a6eb0cfbf68732",
+      98732
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-96-retained-left",
+    "tree": "f015f1a9dedb2bb97c9cc88114b3c9ccc2ceaa21",
+    "objects": [
+     [
+      "7a587c78e353760d638e6eff6c7f2a42e9c85fd0",
+      98737
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "18f7e0ac9cdd3684e411724e49c3867f195f25f5",
+      490
+     ],
+     [
+      "3c29d50509a584696a5fa3819cae2ad152493b9d",
+      739
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "50f4032ada187bf7dc0a7aad34a6eb0cfbf68732",
+      98732
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-96-retained-right",
+    "tree": "f015f1a9dedb2bb97c9cc88114b3c9ccc2ceaa21",
+    "objects": [
+     [
+      "7a587c78e353760d638e6eff6c7f2a42e9c85fd0",
+      98737
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "18f7e0ac9cdd3684e411724e49c3867f195f25f5",
+      490
+     ],
+     [
+      "3c29d50509a584696a5fa3819cae2ad152493b9d",
+      739
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "50f4032ada187bf7dc0a7aad34a6eb0cfbf68732",
+      98732
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   }
+  ],
+  "runs": {
+   "base": {
+    "tree": "f8a01ab0fb7d518db5814620f64f6e8aff9d932a",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": true,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "left": {
+    "tree": "d66db66a1b20a84029831570a757eebec6a808b9",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": true,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "right": {
+    "tree": "2af5441f1f0417fab5e09b2156b29894483a8b6b",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "forward": {
+    "tree": "f015f1a9dedb2bb97c9cc88114b3c9ccc2ceaa21",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "reverse": {
+    "tree": "f015f1a9dedb2bb97c9cc88114b3c9ccc2ceaa21",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   }
+  },
+  "evidence": "a1ac90c099d0284c860c3db0a49019560cba5f704333ecab2929b8518016283b"
+ },
+ {
+  "id": "ramda-132-retained",
+  "parent": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143",
+  "kib": 132,
+  "graph": {
+   "project": "ramda",
+   "revision": "68b7707d98569cde8a5855c65eb5b2f5add65c30",
+   "tree": "6fc345be4fab5b767ab26dcabbd8de1039fa90de",
+   "paths": [
+    "source/add.js",
+    "source/bind.js",
+    "source/internal/_arity.js",
+    "source/internal/_createReduce.js",
+    "source/internal/_curry1.js",
+    "source/internal/_curry2.js",
+    "source/internal/_curry3.js",
+    "source/internal/_isArray.js",
+    "source/internal/_isArrayLike.js",
+    "source/internal/_isPlaceholder.js",
+    "source/internal/_isString.js",
+    "source/internal/_xArrayReduce.js",
+    "source/internal/_xReduce.js",
+    "source/internal/_xwrap.js",
+    "source/mean.js",
+    "source/median.js",
+    "source/reduce.js",
+    "source/sum.js"
+   ]
+  },
+  "git": {
+   "left": "8b7ea27ce17c82b56362f4dd9e02cf5818b1017e",
+   "right": "e7c0efe8d3d1e064d71daa6dbdf752141f49b111",
+   "forward": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "cfaceec72d45688dd0a6dcea9db213441381b4d1"
+   },
+   "reverse": {
+    "exit": 0,
+    "conflicts": [],
+    "tree": "cfaceec72d45688dd0a6dcea9db213441381b4d1"
+   }
+  },
+  "observed": [
+   {
+    "commit": "8b7ea27ce17c82b56362f4dd9e02cf5818b1017e",
+    "parent": "68b7707d98569cde8a5855c65eb5b2f5add65c30",
+    "files": [
+     {
+      "path": "source/mean.js",
+      "before": "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+      "after": "18f7e0ac9cdd3684e411724e49c3867f195f25f5"
+     }
+    ]
+   },
+   {
+    "commit": "e7c0efe8d3d1e064d71daa6dbdf752141f49b111",
+    "parent": "68b7707d98569cde8a5855c65eb5b2f5add65c30",
+    "files": [
+     {
+      "path": "source/median.js",
+      "before": "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+      "after": "3c29d50509a584696a5fa3819cae2ad152493b9d"
+     }
+    ]
+   }
+  ],
+  "visits": [
+   {
+    "clone": "main",
+    "tree": "6fc345be4fab5b767ab26dcabbd8de1039fa90de",
+    "objects": [
+     [
+      "c1d15012d4ad07d2c594d77396242c47f2a6adb6",
+      135601
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+      461
+     ],
+     [
+      "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+      743
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "197e5f59207e3931a5632a7f827bfe4e759f5fdc",
+      135596
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-132-retained-left",
+    "tree": "485389daafa0e55aab0719497a82cde110a0542b",
+    "objects": [
+     [
+      "c1d15012d4ad07d2c594d77396242c47f2a6adb6",
+      135601
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "18f7e0ac9cdd3684e411724e49c3867f195f25f5",
+      490
+     ],
+     [
+      "8b2e657cc6ff17b490c6e358ce6942ae2fee727a",
+      743
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "197e5f59207e3931a5632a7f827bfe4e759f5fdc",
+      135596
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-132-retained-right",
+    "tree": "7544d00f2709171b6ea864236b2f3336c7464736",
+    "objects": [
+     [
+      "c1d15012d4ad07d2c594d77396242c47f2a6adb6",
+      135601
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "df9ce7c896c0a8fd00e83977e4487a8a38c75876",
+      461
+     ],
+     [
+      "3c29d50509a584696a5fa3819cae2ad152493b9d",
+      739
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "197e5f59207e3931a5632a7f827bfe4e759f5fdc",
+      135596
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-132-retained-left",
+    "tree": "cfaceec72d45688dd0a6dcea9db213441381b4d1",
+    "objects": [
+     [
+      "c1d15012d4ad07d2c594d77396242c47f2a6adb6",
+      135601
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "18f7e0ac9cdd3684e411724e49c3867f195f25f5",
+      490
+     ],
+     [
+      "3c29d50509a584696a5fa3819cae2ad152493b9d",
+      739
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "197e5f59207e3931a5632a7f827bfe4e759f5fdc",
+      135596
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   },
+   {
+    "clone": "ramda-132-retained-right",
+    "tree": "cfaceec72d45688dd0a6dcea9db213441381b4d1",
+    "objects": [
+     [
+      "c1d15012d4ad07d2c594d77396242c47f2a6adb6",
+      135601
+     ],
+     [
+      "ce2598e6362c4bf273201e8208cccb6635998e96",
+      1064
+     ],
+     [
+      "b3695d7e2c660c1491e727f3898d88637c2aa2ca",
+      1168
+     ],
+     [
+      "e32adc36aeb91c13df39e7073632ec56844aad3a",
+      889
+     ],
+     [
+      "00573ee99ae51c5a66f1eb28f616f999cb07caf3",
+      438
+     ],
+     [
+      "10a1e57e724ec6c44287fadd84ef6ea52e57d314",
+      826
+     ],
+     [
+      "df7f18634c854dd9c8eb6d320a55f4d12dd2ca5d",
+      1754
+     ],
+     [
+      "38b3cdfaa397f99ae09afffc858ee9a37674b659",
+      475
+     ],
+     [
+      "e16bd85f641d43c09271e10cd3e9ada60115b26b",
+      1086
+     ],
+     [
+      "f7fe0007f62758d34c1fc20f1796f4e0d1f87413",
+      151
+     ],
+     [
+      "e6dc5b9f604757488a296534838a84244214dbbb",
+      107
+     ],
+     [
+      "e1e779cf957dd1325ab843a2200445efbc673517",
+      333
+     ],
+     [
+      "63c165eb9a956c7249ab7a05ba7485b4182e0921",
+      701
+     ],
+     [
+      "b0111865e5886da8a6008eaf9645cc31bb296ab2",
+      365
+     ],
+     [
+      "18f7e0ac9cdd3684e411724e49c3867f195f25f5",
+      490
+     ],
+     [
+      "3c29d50509a584696a5fa3819cae2ad152493b9d",
+      739
+     ],
+     [
+      "1f05dfd83dfd3e5a3d521179f1da191d51956f9f",
+      2492
+     ],
+     [
+      "197e5f59207e3931a5632a7f827bfe4e759f5fdc",
+      135596
+     ]
+    ],
+    "demand": [
+     14,
+     4,
+     17,
+     9,
+     0,
+     16,
+     5,
+     6,
+     12,
+     13,
+     3,
+     11,
+     1,
+     8,
+     2,
+     7,
+     10,
+     15
+    ]
+   }
+  ],
+  "runs": {
+   "base": {
+    "tree": "6fc345be4fab5b767ab26dcabbd8de1039fa90de",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": true,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "left": {
+    "tree": "485389daafa0e55aab0719497a82cde110a0542b",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": true,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "right": {
+    "tree": "7544d00f2709171b6ea864236b2f3336c7464736",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "forward": {
+    "tree": "cfaceec72d45688dd0a6dcea9db213441381b4d1",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   },
+   "reverse": {
+    "tree": "cfaceec72d45688dd0a6dcea9db213441381b4d1",
+    "results": {
+     "mean": true,
+     "single": true,
+     "empty": true,
+     "curried": true,
+     "odd": true,
+     "even": false,
+     "median-empty": true,
+     "negative": true,
+     "copy": true
+    }
+   }
+  },
+  "evidence": "1447766525a3bc2a1b0faba24b7f9673424ef7a3c9bc9aded3b72febf4fdcc6e"
+ }
+]

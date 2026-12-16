@@ -24,12 +24,19 @@ export function sizedListing(raw, names) {
 
 // The default batch header is "<sha1> blob <size>\n". Git emits one
 // more LF after each payload, even when the file ends in a newline.
-export function sizedGroups(ids, lengths) {
+export function sizedGroups(ids, lengths, arm = "sized") {
   const groups = [];
   let splits = 0, group;
   for (const id of ids) {
     const size = lengths.get(id);
     const bytes = Buffer.byteLength(id + " blob " + size + "\n") + size + 1;
+    if ((arm === "demand" || arm === "fence") && size >= batchOutputBytes / 4) {
+      // Singletons are fetched only on demand. Leave the current small
+      // group open across this gap unless the boundary ends the group.
+      groups.push({ ids: [id], bytes, payload: size });
+      if (arm === "fence") group = undefined;
+      continue;
+    }
     if (!group || group.ids.length === batchObjects || group.bytes + bytes > batchOutputBytes) {
       if (group && group.ids.length < batchObjects) splits++;
       group = { ids: [], bytes: 0, payload: 0 };

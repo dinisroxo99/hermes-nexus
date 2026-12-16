@@ -267,6 +267,13 @@ exact path resolution. Mismatched sizes invalidated the whole batch.
 The same module evidence and verdicts were preserved in both merge
 directions. The Git merge oracle and conflict scoring remain unchanged.
 
+The [on-demand read study](demand-blobs-evaluation.md) compared edits
+that drop an import with controls that retain it under a local alias.
+All readers preserved the contracts and ordered evidence. Separating
+large objects saved bytes on shrinking graphs and added calls in the
+timed cases. The additional Ramda probe shows why replay must account
+for pending bytes from earlier replies in the same visit.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,
