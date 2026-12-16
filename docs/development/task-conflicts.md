@@ -288,6 +288,12 @@ limits. Their nested paths are outside the current contract grammar.
 Static reachability alone does not establish a conflict, an observed
 read order or a passing contract.
 
+The [import order comparison](import-order-evaluation.md) modeled
+single visits on the seven bounded graphs. A change of traversal
+order changed which policy predicted the fewest reads. The replay
+uses only saved metadata. It adds no observed execution, contract
+outcome or conflict evidence to a task.
+
 ## Repository example
 
 In a disposable registered clone of Hermes Nexus at `8f8aa98d1793b4270bdfcd1515f09bf8f0380791`,

@@ -12,7 +12,7 @@ const literal = /^src\/(?:internal\/)?[a-zA-Z0-9_-]+\.js$/;
 const framed = (n) => n + 48 + String(n).length;
 const count = (object, key) => { object[key] = (object[key] ?? 0) + 1; };
 
-function graphOf({ paths, blobs, nonregular }) {
+export function graphOf({ paths, blobs, nonregular }) {
   const sources = new Map(), nodes = new Map();
   for (const [id, length, requests] of blobs) {
     assert.match(id, /^[0-9a-f]{40}$/);
