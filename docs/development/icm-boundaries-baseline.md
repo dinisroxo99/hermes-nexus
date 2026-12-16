@@ -55,3 +55,22 @@ A repetição única (`candidate-observation-repeat.json`, SHA-256 `95664b52c543
 | Revogação Git | repetição | 426356 → 780706,5 (+83,1%) | 502051 → 14577696 (+2803,6%) |
 
 Recibos locais: `candidate-observation-repeat.exit`, `observation-comparison-repeat.exit` e `observation-comparison-repeat.txt`. A condição de paragem aplica-se independentemente de ainda não estar estabelecida a causa. Não se alterou o denominador, não se executou um terceiro lote e o corte D não foi iniciado. Uma medição adicional, com base e candidato alternados sob um protocolo revisto, é uma proposta para decisão do operador, não evidência já obtida.
+
+## Comparação intercalada após nova autorização
+
+Em `main@2e13fd0`, os hashes dos recibos anteriores e de 532 entradas comuns foram confirmados. O braço base reconstituiu o wrapper histórico com os bytes CRLF do manifesto corrigido (`2371204b893cd64abfdf89c3dc2a51d30a0fe456d14ca9ec21049591b374b468`) e não continha `stage-observation.js`. O braço candidato usou o wrapper `28a6a36923aef186ee305ebfcf9f029e9bc65a62fa238245420f71915bb61679` e o módulo `b31b3689aa3b0b26251d953e57b78ffb137e72fc9162668d9bd57da6d13e0bef`. Ambos usaram a mesma `.git` só de leitura, o parser corrigido, o lockfile, a fixture e as funções medidas originais. A atestação de conteúdos coincidiu antes e depois do lote.
+
+Os seis casos foram executados com 30 pares por variante, sem exclusão de amostras e sem instrumentação por comando no gate. As condições frio/repetição alternaram; cada variante iniciou 15 vezes cada condição, sem duas medições em simultâneo. Processo novo por amostra fria; um processo persistente por caso/variante com um aquecimento. A cache do SO continuou não controlada. O comparador original confirmou `semanticParity: true`, `exceedsLimits: []`, saída `0`; os oráculos, a proveniência e os contadores coincidiram também com a referência histórica. O maior aumento de mediana foi **5,02%** e o maior aumento de p95 **14,13%**, ambos em Context sem ICM em repetição, abaixo dos limites de **10%** e **20%**. Valores em µs:
+
+| Caso | Frio mediana base → candidato | Frio p95 base → candidato | Repetição mediana base → candidato | Repetição p95 base → candidato |
+| --- | ---: | ---: | ---: | ---: |
+| Git positivo | 2468760,5 → 2457562 | 3068643 → 2998865 | 2438389 → 2450527,5 | 2928376 → 2944221 |
+| Git negativo | 593602,5 → 587831 | 709298 → 691539 | 573339,5 → 549946,5 | 689679 → 690592 |
+| Revogação Git | 500265,5 → 507627 | 633360 → 628776 | 533686 → 483505,5 | 627428 → 625340 |
+| Context com ICM | 72711,5 → 72063,5 | 87187 → 79125 | 29766,5 → 30789,5 | 35178 → 39501 |
+| Context sem ICM | 65103 → 64955 | 71003 → 78548 | 28758,5 → 30201,5 | 37021 → 42253 |
+| Alteração de fonte | 59252 → 59264,5 | 64437 → 66707 | 17452,5 → 17952,5 | 19903 → 21609 |
+
+Recibos: `interleaved-gate-base.json` (`4a7b0bac83f74d8d09d8061e64d088fcc7ce8eb12365ebceec944c8912232333`), `interleaved-gate-candidate.json` (`ce1189deb5cf808d9c5d9a0a49ba3af6d3fd28ff8bd5c805ff4b254c7129bf25`), `interleaved-gate.jsonl` (`84907e643170ca87369199e21ad170011ba543d9baebf2cc74ef180e809a8748`), `interleaved-comparison.txt` e `interleaved-source-attestation-before.json`/`-after.json`. Tempo de parede do lote: 10:44,74.
+
+**Diagnóstico, não usado para aceitação:** depois do gate, `interleaved-git-diagnostic-{base,candidate}.json` registou duração individual de **1856 comandos Git nas amostras**, além dos aquecimentos, em oito pares por variante nos três casos Git. Oráculos e contadores iguais; saída `0`, 2:01,78 de parede. Este lote não identifica a causa dos desvios dos lotes anteriores; estes não se reproduziram no ensaio contrabalançado. Não se infere um ganho de desempenho.
