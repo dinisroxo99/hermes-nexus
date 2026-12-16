@@ -112,3 +112,7 @@ docs/development/demand-blobs-forward.json text eol=lf
 docs/development/demand-blobs-reverse.json text eol=lf
 docs/development/demand-blobs-reference.json text eol=lf
 docs/development/demand-blobs-gaps.json text eol=lf
+docs/development/blob-position-results.json text eol=lf
+docs/development/blob-position-forward.json text eol=lf
+docs/development/blob-position-reverse.json text eol=lf
+docs/development/blob-position-reference.json text eol=lf
