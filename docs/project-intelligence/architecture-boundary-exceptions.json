@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "icm-isolation",
+      "roots": ["src/icm/task-resumption.js", "src/icm/task-declarations.js", "src/icm/stage-declaration.js", "src/icm/stage-observation.js"],
+      "forbid": {
+        "paths": ["src/server.js", "src/lib/task-context.js", "src/lib/task-context-selection.js", "src/lib/local-project-synthesis.js", "src/lib/guarded-task-context.js"],
+        "prefixes": ["src/routes/", "src/analyzers/", "src/projects/", "src/adapters/", "integrations/", "node_modules/yaml/dist/"],
+        "builtins": ["node:child_process", "node:cluster", "node:dgram", "node:dns", "node:dns/promises", "node:fs", "node:fs/promises", "node:http", "node:http2", "node:https", "node:inspector", "node:inspector/promises", "node:module", "node:net", "node:process", "node:tls", "node:vm", "node:wasi", "node:worker_threads"],
+        "packages": ["minimatch", "ts-morph", "typescript"]
+      }
+    },
+    {
+      "id": "identity-independent",
+      "roots": ["src/lib/projects.js", "src/lib/project-discovery.js", "src/lib/project-revision.js", "src/lib/project-registry.js", "src/lib/project-roots.js", "src/lib/project-config.js"],
+      "forbid": {
+        "paths": ["src/analyzers/common/analyzer-detection.js", "src/analyzers/common/analyzer-registry.js", "src/analyzers/common/analyzer-providers.js", "src/lib/analyzer-service.js"],
+        "prefixes": ["src/analyzers/typescript/", "src/analyzers/dotnet/", "src/analyzers/external/", "src/analysis/"],
+        "packages": ["ts-morph", "typescript"]
+      }
+    },
+    {
+      "id": "selection-independent",
+      "roots": ["src/analyzers/common/analyzer-registry.js", "src/analyzers/common/analyzer-provider-contract.js"],
+      "forbid": {
+        "paths": ["src/analyzers/external/serena-transport.js", "src/analyzers/external/snapshot-provider.js", "src/lib/direct-coupling-producer.js", "src/lib/track-a-symbol-resolution.js"],
+        "prefixes": ["src/analyzers/dotnet/", "src/analyzers/typescript/"]
+      }
+    },
+    {
+      "id": "producers-independent",
+      "roots": ["src/analyzers/dotnet/dotnet-analyzer.js", "src/analyzers/typescript/typescript-analyzer.js", "src/analyzers/typescript/static-import-provider.js", "src/analyzers/external/snapshot-provider.js", "src/lib/track-a-symbol-resolution.js", "src/lib/symbol-target-completeness-witness.js", "src/lib/direct-coupling-producer.js"],
+      "forbid": {
+        "paths": ["src/server.js", "src/lib/analyzer-service.js", "src/lib/symbol-index.js", "src/lib/project-structure.js", "src/lib/task-context.js", "src/lib/project-impact.js", "src/lib/project-impact-service.js", "src/lib/effective-task-scope-service.js", "src/lib/task-conflict-comparison.js", "src/lib/guarded-task-context.js", "src/lib/local-project-synthesis.js", "src/analyzers/external/serena-transport.js"],
+        "prefixes": ["src/routes/", "src/adapters/", "src/intelligence/", "integrations/"]
+      }
+    },
+    {
+      "id": "intelligence-no-ingress",
+      "roots": ["src/lib/task-context.js", "src/lib/task-context-selection.js", "src/lib/project-impact.js", "src/lib/project-impact-service.js", "src/lib/effective-task-scope.js", "src/lib/effective-task-scope-policy.js", "src/lib/effective-task-scope-service.js", "src/lib/effective-task-scope-adapter.js", "src/lib/project-scope-symbol-evidence.js", "src/lib/compare-observed-tasks.js", "src/lib/task-conflict-comparison.js", "src/lib/task-conflict-impact.js"],
+      "forbid": {
+        "paths": ["src/server.js", "src/lib/guarded-task-context.js", "src/lib/local-project-synthesis.js", "src/lib/task-diff-audit.js", "src/analyzers/external/serena-transport.js"],
+        "prefixes": ["src/routes/", "src/adapters/", "integrations/"]
+      }
+    },
+    {
+      "id": "context-impact-no-reverse-composition",
+      "roots": ["src/lib/task-context.js", "src/lib/task-context-selection.js", "src/lib/project-impact.js", "src/lib/project-impact-service.js"],
+      "forbid": {
+        "paths": ["src/lib/effective-task-scope.js", "src/lib/effective-task-scope-policy.js", "src/lib/effective-task-scope-service.js", "src/lib/effective-task-scope-adapter.js", "src/lib/project-scope-symbol-evidence.js", "src/lib/compare-observed-tasks.js", "src/lib/task-conflict-comparison.js", "src/lib/task-conflict-impact.js"],
+        "prefixes": ["src/intelligence/scope/", "src/intelligence/conflicts/"]
+      }
+    },
+    {
+      "id": "scope-requires-contracts",
+      "roots": ["src/lib/effective-task-scope.js", "src/lib/effective-task-scope-policy.js", "src/lib/effective-task-scope-service.js", "src/lib/effective-task-scope-adapter.js", "src/lib/project-scope-symbol-evidence.js"],
+      "forbid": {
+        "paths": ["src/lib/compare-observed-tasks.js", "src/lib/task-conflict-comparison.js", "src/lib/task-conflict-impact.js", "src/lib/task-context.js", "src/lib/project-impact-service.js", "src/lib/track-a-symbol-resolution.js"],
+        "prefixes": ["src/intelligence/conflicts/"]
+      }
+    },
+    {
+      "id": "conflicts-require-observations",
+      "roots": ["src/lib/compare-observed-tasks.js", "src/lib/task-conflict-comparison.js", "src/lib/task-conflict-impact.js"],
+      "forbid": {
+        "paths": ["src/lib/task-context.js", "src/lib/project-impact.js", "src/lib/project-impact-service.js", "src/lib/effective-task-scope.js", "src/lib/effective-task-scope-service.js", "src/lib/effective-task-scope-adapter.js", "src/lib/project-scope-symbol-evidence.js"]
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "yaml", "version": "2.9.1",
+      "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
+      "entry": "node_modules/yaml/browser/index.js", "traverse": true,
+      "rules": ["icm-isolation", "intelligence-no-ingress", "context-impact-no-reverse-composition", "scope-requires-contracts"]
+    },
+    {
+      "name": "yaml", "version": "2.9.1",
+      "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
+      "entry": "node_modules/yaml/dist/index.js", "traverse": false,
+      "rules": ["intelligence-no-ingress", "context-impact-no-reverse-composition", "scope-requires-contracts"]
+    },
+    {
+      "name": "minimatch", "version": "10.2.6",
+      "integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+      "entry": "node_modules/minimatch/dist/esm/index.js", "traverse": false,
+      "rules": ["intelligence-no-ingress", "context-impact-no-reverse-composition", "scope-requires-contracts", "conflicts-require-observations"]
+    },
+    {
+      "name": "ts-morph", "version": "28.0.0",
+      "integrity": "sha512-Wp3tnZ2bzwxyTZMtgWVzXDfm7lB1Drz+y9DmmYH/L702PQhPyVrp3pkou3yIz4qjS14GY9kcpmLiOOMvl8oG1g==",
+      "entry": "node_modules/ts-morph/dist/ts-morph.js", "traverse": false,
+      "rules": ["selection-independent", "producers-independent", "intelligence-no-ingress", "context-impact-no-reverse-composition", "scope-requires-contracts"]
+    },
+    {
+      "name": "typescript", "version": "6.0.3",
+      "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+      "entry": "node_modules/typescript/lib/typescript.js", "traverse": false,
+      "rules": ["selection-independent", "producers-independent", "intelligence-no-ingress", "context-impact-no-reverse-composition", "scope-requires-contracts"]
+    },
+    {
+      "name": "typescript", "version": "6.0.3",
+      "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+      "entry": "node_modules/typescript/package.json", "traverse": false,
+      "rules": ["producers-independent", "intelligence-no-ingress", "scope-requires-contracts"]
+    }
+  ],
+  "exceptions": [
+    {
+      "rule": "identity-independent", "origin": "src/lib/projects.js", "target": "src/analyzers/common/analyzer-detection.js",
+      "chain": ["src/lib/projects.js", "src/analyzers/common/analyzer-detection.js"],
+      "reason": "A fachada legada combina resolução de identidade e resumo tipológico.",
+      "owner": "Identidade", "removalTask": "NEX-ARCH-06 — separar classificação do resumo de identidade e ligá-la na composição."
+    },
+    {
+      "rule": "identity-independent", "origin": "src/lib/project-discovery.js", "target": "src/analyzers/common/analyzer-detection.js",
+      "chain": ["src/lib/project-discovery.js", "src/analyzers/common/analyzer-detection.js"],
+      "reason": "A descoberta legada também classifica o projeto descoberto.",
+      "owner": "Identidade", "removalTask": "NEX-ARCH-06 — fornecer classificação à composição sem a exigir na descoberta."
+    },
+    {
+      "rule": "selection-independent", "origin": "src/analyzers/common/analyzer-registry.js", "target": "src/analyzers/dotnet/dotnet-analyzer.js",
+      "chain": ["src/analyzers/common/analyzer-registry.js", "src/analyzers/dotnet/dotnet-analyzer.js"],
+      "reason": "O registo legado instala o produtor .NET que o seletor consulta.",
+      "owner": "Análise", "removalTask": "NEX-ARCH-06 — ligar o produtor .NET na composição por descritor."
+    },
+    {
+      "rule": "selection-independent", "origin": "src/analyzers/common/analyzer-registry.js", "target": "src/analyzers/typescript/static-import-provider.js",
+      "chain": ["src/analyzers/common/analyzer-registry.js", "src/analyzers/typescript/static-import-provider.js"],
+      "reason": "O registo legado importa o módulo do produtor para o descritor opcional de imports.",
+      "owner": "Análise", "removalTask": "NEX-ARCH-06 — ligar o descritor e o produtor opcional na composição."
+    },
+    {
+      "rule": "selection-independent", "origin": "src/analyzers/common/analyzer-registry.js", "target": "src/analyzers/typescript/typescript-analyzer.js",
+      "chain": ["src/analyzers/common/analyzer-registry.js", "src/analyzers/typescript/typescript-analyzer.js"],
+      "reason": "O registo legado instala o produtor TypeScript que o seletor consulta.",
+      "owner": "Análise", "removalTask": "NEX-ARCH-06 — ligar o produtor TypeScript na composição por descritor."
+    },
+    {
+      "rule": "producers-independent", "origin": "src/analyzers/dotnet/dotnet-analyzer.js", "target": "src/lib/symbol-index.js",
+      "chain": ["src/analyzers/dotnet/dotnet-analyzer.js", "src/lib/symbol-index.js"],
+      "reason": "O produtor .NET reutiliza indexação num módulo legado que também expõe operações de exploração.",
+      "owner": "Análise e Exploração", "removalTask": "NEX-ARCH-06 — separar as primitivas de indexação das operações de exploração."
+    },
+    {
+      "rule": "producers-independent", "origin": "src/analyzers/dotnet/dotnet-analyzer.js", "target": "src/lib/project-structure.js",
+      "chain": ["src/analyzers/dotnet/dotnet-analyzer.js", "src/lib/symbol-index.js", "src/lib/project-structure.js"],
+      "reason": "O módulo legado do índice arrasta a montagem da estrutura do projeto para o produtor .NET.",
+      "owner": "Análise e Exploração", "removalTask": "NEX-ARCH-06 — manter a montagem da estrutura acima das primitivas do produtor."
+    },
+    {
+      "rule": "intelligence-no-ingress", "origin": "src/lib/task-context.js", "target": "src/analyzers/external/serena-transport.js",
+      "chain": ["src/lib/task-context.js", "src/lib/analyzer-service.js", "src/analyzers/common/analyzer-providers.js", "src/analyzers/external/serena-transport.js"],
+      "reason": "A composição legada da análise liga o transporte opcional a partir do Context.",
+      "owner": "Composição de Análise", "removalTask": "NEX-ARCH-06 — injetar o transporte Serena na composição do fornecedor."
+    },
+    {
+      "rule": "intelligence-no-ingress", "origin": "src/lib/project-impact-service.js", "target": "src/analyzers/external/serena-transport.js",
+      "chain": ["src/lib/project-impact-service.js", "src/lib/analyzer-service.js", "src/analyzers/common/analyzer-providers.js", "src/analyzers/external/serena-transport.js"],
+      "reason": "A composição legada da análise liga o transporte opcional a partir de Impact.",
+      "owner": "Composição de Análise", "removalTask": "NEX-ARCH-06 — injetar o transporte Serena na composição do fornecedor."
+    },
+    {
+      "rule": "intelligence-no-ingress", "origin": "src/lib/effective-task-scope-service.js", "target": "src/analyzers/external/serena-transport.js",
+      "chain": ["src/lib/effective-task-scope-service.js", "src/lib/project-impact-service.js", "src/lib/analyzer-service.js", "src/analyzers/common/analyzer-providers.js", "src/analyzers/external/serena-transport.js"],
+      "reason": "Scope chega à ligação legada do transporte opcional pelo construtor concreto de Impact.",
+      "owner": "Composição de Análise", "removalTask": "NEX-ARCH-06 — injetar o transporte Serena na composição do fornecedor."
+    },
+    {
+      "rule": "intelligence-no-ingress", "origin": "src/lib/effective-task-scope-service.js", "target": "src/analyzers/external/serena-transport.js",
+      "chain": ["src/lib/effective-task-scope-service.js", "src/lib/task-context.js", "src/lib/analyzer-service.js", "src/analyzers/common/analyzer-providers.js", "src/analyzers/external/serena-transport.js"],
+      "reason": "Scope chega à ligação legada do transporte opcional pelo construtor concreto de Context.",
+      "owner": "Composição de Análise", "removalTask": "NEX-ARCH-06 — injetar o transporte Serena na composição do fornecedor."
+    },
+    {
+      "rule": "scope-requires-contracts", "origin": "src/lib/effective-task-scope-service.js", "target": "src/lib/project-impact-service.js",
+      "chain": ["src/lib/effective-task-scope-service.js", "src/lib/project-impact-service.js"],
+      "reason": "Scope ainda fornece o produtor concreto de Impact como implementação predefinida.",
+      "owner": "Composição de Scope", "removalTask": "NEX-ARCH-07 — compor Impact fora de Scope e fornecer a observação pelo contrato."
+    },
+    {
+      "rule": "scope-requires-contracts", "origin": "src/lib/effective-task-scope-service.js", "target": "src/lib/task-context.js",
+      "chain": ["src/lib/effective-task-scope-service.js", "src/lib/task-context.js"],
+      "reason": "Scope ainda fornece o produtor concreto de Context como implementação predefinida.",
+      "owner": "Composição de Scope", "removalTask": "NEX-ARCH-07 — compor Context fora de Scope e fornecer a observação pelo contrato."
+    },
+    {
+      "rule": "scope-requires-contracts", "origin": "src/lib/effective-task-scope-service.js", "target": "src/lib/track-a-symbol-resolution.js",
+      "chain": ["src/lib/effective-task-scope-service.js", "src/lib/project-scope-symbol-evidence.js", "src/lib/symbol-target-completeness-witness.js", "src/lib/track-a-symbol-resolution.js"],
+      "reason": "O construtor legado de Scope liga a resolução concreta de símbolos pela recolha do testemunho.",
+      "owner": "Composição de Scope e Análise", "removalTask": "NEX-ARCH-06 — fornecer a capacidade Track A por contrato na composição."
+    },
+    {
+      "rule": "scope-requires-contracts", "origin": "src/lib/project-scope-symbol-evidence.js", "target": "src/lib/track-a-symbol-resolution.js",
+      "chain": ["src/lib/project-scope-symbol-evidence.js", "src/lib/symbol-target-completeness-witness.js", "src/lib/track-a-symbol-resolution.js"],
+      "reason": "A recolha legada de Scope instancia o resolvedor concreto pelo produtor de testemunhos.",
+      "owner": "Composição de Scope e Análise", "removalTask": "NEX-ARCH-06 — fornecer a capacidade Track A por contrato na composição."
+    }
+  ]
+}
