@@ -410,7 +410,8 @@ not the overview response.
 
 ## HTTP API status
 
-Implemented Project Intelligence endpoints:
+Routes for project discovery, registration and ICM inspection (see the
+[service reference](SERVICE_REFERENCE.md#project-intelligence-api) for all operations):
 
 ```txt
 GET  /api/intelligence/discover
@@ -449,21 +450,20 @@ Completed:
 - Phase 1: discovery, registration, overview.
 - Phase 2: canonical `AGENT.md` parser, Workspace Index, contextual ICM Document Index, combined Project ICM Index, compact overview ICM summary.
 
-Completed under the tracked active plan:
+### From discovery to task evidence
 
-- Step 2: bounded, deterministic, revision-aware Task Context Pack service and
-  read-only HTTP endpoint using persisted projectId. The high-level Hermes
-  `project_task_context` tool is not implemented. See the
-  [implemented contract](./project-intelligence/04_ICM_AND_CONTEXT_PACK.md) for
-  limits, trust labels, source snapshot mode and Linux/WSL descriptor verification.
-- Step 3 — Impact v2 remains not started. The earlier foundation phase numbering
-  above is historical and does not supersede the tracked active plan.
+The overview summarizes the index. It does not select or run a stage. To inspect
+a specific stage, request a [Task Context Pack](SERVICE_REFERENCE.md#task-context-pack)
+using the persisted project ID. Set `workflowStage.id` and `workflowStage.contextPath`
+in the HTTP body. Adding a `CONTEXT.md` path to `task.paths` is not equivalent.
 
-Future:
+The [Context Pack contract](project-intelligence/04_ICM_AND_CONTEXT_PACK.md)
+describes optional checks for supplied input names, file references, dependencies
+and a proposed transition. Check `sections.documents.workflowStage` and the
+retained document items: an indexed document can still be omitted by a limit.
+Missing evidence is not permission to advance.
 
-- task routing;
-- impact v2;
-- high-level Hermes `project_*` tools;
-- Hermes Agent OS / Policy Engine.
-
-Future capabilities are not implemented in this repository yet.
+The [Hermes plugin](hermes-tool-integration.md#tool-availability) exposes
+`project_task_context` and `project_impact` for Context Pack and Impact v2.
+The base Context tool does not accept `workflowStage` or `includeExecutionHints`.
+Neither the HTTP checks nor the tools dispatch workers or enforce task policy.
