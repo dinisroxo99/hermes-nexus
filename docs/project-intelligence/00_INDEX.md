@@ -8,12 +8,10 @@ For the public story, begin with [Vision](../VISION.md) and [Concepts](../CONCEP
 
 ## How to read this material
 
-**A target schema or API example is not a claim of implementation.** Use the
-commit-pinned [current status](../CURRENT_STATUS.md) for the public capability
-snapshot, then check the source and relevant contract. Steps 1, 2 and 2.5 are
-complete. Optional snapshot-only Serena/Python semantic execution is implemented
-and verified with real Docker tests at its recorded checkpoint. For subsequent
-Impact v2, scope and conflict checkpoints, use [Current status](../CURRENT_STATUS.md).
+Use the [implementation snapshot](../CURRENT_STATUS.md#implementation-snapshot)
+for delivered capabilities, the [service reference](../SERVICE_REFERENCE.md#project-intelligence-api)
+for HTTP requests and [tool availability](../hermes-tool-integration.md#tool-availability)
+for Hermes. A target schema or API example is not evidence of a shipped adapter.
 
 For implementation, follow [AGENTS.md](../../AGENTS.md): read its active
 implementation plan first, then current state, decisions, target architecture
@@ -32,18 +30,19 @@ are an audit trail, not required context for normal implementation work.
    historical decision record and pointers to superseding decisions.
 3. [Target architecture](03_TARGET_ARCHITECTURE.md#approved-direction--nex-arch-01) —
    approved project-oriented direction and open decisions; not a delivery claim.
-4. [ICM and Context Pack](04_ICM_AND_CONTEXT_PACK.md) — implemented Step 2 contract,
-    additive Step 2.5 provider metadata and longer-term designs.
-4a. [Optional ICM and task resumption by ID](icm-task-resumption.md) — support
-    levels and approved logical contract; implementation not authorised.
+4. [ICM and Context Pack](04_ICM_AND_CONTEXT_PACK.md) — implemented selection,
+   [explicit path priority](04_ICM_AND_CONTEXT_PACK.md#explicit-path-priority), stage checks and limits.
+4a. [Task resumption by ID](icm-task-resumption.md) — logical contract. See the
+    [local implementation](../../src/projects/icm-task-source.js) and
+    [accepted scope](../../coordenacao/tarefas/NEX-ARCH-04.md) separately.
 5. [Hermes integration](05_HERMES_INTEGRATION.md) — client/guard boundary.
-6. [Scope, impact and conflicts](06_SCOPE_IMPACT_CONFLICTS.md) — planned coordination
-   semantics: WRITE / RESERVED / WATCH / IMPACT. Historical target design;
-   the original Step 4 entry contract is item 6a.
+6. [Scope, impact and conflicts](06_SCOPE_IMPACT_CONFLICTS.md) — Impact contract
+   and coordination design. See [implemented comparisons](../development/task-conflicts.md)
+   for the actual evidence returned, not an enforcement policy.
 6a. [Step 4 entry contract](38_STEP4_ENTRY_CONTRACT.md) — historical first-slice
    Effective Task Scope contract; see Current status for subsequent deliveries.
-7. [Memory and Project Expert](07_MEMORY_HONCHO_AND_PROJECT_EXPERT.md) — separate
-   current project evidence, experiential memory and a future read-only expert.
+7. [Memory and Project Expert](07_MEMORY_HONCHO_AND_PROJECT_EXPERT.md) — broader
+   design; [implemented questions and history](../ARCHITECTURE.md#project-expert).
 8. [Observability and learning](08_OBSERVABILITY_AND_LEARNING.md) — target telemetry
    and validated learning data.
 9. [Technical roadmap](09_IMPLEMENTATION_ROADMAP.md) — architectural sequencing,
@@ -68,8 +67,8 @@ are an audit trail, not required context for normal implementation work.
   contract, native structural capabilities, external evidence validation and the
   implemented optional Serena/Python execution boundary.
 - [Hermes telemetry ingestion](19_HERMES_TELEMETRY_INGESTION.md).
-- [API / MCP contract design](20_API_MCP_CONTRACTS.md) — target tool interfaces;
-  see [current HTTP endpoints](../CURRENT_STATUS.md#current-intelligence-endpoints).
+- [API / MCP contract design](20_API_MCP_CONTRACTS.md) — proposed names and their
+  relationship to existing transports.
 - [Runtime security and enforcement](21_RUNTIME_SECURITY_AND_ENFORCEMENT.md).
 - [Model routing and token budgets](22_MODEL_ROUTING_AND_TOKEN_BUDGETS.md) — Hermes
   runtime policy; this service supplies project evidence, not model execution.

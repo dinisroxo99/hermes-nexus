@@ -4,8 +4,23 @@
 > Companion review: `reviews/20_API_MCP_CONTRACTS_ROUNDTABLE.md`
 
 
-Status: **MIXED** — most semantic tools/MCP adapters remain planned; the bounded
-Impact v2 HTTP operation described below is implemented.
+## Design versus delivered interfaces
+
+The names and suggested payloads below are design vocabulary, not a callable
+MCP catalogue. Choose the transport before constructing a request.
+
+| Intent | Delivered interface | Important distinction |
+|---|---|---|
+| `task_context` | HTTP `task-context` or Hermes `project_task_context` | The tool requires worktree and expected revision; stage checks are HTTP-only. |
+| `project_impact` | HTTP `impact` or Hermes `project_impact` | Path-based Impact v2 is separate from graph exploration by node. |
+| `task_scope` | HTTP `effective-task-scope` | Optional `project_effective_task_scope` composes prior results locally; it is not an HTTP proxy. |
+| `task_conflicts` | HTTP `task-conflicts` | Compares evidence for two tasks; does not dispatch or lock workers. |
+
+Use the [HTTP reference](../SERVICE_REFERENCE.md#project-intelligence-api) and
+[plugin schemas](../../integrations/hermes-nexus/schemas.py) for actual inputs.
+The [plugin guide](../hermes-tool-integration.md#tool-availability) distinguishes
+base tools from conditional registration. None of these mappings establishes
+an MCP server or an installed profile.
 
 ## Principle
 
@@ -68,9 +83,8 @@ domain bytes (65,536 default / 131,072 maximum), and compact complete HTTP succe
 bytes (163,840) are separate limits. See `06_SCOPE_IMPACT_CONFLICTS.md` for exact
 identity, trust, status, completeness, race, error and limitation semantics.
 
-No MCP `project_impact` tool, Hermes plugin/profile integration, generic DTO
-replacement, Git-diff impact, Effective Scope or conflict operation is implemented
-by this HTTP checkpoint.
+This HTTP contract does not define the plugin's client-side revision check,
+the separate scope and conflict routes or an MCP adapter.
 
 ### `project_insights`
 
@@ -192,7 +206,7 @@ The core business logic must be transport-independent.
 ```text
 service functions
     ├─ HTTP adapter
-    └─ MCP adapter
+    └─ MCP adapter (proposed)
 ```
 
 Do not implement different semantics for HTTP and MCP.
