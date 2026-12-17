@@ -7,6 +7,20 @@ Kanban cards remain the workflow authority; repository summaries do not close th
 
 [Documentation index](README.md)
 
+## What remains open
+
+| Area | Disposition | Practical consequence |
+|---|---|---|
+| Local ICM resumption | [NEX-STAB-01](../coordenacao/tarefas/NEX-STAB-01.md#encerramento-no-âmbito-localgit) closed with an in-memory receipt limitation deferred. | Do not describe the deferred correction as delivered. |
+| Impact precision | The [stabilization queue](project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06) records a false test association involving `node:util` and local `format` declarations. | Check import provenance before treating a candidate as affected. |
+| Hermes integration | The [base tool](hermes-tool-integration.md#tool-availability) omits `workflowStage`. Loss of incompleteness indicators in the final summary is not established. | Use HTTP for stage checks. Compare raw evidence and summary before attributing a defect. |
+| HTTP client lifecycle | R1 and R2 below remain deferred for the specified development baseline. | Development acceptance is not evidence of cleanup or unattended readiness. |
+
+The [explicit path priority change](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#explicit-path-priority)
+was accepted for bounded collection and delivery. It does not remove source
+limits. [Release checks](development/hermes-development.md#release-criteria)
+are separate from defect closure.
+
 ## DEV-ADOPTION-1 — current risk disposition
 
 Operator decisions `t_779e8e9f` comment **149** and `t_87a4d9ae` comment **148**,

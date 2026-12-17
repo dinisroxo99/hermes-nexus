@@ -2,6 +2,26 @@
 
 [Home](../README.md) · [Vision](VISION.md) · [Concepts](CONCEPTS.md) · [Architecture](ARCHITECTURE.md)
 
+## Implementation snapshot
+
+Source baseline: `92ce1bc`; stabilization recorded in `8489105`. This is a
+repository snapshot, not an inspection of installed profiles or a release.
+
+| Need | Available in source | Boundary |
+|---|---|---|
+| Inspect a project | [Registration, graph and HTTP API](SERVICE_REFERENCE.md) | A project name is not a persisted project ID. |
+| Prepare a change | [Context Pack](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#explicit-path-priority), [Impact v2](SERVICE_REFERENCE.md#project-impact-v2), [Task Brief](development/task-brief.md) | Explicit paths have priority, not guaranteed inclusion. Inspect incomplete and truncated results. |
+| Compare work | [Scope](effective-task-scope-http-route.md), [operation evidence](development/project-operation-observation.md), [conflicts](development/task-conflicts.md) | Classification is neither write permission nor scheduling. |
+| Ask about code | [Project Expert](ARCHITECTURE.md#project-expert), [validated history](development/run-history.md) | Local synthesis is optional. Past receipts do not validate local edits. |
+| Resume a task | [Local ICM reader](../src/projects/icm-task-source.js) and [resolver](../src/icm/task-resumption.js) | A separate local operation, not a Context Pack request or a registered Hermes tool. |
+| Work through Hermes | [Base and optional tools](hermes-tool-integration.md#tool-availability), [guarded worker](development/hermes-guarded-worker.md) | Explicit execution is not automatic enforcement across workers. |
+
+For the remaining second-project proof and operational checks, see the
+[release criteria](development/hermes-development.md#release-criteria). For
+accepted changes and proposed work, see [coordination](../coordenacao/STATUS.md).
+The dated sections below retain their original scope; “current” within a
+checkpoint refers to that checkpoint only.
+
 ## Verification boundary
 
 This is a linked public summary of the implementation checkpoint, not a separate
@@ -20,8 +40,8 @@ Keep evidence categories separate:
 - **Executed proof:** command/session, revision, relevant config, observed
   result. The six controlled collect-persist proofs remain historical; they
   were **not** re-run here.
-- **Intent/authorization:** operator decisions, task contract, roadmap; they
-  do not prove implementation.
+- **Decisions and plans:** a roadmap describes intent. Only explicit grants
+  authorize action. Neither is proof of implementation.
 
 Merge is not deployment. Installed files are not loaded modules. Collector
 success is not all tools. Tool `ok=true` is not a persistence receipt. Six
@@ -1096,7 +1116,12 @@ That is the implementation verification record, not a claim that every command
 was rerun by a reader of this page. Those test counts are historical, not a new
 candidate verification or plugin lifecycle acceptance.
 
-## Implemented
+<a id="implemented"></a>
+
+## Historical implementation ledger
+
+Rows record successive delivery boundaries. A limitation at one merge is not
+necessarily a limitation of the [implementation snapshot](#implementation-snapshot).
 
 | Capability | What is present | Detailed evidence / contract |
 |---|---|---|
@@ -1136,22 +1161,10 @@ candidate verification or plugin lifecycle acceptance.
 
 ### Current intelligence endpoints
 
-Verified in [route registration](../src/routes/intelligence.routes.js):
-
-```text
-GET  /api/intelligence/discover
-POST /api/intelligence/discover/register
-GET  /api/intelligence/projects/:name/overview
-POST /api/intelligence/projects/:projectId/task-context
-POST /api/intelligence/projects/:projectId/impact
-```
-
-Registration is state-changing and disabled by default. The task-context POST
-is **read-only**, requires an existing persisted projectId and does not enroll
-projects. Analyzer descriptors/responses are server-side inputs, not public
-task-context request fields. No provider-execution, dedicated ICM or task-scope/
-conflict endpoint is introduced by Step 2.5. HTTP support does not imply an
-installed Hermes tool or automatic guard integration.
+The [service reference](SERVICE_REFERENCE.md#project-intelligence-api) lists
+methods and paths from [route registration](../src/routes/intelligence.routes.js).
+For the subset exposed through Hermes, see [tool availability](hermes-tool-integration.md#tool-availability).
+Registration writes discovery state; requesting a pack does not enroll a project.
 
 ### Current language evidence
 
@@ -1262,12 +1275,10 @@ analysis remains explicit. Other language integrations are deferred.
 
 ## Keeping this summary current
 
-For a later checkpoint, inspect its source/routes and active plan, rerun the
-existing checks and update this dated checkpoint and the README together.
-Do not write `origin/main atual = X` as if this file auto-tracks HEAD.
-Preserve the distinction between completed contracts, unstarted layers and
-optional proposals. The earlier post-Step-2.5 refresh is now reflected here;
-no pending completion claim remains for that step.
+Update the implementation snapshot when a public capability or limit changes.
+Keep methods and paths in the service reference. Add dated evidence only for
+checks actually performed, with revision and scope. Update the README when
+the user-facing entry point changes, not for each new receipt.
 
 Historical records in [current-state checkpoints](project-intelligence/01_CURRENT_STATE.md)
 and phase-design documents retain their original context. Consult their explicit
