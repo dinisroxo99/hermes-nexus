@@ -1,6 +1,6 @@
 # NEX-STAB-01 — Contrato de execução autónoma M5
 
-**Estado:** execução M5 autorizada pelo operador em `33f1031` e encerrada com [aceitação dos cortes A–E em `386447b`](../tarefas/NEX-STAB-01.md#aceitação-do-operador). A concessão M5 abrangeu este contrato e a ficha técnica; não autorizou staging ou commits pelo agente, CI remota, publicação, rollout ou sucessores. A revalidação consolidada M6 é a próxima etapa, não iniciada; mantém-se o NO-GO.
+**Contrato histórico, sem execução pendente:** a execução M5 original foi autorizada em `33f1031` e encerrou com a [aceitação dos cortes A–E em `386447b`](../tarefas/NEX-STAB-01.md#aceitação-do-operador). O estado atual da tarefa e a reapreciação M6 constam do [encerramento sobre `2fb1616`](../tarefas/NEX-STAB-01.md#encerramento-no-âmbito-localgit). Este contrato não autoriza novas tentativas, staging ou commits pelo agente, CI remota, publicação, rollout ou sucessores.
 
 O [modelo M5](../templates/execucao-m5.md) separa a [ficha técnica](../tarefas/NEX-STAB-01.md), fonte das responsabilidades, ficheiros, critérios e reversão, deste contrato, fonte das permissões, limites e condições de paragem. A autorização decorre da aprovação expressa deste contrato, não das aceitações históricas de 04/05.
 

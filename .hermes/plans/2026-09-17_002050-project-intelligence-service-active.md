@@ -39,13 +39,14 @@ validation and independent review. The local suite retains eight pre-existing
 failures in its CRLF record; the same cases passed on the M6 LF replica. Remote
 CI Lite #234 passed at `0be785e` according to the operator; it does not
 validate stabilization. No publication or rollout.
-The operator formally accepted [NEX-STAB-01](../../coordenacao/tarefas/NEX-STAB-01.md#aceitação-do-operador)
-cuts A–E at `386447b`, closing M5. The next step is consolidated M6
-revalidation, not started. The publication NO-GO stays in force pending
-that revalidation and a separate operator decision.
+The operator closed [NEX-STAB-01](../../coordenacao/tarefas/NEX-STAB-01.md#encerramento-no-âmbito-localgit)
+at `2fb1616` for the current local/Git scope. The in-memory receipt limitation
+is deferred, not corrected. The scoped M6 Git publication GO does not authorize
+push, remote CI, rollout, or production use.
 The [stabilization queue](../../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06)
-records NEX-STAB-02 to 05 separately as future proposals. Stabilization precedes
-functional expansion in NEX-ARCH-06 and does not reopen acceptance of 04/05.
+lists NEX-STAB-02 (explicit path priority) next, not started, with 03 to 05
+remaining proposals. Stabilization precedes functional expansion in NEX-ARCH-06
+and does not reopen acceptance of 04/05.
 The [NEX-ARCH-06 handoff](../../coordenacao/tarefas/NEX-ARCH-05.md#passagem-de-trabalho-para-a-nex-arch-06)
 is prepared but not started. A new authorization is needed to begin 06a;
 collecting evidence on real projects requires explicit project scope. Use the

@@ -16,6 +16,8 @@ Do not start by building more orchestration.
 
 Strengthen the Project Intelligence path and integrate it with the orchestration Hermes already provides.
 
+Nexus is for personal, local use in a controlled environment with trusted internal providers. Prioritize functional correctness, data integrity, simplicity, maintainability, and real usage scenarios. Do not make defensive improvements for artificial scenarios a delivery gate.
+
 ## Stabilization before NEX-ARCH-06
 
 The operator accepted the M6 publication NO-GO at `0be785e`. The historical
@@ -25,7 +27,7 @@ historical phase numbering or authorize starting any successor.
 
 | Item | Scope | Status |
 | --- | --- | --- |
-| [NEX-STAB-01](../../coordenacao/tarefas/NEX-STAB-01.md) | ICM artifact readiness, mandatory refusals/limits, evidence provenance, identifiable module loads and architecture policy. | M5 complete; A–E formally accepted at `386447b`. Consolidated M6 revalidation is next, not started; publication remains NO-GO. |
+| [NEX-STAB-01](../../coordenacao/tarefas/NEX-STAB-01.md#encerramento-no-âmbito-localgit) | ICM artifact readiness, mandatory refusals/limits, evidence provenance, identifiable module loads and architecture policy. | Closed at `2fb1616` for the current local/Git scope. In-memory receipt limitation deferred; structural candidate archived. Scoped Git publication GO, not published by this decision. |
 | NEX-STAB-02 — prioridade dos caminhos explícitos | Prefer eligible explicit paths within the collection budget and reserve their place before related consumers; report any omitted explicit targets and why. Both omissions were reproduced in the M6 base and candidate. | Future proposal, not started. |
 | NEX-STAB-03 — comunicação de incompletude | Compare the full result and the final Hermes summary from the same authorized invocation. M6 confirmed that the API and plugin preserve the indicators; loss in the summary is unproven. Fix only the layer shown to drop them. | Future proposal, not started. |
 | NEX-STAB-04 — precisão da análise de impacto | Separate built-in import provenance from homonymous local declarations. Preserve the local-import control while removing the false test association observed for `node:util`, `format.js` and `format.d.ts`. | Future proposal, not started. |
