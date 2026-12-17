@@ -10,9 +10,9 @@
 
 **Concluída e aceite:** [NEX-ARCH-05](tarefas/NEX-ARCH-05.md#aceitação-do-operador) · cortes A–D, `main@f5f94db`. Baseline intercalada, validação local e revisão independente aceites. As **8 falhas preexistentes** mantêm-se no registo da execução CRLF; os mesmos casos passaram na réplica LF do M6. O operador comunicou que a CI Lite remota #234 passou em `0be785e`; não é validação da estabilização nem autorização de publicação.
 
-**Concluída e aceite:** [NEX-STAB-01](tarefas/NEX-STAB-01.md#aceitação-do-operador) · 04 — Validação (M5), cortes A–E, `386447b`. Os seis microcommits do operador estão confirmados no histórico local. Os dez blobs técnicos coincidem com o manifesto do gate LF preparado a partir de `33f1031`.
+**M5 original aceite:** [NEX-STAB-01](tarefas/NEX-STAB-01.md#aceitação-do-operador) · cortes A–E, `386447b`. Os seis microcommits do operador e os dez blobs técnicos do gate LF foram confirmados. O [M6 em `70128a9`](tarefas/NEX-STAB-01.md#passagem-de-trabalho) manteve o **NO-GO** técnico por C e D, sem reabrir A, B ou E. A CI Lite #235 em `70128a9` foi comunicada pelo operador; não valida a adenda.
 
-**Próxima etapa, não iniciada:** [revalidação consolidada M6](tarefas/NEX-STAB-01.md#passagem-de-trabalho), sobre a revisão aceite, sob autorização própria. Até lá mantém-se o **NO-GO** para publicação; a aceitação de M5 não autoriza publicação, rollout ou sucessores.
+**Adenda M5 validada localmente:** [correções C e D](tarefas/NEX-STAB-01.md#adenda-corretiva-m5-sobre-70128a9), gate LF verde e SPEC → QUALIDADE independentes aprovadas. Aceitação humana, três microcommits pelo operador e nova M6 pendentes. Mantém-se o **NO-GO**; sem autorização de publicação, rollout ou sucessores.
 
 **Sucessores não iniciados:** [NEX-STAB-02 a 05](../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06) são propostas para antes da expansão funcional da NEX-ARCH-06. A [passagem da 06](tarefas/NEX-ARCH-05.md#passagem-de-trabalho-para-a-nex-arch-06) mantém-se como referência histórica; o inventário 06a continua sem autorização, e a recolha em projetos reais exige âmbito próprio.
 

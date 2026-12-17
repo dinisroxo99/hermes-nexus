@@ -1,6 +1,6 @@
 # NEX-STAB-01 — Estabilizar a retoma ICM e o verificador de fronteiras
 
-- **Estado e etapa:** [04 — Validação](../../docs/workflows/icm/04-validacao/CONTEXT.md) parcial, em M5. O operador aprovou expressamente o [contrato M5](../execucoes/NEX-STAB-01.md) e esta ficha na revisão `33f1031`. C está suspenso por decisão de contrato.
+- **Estado e etapa:** [04 — Validação](../../docs/workflows/icm/04-validacao/CONTEXT.md) concluída localmente para a [adenda corretiva M5](#adenda-corretiva-m5-sobre-70128a9), limitada a C e D. Aceitação humana pendente. A aceitação original em `386447b` e o NO-GO da revalidação em `70128a9` são registos distintos.
 - **Responsáveis:** coordenação do Nexus pelo plano, integração e recibos; autor por corte; revisor independente para SPEC e QUALIDADE; operador para decisões de contrato e aceitação.
 - **Base técnica e dependências:** `main@0be785ed80cbf45725536969c9e0682cfb591614`. O operador aceitou o NO-GO do M6 para `ea5fb2d..0be785e`, sem reabrir as aceitações da [NEX-ARCH-04](NEX-ARCH-04.md#aceitação-do-operador) e da [NEX-ARCH-05](NEX-ARCH-05.md#aceitação-do-operador). Fontes normativas: [retoma por ID](../../docs/project-intelligence/icm-task-resumption.md#precedência-e-limites) e [regras de fronteira](../../docs/project-intelligence/03_TARGET_ARCHITECTURE.md#automated-boundary-checks).
 
@@ -104,6 +104,23 @@ O operador aceitou formalmente os cortes A–E em `386447b` e executou os seis m
 
 ## Passagem de trabalho
 
-**Etapa concluída:** M5 / 04 — Validação integrada e aceitação formal em `386447b`. O microcommit de encerramento regista a decisão e reconcilia os índices; não altera a revisão aceite nem o código.
+**M5 original:** [contrato](../execucoes/NEX-STAB-01.md) aprovado em `33f1031`, validação integrada e aceitação formal em `386447b`. O microcommit documental `70128a9` registou o encerramento sem mudar o código aceite.
 
-**Próxima etapa:** revalidação consolidada M6, não iniciada. Fixar a revisão aceite como referência, verificar a correspondência das entradas e reutilizar os recibos e pareceres que se mantenham válidos. Qualquer nova execução exige âmbito e ambiente autorizados. **Bloqueio de publicação:** mantém-se o NO-GO até à revalidação M6 e a uma decisão explícita do operador. A prova operacional num segundo projeto continua separada; não iniciar sucessores.
+**M6 consolidado sobre `70128a9`: NO-GO.** A, B e E ficaram fechados. C introduzia uma regressão reproduzida: uma observação opcional inconclusiva invalidava uma prova obrigatória já atestada. D ainda perdia a origem de bindings TypeScript `import-equals` em chamadas subsequentes; o achado era estático. O NO-GO aplica-se ao parecer técnico, não descreve o estado do remoto.
+
+**Evidência fornecida pelo operador:** CI Lite remota #235 passou em `70128a9`, por push da conta `dinisroxo99`. Não foi consultada nesta adenda e não valida as novas correções. A #234 continua a referir-se à base `0be785e`.
+
+## Adenda corretiva M5 sobre `70128a9`
+
+O operador autorizou corrigir apenas os dois bloqueadores de C e D, com RED/GREEN, validação offline LF e revisão independente SPEC antes de QUALIDADE. A, B e E não foram reabertos. Sem mudança de contrato público, dependências, CI, permissões ou exceções. Sem instalação, staging, commits, push, rollout ou sucessores.
+
+| Corte | Evidência da adenda |
+| --- | --- |
+| C — Isolamento da prova obrigatória | RED na base: 41 passaram, 3 falharam (`unknown`, `unavailable`, `limit` opcionais). A SPEC detetou perda de ausência confirmada após leitura inconclusiva (RED 45/47); a QUALIDADE detetou perda de identidade verificada por metadados inconclusivos, ou falso `base_changed` na ordem inversa (RED 47/49). GREEN final de retoma: **94/94**. As regressões permutam dependências, recibos e ordem de observação. Não mudam os limites, recusas nem o contrato de `base.contents` e `base.provenance`. |
+| D — Binding TypeScript `import-equals` | RED antes de alterar o verificador: 12 passaram, 1 falhou por falta de aresta na chamada subsequente. GREEN final de fronteiras: **36/36**. A regressão verifica alvos estáticos, `unverifiable`, posição, origem, cadeia e homónimos locais. |
+
+**Gate LF final:** réplica offline de `70128a9`, 953 entradas intactas e seis ficheiros técnicos reconciliados com o checkout. Node 22.22.2, npm 10.9.7 e 48 metadados de dependências pré-existentes conferidos com o lockfile, sem instalação. Preflight histórico, verificador, `npm run check`, paridade e suite saíram a 0. Paridade **67/67**; verificador **1630 arestas e zero diagnósticos**, inventário idêntico ao gate LF aceite. Suite Node: **2391 passaram, zero falharam e 18 ignorados de 2409**, com os mesmos ignorados e as 12 regressões da adenda aprovadas. TAP SHA-256 `241fd3d233a2b34dc6f0e7d53cd2b0901943936123fc7f631da3bb7e10e6c494`; manifesto antes/depois idêntico, SHA-256 `c649011d5af3737305db648fe39e73c296321cefb4e05ec880f7887803e5c77c`. O passo Python não foi reexecutado.
+
+**Revisão independente final:** SPEC → QUALIDADE aprovou C e D sobre os blobs do gate LF. Riscos residuais não bloqueantes: em C, os casos de metadados inconclusivos na cache exercitam `unavailable`; `unknown` e `limit` usam a mesma guarda mas não foram ensaiados com esses metadados. Em D, a guarda `isTypeOnly` foi revista estaticamente, sem ensaio novo específico. O verificador continua limitado às formas estaticamente identificáveis.
+
+**Próxima ação:** aceitação humana da adenda e três microcommits pelo operador (C, D, documentação). Na próxima M6 autorizada, reconciliar os blobs versionados com o manifesto LF e reapreciar os dois bloqueadores. Mantém-se o **NO-GO** até essa revalidação e decisão explícita. A prova operacional num segundo projeto e a aprovação de rollout ou produção continuam separadas.
