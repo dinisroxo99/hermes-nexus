@@ -90,6 +90,33 @@ ADRs need explicit or lexical relevance. This is not a coverage guarantee.
 
 When the bounded source snapshot contains `docs/CURRENT_STATUS.md`, task-context selection includes that exact path with the root canonical documents. Absence does not invent the path. No other `CURRENT_STATUS.md` path is canonical.
 
+### Explicit path priority
+
+For HTTP Task Context, Impact v2 and Task Brief, collection visits eligible
+requested branches before unrelated subtrees. It uses canonical path order,
+not request order, so the producers can compare the same bounded sources.
+Priority does not bypass exclusions, nested project boundaries or scan limits.
+
+Delivery is different. In `sections.files.items`, the Context Pack ranks targets
+by their first normalized occurrence in `task.paths`, ahead of related files.
+For example, with `["src/z.ts", "src/a.ts"]` and room for one file, `src/z.ts`
+comes first **if both files were observed**. Reordering the request cannot
+recover a source already lost during collection. Byte trimming removes optional
+evidence before dropping explicit files from the end of the retained list.
+
+Check `observation.incomplete` and `sections.diagnostics.items` together:
+
+| Diagnostic | Interpretation |
+| --- | --- |
+| A source diagnostic for the target | Collection identified a specific reason. Preserve it rather than assuming the file is absent. |
+| `explicit_path_not_observed` | No matching source was observed and no more specific reason was retained. |
+| `explicit_path_file_section_limit` | The file section did not retain every observed match. |
+| `explicit_path_pack_byte_limit` | The serialized pack budget removed a matching file. |
+
+An explicit omission marks the pack incomplete. Diagnostics themselves are
+bounded and can be dropped, including when `limits.diagnostics` is zero.
+Absence from a pack is not proof of absence from the checkout.
+
 ### Explicit workflow context
 
 The [ICM reference implementation](https://github.com/RinDig/Interpretable-Context-Methodology)

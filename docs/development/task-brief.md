@@ -20,6 +20,15 @@ A dirty tree can be observed, and its dirty flag is returned. An unavailable Git
 project/worktree, provider, revision or source snapshot yields HTTP 409 without brief text. Nested registered
 projects are excluded. An unknown project returns 404. Invalid fields return 400 and an oversized request returns 413.
 
+## Path priority and coverage
+
+Context, Impact and the final source check prioritize the same eligible paths
+in canonical order. [Context Pack file delivery](../project-intelligence/04_ICM_AND_CONTEXT_PACK.md#explicit-path-priority)
+uses request order, but the brief is a separate rendering, not a file list.
+A requested file need not appear in `text`. If a result looks empty, compare
+`coverage.context`, `coverage.impact` and `coverage.source` with the rendering
+counts below before concluding there is no impact.
+
 ## Response
 
 - `text` is the `task-brief-v1` rendering of symbols, affected paths, test candidates and coverage. The affected list
