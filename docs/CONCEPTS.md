@@ -88,9 +88,9 @@ distinction. Both the analysis cache and the .NET symbol cache are bound to
 project/revision/worktree evidence; dirty, unborn or unavailable Git states
 bypass their normal cache reuse rather than borrowing a clean checkout's result.
 
-Hermes owns worktree creation and lifecycle. This service reads worktree
-identity and sources. Worktrees provide physical separation; the planned
-scope/conflict layer provides semantic coordination.
+Hermes owns worktree creation and lifecycle. Nexus reads checkout identity and
+sources. Worktrees separate files on disk; [task comparison](development/task-conflicts.md)
+can still identify overlapping changes across sibling worktrees.
 
 ## Context Pack
 
@@ -178,11 +178,10 @@ and [optional integration boundary](ARCHITECTURE.md#optional-serena--python-inte
 Dependencies, consumers, interfaces and relevant tests can provide evidence.
 Impact is neither permission to edit nor an automatic lock.
 
-**Implemented:** existing exploration endpoints provide bounded graph-based
-impact around a node. Task Context Packs select direct references and heuristic
-tests. **Next, not started:** Impact v2, including task/file-oriented impact
-suitable for effective scopes and conflict analysis. Existing graph impact must not be
-mistaken for that future coordination contract.
+The exploration API starts from a graph node. [Impact v2](SERVICE_REFERENCE.md#project-impact-v2)
+starts from project-relative paths and returns bounded evidence for each origin.
+Context Pack references and heuristic test candidates are not a substitute for
+impact analysis. Missing coverage is not evidence that no consumer is affected.
 
 ## Workspace Scope
 
@@ -194,21 +193,20 @@ relevant declarations; it does not grant WRITE permission or reserve files.
 
 ## Effective Task Scope
 
-**Planned:** a revision-bound result derived from explicit task targets,
-workspace contracts, impact evidence and change semantics. It distinguishes
-where a task may write from areas that need reservation or awareness. It is
-narrower and more task-specific than a workspace's general responsibility.
-
-A scope must become stale when relevant inputs change and must be revalidated.
-Project Intelligence computes the scope; the intended Hermes guard enforces it.
+The [HTTP scope operation](effective-task-scope-http-route.md) classifies a
+proposed change against observed project evidence. Refresh the observation when
+its inputs change. The [optional plugin tool](hermes-tool-integration.md#tool-availability)
+instead composes WRITE/WATCH labels from accepted Context and Impact results.
+Neither grants permission, acquires a lock or schedules work.
 
 ### WRITE / RESERVED / WATCH / IMPACT
 
-All four labels below belong to the **planned coordination policy**:
+The last column describes **proposed policy**, not actions taken by the classifier.
+Not every operation produces every label.
 
 | Label | Meaning | Intended coordination consequence |
 |---|---|---|
-| **WRITE** | Authorized mutation targets for this task. | Another task's WRITE overlap should block or serialize. |
+| **WRITE** | Classified mutation targets, not a grant. | Another task's WRITE overlap should block or serialize. |
 | **RESERVED** | Strongly coupled areas needing protection for the task. | Another task's WRITE normally waits or replans. |
 | **WATCH** | Affected consumers or tests that require awareness. | Parallel work may proceed under policy, with revalidation. |
 | **IMPACT** | Informational transitive effects. | No exclusive lock by default. |
@@ -242,9 +240,10 @@ blanket lock over the dependency graph.
 
 ## Conflict Intelligence
 
-**Planned:** compare concurrent tasks' effective scopes and return overlap,
-severity, reasons and recommended action. File overlap is one signal; symbol
-and dependency relationships can reveal conflicts between different files.
+[Task conflicts](development/task-conflicts.md) compares two proposed tasks
+against fresh scope evidence. Check status and reasons before interpreting an
+empty overlap list. A recommendation to serialize is not a prediction that Git
+will reject a merge, and no alert does not guarantee a clean merge.
 
 The result informs Hermes's scheduling/enforcement decisions. It does not claim
 tasks, start workers, merge code or replace final diff/test/review validation.
@@ -253,9 +252,10 @@ See [scope and conflict design](project-intelligence/06_SCOPE_IMPACT_CONFLICTS.m
 
 ## Project Expert
 
-**Planned:** a read-only, project-scoped question-answering capability over
-current evidence and validated history. It should cite evidence, state
-uncertainty and distinguish current, historical and proposed information.
+The [implemented question service](ARCHITECTURE.md#project-expert) answers
+bounded questions about symbols, tests, impact, Git history and validated runs.
+Local synthesis is optional. A past receipt identifies a particular commit;
+it cannot establish the state of a dirty checkout.
 
 It may help locate code, explain a decision or identify relevant tests. It must
 not write code, commit, merge or promote its own output into canonical truth.

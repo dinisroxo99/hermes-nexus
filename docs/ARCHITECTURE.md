@@ -23,8 +23,8 @@ flowchart TB
     PI --> G["Git: revision and worktree evidence"]
     PI --> R["Repository: current code, symbols and relationships"]
     PI --> I["ICM: contracts and canonical documents"]
-    PI -.-> K["Project knowledge: validated history, planned"]
-    H -.->|"runtime telemetry ingestion, planned"| K
+    PI --> K["Local validated run history"]
+    H -->|"Selected Kanban snapshot or explicit import"| K
 ```
 
 The arrows show queries and evidence flow, not a transfer of lifecycle ownership.
@@ -32,10 +32,10 @@ Hermes owns agents, profiles/SOULs, model/provider execution, Kanban/tasks,
 workers, dispatch, worktrees, sessions and retries. Git owns repository content
 and revision truth. This service reads project evidence and derives intelligence.
 
-HTTP is implemented. The repository includes a guide for a thin low-level
-`project_map_*` plugin; a guide is not evidence that a plugin is installed in a
-particular Hermes runtime. High-level task/scope tools, an MCP adapter and
-automatic guard integration are not established by the current service API.
+The [Hermes plugin](hermes-tool-integration.md#tool-availability) calls Context
+and Impact over HTTP. Its optional scope tool composes accepted results locally.
+The archived `project_map_*` examples are not the plugin. Registration in a
+particular profile and automatic runtime enforcement require separate evidence.
 
 ## Existing service foundation
 
@@ -53,10 +53,19 @@ are **complete**. Installed native analysis remains structural; optional
 Serena/Python execution supplies semantic evidence through the bounded Docker
 worker. It is not enabled automatically and is not an agent/runtime service.
 
-The API offers discovery, explicit guarded discovered-project registration,
-project overview and a read-only task-context POST. Legacy exploration/indexing
-and cache operations remain separate. See the [service reference](SERVICE_REFERENCE.md)
-for methods and paths, rather than treating proposed tool names as existing APIs.
+### Where to look in the repository
+
+| Location | Responsibility |
+|---|---|
+| `src/server.js`, `src/routes/` | Register HTTP operations, validate transport inputs and map outcomes to responses. |
+| `src/lib/` | Resolve projects, collect bounded sources and build context, impact, scope, comparisons, briefs and answers. |
+| `src/analyzers/` | Select providers and extract evidence through native or external adapters. |
+| `src/public/` | Present the graph and exploration controls. |
+| `integrations/hermes-nexus/` | Map tool requests and check returned evidence against the caller's expected revision. |
+| `integrations/hermes_guard/`, `integrations/hermes_usage_observer/` | Separate guarded execution from usage observation. Neither is required to serve the graph UI. |
+| `scripts/` | Provide operator clients, history ingestion, recovery and evaluations. |
+
+See the [service reference](SERVICE_REFERENCE.md) for the HTTP catalogue.
 
 ### A Context Pack is a join, not an ICM dump
 
@@ -68,8 +77,8 @@ construction. It does not create a whole-repository atomic snapshot.
 
 ICM describes declared process and workspace context; source analysis describes
 what the code contains. Neither alone establishes safe task coordination.
-The target combines them with richer impact, scope/conflict evidence and
-validated historical knowledge.
+A [Task Brief](development/task-brief.md) combines Context and Impact for
+presentation. It does not replace the underlying evidence or authorize an edit.
 
 ## Task flow
 
@@ -81,6 +90,8 @@ two tasks and returns observed overlaps to its caller.
 flowchart TD
     S["Bounded project sources"] --> P["Task Context Pack"]
     S --> I["Impact v2"]
+    P --> B["Task Brief"]
+    I --> B
     P --> E["Effective task scope"]
     I --> E
     E --> C["Task conflict comparison"]
@@ -146,7 +157,7 @@ Workspace scope declares general responsibility. Effective task scope is the
 revision-bound interpretation for a particular change:
 
 - **WRITE:** explicit classified mutation targets.
-- **RESERVED:** strongly coupled areas protected from another task's writes.
+- **RESERVED:** evidence of strong coupling for a coordination decision, not a lock.
 - **WATCH:** affected areas where policy may allow concurrency with revalidation.
 - **IMPACT:** informational effects, not locks by default.
 
@@ -160,21 +171,21 @@ and [scope/impact/conflict design](project-intelligence/06_SCOPE_IMPACT_CONFLICT
 
 ## Project Expert
 
-The [project question CLI](development/project-symbol-location.md) returns revision-bound symbol, impact, test and
-Git-history evidence. Model-based synthesis and validated run history are future parts of the design.
+The [question CLI](development/project-symbol-location.md) and HTTP `ask-project`
+operation answer bounded questions. Symbol, test, impact and Git-history queries
+use project evidence. `validated-history` queries a separate local store;
+`includeHistory` can attach receipts to a current answer. A changed identity
+makes the attached history unavailable. A receipt for HEAD does not validate
+uncommitted edits. Optional local synthesis adds a field, not a replacement
+for the evidence.
 
 ```mermaid
 flowchart LR
-    subgraph FUTURE["PLANNED: read-only Project Expert and history retrieval"]
-        A[Agents] -.->|"project-scoped question"| E["Project Expert: read-only"]
-        E -.-> C["Current code and graph at observed revision"]
-        E -.-> I["ICM workspace contracts"]
-        E -.-> D["Canonical documents and active ADRs"]
-        E -.-> V["Validated project history"]
-        E -.->|"answer with evidence and uncertainty"| A
-        H["Hermes run records"] -.-> Q["Validation: tests, review, human feedback"]
-        Q -.-> V
-    end
+    Q["Project question"] --> E["Current project or Git evidence"]
+    Q --> H["Validated history when requested"]
+    E --> A["Answer with evidence"]
+    H --> A
+    A --> S["Optional local synthesis"]
 ```
 
 Current truth is retrieved, not assumed from model weights. Historical
@@ -182,10 +193,9 @@ observations need project/revision provenance, validation and lifecycle status.
 An agent's conclusion is a candidate observation, not automatically active
 knowledge. Superseded decisions and proposals remain labelled as such.
 
-Hermes retains authoritative task/run telemetry. Planned ingestion adds project,
-revision, context and scope metadata rather than creating a competing task
-lifecycle database. Honcho remains experiential memory, not proof of current
-code. Future learning/adaptation depends on validated data and evaluation.
+Hermes retains the task lifecycle. [Run history](development/run-history.md)
+imports selected observations, not a second live task board. Experiential
+memory is not proof of current code. Model adaptation remains a separate proposal.
 
 ## Trust, state and limitations
 
@@ -197,8 +207,8 @@ code. Future learning/adaptation depends on validated data and evaluation.
   automatically enrolled as another project.
 - **Derived state is disposable.** Current ICM indexes and Context Packs are
   composed on demand, without persistent stores. Existing analyzer caches have
-  their own revision/worktree rules. Planned scope/conflict/history storage must
-  preserve ownership and provenance rather than duplicate Hermes runtime state.
+  their own revision/worktree rules. Imported run receipts have separate
+  provenance and must not be confused with a cache of the current checkout.
 - **Bounded does not mean complete.** Current source retrieval requires
   Linux/WSL `/proc/self/fd` verification and can return partial evidence. No
   complete dependency, secret-detection or concurrent-filesystem guarantee is
