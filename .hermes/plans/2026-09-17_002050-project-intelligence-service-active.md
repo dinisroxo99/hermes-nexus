@@ -37,10 +37,12 @@ retained on record.
 complete and formally accepted for cuts A–D at `f5f94db`, based on local
 validation and independent review. The local suite retains eight pre-existing
 failures in its CRLF record; the same cases passed on the M6 LF replica. Remote
-CI Lite validation remains pending. No publication or rollout.
-The operator accepted the M6 publication NO-GO at `0be785e`. The priority is
-now [NEX-STAB-01](../../coordenacao/tarefas/NEX-STAB-01.md), prepared in M2 but
-awaiting explicit approval of its [M5 contract](../../coordenacao/execucoes/NEX-STAB-01.md).
+CI Lite #234 passed at `0be785e` according to the operator; it does not
+validate stabilization. No publication or rollout.
+The operator formally accepted [NEX-STAB-01](../../coordenacao/tarefas/NEX-STAB-01.md#aceitação-do-operador)
+cuts A–E at `386447b`, closing M5. The next step is consolidated M6
+revalidation, not started. The publication NO-GO stays in force pending
+that revalidation and a separate operator decision.
 The [stabilization queue](../../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06)
 records NEX-STAB-02 to 05 separately as future proposals. Stabilization precedes
 functional expansion in NEX-ARCH-06 and does not reopen acceptance of 04/05.
