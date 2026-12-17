@@ -50,7 +50,7 @@ function verifyDescriptor(fd, expected) {
 function readSource(scan, absolute, relative) {
   const { root, limits, files, issue, includeFile } = scan;
   if (includeFile && !includeFile(relative)) return;
-  if (files.length >= limits.maxFiles) { issue("source_file_limit"); return; }
+  if (files.length >= limits.maxFiles) { issue("source_file_limit", relative); return; }
   let fd;
   try {
     if (!isPathInsideRoot(root, fs.realpathSync(absolute))) { issue("source_unavailable"); return; }
@@ -75,9 +75,8 @@ function readSource(scan, absolute, relative) {
   finally { if (fd !== undefined) fs.closeSync(fd); }
 }
 
-function visit(scan, dir, depth) {
-  const { root, limits, excluded, issue } = scan;
-  if (scan.visited > limits.maxEntries) return;
+function directoryEntries(scan, dir, relative) {
+  const { limits, issue } = scan;
   const entries = [];
   let handle;
   let directoryFd;
@@ -88,26 +87,69 @@ function visit(scan, dir, depth) {
     let entry;
     while ((entry = handle.readSync())) {
       scan.visited += 1;
-      if (scan.visited > limits.maxEntries) { issue("source_scan_limit"); return; }
+      if (scan.visited > limits.maxEntries) { issue("source_scan_limit", relative, true); return []; }
       entries.push(entry);
     }
-  } catch { issue("source_directory_unavailable"); return; }
+  } catch { issue("source_directory_unavailable", relative, true); return []; }
   finally { handle?.closeSync(); if (directoryFd !== undefined) fs.closeSync(directoryFd); }
-  entries.sort((a, b) => compareContextStrings(a.name, b.name));
-  for (const entry of entries) {
+  return entries;
+}
+
+function noteOmission(omissions, code, relative, { subtree = false, excluded = false } = {}) {
+  for (const [target, reason] of omissions) {
+    if (reason) continue;
+    if ((!excluded && contextPathContains(target, relative)) || (subtree && contextPathContains(relative, target))) {
+      omissions.set(target, code);
+    }
+  }
+}
+
+function branchRank(paths, relative, directory) {
+  if (!directory) return contextPathRank(paths, relative);
+  const index = paths.findIndex((target) => contextPathContains(target, relative) || contextPathContains(relative, target));
+  return index < 0 ? paths.length : index;
+}
+
+function visit(scan, dir, depth) {
+  const { root, limits, priorityPaths, omissions } = scan;
+  const dirPath = path.relative(root, dir).replaceAll("\\", "/") || ".";
+  if (scan.visited > limits.maxEntries) {
+    noteOmission(omissions, "source_scan_limit", dirPath, { subtree: true });
+    return;
+  }
+  const entries = directoryEntries(scan, dir, dirPath).map((entry) => {
     const absolute = path.join(dir, entry.name);
     const relative = path.relative(root, absolute).replaceAll("\\", "/");
-    if (!isContextPathAllowed(relative) || entry.isSymbolicLink()
-      || excluded.some((p) => relative === p || relative.startsWith(`${p}/`))) continue;
-    if (entry.isDirectory()) {
-      try { fs.lstatSync(path.join(absolute, ".git")); continue; } catch (error) {
-        if (error.code !== "ENOENT") { issue("source_unavailable", relative); continue; }
-      }
-      if (depth >= limits.maxDepth) { issue("source_depth_limit", relative); continue; }
-      visit(scan, absolute, depth + 1);
-    } else if (entry.isFile() && EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
-      readSource(scan, absolute, relative);
+    return { entry, absolute, relative, rank: branchRank(priorityPaths, relative, entry.isDirectory()) };
+  }).sort((a, b) => a.rank - b.rank || compareContextStrings(a.entry.name, b.entry.name));
+  for (const entry of entries) {
+    visitEntry(scan, entry, depth);
+  }
+}
+
+function visitEntry(scan, { entry, absolute, relative, rank }, depth) {
+  const { limits, excluded, issue, omissions, candidates } = scan;
+  const disallow = () => noteOmission(omissions, "source_path_excluded", relative, { subtree: true, excluded: true });
+  if (!isContextPathAllowed(relative)) return;
+  if (entry.isSymbolicLink() || excluded.some((p) => relative === p || relative.startsWith(`${p}/`))) {
+    disallow();
+    return;
+  }
+  if (entry.isDirectory()) {
+    if (scan.deferred && rank === scan.priorityPaths.length) {
+      scan.deferred.push({ entry, absolute, relative, rank, depth });
+      return;
     }
+    try { fs.lstatSync(path.join(absolute, ".git")); disallow(); return; } catch (error) {
+      if (error.code !== "ENOENT") { issue("source_unavailable", relative, true); return; }
+    }
+    if (depth >= limits.maxDepth) { issue("source_depth_limit", relative, true); return; }
+    visit(scan, absolute, depth + 1);
+  } else if (entry.isFile() && EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
+    if (candidates) candidates.set(relative, { absolute, relative, rank });
+    else readSource(scan, absolute, relative);
+  } else {
+    disallow();
   }
 }
 
@@ -125,14 +167,31 @@ export function collectContextSources(project, options = {}, includeFile = null)
   }
   const files = [];
   const diagnostics = [];
+  const priorityPaths = [...new Set((options.priorityPaths || []).filter(isContextPathAllowed))].sort(compareContextStrings);
+  const omissions = new Map(priorityPaths.map((target) => [target, null]));
+  const candidates = priorityPaths.length ? new Map() : null;
   let truncated = false;
-  const issue = (code, file) => {
+  const issue = (code, file, subtree = false) => {
     truncated = true;
-    if (diagnostics.length < 40) diagnostics.push({ code, ...(file ? { path: file } : {}) });
+    if (file) noteOmission(omissions, code, file, { subtree });
+    const global = ["source_file_limit", "source_scan_limit", "source_directory_unavailable"].includes(code);
+    if (diagnostics.length < 40) diagnostics.push({ code, ...(file && !global ? { path: file } : {}) });
   };
-  visit({ root, limits, excluded, files, issue, includeFile, visited: 0, bytes: 0 }, root, 0);
+  const deferred = candidates ? [] : null;
+  const scan = { root, limits, excluded, files, issue, includeFile, visited: 0, bytes: 0,
+    priorityPaths, omissions, candidates, deferred };
+  visit(scan, root, 0);
+  if (candidates) {
+    // Finish discovering every explicit branch before spending entries on unrelated subtrees.
+    scan.deferred = null;
+    for (const entry of deferred) visitEntry(scan, entry, entry.depth);
+    for (const { absolute, relative } of [...candidates.values()].sort((a, b) => a.rank - b.rank)) {
+      readSource(scan, absolute, relative);
+    }
+  }
   files.sort((a, b) => compareContextStrings(a.path, b.path));
   diagnostics.sort((a, b) => compareContextStrings(JSON.stringify(a), JSON.stringify(b)));
   const digest = contextDigest(JSON.stringify(files.map((file) => [file.path, file.sha256])));
-  return { files, limits, truncated, diagnostics, digest };
+  const explicitOmissions = [...omissions].filter(([, code]) => code).map(([path, code]) => ({ code, path }));
+  return { files, limits, truncated, diagnostics, digest, ...(priorityPaths.length ? { explicitOmissions } : {}) };
 }

@@ -25,7 +25,8 @@ export function buildProjectImpact(projectId, input, options = {}) {
   const analyze = options.analyzeSources || analyzeContextSources;
   const revision = safeRevision(revisionReader(project));
   const excludedPaths = getNestedProjectPaths(project, options.registry);
-  const sourceOptions = { excludedPaths };
+  const sourceOptions = options.prioritizeExplicit
+    ? { ...options.sourceLimits, excludedPaths, priorityPaths: request.paths } : { excludedPaths };
   const observed = collect(project, sourceOptions);
   const snapshot = createProviderSnapshot(project, observed.files, revision);
   const graph = analyze(project, snapshot.files, { ...options.analyzer, revision: snapshot.revision });
@@ -37,21 +38,31 @@ export function buildProjectImpact(projectId, input, options = {}) {
     sourceUnavailable: observed.files.length === 0
       || observed.diagnostics.some((diagnostic) => SOURCE_UNAVAILABLE_CODES.has(diagnostic?.code))
   });
+  verifyObservation({ projectId, identity, observed, revision, excludedPaths }, {
+    reobserveSources: () => collect(project, sourceOptions),
+    readRevision: () => revisionReader(project),
+    resolve,
+    nestedPaths: (selected) => getNestedProjectPaths(selected, options.registry)
+  });
+  return result;
+}
 
+function verifyObservation({ projectId, identity, observed, revision, excludedPaths }, checks) {
   let after;
   try {
-    after = collect(project, sourceOptions);
+    after = checks.reobserveSources();
   } catch {
     throw impactServiceError("impact_sources_changed");
   }
   if (observed.digest !== after.digest || observed.truncated !== after.truncated
-    || JSON.stringify(observed.diagnostics) !== JSON.stringify(after.diagnostics)) {
+    || JSON.stringify(observed.diagnostics) !== JSON.stringify(after.diagnostics)
+    || JSON.stringify(observed.explicitOmissions) !== JSON.stringify(after.explicitOmissions)) {
     throw impactServiceError("impact_sources_changed");
   }
 
   let afterRevision;
   try {
-    afterRevision = safeRevision(revisionReader(project));
+    afterRevision = safeRevision(checks.readRevision());
   } catch {
     throw impactServiceError("impact_revision_changed");
   }
@@ -60,9 +71,9 @@ export function buildProjectImpact(projectId, input, options = {}) {
   }
 
   try {
-    const afterProject = resolve();
+    const afterProject = checks.resolve();
     const afterIdentity = projectIdentity(afterProject, projectId);
-    const afterExcludedPaths = getNestedProjectPaths(afterProject, options.registry);
+    const afterExcludedPaths = checks.nestedPaths(afterProject);
     if (JSON.stringify(identity) !== JSON.stringify(afterIdentity)
       || JSON.stringify(excludedPaths) !== JSON.stringify(afterExcludedPaths)) {
       throw impactServiceError("impact_project_changed");
@@ -71,8 +82,6 @@ export function buildProjectImpact(projectId, input, options = {}) {
     if (error?.code === "impact_project_changed") throw error;
     throw impactServiceError("impact_project_changed");
   }
-
-  return result;
 }
 
 function safeRevision(revision) {

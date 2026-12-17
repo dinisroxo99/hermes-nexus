@@ -86,6 +86,63 @@ test("targeted reads retain traversal and byte budgets, exclusions and the ordin
   assert.deepEqual(limited.diagnostics, [{ code: "source_scan_limit" }]);
 });
 
+test("priority reads fill the existing budget once despite overlapping requests", async (t) => {
+  const { collectContextSources } = await api();
+  const f = fixture(t);
+  f.write("a.ts", "A");
+  f.write("b.ts", "B");
+  f.write("z/target.ts", "TAR");
+  f.write("private/other.ts", "NO");
+  const project = { absolutePath: f.root };
+  const options = { maxTotalBytes: 4, excludedPaths: ["private"] };
+  const ordinary = collectContextSources(project, options);
+  assert.deepEqual(ordinary.files.map(({ path }) => path), ["a.ts", "b.ts"]);
+  const open = fs.openSync;
+  const opened = [];
+  t.mock.method(fs, "openSync", (file, ...args) => {
+    if (typeof file === "string" && file.endsWith(".ts")) opened.push(path.relative(f.root, file));
+    return open(file, ...args);
+  });
+  const result = collectContextSources(project, { ...options, priorityPaths: ["z/target.ts", "private/other.ts", "z"] });
+  assert.deepEqual(result.files.map(({ path, byteSize }) => [path, byteSize]), [["a.ts", 1], ["z/target.ts", 3]]);
+  assert.equal(opened.filter((file) => file === "z/target.ts").length, 1);
+  assert.ok(!opened.includes("private/other.ts"));
+  assert.ok(result.explicitOmissions.some(({ code, path }) =>
+    code === "source_path_excluded" && path === "private/other.ts"));
+  assert.ok(result.diagnostics.some(({ code, path }) => code === "source_byte_limit" && path === "b.ts"));
+  assert.equal(result.truncated, true);
+  assert.deepEqual(collectContextSources(project, { ...options, priorityPaths: [] }), ordinary);
+});
+
+test("priority collection visits requested branches within the entry bound and uses canonical file order", async (t) => {
+  const { collectContextSources } = await api();
+  const f = fixture(t);
+  for (let i = 0; i < 5; i++) f.write(`a/file${i}.ts`, "old");
+  f.write("z/one.ts", "one");
+  f.write("z/two.ts", "two");
+  const result = collectContextSources({ absolutePath: f.root }, {
+    maxEntries: 4, maxFiles: 1, priorityPaths: ["z/two.ts", "z/one.ts"]
+  });
+  assert.deepEqual(result.files.map(({ path }) => path), ["z/one.ts"]);
+  assert.deepEqual(result.explicitOmissions, [{ code: "source_file_limit", path: "z/two.ts" }]);
+  assert.ok(result.diagnostics.some(({ code }) => code === "source_scan_limit"));
+});
+
+test("priority collection visits all requested branches before a nearby unrelated subtree", async (t) => {
+  const { collectContextSources } = await api();
+  const f = fixture(t);
+  f.write("a/target.ts", "first");
+  f.write("z/target.ts", "second");
+  for (let i = 0; i < 5; i++) f.write(`a/archive/file${i}.ts`, "old");
+  const result = collectContextSources({ absolutePath: f.root }, {
+    maxEntries: 5, priorityPaths: ["a/target.ts", "z/target.ts"]
+  });
+  assert.deepEqual(result.files.map(({ path }) => path), ["a/target.ts", "z/target.ts"]);
+  assert.deepEqual(result.explicitOmissions, []);
+  assert.equal(result.truncated, true);
+  assert.ok(result.diagnostics.some(({ code }) => code === "source_scan_limit"));
+});
+
 test("opened files are verified before reading across an intermediate symlink swap", async (t) => {
   const { collectContextSources } = await api();
   const f = fixture(t); const outside = fixture(t);

@@ -11,11 +11,16 @@ import { createRouter } from "../src/utils/router.js";
 import { taskContextFixture } from "./helpers/task-context-fixture.js";
 
 async function post(f, body, dependencies = {}, projectId = f.request.projectId) {
+  return postRoute(f, { body, dependencies, projectId, operation: "task-brief" });
+}
+
+async function postRoute(f, { body, dependencies = {}, projectId = f.request.projectId, operation }) {
   const router = createRouter();
   registerIntelligenceRoutes(router, { getProjectConfig: () => ({ dataDir: f.root }),
     getConfiguredProjectRoots: () => f.options.registry.roots, ...dependencies });
   const req = Readable.from([typeof body === "string" ? body : JSON.stringify(body)]);
-  Object.assign(req, { method: "POST", url: `/api/intelligence/projects/${projectId}/task-brief`, headers: { host: "localhost" } });
+  Object.assign(req, { method: "POST", url: `/api/intelligence/projects/${projectId}/${operation}`,
+    headers: { host: "localhost" } });
   const res = { writeHead(status, headers) { this.status = status; this.headers = headers; }, end(content) { this.body = content; } };
   assert.equal(await router.dispatch(req, res), true);
   return { status: res.status, headers: res.headers, body: JSON.parse(res.body) };
@@ -42,6 +47,34 @@ test("registered task-brief combines actual pack and impact evidence with separa
   const pinned = await post(f, { task: f.request.task, expectedSnapshotToken: result.binding.snapshotToken,
     expectedCommitSha: result.binding.revision.commitSha, worktree: result.binding.project });
   assert.deepEqual(pinned.body, first.body);
+});
+
+test("Context, Impact and Task Brief pin the same prioritized observation when source bytes run out", async (t) => {
+  const f = taskContextFixture(t);
+  for (let i = 0; i < 33; i++) f.write(`docs/archive-${i}.txt`, "x".repeat(128 * 1024));
+  // Fill the remainder left by the fixed-size archival files.
+  for (let i = 16; i >= 0; i--) {
+    f.write(`docs/tail-${String(16 - i).padStart(2, "0")}.txt`, "x".repeat(2 ** i));
+  }
+  f.write("zz-target.ts", "export class Requested {}\n");
+  f.write("oversized.ts", "x".repeat(128 * 1024 + 1));
+  const task = { ...f.request.task, paths: ["zz-target.ts", "src/one.ts", "oversized.ts"] };
+  const context = await postRoute(f, { operation: "task-context", body: { task } });
+  assert.equal(context.status, 200, JSON.stringify(context.body));
+  const pack = context.body.data;
+  assert.deepEqual(pack.sections.files.items.slice(0, 2).map(({ path }) => path), ["zz-target.ts", "src/one.ts"]);
+  assert.ok(pack.sections.diagnostics.items.some(({ code, path }) =>
+    code === "source_byte_limit" && path === "oversized.ts"));
+  assert.equal(pack.observation.incomplete, true);
+  const impact = await postRoute(f, { operation: "impact", body: { paths: [...task.paths].reverse() } });
+  assert.equal(impact.status, 200, JSON.stringify(impact.body));
+  assert.equal(impact.body.data.snapshotToken, pack.analysis.snapshotToken);
+  assert.ok(impact.body.data.targets.find(({ originPath }) => originPath === "zz-target.ts").targetSource);
+  const brief = await post(f, { task, expectedSnapshotToken: impact.body.data.snapshotToken });
+  assert.equal(brief.status, 200, JSON.stringify(brief.body));
+  assert.equal(brief.body.data.binding.snapshotToken, pack.analysis.snapshotToken);
+  assert.equal(brief.body.data.binding.sourceDigest, pack.observation.sourceDigest);
+  assert.equal(brief.body.data.coverage.incomplete, true);
 });
 
 test("linked worktree uses its own revision, sources and worktree ID", async (t) => {

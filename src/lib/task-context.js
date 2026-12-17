@@ -22,14 +22,18 @@ export function buildProjectTaskContext(input, options = {}) {
   const collect = options.collectSources || collectContextSources;
   const revision = safeRevision(revisionReader(project));
   const excludedPaths = getNestedProjectPaths(project, options.registry);
-  const sourceOptions = { ...options.sourceLimits, excludedPaths };
+  const sourceOptions = { ...options.sourceLimits, excludedPaths,
+    ...(request.filePriority ? { priorityPaths: request.task.paths } : {}) };
   const snapshot = collect(project, sourceOptions);
   const icm = buildProjectIcmIndex(project, { sourceFiles: snapshot.files, workspace: { maxWorkspaces: 500, includeInstructions: false }, documents: { maxDocuments: 500, includeContent: false } });
   const graph = analyzeContextSources(project, snapshot.files, { ...options.analyzer, revision });
   const sections = contextSections({ request, snapshot, graph, icm, revision });
   const after = collect(project, sourceOptions);
   if (snapshot.digest !== after.digest || snapshot.truncated !== after.truncated
-    || JSON.stringify(snapshot.diagnostics) !== JSON.stringify(after.diagnostics)) throw contextError("context_sources_changed");
+    || JSON.stringify(snapshot.diagnostics) !== JSON.stringify(after.diagnostics)
+    || JSON.stringify(snapshot.explicitOmissions) !== JSON.stringify(after.explicitOmissions)) {
+    throw contextError("context_sources_changed");
+  }
   if (JSON.stringify(revision) !== JSON.stringify(safeRevision(revisionReader(project)))) {
     throw contextError("context_revision_changed");
   }
@@ -65,7 +69,8 @@ function contextSections({ request, snapshot, graph, icm, revision }) {
     limit: rules.length, truncated: false, status: "available",
     provenance: provenance(request, "trusted_policy", "task-context-v1")
   };
-  const issues = [...snapshot.diagnostics];
+  const explicitIssues = new Map((snapshot.explicitOmissions ?? []).map(({ path, code }) => [path, code]));
+  const issues = snapshot.diagnostics.filter(({ path, code }) => explicitIssues.get(path) !== code);
   if (!icm.valid) issues.push({ code: "icm_invalid" });
   if (!graph.success) issues.push({ code: "analysis_unavailable" });
   if (graph.limited) issues.push({ code: "analysis_truncated" });
@@ -96,7 +101,7 @@ function assemblePack({ request, project, revision, snapshot, graph, icm, sectio
     expansion: { method: "resubmit_narrower_paths_or_symbols", excerptsOptIn: true, fullFiles: false,
       provenance: provenance(request, "trusted_policy", "task-context-v1") }
   };
-  fitTaskContextPack(pack, request.filePriority ?? [], snapshot.files);
+  fitTaskContextPack(pack, request.filePriority ?? [], snapshot);
   pack.contextPackId = `context_${contextDigest(JSON.stringify({ ...pack, contextPackId: null }))}`;
   return pack;
 }

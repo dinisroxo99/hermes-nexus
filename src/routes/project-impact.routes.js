@@ -30,7 +30,8 @@ const CONFLICT = new Set([
 ]);
 
 export function createProjectImpactHandler(dependencies = {}) {
-  const build = dependencies.buildProjectImpact || buildProjectImpact;
+  const build = dependencies.buildProjectImpact || ((projectId, request, options) =>
+    buildProjectImpact(projectId, request, { ...options, prioritizeExplicit: true }));
   const getConfig = dependencies.getProjectConfig || resolveProjectConfig;
   const getRoots = dependencies.getConfiguredProjectRoots || getConfiguredProjectRoots;
 

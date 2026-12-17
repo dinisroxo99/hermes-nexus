@@ -114,13 +114,16 @@ export function buildTaskBrief(projectId, raw, options = {}, producers = {}) {
   if (request.expectedCommitSha && request.expectedCommitSha !== selected.revision.commitSha) mismatch();
   if (request.paths.some((p) => crossesNestedBoundary(p, selected.excluded))) throw briefError("task_brief_boundary_excluded");
 
+  const producerOptions = { ...options, prioritizeExplicit: true };
   const pack = (producers.buildProjectTaskContext || buildProjectTaskContext)(
-    { projectId, task: raw.task, ...selected.forwarded, includeExcerpts: false }, { ...options, prioritizeExplicit: true });
+    { projectId, task: raw.task, ...selected.forwarded, includeExcerpts: false }, producerOptions);
   const impact = (producers.buildProjectImpact || buildProjectImpact)(projectId,
-    { paths: request.paths, ...selected.forwarded, includeTests: request.includeTests }, options);
+    { paths: request.paths, ...selected.forwarded, includeTests: request.includeTests }, producerOptions);
   const current = observe(projectId, request.worktree, options.registry);
   consistentLocation(selected, current);
-  const source = collectContextSources(current.project, { excludedPaths: current.excluded });
+  const source = collectContextSources(current.project, {
+    ...options.sourceLimits, excludedPaths: current.excluded, priorityPaths: request.paths
+  });
   consistentLocation(current, observe(projectId, request.worktree, options.registry));
   const snapshot = createProviderSnapshot(current.project, source.files, current.revision);
   const binding = bind(pack, impact, request, current, snapshot, source.digest);
