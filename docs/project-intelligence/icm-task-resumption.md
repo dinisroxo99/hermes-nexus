@@ -30,6 +30,18 @@ A ausência de ICM não impede registo, revisão, exploração, análise ou Impa
 | `approval` | Decisão documentada, âmbito e fonte, ou `null`. Confirmar que a declaração existe não equivale a certificar a autoridade do seu autor nem a autorizar execução. |
 | `readiness`, `next` | `ready_for_review`, `blocked` ou `indeterminate`, com ação informativa ou `null`. Não existe `ready_to_execute`; estado de runtime não é inferido. |
 
+### Proveniência das origens utilizadas — NEX-STAB-01, corte C
+
+Extensão aditiva aprovada para o envelope de retoma. `base.contents` continua a inventariar a recolha documental direta como `{ path, oid }`; não passa a incluir recibos da cadeia técnica só porque foram utilizados. `base.provenance` identifica as origens verificadas utilizadas e liga-as à identidade de repositório, worktree, revisão e política da mesma `base`.
+
+- Cada origem tem `kind` (`git` ou `local`) e `path` relativo e autorizado. Uma origem Git tem `oid` de blob; uma origem local tem `digest` SHA-256 dos bytes observados. Uma referência ancorada usa `anchor` separado quando verificado. A ordem dos resultados é ordinal por caminho e âncora; utilizadores da mesma origem são agrupados sem duplicados.
+- `usedBy` vincula a origem a `taskId` e ao papel (`task`, `contract`, `input`, `approval`, `receipt`, `receipt_contract`, `receipt_input`). Inclui `stage`, `input`, `executionId` e `receiptId` conforme aplicável. A prova técnica abrange a cadeia selecionada, os contratos e as entradas efetivamente vinculados; não abrange recibos históricos, concorrentes descartados ou fontes de outro âmbito.
+- A origem de um recibo e os seus vínculos exigem observação independente, vinculada à mesma base autorizada e à tarefa, execução, recibo, etapa e elo anterior. A autocitação do recibo e a concordância com o vínculo em memória não bastam. Uma origem obrigatória em conflito ou não verificável não sustenta a condição; aplica-se `indeterminate` sem divulgar a prova inadmissível. Uma lacuna estritamente opcional não bloqueia a raiz. As recusas opacas não devolvem `base` nem proveniência.
+
+Na interface em memória, `observations.receiptProvenance` contém `base` (repositório, worktree, revisão e política) e `runs` (um `Map` por `taskId:executionId`, cujo valor é outro `Map` por ID de recibo). A observação verificada do recibo traz `status`, `stage`, `previous`, `source`, `contract` e `inputs` (um `Map` por nome). Cada origem observada usa `{ kind, path, oid, anchor? }`; o `oid` da origem local transporta o SHA-256, projetado como `digest` em `base.provenance`. A observação tem de vir da fronteira autorizada, não do próprio recibo.
+
+Esta extensão não cria um formato persistido, não concede acesso e não introduz um leitor de recibos. O adaptador Git continua a observar apenas os documentos autorizados da revisão fixada e a revalidar a recolha. As entradas de `base.provenance` não devolvem bytes, caminhos absolutos nem dados de fora da concessão. As identidades preexistentes `base.repository` e `base.worktree` mantêm a sua representação, que pode incluir caminhos absolutos no adaptador Git.
+
 ## Identificação estruturada da tarefa
 
 Uma ficha tem uma única declaração canónica, com esquema reconhecido na política de leitura. O mínimo lógico é: **ID literal**, **etapa declarada** (ID e referência inequívoca ao contrato), **estado declarado** (valor do vocabulário do esquema), **entradas** (nome → referência admissível quando declarada pela ficha) e **dependências** (ID, obrigatoriedade e condição explícita referida pelo contrato, por exemplo, uma etapa com evidência verificada). Declarar explicitamente uma lista vazia quando não há dependências. A execução anterior é uma referência distinta, facultativa salvo exigência do contrato; se indicada, tem de identificar inequivocamente os recibos aplicáveis. Aprovações, quando declaradas, identificam decisão, âmbito e fonte, sem conceder acesso.
@@ -90,4 +102,4 @@ Saída:
 | A leitura estava autorizada, mas o acesso à ficha ou a uma referência do âmbito é revogado antes da resposta; simultaneamente muda `HEAD` | `refused / access_changed / indeterminate`; parar, não devolver fontes nem resultados parciais. O mesmo se aplica se não for possível revalidar a autorização. |
 | Documento ou conjunto de referências excede o limite | `unavailable / limit_exceeded / indeterminate`; não apresentar o prefixo como completo. |
 
-A aprovação é do contrato lógico, não dos mecanismos. A sintaxe persistida das fichas/recibos e a obtenção concreta da prova de identidade e conteúdo continuam em aberto; não se presume que o parser atual as implemente.
+A aprovação original é do contrato lógico, não dos mecanismos. A extensão de proveniência acima define apenas a projeção e as condições da observação autorizada; não define nova sintaxe persistida para fichas ou recibos nem entrega um produtor de recibos.

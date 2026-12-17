@@ -1,8 +1,8 @@
 # NEX-STAB-01 — Contrato de execução autónoma M5
 
-**Estado:** proposta preparada em M2, sem autorização de execução. **Operador:** utilizador responsável pelo Nexus. **Aprovação efetiva:** pendente.
+**Estado:** execução M5 autorizada pelo operador na revisão `33f1031`. A aprovação abrange este contrato, a ficha técnica e as concessões A–E; não autoriza staging, commits, CI remota, publicação, rollout ou sucessores.
 
-O [modelo M5](../templates/execucao-m5.md) separa a [ficha técnica](../tarefas/NEX-STAB-01.md), fonte das responsabilidades, ficheiros, critérios e reversão, deste contrato, fonte das permissões propostas, dos limites e da paragem. Nem o M2 atual nem as aprovações históricas de 04/05 concedem escrita de produção ou execução para esta tarefa.
+O [modelo M5](../templates/execucao-m5.md) separa a [ficha técnica](../tarefas/NEX-STAB-01.md), fonte das responsabilidades, ficheiros, critérios e reversão, deste contrato, fonte das permissões, limites e condições de paragem. A autorização decorre da aprovação expressa deste contrato, não das aceitações históricas de 04/05.
 
 ## Objetivo, âmbito e retoma
 
@@ -41,10 +41,10 @@ Reutilizar os recibos válidos do M6 e deixar as diferenças intencionais circun
 
 Parar no corte afetado se a base ou a autorização divergir, se for necessária uma decisão de arquitetura/contrato, se não houver ambiente seguro ou prova obrigatória, se houver risco não previsto ou se se esgotarem os ciclos. Entregar e parar quando todos os critérios da ficha estiverem demonstrados, SPEC e QUALIDADE independentes concluídas e o diff no âmbito. A aceitação da estabilização, a remoção do NO-GO, o CI remoto, a publicação, a prova operacional noutro projeto e o início de sucessores são decisões distintas.
 
-## Decisões e aprovação pendentes
+## Decisões do operador
 
-1. **Concessão M5:** o operador deve aprovar expressamente esta versão/revisão, os cortes, os limites e as permissões propostas. Até lá, apenas a preparação documental em M2.
-2. **A — Prova de artefacto:** usar o papel e os vínculos já reconhecidos pelo contrato/perfil. A leitura M2 confirma que o verificador de referências genérico só demonstra caminho/âncora e conteúdo, não o papel do artefacto. Antes da alteração, identificar qual observação existente demonstra esse papel. Se não existir, apresentar a diferença entre manter `indeterminate` no perfil atual e admitir uma forma explícita de prova, com impacto nos casos legítimos. Não converter nome, extensão, âncora ou texto arbitrário em prova, nem acrescentar metadados, marcar todos os documentos como técnicos ou exigir recibos indiscriminadamente.
-3. **B — Coexistência de dois motivos fatais:** aplicar primeiro `access_changed` e `base_changed` como recusas opacas. Para a mesma recolha válida, a proposta é manter a precedência documentada: `limit_exceeded` impede observar a fonte, logo precede `reference_denied` quando este é uma recusa pontual de referência; conservar ambos nos diagnósticos admissíveis. Confirmar esta leitura com o operador se o caso concorrente não for inequívoco no contrato existente. Nos casos individuais e com diagnósticos ordinários, o envelope exigido já está definido pela ficha.
-4. **C — Representação de proveniência:** preferir a projeção existente, apenas com origens autorizadas e verificadas, se ela distinguir todas as evidências relevantes sem perder a origem Git/local. Se isso exigir alargar `base`, a espécie/vocabulário da evidência, a recolha do adaptador, o formato dos recibos ou a autoridade de leitura, submeter ao operador a lacuna, alternativas, dados expostos e impacto nos consumidores antes de implementar. Não promover evidência não vinculável a prova completa.
-5. **D/E — Limites da fronteira:** formas dinâmicas fora do reconhecimento estático não são certificadas. Se o grafo corrigido revelar uma aresta efetivamente proibida ou exigir alterar raiz, dispensa de cadeia, responsabilidade ou política fora do corte, apresentar a cadeia, causa e opção mínima; não aceitar cobertura parcial nem alargar silenciosamente a autorização.
+1. **Concessão M5:** aprovada, incluindo escrita de produção, testes offline, delegação, revisão independente e correções delimitadas.
+2. **A — Prova de artefacto:** preservar o fallback canónico do Plano. Quando as observações existentes não comprovarem o papel do artefacto, usar `indeterminate`; ausência comprovada implica `blocked`. Não criar formatos de evidência.
+3. **B — Motivos concorrentes:** `access_changed`, `base_changed`, `limit_exceeded`, `reference_denied` e depois os diagnósticos restantes. Preservar recusas opacas e diagnósticos admissíveis.
+4. **C — Proveniência:** após a apresentação da lacuna em `base.contents`, o operador aprovou expressamente a extensão aditiva do contrato público. Identificar cada origem efetivamente utilizada: Git/local, caminho relativo autorizado e identidade de conteúdo verificada, vinculada à base autorizada e à evidência usada. Preservar `base.contents` e o significado dos campos atuais. Não aumentar permissões, leituras Git, acesso a fontes locais ou formatos de armazenamento. Exigir determinismo, deduplicação, não exposição de dados inadmissíveis, tratamento conservador da prova insuficiente e revisão independente SPEC e QUALIDADE.
+5. **D/E — Fronteiras:** correções de cobertura e política aprovadas. Não criar exceções para ocultar dependências proibidas. Formas dinâmicas fora do reconhecimento estático não são certificadas. Perante uma aresta proibida real, apresentar cadeia, causa e opção mínima.
