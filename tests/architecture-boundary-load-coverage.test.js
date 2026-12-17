@@ -220,6 +220,35 @@ test("static built-in namespace defaults keep loader provenance without widening
   assert.match(diagnostics[1].cause, /literal/u);
 });
 
+test("TypeScript import-equals preserves CommonJS loader provenance and local shadowing", (t) => {
+  const declarations = [
+    'import mod = require("node:module");',
+    'import host = require("node:process");',
+    'const { createRequire: make } = mod;',
+    'const detect = host.getBuiltinModule;',
+    'const load = make(import.meta.url);',
+    'function local(host, mod, detect, load) {',
+    '  host.getBuiltinModule("fs"); mod.createRequire(import.meta.url)("./dep.ts");',
+    '  detect("fs"); load("./dep.ts");',
+    '}',
+  ];
+  const { diagnostics, edges } = check(t, declarations, [
+    'detect("fs")', 'load("./dep.ts")', 'detect(unknown)', 'load.resolve(unknown)',
+  ]);
+  assert.deepEqual(positions(edges), [
+    ["import-equals", "node:module", 1, declarations[0].indexOf('"') + 1],
+    ["import-equals", "node:process", 2, declarations[1].indexOf('"') + 1],
+    ["getBuiltinModule", "node:fs", 10, 3], ["require", target, 11, 3],
+  ]);
+  assert.deepEqual(diagnostics.map(({ code, kind, origin: from, chain, line, column }) =>
+    [code, kind, from, chain, line, column]), [
+    ["forbidden", "getBuiltinModule", origin, [origin, bridge, "node:fs"], 10, 3],
+    ["forbidden", "require", origin, [origin, bridge, target], 11, 3],
+    ["unverifiable", "getBuiltinModule", origin, [origin, bridge], 12, 3],
+    ["unverifiable", "require.resolve", origin, [origin, bridge], 13, 3],
+  ]);
+});
+
 test("long lexical alias chains are checked without losing independent loads", (t) => {
   const links = 10_000;
   const declarations = ['import "node:path";', 'const load0 = require;',

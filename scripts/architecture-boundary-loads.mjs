@@ -60,11 +60,12 @@ function* bindingValue(node, checker) {
   if (declarations.length !== 1) return;
   const [decl] = declarations;
   if (ts.isVariableDeclaration(decl) || ts.isBindingElement(decl)) return yield decl;
+  const cjs = ts.isImportEqualsDeclaration(decl) && !decl.isTypeOnly && ts.isExternalModuleReference(decl.moduleReference);
   const named = ts.isImportSpecifier(decl);
-  const clause = named ? decl.parent.parent : ts.isNamespaceImport(decl) ? decl.parent : decl;
-  if (!ts.isImportClause(clause)) return;
-  const specifier = clause.parent.moduleSpecifier;
-  const facade = builtinFacade(specifier && ts.isStringLiteralLike(specifier) && specifier.text, ts.isNamespaceImport(decl));
+  const namespace = ts.isNamespaceImport(decl);
+  const clause = named ? decl.parent.parent : namespace ? decl.parent : decl;
+  const specifier = cjs ? decl.moduleReference.expression : ts.isImportClause(clause) && clause.parent.moduleSpecifier;
+  const facade = builtinFacade(specifier && ts.isStringLiteralLike(specifier) && specifier.text, namespace);
   const name = named && (decl.propertyName ?? decl.name).text;
   return !name || name === "default" ? facade : memberValue(facade, name);
 }
