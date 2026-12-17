@@ -6,9 +6,11 @@
 
 ## Implementation and acceptance
 
-The [current delivery table](../CURRENT_STATUS.md#development-checkpoint-2026-11-09) maps active-plan
-steps 4–9 to their entry points, tests, actual Hermes/model experiments and outstanding host verification.
-The phase numbering below is the original design order.
+Use the [implementation snapshot](../CURRENT_STATUS.md#implementation-snapshot)
+for current capabilities and [coordination status](../../coordenacao/STATUS.md)
+for the next authorized action. The [November delivery table](../CURRENT_STATUS.md#development-checkpoint-2026-11-09)
+records evidence for steps 4–9 at that checkpoint. The numbered phases below
+are the original design order, not a list of missing features.
 
 ## Guiding rule
 
@@ -20,18 +22,17 @@ Nexus is for personal, local use in a controlled environment with trusted intern
 
 ## Stabilization before NEX-ARCH-06
 
-The operator accepted the M6 publication NO-GO at `0be785e`. The historical
-acceptances of NEX-ARCH-04 and NEX-ARCH-05 are unchanged. This stabilization
-queue precedes functional expansion in NEX-ARCH-06; it does not change the
-historical phase numbering or authorize starting any successor.
+The M6 publication NO-GO at `0be785e` prompted stabilization. The later scoped
+closures below supersede that decision only for the accepted work. They do not
+reopen NEX-ARCH-04/05, authorize a successor or establish production readiness.
 
 | Item | Scope | Status |
 | --- | --- | --- |
 | [NEX-STAB-01](../../coordenacao/tarefas/NEX-STAB-01.md#encerramento-no-âmbito-localgit) | ICM artifact readiness, mandatory refusals/limits, evidence provenance, identifiable module loads and architecture policy. | Closed at `2fb1616` for the current local/Git scope. In-memory receipt limitation deferred; structural candidate archived. Scoped Git publication GO, not published by this decision. |
-| [NEX-STAB-02 — prioridade dos caminhos explícitos](../../coordenacao/tarefas/NEX-STAB-02.md) | Prefer eligible explicit paths in bounded collection, selection and byte trimming; report omissions with observed reasons. | Closed and accepted for the M2 functional scope at `92ce1bc`. Both commits match the validated delta; 94 focused tests and independent review reused. Scoped technical GO for Git publication, not a push or rollout. |
+| [NEX-STAB-02 — prioridade dos caminhos explícitos](../../coordenacao/tarefas/NEX-STAB-02.md) | Prefer [eligible explicit paths](04_ICM_AND_CONTEXT_PACK.md#explicit-path-priority) during collection, selection and byte trimming; report observed omissions. | Closed and accepted for the M2 functional scope at `92ce1bc`. Both commits match the validated delta; 94 focused tests and independent review reused. Scoped technical GO for Git publication, not a push or rollout. |
 | NEX-STAB-03 — comunicação de incompletude | Compare the full result and the final Hermes summary from the same authorized invocation. M6 confirmed that the API and plugin preserve the indicators; loss in the summary is unproven. Fix only the layer shown to drop them. | Future proposal, not started. |
 | NEX-STAB-04 — precisão da análise de impacto | Separate built-in import provenance from homonymous local declarations. Preserve the local-import control while removing the false test association observed for `node:util`, `format.js` and `format.d.ts`. | Future proposal, not started. |
-| NEX-STAB-05 — paridade `workflowStage` | Decide whether to support API/plugin parity or document an API-only field. If parity is approved, preserve identity checks and rejection of invalid input. The divergence predates the M6 interval. | Future proposal, not started; contract decision required. |
+| NEX-STAB-05 — paridade `workflowStage` | The [base plugin](../hermes-tool-integration.md#tool-availability) does not expose the HTTP field. Decide whether to retain that boundary or add parity. If parity is approved, preserve identity checks and rejection of invalid input. The divergence predates the M6 interval. | Future proposal, not started; contract decision required. |
 
 NEX-ARCH-06 remains unstarted. It and any evidence collection on real projects
 require separate authorization. The remote CI Lite and second-project release

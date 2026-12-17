@@ -2,6 +2,11 @@
 
 ## Current checkpoint
 
+Use the [implementation snapshot](../../docs/CURRENT_STATUS.md#implementation-snapshot)
+for delivered functionality and [coordination status](../../coordenacao/STATUS.md)
+for handoffs. This plan tracks delivery and architecture separately. Earlier
+step descriptions are not a list of outstanding implementation tasks.
+
 ### Existing delivery track
 
 The 2026-12-16 priority remains completing the local Hermes integration and
@@ -44,8 +49,10 @@ at `2fb1616` for the current local/Git scope. The in-memory receipt limitation
 is deferred, not corrected. The scoped M6 Git publication GO does not authorize
 push, remote CI, rollout, or production use.
 [NEX-STAB-02](../../coordenacao/tarefas/NEX-STAB-02.md) is closed and accepted at
-`92ce1bc` for the M2 functional scope. The two commits match the validated
-delta; the 94 focused tests, `npm run check`, and independent review were reused.
+`92ce1bc` for the M2 functional scope. The [Context Pack contract](../../docs/project-intelligence/04_ICM_AND_CONTEXT_PACK.md#explicit-path-priority)
+distinguishes collection order from delivery and documents bounded omissions.
+The two commits match the validated delta; the 94 focused tests, `npm run check`,
+and independent review were reused.
 The scoped Git publication GO is not authorization to push or deploy. The
 [stabilization queue](../../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06)
 keeps NEX-STAB-03 to 05 as unstarted proposals. Stabilization precedes functional
@@ -517,7 +524,9 @@ create a producer, and does not select Slice 4.
 `feat/nexus-profile-integration@10d1f348fd4c6ddbb5319d972c71b426e51e574a`.
 Those remain historical checkpoints. See CURRENT_STATUS.
 
-### Next pipeline (distinct from Steps 1–9)
+<a id="next-pipeline-distinct-from-steps-19"></a>
+
+### Historical pipeline (distinct from Steps 1–9)
 
 These slices are not a renumbering of historical Steps 1–9. E0–E7 merged as
 PRs #17–#24. B1–B4 remain existing holds, not implemented, and are not the next
@@ -681,6 +690,9 @@ Step 1 final verification (at `f8adc7c`):
 - working tree: clean
 
 ## Implemented capabilities
+
+This foundation inventory ends at the original Impact HTTP delivery. For later
+operations, use the [service catalogue](../../docs/SERVICE_REFERENCE.md#project-intelligence-api).
 
 - centralized project configuration
 - safe project roots
@@ -905,7 +917,9 @@ Separately authorized continuation of Step 2.5, **not Step 3**.
 Canonical runtime contract: `docs/project-intelligence/19_ANALYZER_PROVIDER_LAYER.md`.
 Build/enablement guide: `docker/serena-python/README.md`.
 
-## Current development frontier
+<a id="current-development-frontier"></a>
+
+## Historical step contracts and acceptance
 
 The original numbered step records below are retained for their technical
 contracts and acceptance history. They do not override the two tracks in the
