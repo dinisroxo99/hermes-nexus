@@ -43,10 +43,13 @@ The operator closed [NEX-STAB-01](../../coordenacao/tarefas/NEX-STAB-01.md#encer
 at `2fb1616` for the current local/Git scope. The in-memory receipt limitation
 is deferred, not corrected. The scoped M6 Git publication GO does not authorize
 push, remote CI, rollout, or production use.
-The [stabilization queue](../../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06)
-lists NEX-STAB-02 (explicit path priority) next, not started, with 03 to 05
-remaining proposals. Stabilization precedes functional expansion in NEX-ARCH-06
-and does not reopen acceptance of 04/05.
+[NEX-STAB-02](../../coordenacao/tarefas/NEX-STAB-02.md) is closed and accepted at
+`92ce1bc` for the M2 functional scope. The two commits match the validated
+delta; the 94 focused tests, `npm run check`, and independent review were reused.
+The scoped Git publication GO is not authorization to push or deploy. The
+[stabilization queue](../../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06)
+keeps NEX-STAB-03 to 05 as unstarted proposals. Stabilization precedes functional
+expansion in NEX-ARCH-06 and does not reopen acceptance of 04/05.
 The [NEX-ARCH-06 handoff](../../coordenacao/tarefas/NEX-ARCH-05.md#passagem-de-trabalho-para-a-nex-arch-06)
 is prepared but not started. A new authorization is needed to begin 06a;
 collecting evidence on real projects requires explicit project scope. Use the
