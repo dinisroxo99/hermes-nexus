@@ -156,20 +156,26 @@ registry migration command.
 
 ### 5. Start and verify
 
-For local Node.js, install the locked dependencies and start the service:
+For local development, install the locked dependencies and bind to IPv4
+loopback. Choose one startup method. For Bash on Linux or WSL:
 
 ```bash
 npm ci
-npm start
-```
-
-To bind a local Node.js service only to IPv4 loopback, set the address explicitly:
-
-```bash
 HOST=127.0.0.1 PORT=8770 npm start
 ```
 
-Or, for the supplied single-root Docker setup:
+For PowerShell:
+
+```powershell
+npm ci
+$env:HOST = '127.0.0.1'
+$env:PORT = '8770'
+npm start
+```
+
+Without `HOST`, local Node.js listens on all interfaces. The supplied single-root
+Docker setup publishes the host port without a loopback restriction; use it only
+on a trusted network:
 
 ```bash
 docker compose up --build
@@ -180,18 +186,24 @@ In another terminal, check health and the configured project's overview
 
 ```bash
 curl http://localhost:8770/api/health
+curl http://localhost:8770/api/ready
 curl http://localhost:8770/api/projects
 curl http://localhost:8770/api/intelligence/projects/example-project/overview
 ```
 
-The overview response's `data.project.projectId` must contain the persisted ID
-before requesting a pack. Use that exact value, not the project name or locator,
-in `POST /api/intelligence/projects/:projectId/task-context`; the request body
-requires a task such as `{"task":{"title":"Inspect this project"}}`.
-See the [Task Context Pack reference](./SERVICE_REFERENCE.md#task-context-pack)
-for its read-only contract and source-retrieval limitations. The server binds
-to all interfaces by default; use a trusted local network, or set
-`HOST=127.0.0.1` when the listener must remain local to the host.
+Health confirms the server responds. If readiness returns HTTP 503, inspect
+`data.checks` before continuing. Readiness does not verify a specific project.
+
+### 6. Request the first Context Pack
+
+Run the service on Linux or WSL with `/proc/self/fd` available for source
+verification. Native Windows startup alone does not provide that capability.
+Copy `data.project.projectId` from the overview. If it is null, assign and
+persist an ID first. Do not substitute the project name or a filesystem path.
+
+Use the [first Context Pack request](SERVICE_REFERENCE.md#task-context-pack)
+to inspect the result. For Hermes, check [tool availability](hermes-tool-integration.md#tool-availability)
+before using the HTTP example as a guide: the tool requires additional identity evidence.
 
 ## How it works
 

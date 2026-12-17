@@ -2,15 +2,12 @@
 
 [Home](../README.md) · [Documentation](README.md) · [Current status](CURRENT_STATUS.md)
 
-Operational and API details moved from the original README. This reference
-covers the service at base commit `be0cb2c`; it is not a specification of the
-full target coordination system. See [Current status](CURRENT_STATUS.md) for
-implementation boundaries. Steps 1, 2 and 2.5 are complete; bounded Impact v2
-Step 3 was accepted at `4d8d23e564e355d84916b93d890762ac0c7498ee`.
-For the tracked two-tool plugin and pending development adoption, use
-[DEV-ADOPTION-1](hermes-plugin-installation.md#dev-adoption-1--approved-development-adoption).
-Its loopback-only service design [INFRA-1](hermes-plugin-installation.md#infra-1--approved-implementation-pending)
-is approved, implementation pending, not installed by these quick starts.
+This reference covers the HTTP service, not a particular Hermes installation.
+Start with [first-run setup](adding-projects.md#first-run-setup) or check
+[tool availability](hermes-tool-integration.md#tool-availability). The
+[development installation](development/hermes-development.md#installed-development-checkpoint-2026-12-16)
+is dated evidence, not a prerequisite or a production rollout. Starting the
+service does not install a plugin or configure an automatically managed service.
 
 Use the [canonical Context Pack contract](project-intelligence/04_ICM_AND_CONTEXT_PACK.md)
 for task-context inputs, limits and limitations, and the
@@ -104,22 +101,19 @@ Run tests:
 npm test
 ```
 
-Start the server:
+Start on loopback (Bash, Linux/WSL):
 
 ```bash
-npm start
+HOST=127.0.0.1 PORT=8770 npm start
 ```
 
-By default, the server runs at:
-
-```txt
-http://localhost:8770
-```
-
-Health check:
+Without `HOST`, the listener defaults to `0.0.0.0`. Local Node.js reads `HOST`
+and `PORT` from the process environment. In another terminal, check both
+[health and readiness](#readiness-and-replay):
 
 ```bash
-curl http://localhost:8770/api/health
+curl http://127.0.0.1:8770/api/health
+curl http://127.0.0.1:8770/api/ready
 ```
 
 ## Docker quick start
@@ -134,7 +128,8 @@ Start with a rebuild:
 docker compose up --build
 ```
 
-The `PROJECTS_ROOT` folder is mounted inside the container at `/projects`.
+Compose mounts `PROJECTS_ROOT` read-only at `/projects` and `./data` at
+`/app/data`. Its published port is not restricted to loopback by default.
 
 ## Project Intelligence API
 
@@ -155,6 +150,10 @@ POST /api/intelligence/projects/:projectId/task-brief
 POST /api/intelligence/projects/:projectId/operation-observation
 ```
 
+Use the registered name for `:name` and the overview's `data.project.projectId`
+for `:projectId`. A null ID allows overview, not ID-based requests. Registration
+writes discovery state; it is not required to inspect an already enrolled project.
+
 ICM discovery and Context Pack construction use bounded project evidence. Impact v2 exposes the
 project's change evidence. The [scope route](effective-task-scope-http-route.md) classifies one task.
 The [task-conflicts route](development/task-conflicts.md) compares two tasks using fresh scope observations.
@@ -163,7 +162,36 @@ The [task brief](development/task-brief.md) accepts an explicit list of task pat
 Context Pack and Impact evidence in one bounded text field. The response identifies the source revision,
 provider and projection limits separately.
 
+`operation-observation` gathers [evidence for a proposed operation](development/project-operation-observation.md);
+it does not apply the edit. `ask-project` accepts `question` and `subject` for
+`symbol`, `tests`, `impact` or `history`. For `validated-history`, omit `subject`.
+`includeHistory` and `synthesize` are optional booleans. A concurrent synthesis
+can return HTTP 429 (`local_model_busy`); omit synthesis for deterministic evidence.
+
 ### Task Context Pack
+
+Run the service on Linux/WSL with `/proc/self/fd` available. In Bash, replace
+the placeholder with the persisted ID. This is an HTTP request, not a plugin
+call: `projectId` belongs in the URL, not in the JSON body.
+
+```bash
+PROJECT_ID='REPLACE_WITH_PERSISTED_ID'
+curl -sS -H 'Content-Type: application/json' \
+  --data '{"task":{"title":"Inspect this project"}}' \
+  "http://127.0.0.1:8770/api/intelligence/projects/${PROJECT_ID}/task-context"
+```
+
+On HTTP 200, check `ok`, `data.revision`, `data.observation.incomplete` and
+`data.sections.diagnostics`. An incomplete pack cannot establish that a missing
+file or dependency does not exist. On failure, inspect `error`:
+
+| HTTP | What to check for this operation |
+| --- | --- |
+| 400 | Request shape, project ID, task title and budget. |
+| 404 | Project registration and availability. |
+| 409 | Project identity, worktree parent or a change during observation. Recheck the target before retrying. |
+| 413 | Request body exceeds 64 KiB; this is separate from the response budget. |
+| 500 | The service could not safely construct the pack. Do not treat it as empty evidence. |
 
 `POST /api/intelligence/projects/:projectId/task-context` accepts a task with a
 required title and optional relative paths/symbol names, limits, bounded excerpts
@@ -427,7 +455,9 @@ GET /api/cache/symbols
 DELETE /api/cache/symbols
 ```
 
-Cache stats include the legacy .NET symbol-index cache and the shared analyzer analysis cache.
+Indexing runs SCIP for the project and invalidates cached analysis. `DELETE`
+clears cache state. Neither operation is a health check. Cache stats include
+the legacy .NET symbol-index cache and the shared analyzer analysis cache.
 
 ## Usage examples
 
@@ -451,7 +481,11 @@ curl "http://localhost:8770/api/explore/faturas-backend/full?nodeLimit=500&edgeL
 
 ## Readiness and replay
 
-`GET /api/ready` verifies local roots, registry validity and native provider registration. The
+`GET /api/health` confirms the HTTP service responds. `GET /api/ready` checks
+configuration, local roots, registry validity and native provider registration.
+Look for HTTP 200 and `data.ready: true`. On HTTP 503 (`not_ready`), inspect
+`data.checks`. Readiness does not prove a specific checkout can be analyzed or
+that a Hermes profile has loaded the plugin. The
 [operational verification guide](development/operations-and-recovery.md) describes health sampling,
 corrupt-state handling and the tested restore procedure.
 
