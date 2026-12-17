@@ -1,0 +1,95 @@
+# NEX-STAB-01 — Estabilizar a retoma ICM e o verificador de fronteiras
+
+- **Estado e etapa:** [02 — Plano](../../docs/workflows/icm/02-plano/CONTEXT.md), preparado em M2. A implementação e os testes aguardam aprovação explícita do [contrato M5](../execucoes/NEX-STAB-01.md).
+- **Responsáveis:** coordenação do Nexus pelo plano, integração e recibos; autor por corte; revisor independente para SPEC e QUALIDADE; operador para decisões de contrato e aceitação.
+- **Base técnica e dependências:** `main@0be785ed80cbf45725536969c9e0682cfb591614`. O operador aceitou o NO-GO do M6 para `ea5fb2d..0be785e`, sem reabrir as aceitações da [NEX-ARCH-04](NEX-ARCH-04.md#aceitação-do-operador) e da [NEX-ARCH-05](NEX-ARCH-05.md#aceitação-do-operador). Fontes normativas: [retoma por ID](../../docs/project-intelligence/icm-task-resumption.md#precedência-e-limites) e [regras de fronteira](../../docs/project-intelligence/03_TARGET_ARCHITECTURE.md#automated-boundary-checks).
+
+## Pedido e limites
+
+Corrigir cinco achados do M6, sem expansão funcional. A retoma continua a interpretar observações autorizadas de um único repositório, sem iniciar ações. O verificador continua estático e protege as fronteiras declaradas, sem executar os módulos que analisa nem pretender modelar todo o runtime. Preservar exports, formato dos envelopes, códigos existentes, gramática ICM, orçamentos, seleção de testes e workflow da CI Lite. Alterar apenas o significado dos resultados que hoje contrariam o contrato. Não alterar formatos de evidência, âmbitos de leitura, dependências, instalação ou serviços.
+
+A [fila de estabilização](../../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06) regista NEX-STAB-02 a 05 separadamente. Essas propostas e a NEX-ARCH-06 não são trabalho autorizado por esta ficha.
+
+## Diagnóstico M6 e evidência de partida
+
+O `parecer-m6-atualizado.md` e os recibos existentes da execução local `m6-lf.FBIETNOy` são as entradas, não novos resultados deste M2. O resumo nesta ficha permite retomar sem depender do scratch; se um recibo deixar de estar disponível, indicar a lacuna e não o reconstruir. Não versionar conteúdo bruto dos recibos.
+
+| Referência local | O que demonstra na base |
+| --- | --- |
+| `readiness-matrix.json` · SHA-256 `71e8eb416d903fbde2198ffa9f8174c3e5fffccf5dd0334c852521f80770a978` | Nove casos: em Plano, Implementação e Validação, só o resumo referenciado, sem artefacto distinto nem recibo, dava `ready_for_review`. Só o fallback canónico de Plano é autorizado. Os controlos com entrada omitida deram `blocked / input_missing`; a referência a um ficheiro integral observado deu `ready_for_review`, o que não comprova por si o seu papel de artefacto. |
+| `suite.tap` · SHA-256 `df9d118aa6a475544186e4c6050cdfd58afedafd952729e151915f66fa7d0f40`; `blobs-before.json`; `previous-failure-inputs.json` | Réplica LF: 953 entradas idênticas aos blobs, `npm run check` saiu a 0 e a suite Node deu 2302 aprovados, 0 falhas e 18 ignorados de 2320. Os oito casos anteriores passaram sem mudar a seleção; nos ficheiros implicados, a representação física CRLF diferia dos blobs LF. Preservar os oito no registo histórico de 05, sem aceitá-los como tolerância na réplica LF. |
+| `architecture.json`; pareceres `deleg_598ca89e` e `deleg_49a0e4a6` | CLI na base: 1628 arestas, 0 diagnósticos. B e C são achados estáticos da retoma; D e E são lacunas estáticas do verificador e da política, não prova de aresta proibida presente em produção. |
+| `runtime/uv-plugin/plugin.stdout` e `packages.json` | Passo Python da CI Lite: 354 aprovados e 2 ignorados de 356 selecionados, com as duas exclusões originais. Python 3.12.3, `httpx` 0.28.1 e `httpcore` 1.0.9, mais dependências selecionadas e verificadas no M6. Recibo reutilizável para o âmbito inalterado; não prova validação remota. |
+
+## Cortes e critérios de aceitação
+
+### A — Distinguir resumo de artefacto obrigatório
+
+**Causa:** `inputsFor` valida a referência documental; a verificação posterior em `visit` usa a lista de fallback para despromover entradas. A lista está vazia precisamente nas etapas sem substituição admitida. Confunde a existência da referência com a sua suficiência para a etapa (`src/icm/task-resumption.js:104–138,175–185,223–229`; `src/icm/task-declarations.js:121–130`).
+
+**Responsabilidade e ficheiros:** o núcleo em `src/icm/task-resumption.js` distingue existência, admissibilidade e suficiência. Tocar em `src/icm/task-declarations.js` só se a distinção tiver de ser obtida a partir da declaração já reconhecida. Reusar os contratos 02 (`pedido`, `diagnostico`), 03 (`diagnostico`, `plano`) e 04 (`plano`, `implementacao`) como oráculos; não os alterar neste corte. Regressões em `tests/icm-task-resumption.test.js`; `tests/icm-task-resumption-local.test.js` é controlo do adaptador.
+
+**RED/GREEN:** reproduzir a falsa prontidão nas duas etapas sem fallback, mantendo os três casos de Plano como controlos (resumo canónico, entrada omitida e artefacto admissível). Em Implementação e Validação, só um resumo não verifica uma entrada que exige artefacto: `blocked / input_missing` se a ausência for comprovada, `indeterminate` se o suporte não puder ser verificado. Um artefacto admissível, observado e vinculado ao papel exigido continua a permitir `ready_for_review` quando as demais condições passam. Preservar o fallback apenas para `pedido`/`diagnostico` no Plano canónico e a impossibilidade de substituir recibo inválido, ambíguo ou obsoleto; uma execução declarada mas inobservável não fica certificada pelo resumo.
+
+**Compatibilidade e prova:** usar observações e motivos existentes; não deduzir o papel do ficheiro pelo nome, extensão, cabeçalho, texto livre ou mera presença, nem passar a exigir recibo quando o contrato só exige artefacto. O recibo do corte identifica etapa, tipo de entrada admitida, `inputs`, `resolution`, `reason`, `readiness` e tipo de evidência, incluindo a paridade do Plano histórico. Se não houver um vínculo inequívoco no perfil existente, aplicar a [condição de paragem](../execucoes/NEX-STAB-01.md#decisões-e-aprovação-pendentes), não inventar um formato.
+
+**Microcommit e reversão:** `fix(icm): require stage artifacts for resumption readiness`; código e regressões juntos. Reverter o corte e os seus testes, sem migração; reavaliar C caso consuma a distinção introduzida em A.
+
+### B — Preservar recusas e limites no envelope
+
+**Causa:** uma recusa no percurso da dependência obrigatória pode ser reduzida a `dependency_unverified`. A projeção deduz a resolução fatal apenas do primeiro diagnóstico ordenado, podendo ocultar `reference_denied` ou `limit_exceeded` atrás de um diagnóstico concorrente (`src/icm/task-resumption.js:72–75,141–159,198–229`).
+
+**Responsabilidade e ficheiros:** `src/icm/task-resumption.js` propaga o facto pelo ramo obrigatório e distingue a decisão do envelope da ordenação dos diagnósticos. Regressões em `tests/icm-task-resumption.test.js`; `tests/icm-task-resumption-local.test.js` protege as recusas e revalidações do adaptador. Sem alterar a recolha nem `src/projects/icm-task-source.js`.
+
+**RED/GREEN:** cobrir recusa e limite isolados; em dependência obrigatória, combinar recusa com outra lacuna e limite com diagnóstico que possa precedê-lo. Confirmar `refused / reference_denied / indeterminate` e `unavailable / limit_exceeded / indeterminate`, respetivamente, nunca `resolved` por concorrência ordinária. Com ambos obrigatórios, preservar os dois diagnósticos admissíveis e escolher um único motivo coerente e determinístico segundo a precedência do contrato (ver decisão B); permutar a ordem de entrada. Em ramos opcionais, assinalar a lacuna sem promover o ramo a requisito; provar que os limites inclusivos não foram alterados.
+
+**Compatibilidade e prova:** conservar a recusa opaca `access_changed` acima de `base_changed` e ambos acima dos diagnósticos da recolha; confirmar que uma referência inadmissível não é lida e que recusas opacas não devolvem fontes ou resultados parciais. O recibo mostra o trio do envelope, diagnósticos exigidos e concorrentes, e controlo opcional; não publicar paths recusados não admissíveis. Não criar códigos ou campos.
+
+**Microcommit e reversão:** `fix(icm): preserve mandatory resumption refusals and limits`; reversão do código e das regressões de B, com nova verificação de A/C por partilharem a projeção.
+
+### C — Vincular a base à evidência usada
+
+**Causa:** `selectTaskReceipt` valida vínculos e usa a cadeia de recibos para determinar etapas satisfeitas; `base.contents` só enumera documentos recolhidos diretamente. Recibos e vínculos de etapas anteriores em memória podem influenciar a decisão sem a projeção identificar todas as origens usadas (`src/icm/task-declarations.js:150–189,193–229`; `src/icm/task-resumption.js:175–177,214–231`). O adaptador Git atual não recolhe recibos locais (`src/projects/icm-task-source.js:242–253`).
+
+**Responsabilidade e ficheiros:** `src/icm/task-declarations.js` identifica os vínculos efetivamente consumidos pela seleção/validação; `src/icm/task-resumption.js` reconcilia-os com as origens autorizadas da mesma base e projeta apenas o que o contrato existente permite. Regressões em `tests/icm-task-resumption.test.js`; caminho Git como controlo de paridade, sem lhe adicionar leituras ou fontes.
+
+**RED/GREEN:** partir da regressão da etapa anterior na cadeia, mantendo as mesmas observações documentais. Omitir ou variar isoladamente a origem verificada do recibo, do contrato ou da entrada de que a condição depende. Demonstrar, conforme o caso, que muda a identidade de conteúdo projetada ou que a condição deixa de estar verificada; não aceitar a mesma base completa para provas diferentes. Inverter ordem de itens, cobrir duplicados coerentes, origens incompatíveis para o mesmo caminho, revisão/worktree erradas e fontes não autorizadas. Não perder a prova de uma dependência válida nem promover recibos históricos, candidatos descartados ou fontes de outro âmbito a evidência utilizada.
+
+**Compatibilidade e prova:** primeiro verificar se os vínculos autorizados cabem no `base.contents` existente (`path`/`oid`, ordem estável, deduplicação), sem mudar o significado público de `base` ou misturar fontes Git e locais sem distinção. Usar só identidades verificadas; a autocitação do recibo não é verificação. Em caso de conflito ou suporte desconhecido, não declarar prova completa; conservar as recusas aplicáveis, sem divulgar conteúdo, caminhos absolutos ou origens de fora da concessão. O recibo apresenta vínculos sintéticos mínimos, ligação à decisão e controlo sem fuga; incluir paridade do adaptador Git. Se a representação existente não for suficiente, parar antes de mudar formato, identidade, armazenamento ou política, conforme a decisão C.
+
+**Microcommit e reversão:** `fix(icm): bind resumption provenance to the evidence used`; reverter apenas código e regressões de C primeiro, sem migração de dados. Se A ou B forem efetivamente pré-requisitos no diff, reverter na ordem inversa da integração. Não usar reversão como dispensa de um critério de entrega.
+
+### D — Cobrir carregamentos diretos e indiretos identificáveis
+
+**Causa:** `resolveConst` é usado nalgumas famílias de carregamento, mas não de forma consistente nas restantes já reconhecidas, incluindo `getBuiltinModule`. Uma referência estática indireta pode desaparecer sem aresta nem `unverifiable` (`scripts/architecture-boundary-loads.mjs:99–134,146–158`).
+
+**Responsabilidade e ficheiros:** o reconhecimento de carregadores e a resolução estática pertencem a `scripts/architecture-boundary-loads.mjs`; `scripts/check-architecture-boundaries.mjs` só recebe ajuste se a integração do diagnóstico existente o exigir. Regressões defensivas em `tests/architecture-boundaries.test.js`; se o limite estrutural impedir essa extensão, propõe-se `tests/architecture-boundary-load-coverage.test.js` apenas para a nova cobertura de carregamentos, sem mover casos existentes. Não alterar a política para tornar este corte verde.
+
+**RED/GREEN:** usar fixtures sintéticas não executadas, com controlos: formas diretas e indiretas estaticamente identificáveis da mesma família devem produzir o mesmo alvo e decisão, com posição da chamada real. Se a origem do carregador é reconhecida mas o operando/contexto não é verificável, emitir `unverifiable`, com origem e cadeia, sem certificar ausência. Manter resultados para imports estáticos/dinâmicos literais, reexports, CommonJS, built-ins e bindings locais homónimos; nem confundir um nome local com o carregador real, nem ampliar o corte para um interpretador de aliases arbitrários em runtime.
+
+**Compatibilidade e prova:** conservar TypeScript do lockfile, CLI, schema, limite de travessia, regras de resolução e travessia YAML. Juntar RED/GREEN por família afetada e inventário da CLI real: explicar qualquer delta de arestas/diagnósticos face à base, não exigir a contagem antiga como oráculo de correção. Se aparecer dependência proibida real que não é um erro do verificador, parar e apresentar a cadeia; não criar dispensa nem refatorar o produto neste corte.
+
+**Microcommit e reversão:** `fix(architecture): check identifiable indirect loads`; reverter a mecânica e os seus testes em conjunto. A política de E deve continuar verificável com as formas que já funcionavam na base.
+
+### E — Alinhar a política real com os papéis dos módulos
+
+**Causa:** `selection-independent` não inclui `src/lib/symbol-target-completeness-witness.js`, que a própria política classifica como produtor. `producers-independent` não inclui `src/lib/compare-observed-tasks.js`, apesar de ser composição de Intelligence. O verificador só aplica as regras do manifesto (`docs/project-intelligence/architecture-boundary-exceptions.json:24–44`).
+
+**Responsabilidade e ficheiros:** `docs/project-intelligence/architecture-boundary-exceptions.json` é o manifesto finito; `tests/architecture-boundaries-policy.test.js` exerce a regra carregada do ficheiro real. Reconciliar a classificação e as proibições pertinentes, começando pelos dois alvos identificados. Distinguir produtor, caso de uso/composição e contrato puro pelas responsabilidades e arestas, não só pela pasta ou nome. Um desvio real fora dos cortes propostos exige decisão; não editar os módulos classificados para passar o verificador.
+
+**RED/GREEN:** para cada par regra/alvo, uma ligação direta e outra transitiva por reexport devem reprovar, com regra, origem, alvo e cadeia. Um contrato admitido, selecionado do manifesto real, deve continuar permitido; validar que as exceções existentes por cadeia exata não dispensam novos caminhos. Abranger as direções produtor/seletor e produtor/Intelligence sem duplicar o manifesto em testes sintéticos desligados da política real.
+
+**Compatibilidade e prova:** sem alteração de schema, raízes/prefixos genéricos, resolução de pacotes, travessia YAML ou novas exceções para obter verde. Preservar a justificação e o âmbito das exceções exatas ainda necessárias; se a alteração exigir modificar alguma, escalar com a cadeia e o efeito. Guardar matriz das classificações, RED/GREEN das regras reais e resultado da CLI de todas as regras (sem diagnósticos inexplicados ou cobertura parcial).
+
+**Microcommit e reversão:** `fix(architecture): align boundary policy with module roles`; reverter manifesto e testes de política juntos, sem reverter D. A alteração e as regressões usam arestas estáticas já suportadas, permitindo verificar E na base do verificador.
+
+## Sequência, integração e validação final
+
+- **A → B → C:** mesmo dono ou transferência explícita dos ficheiros comuns de retoma e fixtures. Cada corte leva a própria regressão e deve passar os controlos precedentes. São microcommits distintos, mas a independência de reversão do mesmo ficheiro é condicional ao diff real.
+- **D e E:** dono distinto para a mecânica e para manifesto/testes de política. E usa a mecânica já suportada na base e não depende tecnicamente de D; integrar D antes de E e verificar ambas no grafo real. Reservar a integração A–E à coordenação. Não criar uma camada partilhada só para separar commits.
+- **Gate final obrigatório:** réplica local descartável, limpa, com histórico Git local completo e bytes LF idênticos aos blobs da base. Aplicar só o delta aprovado, registar hashes dos ficheiros alterados/novos e verificar a restante árvore contra Git; se já houver revisão integrada autorizada, verificar os blobs dessa revisão. Confirmar os dois commits/árvores, os três documentos positivos e a ausência real do catálogo negativo com o preflight existente; um TAP positivo isolado não prova essa precondição. Montar apenas dependências offline já verificadas, em leitura, e confirmar isolamento e versões; sem `npm ci` ou instalação. Usar os comandos e limites propostos no [contrato](../execucoes/NEX-STAB-01.md#implementação-testes-e-revisão).
+- **Resultado exigido:** após RED/GREEN por corte, executar na réplica o verificador, o check e a seleção Node integral existente. Exigir saída 0, zero falhas, presença das regressões novas e nenhuma alteração não autorizada à seleção ou aos ignorados. Reutilizar recibos Python e demais provas M6 quando as entradas, a seleção e o ambiente daquela prova continuarem válidos; não refazer a auditoria geral. Associar comandos, saídas, seleção, hashes, revisão, ambiente, limites e pareceres SPEC/QUALIDADE ao delta efetivamente validado. Não declarar CI remota, aprovação do operador ou autorização de publicação.
+
+## Passagem de trabalho
+
+**Etapa atual:** M2 / 02 — Plano. **Última evidência:** M6 offline em `0be785e`, com o P1 reproduzido e restantes achados explicitamente classificados acima. **Bloqueio:** execução M5 e quaisquer novas decisões de contrato aguardam o operador. **Próxima ação:** aprovar a revisão do [contrato M5](../execucoes/NEX-STAB-01.md) e o âmbito dos cortes, confirmar a base técnica e iniciar apenas a primeira regressão RED autorizada. Mantêm-se o NO-GO para publicação, a validação remota da CI Lite e a prova operacional num segundo projeto como decisões/gates distintos.
