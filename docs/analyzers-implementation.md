@@ -88,7 +88,7 @@ Current responsibilities:
   - exported hooks named `use*`;
   - providers with the `Provider` suffix;
 - create `nodes` in the format used by the current graph;
-- create `edges` from relative internal imports (`./...` or `/...`);
+- create import edges for resolved internal modules, including relative paths and supported aliases;
 - implement basic search and expansion for TypeScript.
 
 ## Node format
@@ -160,19 +160,17 @@ Internal change:
 - Existing endpoints keep the same paths.
 - `.NET` remains supported through the wrapper and fallback to `symbol-index.js`.
 - `faturas-backend` still uses the `.NET` path.
-- `TypeScript` support is still initial; it is not yet a complete analyzer.
 
-## Known limitations
+## Reading the TypeScript graph
 
-- The TypeScript analyzer does not yet resolve every import to the true source and destination symbols; the current linking is basic.
-- TypeScript detection mainly checks files at the root (`tsconfig.json`, `.ts` files at the root), so it may need improvement for monorepos.
-- The TypeScript graph does not yet include function calls, references without a direct import, default exports, or complex reexports.
-- The UI does not yet visually distinguish frontend-specific categories.
+| Evidence | What it means | Limit |
+| --- | --- | --- |
+| Default export | The analyzer can extract a symbol for a default export and resolve default imports. | A symbol is not evidence that a function was called. |
+| Barrel file | Supported re-exports can connect imports through an intermediate module. | A missing edge does not rule out a dependency. |
+| Path alias | Snapshot resolution handles supported `tsconfig` path mappings. | Nested or referenced configurations can leave coverage partial. |
 
-## Technical next steps
-
-1. Improve internal import resolution to map source file → target symbol.
-2. Support `export default`, `export * from`, barrel files, and `tsconfig.paths` aliases.
-3. Add dedicated tests for `analyzer-service` and `typescript-analyzer`.
-4. Test against a real React/Next.js project.
-5. Expose the analysis as a Hermes tool or as a separate MCP/plugin.
+The graph is not a complete call graph. When checking impact, inspect the source
+import and its destination: unresolved names can point to the wrong symbol even
+when analysis reports `available`. See [barrel resolution and known gaps](typescript-barrel-reexports.md)
+for the resolution rules and [TypeScript analyzer tests](../tests/typescript-analyzer.test.js)
+for examples.
