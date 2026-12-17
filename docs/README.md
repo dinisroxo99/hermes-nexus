@@ -9,7 +9,9 @@
 | Why does this project exist? | [Vision](VISION.md) |
 | What do the terms mean? | [Concepts](CONCEPTS.md) |
 | How does it fit with Hermes? | [Public architecture](ARCHITECTURE.md) |
-| What can I use now? | [November checkpoint](CURRENT_STATUS.md#development-checkpoint-2026-11-09) |
+| What can I use now? | [Implementation snapshot](CURRENT_STATUS.md#implementation-snapshot) |
+| How do I start? | [First-run setup](adding-projects.md#first-run-setup) · [First Context Pack](SERVICE_REFERENCE.md#task-context-pack) |
+| What can my Hermes profile call? | [Tool availability](hermes-tool-integration.md#tool-availability) · [Installation](hermes-plugin-installation.md#installing-the-tracked-plugin) |
 | Do two tasks overlap? | [Task conflicts](development/task-conflicts.md) |
 | Where is a symbol, or which tests might be affected? | [Project questions](development/project-symbol-location.md) |
 | Which paths changed, or is a proposed destination absent? | [Diff audit](development/task-diff-audit.md) · [Create observation](development/create-observation.md) |
@@ -25,39 +27,9 @@
 | How do I run it or call the API? | [Service reference](SERVICE_REFERENCE.md) |
 | How is bounded specialist work planned and admitted? | [Orchestration V1](orchestration/00_OVERVIEW.md) |
 
-The [current checkpoint](CURRENT_STATUS.md) includes completed Project Identity /
-Revision, Task Context Pack, Analyzer Provider Layer and accepted Step 3 Impact v2,
-plus optional sandboxed Serena/Python semantic analysis. WRITE/WATCH classification
-exists ([ETS profile exposure](ETS_PROFILE_EXPOSURE.md)) and is not Step 4
-coordination/enforcement; `provides_tools` remains two tools. Slice 1
-foundation is implemented as effective-task-scope-v2 pure domain; Slice 2
-data-only envelope adapter is merged; Slice 3 (source-bound explicit file
-deletion intent) is merged via PR #46. Later merged feature records: Track B
-direct-coupling producer (PR #51), [effective task scope HTTP route](effective-task-scope-http-route.md)
-(PR #52), [first Step 4 RESERVED item from Track B](step4-reserved-track-b-item.md)
-(PR #53), [Track A1 symbol resolution](track-a1-symbol-resolution.md)
-(PR #54), docs follow-up (PR #55), [symbol-target completeness witness](symbol-target-completeness-witness.md)
-(PR #56), [ETS A1+completeness consume (Slice 4 bounded)](effective-task-scope-symbol-consume.md)
-(PR #57, merge `a277ee43`), [ETS adapter witness pass-through (C1, Slice 4 bounded)](effective-task-scope-adapter-witness-passthrough.md)
-(PR #59, merge `95ea6099`), [ETS explicit create intent (C2, Slice 4 bounded)](effective-task-scope-create-intent.md)
-(PR #60, merge `6d570ab`; refuse-only at that merge), and the absence-witness track D0–D5
-([absence-witness producer](create-destination-absence-witness.md) PR #62, adapter allow-list PR #63,
-create lift PR #64, merge `f903230`; `step4-foundation-5`: create WRITE only when every target is
-proven absent, classification not authorization, no filesystem create); none of these is Step 4 complete. Roadmap Slice 4 product-wide readiness remains
-NOT STARTED (selection NO-GO; auth still NO). Step 4 remains INCOMPLETE and is
-**not** coordination/enforcement; v2 runtime exposure is NO. Step 5
-(Conflict Engine) and Step 6 (Guard) are NOT STARTED;
-scope/conflicts, runtime guard integration and project knowledge remain planned.
-[DEV-ADOPTION-1](hermes-plugin-installation.md#dev-adoption-1--approved-development-adoption)
-approves two-tool development adoption. The
-[dated INFRA-1 record](hermes-plugin-installation.md#infra-1--current-operation-accepted-boot-unverified)
-distinguishes reconciled publication and accepted six-profile H-only offline
-adoption from current service operation accepted on 2026-09-24. A subsequent
-operator decision on that date accepts **INFRA-1 with the WSL restart test waived
-as an acceptance condition in this phase**. Boot after WSL restart remains
-untested, not a technical PASS; its missing proof no longer blocks acceptance.
-Rollback was not exercised or proved available; G1/R1/R2 limitations remain
-unchanged. This acceptance is not full technical validation or Step 4 authorization.
+For host-specific evidence, see the [development checkpoint](development/hermes-development.md#installed-development-checkpoint-2026-12-16).
+For pending delivery checks, see [release criteria](development/hermes-development.md#release-criteria).
+A recorded installation is not a guarantee about another checkout or profile.
 
 ## Setup and service guides
 
@@ -67,8 +39,8 @@ unchanged. This acceptance is not full technical validation or Step 4 authorizat
 - [Analyzer implementation](analyzers-implementation.md) — analyzer internals.
 - [Analyzer execution and troubleshooting](analyzers-execution.md) — operation
   and troubleshooting.
-- [Hermes HTTP tool integration](hermes-tool-integration.md) — delivered two-tool
-  schemas, per-role usage, provenance and fallback; historical proposals separated.
+- [Hermes integration](hermes-tool-integration.md) — base and optional tools,
+  client-side revision checks, provenance and fallback.
 - [Hermes plugin setup guide](hermes-plugin-installation.md) — DEV-ADOPTION-1,
   revision-pinned configuration/rollback, legacy deferral and INFRA-1 status.
 - [Project ICM](project-icm.md) — canonical manifest and index contracts.
@@ -78,7 +50,7 @@ unchanged. This acceptance is not full technical validation or Step 4 authorizat
 - [Symbol-target completeness witness](symbol-target-completeness-witness.md) — in-repo ArchW completeness witness producer feature record.
 - [ETS A1+completeness consume](effective-task-scope-symbol-consume.md) — Slice 4 (bounded) ETS consume of A1+completeness witness (PR #57).
 - [ETS adapter witness pass-through](effective-task-scope-adapter-witness-passthrough.md) — Slice 4 (bounded) C1: adapter forwards an optional completeness-witness envelope (PR #59); not Step 4 complete.
-- [ETS explicit create intent](effective-task-scope-create-intent.md) — Slice 4 (bounded) C2: create intent recognized (PR #60, merge `6d570ab`, refuse-only at that merge); D3 (PR #64, merge `f903230`, `step4-foundation-5`) adds the absence-witness lift: create WRITE only when every target is proven absent, all or nothing (classification, not authorization; single-target creates still fail with `origin_form_mismatch`); the N-12 full-chain amendment (`step4-foundation-6`, R5-FC) refuses a `complete:true` record without the full ancestor chain; not Step 4 complete.
+- [ETS explicit create intent](effective-task-scope-create-intent.md) — historical slices and conditions for classification, not authorization.
 - [Create-destination absence witness](create-destination-absence-witness.md) — the pure-input absence witness v1 (S2a) producer (D0+D1, PR #62), adapter allow-list (D2, PR #63) and composer consumption (D3, PR #64); no FS create.
 
 The tracked plugin is delivered in source, not automatically installed into the
@@ -121,12 +93,73 @@ All diagrams are Mermaid text; no binary image assets are required.
 |---|---|
 | Codex → Hermes → Profiles → ICM → Project Intelligence | [Vision](VISION.md#how-the-problem-emerged) |
 | User → Hermes → Project Intelligence → repository/knowledge | [Architecture](ARCHITECTURE.md#system-boundary) |
-| Current context composition, with a separate planned impact/scope/conflict path | [Task flow](ARCHITECTURE.md#task-flow) |
+| Context, Impact, Task Brief, scope and conflict comparison | [Task flow](ARCHITECTURE.md#task-flow) |
 | WRITE / RESERVED / WATCH / IMPACT across parallel tasks | [Concepts](CONCEPTS.md#write--reserved--watch--impact) |
-| Future read-only Project Expert and its evidence sources | [Project Expert](ARCHITECTURE.md#future-project-expert) |
+| Project questions, validated history and optional synthesis | [Project Expert](ARCHITECTURE.md#project-expert) |
 
 The README also includes a compact system-boundary diagram. Keep implemented,
 planned and proposed labels, groups and line styles when reusing diagrams.
+
+## Evaluation records
+
+These reports describe particular samples and revisions, not service guarantees.
+
+<details>
+<summary>Conflict, selection and Git observation studies</summary>
+
+- [Comparison with 64 Git merges](development/task-conflict-evaluation.md)
+- [Shared paths when scope analysis is inconclusive](development/shared-path-advisory.md)
+- [Proposed edits and review priority](development/edit-range-evaluation.md)
+- [Checking draft revisions before merge](development/draft-drift-evaluation.md)
+- [Verified final edit intervals](development/final-range-evaluation.md)
+- [Executable contracts after clean merges](development/merge-contract-evaluation.md)
+- [Selecting checks from original coverage](development/selection-evaluation.md)
+- [Fallback for incomplete coverage](development/fallback-evaluation.md)
+- [Contract selection timing and setup costs](development/timing-evaluation.md)
+- [Git read costs and isolated blob reuse](development/blob-evaluation.md)
+- [Bounded Git tree lookups](development/tree-evaluation.md)
+- [Fallback at Git listing limits](development/limit-evaluation.md)
+- [Cost of discovering module paths](development/explicit-path-evaluation.md)
+- [Path reuse across tasks](development/path-reuse-evaluation.md)
+- [Alternating tasks under a shared byte limit](development/alternating-path-evaluation.md)
+- [Directory listings and path lists](development/tree-policy-evaluation.md)
+- [Switching after a confirmed overflow](development/overflow-switch-evaluation.md)
+- [Confirming larger Git listings](development/bounded-confirmation-evaluation.md)
+- [Exact reads for one task](development/task-fallback-evaluation.md)
+- [Collecting paths during base reads](development/task-paths-evaluation.md)
+- [Reusing paths after confirmed overflow](development/confirmed-paths-evaluation.md)
+- [Reading Git blobs in bounded groups](development/batch-blobs-evaluation.md)
+- [When an edit drops an import](development/shrinking-graphs-evaluation.md)
+- [Sizing Git blob groups](development/sized-blobs-evaluation.md)
+- [Reading large Git objects on demand](development/demand-blobs-evaluation.md)
+- [When Git object positions affect timing](development/blob-position-evaluation.md)
+- [Finding naturally large imports](development/natural-graphs-evaluation.md)
+- [How import order affects predicted reads](development/import-order-evaluation.md)
+- [Reconsidering blocked Git object groups](development/reconsider-groups-evaluation.md)
+
+</details>
+
+<details>
+<summary>Paired experiments, question retrieval and dataset export</summary>
+
+- [One correction with a public failure](development/paired-feedback-results.md)
+- [Executable examples and hidden checks](development/paired-examples-results.md)
+- [Named vs Once and direct call counts](development/paired-once-results.md)
+- [Named comparison on four new changes](development/paired-named-results.md)
+- [Collect and replay](development/paired-named.md)
+- [Response format calibration](development/paired-format-results.md)
+- [Two-module contracts](development/paired-cross.md)
+- [Caller preservation results](development/paired-cross-results.md)
+- [Adaptive behavior evidence](development/paired-behavior.md)
+- [Two-model comparison](development/paired-behavior-results.md)
+- [Real code changes](development/paired-edit-results.md)
+- [Replay the acceptance tests](development/paired-edits.md)
+- [Paired repository evaluation](development/paired-repository-results.md)
+- [Paired benchmark](development/paired-hermes-benchmark.md)
+- [Frozen evaluation](development/project-question-evaluation.md)
+- [Verified dataset export](development/validated-datasets.md)
+
+</details>
 
 ## Historical material and naming
 
@@ -135,11 +168,9 @@ provenance and review/audit documents. They are useful for tracing rationale,
 not proof of the current implementation. They are not required reading for a
 new visitor or normal task context.
 
-**Hermes Nexus** is the current product and repository name. It evolved from
-**Hermes Project Map**, the original working name. `project_map_*`, `project_map`
-and `PROJECT_MAP_URL` remain backward-compatible integration identifiers. Older
-technical material also uses “Project Map” and “Hermes Agent OS”; runtime
-responsibilities remain with Hermes, not a new orchestrator in this repository.
+**Hermes Nexus** evolved from **Hermes Project Map**. Older proposals use
+`project_map_*` names; they are not the registered tools of the current plugin.
+“Agent OS” in those designs refers to runtime responsibilities owned by Hermes.
 
 Numbered technical filenames are preserved. Two documents use the `19_` prefix:
 the implemented analyzer-provider contract and the planned Hermes telemetry
