@@ -19,8 +19,8 @@ const declaration = (id, fields = {}) => ({ schema: "nexus-icm-task/v1", taskId:
   inputs: { pedido: `${taskPath(id)}#pedido`, diagnostico: `${taskPath(id)}#diagnóstico` }, dependencies: [], ...fields });
 const dep = (taskId, required = true, stage = "validacao") => ({ taskId, required, condition: { stage } });
 
-function fixture(fields = {}) {
-  const observations = { access: "verified", base, tasks: new Map(), documents: new Map(), receipts: new Map() };
+function fixture(fields = {}, tasks = []) {
+  const observations = { access: "verified", base, tasks: new Map(tasks), documents: new Map(), receipts: new Map() };
   const doc = (path, content) => observations.documents.set(path, verified(path, content));
   const task = (id, fields) => {
     const path = taskPath(id);
@@ -131,6 +131,46 @@ test("missing and unknown inputs select an ordinal diagnostic even when they coe
   assert.equal(result.reason, "input_unverified");
   assert.deepEqual(result.diagnostics.filter(({ code }) => code === "input_unverified").map(({ reference }) => reference), ["docs/b.md", "docs/z.md"]);
   assert.ok(result.diagnostics.some(({ code }) => code === "input_missing"));
+});
+
+const unknown = dep("TASK-2"), denied = dep("TASK-3"), limited = dep("TASK-4");
+const fatalObservations = [[denied.taskId, { status: "denied" }], [limited.taskId, { status: "limit" }]];
+
+for (const [title, dependencies, resolution, reason, codes] of [
+  ["denied", [denied], "refused", "reference_denied", ["reference_denied"]],
+  ["limited", [limited], "unavailable", "limit_exceeded", ["limit_exceeded"]],
+  ["denied and unknown", [unknown, denied], "refused", "reference_denied", ["dependency_unverified", "reference_denied"]],
+  ["limited and unknown", [unknown, limited], "unavailable", "limit_exceeded", ["dependency_unverified", "limit_exceeded"]],
+  ["denied and limited", [denied, limited], "unavailable", "limit_exceeded", ["limit_exceeded", "reference_denied"]]
+]) {
+  test(`mandatory dependencies: ${title}`, () => {
+    const f = fixture({ dependencies }, fatalObservations);
+    const result = f.result();
+    assert.deepEqual([result.resolution, result.reason, result.readiness], [resolution, reason, "indeterminate"]);
+    assert.deepEqual(result.diagnostics.map(({ code }) => code).sort(), codes);
+    f.task(ROOT, { approval, nextTaskId: "TASK-2", dependencies: [...dependencies].reverse() });
+    assert.deepEqual(f.result(), result);
+  });
+}
+
+test("optional dependency refusals and limits remain diagnostics only", () => {
+  const f = fixture({ dependencies: [dep(denied.taskId, false), dep(limited.taskId, false)] }, fatalObservations);
+  const result = f.result();
+  assert.deepEqual([result.resolution, result.reason, result.readiness], ["resolved", null, "ready_for_review"]);
+  assert.deepEqual(result.diagnostics.map(({ code, required }) => [code, required]),
+    [["limit_exceeded", false], ["reference_denied", false]]);
+  assert.ok(!JSON.stringify(result).includes(taskPath(denied.taskId)));
+});
+
+test("a repeated denied input stays opaque when the next reference exceeds the budget", () => {
+  const f = fixture({ approval: undefined, inputs: { pedido: "docs/refused.md", diagnostico: "docs/refused.md" } });
+  f.observations.documents.set("docs/refused.md", { status: "denied" });
+  const direct = f.result();
+  assert.deepEqual([direct.reason, JSON.stringify(direct).includes("docs/refused.md")], ["reference_denied", false]);
+  const result = f.result({ limits: { references: 2 } });
+  assert.deepEqual([result.resolution, result.reason, result.readiness], ["unavailable", "limit_exceeded", "indeterminate"]);
+  assert.deepEqual(result.diagnostics.map(({ code }) => code).sort(), ["limit_exceeded", "reference_denied"]);
+  assert.ok(!JSON.stringify(result).includes("docs/refused.md"));
 });
 
 test("receipts are bound to the task, run, repository, worktree, revision, contract and inputs", () => {

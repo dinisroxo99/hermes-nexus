@@ -102,6 +102,11 @@ test("a denied path is never queried and an inadmissible tree entry is never der
   const restricted = controlled({ ...grant(), paths: ["coordenacao/tarefas/"] });
   assert.equal((await resumeLocalTask(ID, restricted.source)).reason, "reference_denied");
   assert.ok(!restricted.calls.some((args) => args.at(-1) === "docs"));
+  const withoutApproval = controlled({ ...grant(), paths: ["coordenacao/tarefas/", PLAN] });
+  const result = await resumeLocalTask(ID, withoutApproval.source);
+  assert.equal(result.reason, "reference_denied");
+  assert.ok(!withoutApproval.calls.some((args) => args.at(-1) === DESIGN.split("/").at(-1)));
+  assert.ok(!JSON.stringify(result).includes(DESIGN));
   for (const [mode, type] of [["120000", "blob"], ["160000", "commit"]]) {
     const alias = controlled(grant(), ({ args, run }) => args[0] === "ls-tree" && args.at(-1) === `${ID}.md`
       ? Buffer.from(`${mode} ${type} ${TASK_OID}\t${ID}.md\0`) : run());
