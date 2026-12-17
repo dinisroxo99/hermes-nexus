@@ -14,12 +14,24 @@ Architecture boundary:
 - The Hermes adapter should remain a thin client that calls this HTTP service.
 - Hermes owns runtime orchestration and agent execution. The planned Hermes guard integration would enforce task scope; this service provides intelligence, not a replacement runtime.
 
-The integration has two distinct delivery states:
+## Tool availability
 
-1. **Tracked local Hermes plugin** — the thin Python client in
-   [`integrations/hermes-nexus/`](../integrations/hermes-nexus/) registers
-   `project_task_context` and `project_impact` in `project_intelligence`.
-2. **MCP wrapper** — a future option, not delivered by that plugin.
+The [plugin manifest](../integrations/hermes-nexus/plugin.yaml) declares two
+base tools. [Registration](../integrations/hermes-nexus/__init__.py) can add
+a third to `project_intelligence`. Check the selected profile before assuming
+any of them is available.
+
+| Tool | Availability | Operation |
+| --- | --- | --- |
+| `project_task_context` | Base | HTTP Task Context Pack for `task`. |
+| `project_impact` | Base | HTTP Impact v2 for `paths`. |
+| `project_effective_task_scope` | Only with boolean `scope_enabled: true` (default `false`) | Locally composes accepted `pack` and `impact` into v1 WRITE/WATCH labels. No HTTP call; the handler may append a local collect-forward record. |
+
+The optional tool is **not** the [HTTP scope operation](effective-task-scope-http-route.md).
+For `workflowStage` or `includeExecutionHints`, use the HTTP Context endpoint;
+the base tool rejects those fields. Task Brief, operation observation, project
+questions and task conflicts are [service operations](SERVICE_REFERENCE.md#project-intelligence-api),
+not tools registered by this plugin. An MCP wrapper remains a proposal.
 
 ## DEV-ADOPTION-1 — two-tool usage contract
 
@@ -208,15 +220,15 @@ not a ban on the workspace-manager role.
 
 ### Delivered versus deferred catalogue
 
-Only the two tools above are delivered by this tracked plugin. All nine
+The two base tools are the scope of this adoption contract. All nine
 `project_map_*` names are **LEGACY/DEFERRED**, including `project_map_index` and
 `project_map_clear_cache`; see [bounded provenance and conditional administrative
 separation](hermes-plugin-installation.md#legacy-catalogue-and-bounded-provenance).
 Existing HTTP endpoints/browser functions are not proof of an installed adapter.
 Legacy deferral does not block two-tool adoption. `project_map_admin` is conditional
-future work, not a present toolset. MCP, automatic Guard, Effective Scope as
-coordination/enforcement, and conflicts remain future layers. ETS WRITE/WATCH
-classification exists and is not Guard. Hermes retains runtime ownership.
+future work, not a present toolset. [Conflict comparison](development/task-conflicts.md)
+reports evidence; it does not schedule workers or automatically block edits.
+Hermes retains runtime ownership.
 
 ## Recommended option
 
@@ -270,35 +282,18 @@ validation. The subsequent optional Serena/Python integration adds a fixed
 snapshot-only semantic Docker worker, not Hermes model routing or runtime
 orchestration. See the [provider contract](project-intelligence/19_ANALYZER_PROVIDER_LAYER.md).
 
-Step 3 Impact v2 is implemented and historically accepted at
-`4d8d23e564e355d84916b93d890762ac0c7498ee`. Future work:
-
-- Effective task scope as coordination/enforcement, conflicts and further
-  high-level Hermes tools/guard integration. ETS WRITE/WATCH classification
-  exists and is not that enforcement. Runtime orchestration remains a Hermes
-  responsibility, not a future feature to build inside this service.
-
-The service does not run agents or enforce runtime task policy. Hermes consumes
-its project evidence through an adapter. ICM is one input to Project Intelligence,
-not the complete system. See [current status](CURRENT_STATUS.md) for the verified
-current branch checkpoint. WRITE/WATCH classification exists
-([ETS profile exposure](ETS_PROFILE_EXPOSURE.md)) and is not Step 4
-coordination/enforcement; `provides_tools` remains two tools. Step 4 (Effective
-Task Scope as coordination/enforcement), Step 5 (Conflict Engine), and Step 6
-(Guard) have not been initiated. The historical
-foundation phase numbers above are distinct from active-plan step numbers.
+Impact v2, scope classification and conflict comparison provide evidence.
+The [guarded worker](development/hermes-guarded-worker.md) is a separate,
+explicit execution path, not automatic enforcement by the plugin. Historical
+foundation phase numbers are distinct from active-plan step numbers.
 
 The canonical ICM authority rule is: `AGENT.md` YAML front matter is machine-authoritative; `AGENT.md` Markdown body plus `PROJECT.md`, `AGENTS.md`, `CONTEXT.md`, and ADR Markdown are context only. Contextual prose cannot override executor, owner, reviewers, permissions, scope, preconditions, or routing metadata. Detailed schema and bounds are documented in [Project ICM architecture](./project-icm.md).
 
 ## Project Intelligence HTTP API implemented today
 
-```txt
-GET  /api/intelligence/discover
-POST /api/intelligence/discover/register
-GET  /api/intelligence/projects/:name/overview
-POST /api/intelligence/projects/:projectId/task-context
-POST /api/intelligence/projects/:projectId/impact
-```
+See the [HTTP catalogue](SERVICE_REFERENCE.md#project-intelligence-api) for
+all registered operations. The examples below focus on project enrollment
+and lookup, not the set of tools available in a session.
 
 The task-context operation is read-only and requires an existing persisted ID.
 See its [canonical contract](project-intelligence/04_ICM_AND_CONTEXT_PACK.md) for

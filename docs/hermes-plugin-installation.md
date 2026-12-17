@@ -4,6 +4,23 @@
 
 [Documentation index](README.md) · [Public architecture](ARCHITECTURE.md) · [Current status](CURRENT_STATUS.md)
 
+## Installing the tracked plugin
+
+1. Check [local registration](#verify-local-registration-before-installation)
+   and confirm the target profile. HTTP health cannot verify a plugin.
+2. Follow the [revision-pinned procedure](#revision-pinned-installation-and-configuration).
+   Use the files from the chosen revision, not the archived Python example or
+   a file count from an earlier installation.
+3. Verify [tool availability](hermes-tool-integration.md#tool-availability)
+   in a fresh session. The two base tools are declared in `provides_tools`;
+   `scope_enabled` defaults to `false` and controls a separate local composition
+   tool. Do not enable it just to verify Context and Impact.
+4. For updates or recovery, use [delta rollback](#delta-rollback-and-update).
+
+See the [development checkpoint](development/hermes-development.md#installed-development-checkpoint-2026-12-16)
+for evidence from a particular host. The adoption and INFRA-1 records below
+describe decisions for that environment, not defaults for every installation.
+
 ## DEV-ADOPTION-1 — approved development adoption
 
 As of 2026-09-24, the delivered repository plugin is
@@ -15,9 +32,8 @@ publication and six-profile adoption; the dated INFRA-1 record below distinguish
 their subsequent acceptance from service operation. Step 3 was accepted at
 `4d8d23e564e355d84916b93d890762ac0c7498ee`. WRITE/WATCH classification exists
 ([ETS profile exposure](ETS_PROFILE_EXPOSURE.md)) and is not Step 4
-coordination/enforcement; `provides_tools` remains two tools. Step 4 (Effective
-Task Scope as coordination/enforcement), Step 5 (Conflict Engine), and Step 6
-(Guard) have not been initiated.
+coordination/enforcement; `provides_tools` remains two tools. For later HTTP
+scope and conflict operations, see the [service reference](SERVICE_REFERENCE.md#project-intelligence-api).
 
 DEV-ADOPTION-1 authorizes normal development use, including concurrent workers,
 in exactly **orchestrator, architect, implementer, tester, reviewer, documenter**.
@@ -288,9 +304,8 @@ bounded preservation evidence, **not an audit of all storage**.
   **G1 remains REJECTED**; R1/R2 remain **KNOWN ISSUES — DEFERRED**, HIGH severity,
   LOW priority/non-blocking in this phase. WRITE/WATCH classification exists
   ([ETS profile exposure](ETS_PROFILE_EXPOSURE.md)) and is not Step 4
-  coordination/enforcement; `provides_tools` remains two tools. Step 4 (Effective
-  Task Scope as coordination/enforcement), Step 5 (Conflict Engine), and Step 6
-  (Guard) have not been initiated.
+  coordination/enforcement; `provides_tools` remains two tools. This acceptance
+  did not cover later conflict comparison or guarded execution.
 
 The original documentation update (`t_e24df21e`) and this acceptance addendum
 (`t_bf703f68`) perform no health/domain requests, Context/Impact evaluation,
