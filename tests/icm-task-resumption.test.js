@@ -190,14 +190,57 @@ test("ICM support classifies independently and never invents an unobserved level
   assert.equal(classify({ contracts: "verified" }).capabilities.contracts.source.path, "contracts.md");
 });
 
-test("Plan summaries do not certify a declared but unobservable execution", () => {
+test("Plan summaries and earlier-stage receipts do not certify a declared Plan execution", () => {
   const f = fixture({ executionId: "run-1" });
   const result = f.result();
   assert.equal(result.reason, "evidence_unverified");
   assert.equal(result.readiness, "indeterminate");
   assert.equal(result.evidence.type, "documentary");
   assert.equal(result.inputs.every(({ status }) => status === "verified"), true);
+  const earlier = { ...base, id: "earlier", previous: null, taskId: ROOT, stage: "diagnostico", executionId: "run-1",
+    contract: ref("docs/01/CONTEXT.md"), inputs: [], source: ref("docs/receipt.md") };
+  f.observations.receipts.set(`${ROOT}:run-1`, { status: "verified", items: [earlier],
+    bindings: new Map([["diagnostico", { contract: earlier.contract, inputs: [] }]]) });
+  assert.equal(f.result().evidence.stage, "diagnostico");
+  assert.equal(f.result().readiness, "indeterminate");
 });
+
+for (const [stage, contract, inputs] of [
+  ["plano", PLAN, ["diagnostico", "pedido"]],
+  ["implementacao", "docs/workflows/icm/03-implementacao/CONTEXT.md", ["diagnostico", "plano"]],
+  ["validacao", CHECK, ["implementacao", "plano"]]
+]) {
+  const references = Object.fromEntries(inputs.map((name) => [name, `docs/${name}.md`]));
+  function stageFixture(fields) {
+    const f = fixture({ stage: { id: stage, contract }, inputs: references, ...fields });
+    if (stage !== "plano") f.doc(contract, header(stage, inputs));
+    for (const reference of Object.values(references)) f.doc(reference, "# Stage artifact\n");
+    return f;
+  }
+
+  if (stage !== "plano") test(`${stage}: observed documents do not prove their artifact role`, () => {
+    const { resolution, reason, readiness, inputs: observed } = stageFixture().result();
+    assert.deepEqual([resolution, reason, readiness], ["resolved", "input_unverified", "indeterminate"]);
+    assert.deepEqual(observed.map(({ status, source }) => [status, source]), [["unknown", null], ["unknown", null]]);
+  });
+
+  test(`${stage}: confirmed artifact absence blocks readiness`, () => {
+    const result = stageFixture({ inputs: {} }).result();
+    assert.deepEqual([result.resolution, result.reason, result.readiness], ["resolved", "input_missing", "blocked"]);
+  });
+
+  test(`${stage}: current technical binding verifies the declared inputs`, () => {
+    const f = stageFixture({ executionId: "run-1" });
+    const items = [{ ...base, id: "receipt", previous: null, taskId: ROOT, stage, executionId: "run-1",
+      contract: ref(contract), inputs: inputs.map((name) => ({ name, source: ref(references[name]) })),
+      source: ref("docs/receipt.md") }];
+    f.observations.receipts.set(`${ROOT}:run-1`, { status: "verified", items });
+    const result = f.result();
+    assert.equal(result.readiness, "ready_for_review");
+    assert.equal(result.evidence.type, "technical");
+    assert.ok(result.inputs.every(({ status }) => status === "verified"));
+  });
+}
 
 test("the same file can be a documentary input and a dependency with separately proven key coverage", () => {
   const child = "TASK-2";

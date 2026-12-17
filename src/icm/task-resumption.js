@@ -175,12 +175,15 @@ function *visit(ctx, id, active, required) {
   const inputs = yield* inputsFor(ctx, declared, contract.value, depth + 1, required);
   const receiptObservation = declared.executionId ? ctx.receipts?.get(`${id}:${declared.executionId}`) : null;
   const evidence = yield* taskEvidence(ctx, declared, { contract: stage.source, inputs }, contract.value, receiptObservation, depth + 1, required);
-  if (!evidence.fallback && evidence.evidence?.type !== "technical") {
+  const technical = evidence.evidence?.type === "technical";
+  const currentBinding = technical && evidence.stages.includes(declared.stage.id);
+  if (!evidence.fallback && !currentBinding) {
     for (const item of inputs) {
-      if (item.status === "verified" && contract.value.fallback.includes(item.name)) {
-        item.status = "unknown";
-        item.source = null;
-      }
+      if (item.status !== "verified") continue;
+      item.status = "unknown";
+      item.source = null;
+      // Earlier technical evidence does not establish the current input role, even in Plan.
+      if (technical || !contract.value.fallback.includes(item.name)) ctx.note("input_unverified", item.reference, required);
     }
   }
   const dependencies = [];
