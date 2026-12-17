@@ -1,76 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { observeTaskResumption, taskPath } from "../src/icm/task-resumption.js";
+import { taskPath } from "../src/icm/task-resumption.js";
+import {
+  ROOT, CHILD, SIDE, PLAN, CHECK, INPUT, PRIOR, APPROVAL, OLD, HEAD, base, stage, origin, dep, approval, fixture, chain,
+  observePriorInput, observeReceiptPath,
+} from "./helpers/icm-task-provenance-fixture.js";
 
-const ROOT = "TASK-1", CHILD = "TASK-2", SIDE = "TASK-3";
-const PLAN = "docs/02/CONTEXT.md", CHECK = "docs/04/CONTEXT.md";
-const INPUT = "docs/input.md", PRIOR = "docs/prior.md", APPROVAL = "docs/approval.md";
-const OLD = "runs/old.md", HEAD = "runs/head.md", SHARED = "runs/shared.md";
+const SHARED = "runs/shared.md";
 const EXCLUDED = "runs/excluded.md";
-const base = { repository: "repo", worktree: "wt", revision: "rev", policy: "v1" };
-const stage = (id, inputs = []) => `---\nstage: ${id}\nrequiredInputs: [${inputs.join(", ")}]\n---\n`;
-const hash = (bytes, kind) => createHash(kind === "local" ? "sha256" : "sha1")
-  .update(kind === "local" ? "" : `blob ${bytes.length}\0`).update(bytes).digest("hex");
-const origin = (kind, path, text, anchor) =>
-  ({ kind, path, oid: hash(Buffer.from(text), kind), ...(anchor ? { anchor } : {}) });
-const dep = (taskId, required) => ({ taskId, required, condition: { stage: "plano" } });
-const approval = { decision: "aprovada", scope: "orientacao_arquitetural", source: `${APPROVAL}#approval` };
-
-function fixture(kind = "git", required = true) {
-  const observations = { access: "verified", base: { ...base, kind }, receipts: new Map(),
-    receiptProvenance: { base: { ...base }, runs: new Map() } };
-  const documents = new Map(), tasks = new Map(), calls = [];
-  const doc = (path, text) => documents.set(path,
-    { status: "verified", bytes: Buffer.from(text), source: origin(kind, path, text) });
-  doc(PLAN, stage("plano"));
-  doc(CHECK, stage("validacao", ["plano"]));
-  doc(INPUT, "## Artifact\nAuthorized document.\n");
-  doc(APPROVAL, "## Approval\nDocumentary approval.\n");
-  function task(taskId, fields = {}) {
-    const path = taskPath(taskId);
-    const body = { schema: "nexus-icm-task/v1", taskId, state: "orientacao_aprovada",
-      stage: { id: "plano", contract: PLAN }, inputs: {}, dependencies: [], ...fields };
-    const text = `\`\`\`json\n${JSON.stringify(body)}\n\`\`\`\n`;
-    tasks.set(taskId, { status: "verified", coverage: "unique", bytes: Buffer.from(text), source: origin(kind, path, text) });
-  }
-  task(ROOT, { approval, dependencies: [dep(CHILD, required)] });
-  function result() {
-    calls.length = 0;
-    const walk = observeTaskResumption({ taskId: ROOT }, observations);
-    let next = walk.next();
-    while (!next.done) {
-      const { id, path } = next.value;
-      calls.push(path);
-      next = walk.next(id ? tasks.get(id) : documents.get(path));
-    }
-    return next.value;
-  }
-  return { observations, documents, tasks, calls, doc, task, result };
-}
-
-function chain(f, taskId = CHILD, headPath = HEAD, headText = "head bytes") {
-  const { observations, documents } = f, { kind } = observations.base;
-  f.task(taskId, { stage: { id: "validacao", contract: CHECK }, inputs: { plano: `${INPUT}#artifact` }, executionId: "run" });
-  const input = { ...documents.get(INPUT).source, anchor: "artifact" };
-  const prior = origin(kind, PRIOR, "prior bytes");
-  const spec = { stage: "plano", previous: null, source: origin(kind, OLD, "old bytes"),
-    contract: { ...documents.get(PLAN).source }, inputs: new Map([["pedido", prior], ["diagnostico", prior]]) };
-  const latest = { stage: "validacao", previous: "old", source: origin(kind, headPath, headText),
-    contract: { ...documents.get(CHECK).source }, inputs: new Map([["plano", input]]) };
-  const proof = new Map([["old", structuredClone(spec)], ["head", structuredClone(latest)]]);
-  for (const entry of proof.values()) entry.status = "verified";
-  observations.receiptProvenance.runs.set(`${taskId}:run`, proof);
-  function receipt(id, previous, { stage, source, contract, inputs }) {
-    return { ...base, taskId, executionId: "run", id, previous, stage, source, contract,
-      inputs: [...inputs].map(([name, source]) => ({ name, source })) };
-  }
-  const old = receipt("old", null, spec), head = receipt("head", "old", latest);
-  const binding = { contract: structuredClone(old.contract), inputs: structuredClone(old.inputs).reverse() };
-  const observed = { status: "verified", items: [head, old], bindings: new Map([["plano", binding]]) };
-  observations.receipts.set(`${taskId}:run`, observed);
-  return { old, head, observed, proof, binding };
-}
 
 const used = (result, path) => result.base.provenance.find((entry) => entry.path === path);
 const identity = (entry) => entry.oid ?? entry.digest;
@@ -178,6 +115,77 @@ test("optional unproven evidence leaves the mandatory decision alone", () => {
   assert.equal(result.readiness, "ready_for_review");
   assert.ok(result.diagnostics.every(({ required }) => !required));
 });
+
+for (const [status, code] of [["unknown", "input_unverified"], ["unavailable", "input_unverified"],
+  ["limit", "limit_exceeded"]]) test(`optional ${status} leaves independently attested mandatory provenance intact`, () => {
+  const f = fixture(), c = chain(f);
+  const baseline = f.result();
+  const first = observePriorInput(f, status, false);
+  assert.deepEqual([first.resolution, first.reason, first.readiness], ["resolved", null, "ready_for_review"]);
+  assert.deepEqual(first.dependencies[0], baseline.dependencies[0]);
+  assert.equal(first.dependencies[1].status, "unknown");
+  assert.ok(first.diagnostics.some((item) => item.code === code && !item.required));
+  assert.ok(first.diagnostics.every(({ required }) => !required));
+  assert.ok(!first.base.contents.some(({ path }) => path === PRIOR));
+  assert.deepEqual(used(first, PRIOR), used(baseline, PRIOR));
+  assert.ok(role(used(first, PRIOR), CHILD, "receipt_input"));
+  c.observed.items.reverse();
+  c.old.inputs.reverse();
+  for (const entry of c.proof.values()) entry.inputs = new Map([...entry.inputs].reverse());
+  f.task(ROOT, { approval, dependencies: [dep(SIDE, false), dep(CHILD, true)] });
+  const permuted = f.result();
+  const withoutRoot = (items) => items.filter(({ path }) => path !== taskPath(ROOT));
+  // The root document itself changes OID when its declaration is permuted.
+  for (const field of ["contents", "provenance"]) {
+    assert.deepEqual(withoutRoot(permuted.base[field]), withoutRoot(first.base[field]));
+  }
+  assert.deepEqual([permuted.reason, permuted.readiness, permuted.dependencies, permuted.diagnostics],
+    [first.reason, first.readiness, first.dependencies, first.diagnostics]);
+});
+
+for (const [status, required] of [["unknown", true], ["limit", true], ["missing", false]]) {
+  test(`mandatory proof still accounts for direct ${status} (${required ? "required" : "optional"})`, () => {
+    const f = fixture();
+    chain(f);
+    const result = observePriorInput(f, status, required);
+    assert.equal(result.readiness, "indeterminate");
+    if (status === "limit") assert.equal(result.reason, "limit_exceeded");
+    assert.equal(result.dependencies[0].status, "unknown");
+    assert.equal(used(result, PRIOR), undefined);
+  });
+}
+
+for (const [docTaskId, document, key, code] of [
+  [SIDE, "missing", { status: "unavailable", coverage: "unknown" }, "input_missing"],
+  ["TASK-5", "missing", { status: "unavailable", coverage: "unknown" }, "input_missing"],
+  ["TASK-5", "unknown", { status: "verified", coverage: "absent" }, "dependency_missing"],
+]) {
+  test(`inconclusive optional lookup preserves confirmed absence (${docTaskId}, ${code})`, () => {
+    const f = fixture(), receiptTaskId = "TASK-4", path = taskPath(receiptTaskId);
+    f.documents.set(path, { status: document });
+    f.tasks.set(receiptTaskId, key);
+    const result = observeReceiptPath(f, docTaskId, receiptTaskId);
+    assert.ok(result.diagnostics.some((item) => item.code === code && !item.required));
+    assert.deepEqual([result.readiness, result.dependencies[0].status], ["indeterminate", "unknown"]);
+    assert.equal(used(result, path), undefined);
+    assert.ok(!result.base.contents.some((entry) => entry.path === path));
+  });
+}
+
+for (const [docTaskId, metadata] of [[SIDE, "direct bytes"], ["TASK-5", "head bytes"]]) {
+  test(`inconclusive optional metadata cannot replace verified identity (${docTaskId})`, () => {
+    const f = fixture(), receiptTaskId = "TASK-4", path = taskPath(receiptTaskId);
+    f.doc(path, "direct bytes");
+    f.tasks.set(receiptTaskId, { status: "unavailable", coverage: "unknown", source: origin("git", path, metadata) });
+    const result = observeReceiptPath(f, docTaskId, receiptTaskId);
+    assert.deepEqual([result.resolution, result.reason, result.readiness],
+      ["resolved", "dependency_unverified", "indeterminate"]);
+    assert.equal(result.dependencies[0].status, "unknown");
+    assert.equal(used(result, path), undefined);
+    assert.deepEqual(result.base.contents.find((entry) => entry.path === path),
+      { path, oid: f.documents.get(path).source.oid });
+  });
+}
 
 test("an unproved declared Plan receipt does not promote the permitted documentary fallback", () => {
   const f = fixture(), contract = "docs/workflows/icm/02-plano/CONTEXT.md";

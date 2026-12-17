@@ -48,29 +48,33 @@ function accessRefusal(observations) {
 function collect(limits, base) {
   let bytes = 0, references = 0, conflict = false;
   const documents = new Map(), keys = new Map(), diagnostics = new Map(), optional = [];
-  const deniedPaths = new Set();
+  const deniedPaths = new Set(), absentDocuments = new Set();
   const limit = { status: "limit", reason: "limit_exceeded" };
   function *read(path, depth, kind, id) {
     if (conflict) return unobserved;
     if (depth > limits.depth || (depth > 0 && ++references > limits.references)) return limit;
     if (kind === "task" && keys.has(id)) return keys.get(id);
     const cached = documents.get(path);
+    const cachedSource = cached?.status === "verified" ? cached.source : null;
     if (kind === "document" && cached && (!cached.coverage || cached.coverage === "unique")) return cached;
     if (!cached && documents.size >= limits.documents) return limit;
     const maxBytes = Math.min(limits.documentBytes, limits.totalBytes - bytes);
     let value = (yield { kind, id, path, maxBytes }) ?? unobserved;
     if (value.status === "verified" && value.source) {
       if (value.source.path !== path) value = unobserved;
-      else if (cached?.source) {
+      else if (cachedSource) {
         // A document read supplies bytes, not proof of the catalogue's key coverage.
-        conflict = cached.source.oid !== value.source.oid || cached.bytes?.byteLength !== value.bytes?.byteLength
-          || directKind(cached.source, base) !== directKind(value.source, base);
+        conflict = cachedSource.oid !== value.source.oid || cached.bytes?.byteLength !== value.bytes?.byteLength
+          || directKind(cachedSource, base) !== directKind(value.source, base);
         value = conflict ? unobserved : { ...value, bytes: cached.bytes };
       } else if (value.bytes?.byteLength > maxBytes) value = limit;
       else bytes += value.bytes?.byteLength ?? 0;
     }
     if (value.status === "denied") deniedPaths.add(path);
-    if (!cached?.source || value.source) documents.set(path, value);
+    const absentKey = kind === "task" && value.status === "verified" && value.coverage === "absent";
+    if (value.status === "missing" || absentKey) absentDocuments.add(path);
+    // Metadata on an inconclusive observation cannot displace a verified identity.
+    if (!cachedSource || (value.status === "verified" && value.source)) documents.set(path, value);
     if (kind === "task") keys.set(id, value);
     return value;
   }
@@ -84,7 +88,8 @@ function collect(limits, base) {
   // A later optional observation or a competing limit must not make a denied path visible.
   const visibleReference = (reference, withheld = null) =>
     deniedPaths.has(taskReference(reference)?.path) ? withheld : reference;
-  return { read, note, optional, documents, diagnostics, visibleReference, hasSourceConflict: () => conflict };
+  return { read, note, optional, documents, absentDocuments, diagnostics, visibleReference,
+    hasSourceConflict: () => conflict };
 }
 
 function taskIssue(observed) {
@@ -152,7 +157,7 @@ function *taskEvidence(ctx, task, stage, { depth, required }) {
     }
   }
   const stages = receipt.stages ?? (approval && !unresolved && task.stage.id === "plano" ? ["plano"] : []);
-  const proof = receipt.chain ? ctx.provenance.track(run, receipt.chain) : null;
+  const proof = receipt.chain ? ctx.provenance.track(run, receipt.chain, required) : null;
   return { approval, fallback, stages, proof, evidence: approval
     ? { type: "documentary", stage: task.stage.id, source: approval.source, gaps: ["technical_receipt_unobserved"] } : null };
 }
@@ -246,12 +251,13 @@ export function *observeTaskResumption(input, observations, policy) {
   const ctx = { ...collect(limitsFor(policy), observedBase), base: observedBase, receipts, finalise: [] };
   ctx.provenance = collectTaskProvenance({ ...ctx, observed: receiptProvenance });
   const task = yield* visit(ctx, input.taskId, [], true);
+  const requiredDocuments = new Set(ctx.documents.keys());
   for (const follow of ctx.optional) yield* follow();
   const lateRefusal = accessRefusal(observations);
   if (lateRefusal) return lateRefusal;
   if (ctx.hasSourceConflict()) return refusal("base_changed");
   // Required decisions are committed only after optional reads can no longer disclose a denied path.
-  ctx.provenance.settle();
+  ctx.provenance.settle(requiredDocuments);
   for (const finalise of ctx.finalise) finalise();
   const contents = [...ctx.documents].filter(([path, doc]) =>
     ctx.visibleReference(path) && doc.status === "verified" && doc.source?.oid)

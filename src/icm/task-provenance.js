@@ -6,6 +6,7 @@ const digest = /^[0-9a-f]{64}$/u;
 const controls = /[\u0000-\u0020\u007f]/u;
 const inputName = /^[a-z][a-z0-9]{0,47}$/u;
 const baseFields = ["repository", "worktree", "revision", "policy"];
+const inconclusive = new Set(["unknown", "unavailable", "limit"]);
 const sameBase = (left, right) => baseFields.every((field) =>
   typeof left?.[field] === "string" && left[field].length > 0 && left[field] === right?.[field]);
 const mapValue = (map, key) => map instanceof Map ? map.get(key) : undefined;
@@ -55,7 +56,7 @@ function receiptClaims({ receipt, priorBinding }, observation, direct) {
       { binding: priorBinding?.inputs.find((item) => item.name === name)?.source, input: name }))];
 }
 
-function reconcile(chains, { base, observed, documents, visibleReference }) {
+function reconcile(chains, { base, observed, documents, absentDocuments, visibleReference }, requiredDocuments) {
   const direct = new Map(), identities = new Map();
   function record(source) {
     if (!source) return;
@@ -80,11 +81,14 @@ function reconcile(chains, { base, observed, documents, visibleReference }) {
     for (const { source } of item.claims) if (source && visibleReference(source.path)) record(source);
   }
   const conflicts = new Set([...identities].filter(([, values]) => values.size > 1).map(([path]) => path));
+  // An inconclusive optional lookup cannot contradict an attestation or erase a previous absence.
+  const blocksProof = (path, required) => absentDocuments.has(path) || (documents.has(path) && !direct.has(path)
+    && !(required && !requiredDocuments.has(path) && inconclusive.has(documents.get(path).status)));
   for (const item of chains) {
     if (item.denied || item.claims.some(({ path }) => canonicalPath(path) && !visibleReference(path))) {
       item.failure = "reference_denied";
     } else if (item.claims.some(({ source, admitted }) => !admitted || !source || conflicts.has(source.path)
-      || (documents.has(source.path) && !direct.has(source.path)))) {
+      || blocksProof(source.path, item.required))) {
       item.failure = "evidence_unverified";
     } else {
       item.source = item.claims[0].source;
@@ -125,12 +129,12 @@ export function collectTaskProvenance(context) {
     issue(reference) {
       return pathIssue(reference) ?? (ledger.direct.has(reference?.path) ? null : "evidence_unverified");
     },
-    track(run, chain) {
-      const item = { run, chain };
+    track(run, chain, required) {
+      const item = { run, chain, required };
       chains.push(item);
       return item;
     },
-    settle() { ledger = reconcile(chains, context); },
+    settle(requiredDocuments) { ledger = reconcile(chains, context, requiredDocuments); },
     use(reference, use) {
       const source = ledger.direct.get(reference?.path);
       if (source && !pathIssue(reference)) claims.push({ source: origin({ ...source, anchor: reference.anchor }), use });
