@@ -36,124 +36,123 @@ function position(source, offset) {
   return { line: line + 1, column: character + 1 };
 }
 
-function literal(node) {
-  return node && ts.isStringLiteralLike(node) ? node.text : undefined;
+const globals = new Map([["require", "require"], ["process", "node:process"], ["globalThis", "globalThis"]]);
+const members = new Map([
+  ["globalThis.process", "node:process"], ["node:process.getBuiltinModule", "getBuiltinModule"],
+  ["node:module.createRequire", "createRequire"], ["require.resolve", "require.resolve"], ["import.meta.url", "url"],
+]);
+const callKinds = new Set(["import()", "createRequire", "require", "require.resolve", "getBuiltinModule"]);
+
+function memberValue(receiver, property) {
+  const kind = receiver?.namespace && property === "default" ? receiver.kind : members.get(`${receiver?.kind}.${property}`);
+  if (kind) return { kind, error: receiver.error };
 }
 
-function member(node) {
-  if (ts.isPropertyAccessExpression(node)) return [node.expression, node.name.text];
-  if (ts.isElementAccessExpression(node)) return [node.expression, literal(node.argumentExpression)];
-  return [node, undefined];
+function builtinFacade(value, namespace = false) {
+  const kind = typeof value === "string" && builtinTarget(value);
+  if (kind === "node:module" || kind === "node:process") return { kind, namespace };
 }
 
-function importedFrom(node) {
-  while (node && !ts.isImportDeclaration(node)) node = node.parent;
-  if (node) return builtinTarget(literal(node.moduleSpecifier));
+function* bindingValue(node, checker) {
+  const declarations = checker.getSymbolAtLocation(node)?.declarations
+    ?.filter((decl) => !ts.isTypeAliasDeclaration(decl) && !ts.isInterfaceDeclaration(decl));
+  if (!declarations?.length) return { kind: globals.get(node.text) };
+  if (declarations.length !== 1) return;
+  const [decl] = declarations;
+  if (ts.isVariableDeclaration(decl) || ts.isBindingElement(decl)) return yield decl;
+  const named = ts.isImportSpecifier(decl);
+  const clause = named ? decl.parent.parent : ts.isNamespaceImport(decl) ? decl.parent : decl;
+  if (!ts.isImportClause(clause)) return;
+  const specifier = clause.parent.moduleSpecifier;
+  const facade = builtinFacade(specifier && ts.isStringLiteralLike(specifier) && specifier.text, ts.isNamespaceImport(decl));
+  const name = named && (decl.propertyName ?? decl.name).text;
+  return !name || name === "default" ? facade : memberValue(facade, name);
 }
 
-function importedMember(node, checker, module, name) {
-  const [base, property] = member(node);
-  if (!ts.isIdentifier(base)) return false;
-  const declaration = checker.getSymbolAtLocation(base)?.declarations?.[0];
-  if (!declaration || importedFrom(declaration) !== module) return false;
-  if (node === base && ts.isImportSpecifier(declaration)) {
-    return (declaration.propertyName ?? declaration.name).text === name;
+function* joinStrings(parts) {
+  const values = [];
+  for (const part of parts) values.push(typeof part === "string" ? part : yield part);
+  if (values.every((value) => typeof value === "string")) return values.join("");
+}
+
+function* expressionValue(node, checker) {
+  if (ts.isStringLiteralLike(node)) return node.text;
+  if (ts.isIdentifier(node)) return yield* bindingValue(node, checker);
+  if (ts.isParenthesizedExpression(node)) return yield node.expression;
+  if (ts.isVariableDeclaration(node) && (node.parent.flags & ts.NodeFlags.Const)) return yield node.initializer;
+  if (ts.isBindingElement(node) && ts.isObjectBindingPattern(node.parent) && !node.initializer && !node.dotDotDotToken) {
+    const name = node.propertyName ?? node.name;
+    return memberValue(yield node.parent.parent, name.text ?? (yield name.expression));
   }
-  return property === name && (ts.isNamespaceImport(declaration) || ts.isImportClause(declaration));
-}
-
-function currentContext(args) {
-  if (args.length !== 1) return false;
-  const [base, property] = member(args[0]);
-  return property === "url" && ts.isMetaProperty(base) && base.keywordToken === ts.SyntaxKind.ImportKeyword;
-}
-
-function globalName(node, name, checker) {
-  return node && ts.isIdentifier(node) && node.text === name && !checker.getSymbolAtLocation(node)?.declarations?.length;
-}
-
-function commonModule(node, checker) {
-  return ts.isCallExpression(node) && globalName(node.expression, "require", checker)
-    && builtinTarget(literal(node.arguments[0])) === "node:module";
-}
-
-function constInitializer(declaration) {
-  return declaration && ts.isVariableDeclaration(declaration) && (declaration.parent.flags & ts.NodeFlags.Const)
-    ? declaration.initializer : undefined;
-}
-
-function requireFactory(node, checker) {
-  const factory = resolveConst(node, checker);
-  if (!factory) return false;
-  if (importedMember(factory, checker, "node:module", "createRequire")) return true;
-  const [base, property] = member(factory);
-  if (property === "createRequire" && commonModule(base, checker)) return true;
-  if (factory !== base || !ts.isIdentifier(base)) return false;
-  const declaration = checker.getSymbolAtLocation(base)?.declarations?.[0];
-  const binding = declaration && ts.isBindingElement(declaration) && ts.isObjectBindingPattern(declaration.parent);
-  const initializer = binding && constInitializer(declaration.parent.parent);
-  return initializer && !declaration.initializer && !declaration.dotDotDotToken
-    && (declaration.propertyName ?? declaration.name).text === "createRequire" && commonModule(initializer, checker);
-}
-
-function resolveConst(node, checker) {
-  const seen = new Set();
-  while (ts.isIdentifier(node) && !seen.has(node)) {
-    const initializer = constInitializer(checker.getSymbolAtLocation(node)?.declarations?.[0]);
-    if (!initializer) return node;
-    seen.add(node);
-    node = initializer;
+  if (ts.isPropertyAccessExpression(node)) return memberValue(yield node.expression, node.name.text);
+  if (ts.isElementAccessExpression(node)) return memberValue(yield node.expression, yield node.argumentExpression);
+  if (ts.isMetaProperty(node) && node.keywordToken === ts.SyntaxKind.ImportKeyword) return { kind: "import.meta" };
+  if (node.kind === ts.SyntaxKind.ImportKeyword) return { kind: "import()" };
+  if (ts.isTemplateExpression(node)) {
+    const parts = node.templateSpans.flatMap(({ expression, literal }) => [expression, literal.text]);
+    return yield* joinStrings([node.head.text, ...parts]);
   }
-  return seen.has(node) ? undefined : node;
+  if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+    return yield* joinStrings([node.left, node.right]);
+  }
+  if (!ts.isCallExpression(node)) return;
+  const { kind, error } = (yield node.expression) ?? {};
+  if (kind === "createRequire") {
+    const valid = node.arguments.length === 1 && (yield node.arguments[0])?.kind === "url";
+    return { kind: "require", error: valid ? undefined : "expected createRequire(import.meta.url)" };
+  }
+  if (!error && (kind === "require" || kind === "getBuiltinModule")) return builtinFacade(yield node.arguments[0]);
 }
 
-function loader(node, checker) {
-  const resolved = resolveConst(node, checker);
-  if (!resolved || ts.isIdentifier(resolved)) return globalName(resolved, "require", checker);
-  return ts.isCallExpression(resolved) && requireFactory(resolved.expression, checker) && currentContext(resolved.arguments);
-}
-
-function moduleCall(node, checker) {
-  const { expression, arguments: args } = node;
-  const [base, property] = member(expression);
-  if (expression.kind === ts.SyntaxKind.ImportKeyword) return ["import()", args[0]];
-  if (requireFactory(expression, checker)) {
-    return currentContext(args) ? undefined : ["createRequire", args[0], "expected createRequire(import.meta.url)"];
-  }
-  const [receiver, namespace] = member(base);
-  const globalProcess = globalName(base, "process", checker)
-    || (namespace === "process" && globalName(receiver, "globalThis", checker));
-  if ((globalProcess && property === "getBuiltinModule")
-      || importedMember(expression, checker, "node:process", "getBuiltinModule")) {
-    return ["getBuiltinModule", args[0]];
-  }
-  if (property === "resolve" && loader(base, checker)) {
-    return ["require.resolve", args[0], args.length > 1 ? "custom require.resolve context" : undefined];
-  }
-  if (loader(expression, checker)) return ["require", args[0]];
-}
-
-function moduleReference(node, checker) {
+function moduleReference(node, valueOf) {
   if (ts.isImportDeclaration(node)) return ["import", node.moduleSpecifier];
   if (ts.isExportDeclaration(node) && node.moduleSpecifier) return ["reexport", node.moduleSpecifier];
   if (ts.isImportEqualsDeclaration(node) && ts.isExternalModuleReference(node.moduleReference)) {
     return ["import-equals", node.moduleReference.expression];
   }
   if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument)) return ["import-type", node.argument.literal];
-  if (ts.isCallExpression(node)) return moduleCall(node, checker);
+  if (!ts.isCallExpression(node)) return;
+  const { kind, error } = valueOf(node.expression) ?? {};
+  if (!callKinds.has(kind)) return;
+  const cause = kind === "createRequire" ? valueOf(node)?.error : error
+    ?? (kind === "require.resolve" && node.arguments.length > 1 ? "custom require.resolve context" : undefined);
+  if (kind !== "createRequire" || cause) return [kind, node.arguments[0], cause];
 }
 
 function scanLoads(source, checker) {
   const loads = source.parseDiagnostics.map((error) => ({ code: "parse-error", kind: "parse",
     cause: ts.flattenDiagnosticMessageText(error.messageText, " "), ...position(source, error.start ?? 0) }));
+  const values = new Map();
+  const calls = new Map();
+  function valueOf(node) {
+    const stack = [];
+    while (true) {
+      if (node && !values.has(node)) {
+        // A dependency on an active node is unknown; otherwise resume with its memoised value.
+        values.set(node, undefined);
+        stack.push({ node, steps: expressionValue(node, checker) });
+      }
+      if (!stack.length) return values.get(node);
+      const { done, value } = stack.at(-1).steps.next(values.get(node));
+      node = done ? stack.pop().node : value;
+      if (done) values.set(node, value);
+    }
+  }
   function visit(node) {
-    const reference = moduleReference(node, checker);
+    const reference = moduleReference(node, valueOf);
     if (reference) {
       const [kind, operand, error] = reference;
-      const specifier = literal(operand);
+      const call = ts.isCallExpression(node);
+      const value = call ? valueOf(operand) : operand && ts.isStringLiteralLike(operand) && operand.text;
+      const specifier = typeof value === "string" ? value : undefined;
       const cause = error ?? (specifier === undefined ? "expected a literal module specifier" : undefined);
-      loads.push({ kind, specifier, ...position(source, (operand ?? node).getStart(source)),
-        ...(cause ? { code: "unverifiable", cause } : {}) });
+      const start = (call ? node : operand ?? node).getStart(source);
+      const load = { kind, specifier, ...position(source, start), ...(cause ? { code: "unverifiable", cause } : {}) };
+      const key = `${kind}:${start}`;
+      // For a shared start, retain the inner call's start and locate the outer opening parenthesis.
+      calls.get(key)?.();
+      if (call) calls.set(key, () => Object.assign(load, position(source, node.arguments.pos - 1)));
+      loads.push(load);
     }
     ts.forEachChild(node, visit);
   }
