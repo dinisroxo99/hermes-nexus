@@ -11,9 +11,10 @@
 | [NEX-ARCH-03](tarefas/NEX-ARCH-03.md) | Que referência documental permite reproduzir a retoma a frio da NEX-ARCH-01? |
 | [NEX-ARCH-04](tarefas/NEX-ARCH-04.md) | Como implementar e verificar o motor local de retoma sem depender do Hermes? |
 | [NEX-ARCH-05](tarefas/NEX-ARCH-05.md) | Como verificar fronteiras, migrar os primeiros contratos consumidos e fixar a baseline determinística? |
+| [NEX-STAB-01](tarefas/NEX-STAB-01.md) | Como corrigir os achados M6 da retoma e das fronteiras antes da expansão funcional? Plano M2; execução pendente. |
 
 Este índice não substitui o plano ativo nem enumera todo o trabalho histórico. Para procurar ou criar uma ficha, usar o [fluxo](WORKFLOW.md).
 
 ## Contratos de execução
 
-O [modelo M5](templates/execucao-m5.md) distingue a ficha técnica das autorizações de execução. Os contratos por tarefa ficam em `execucoes/`; o [contrato da NEX-ARCH-05](execucoes/NEX-ARCH-05.md) é uma proposta, não uma autorização.
+O [modelo M5](templates/execucao-m5.md) distingue a ficha técnica das autorizações de execução. Os contratos por tarefa ficam em `execucoes/`: [NEX-ARCH-05](execucoes/NEX-ARCH-05.md) (histórico com adenda) e [NEX-STAB-01](execucoes/NEX-STAB-01.md) (proposta a aguardar aprovação explícita).

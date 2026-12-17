@@ -8,9 +8,11 @@
 
 **Concluída e aceite:** [NEX-ARCH-04](tarefas/NEX-ARCH-04.md#aceitação-do-operador) · 04 — Validação, revisão `e134e2d`. Mantêm-se registadas as 82 falhas da suite reproduzidas na base. Sem publicação ou rollout por esta decisão.
 
-**Concluída e aceite:** [NEX-ARCH-05](tarefas/NEX-ARCH-05.md#aceitação-do-operador) · cortes A–D, `main@f5f94db`. Baseline intercalada, validação local e revisão independente aceites. Mantêm-se as **8 falhas preexistentes** da suite e a **validação remota da CI Lite pendente**; sem publicação ou rollout.
+**Concluída e aceite:** [NEX-ARCH-05](tarefas/NEX-ARCH-05.md#aceitação-do-operador) · cortes A–D, `main@f5f94db`. Baseline intercalada, validação local e revisão independente aceites. As **8 falhas preexistentes** mantêm-se no registo da execução CRLF; os mesmos casos passaram na réplica LF do M6. **Validação remota da CI Lite pendente**; sem publicação ou rollout.
 
-**Próxima sessão, sem início autorizado:** [passagem para a NEX-ARCH-06](tarefas/NEX-ARCH-05.md#passagem-de-trabalho-para-a-nex-arch-06). Começar por delimitar o inventário 06a após nova autorização; a recolha em projetos reais exige autorização específica.
+**Próxima ação:** [NEX-STAB-01](tarefas/NEX-STAB-01.md#passagem-de-trabalho) · 02 — Plano (M2), base `0be785e`. O operador aceitou o NO-GO do M6 para publicação; as aceitações da 04/05 mantêm-se. Aguardar aprovação explícita do [contrato M5](execucoes/NEX-STAB-01.md#decisões-e-aprovação-pendentes); nenhum corte está em implementação.
+
+**Sucessores não iniciados:** [NEX-STAB-02 a 05](../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06) são propostas para antes da expansão funcional da NEX-ARCH-06. A [passagem da 06](tarefas/NEX-ARCH-05.md#passagem-de-trabalho-para-a-nex-arch-06) mantém-se como referência histórica; o inventário 06a continua sem autorização, e a recolha em projetos reais exige âmbito próprio.
 
 **Bloqueio de entrega, em paralelo:** o [plano ativo](../.hermes/plans/2026-09-17_002050-project-intelligence-service-active.md) mantém a [prova num segundo projeto e restantes critérios de entrega](../docs/development/hermes-development.md#release-criteria). O checkpoint de 16 de dezembro de 2026 em d3-array não substitui essa prova nem uma decisão de lançamento.
 

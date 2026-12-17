@@ -53,7 +53,7 @@ Fixar amostras, limites de regressão e qualidade mínima antes dos ensaios. Nã
 
 ## Tarefas e dependências
 
-O estado da NEX-ARCH-03 e da NEX-ARCH-04 está em [Coordenação](../../coordenacao/STATUS.md); NEX-ARCH-05 a NEX-ARCH-12 continuam propostas. P0: pré-requisito do primeiro corte ou de um contrato posterior; P1: extração e paridade; P2: adoção e extensão após as garantias anteriores. Cada tarefa segue Diagnóstico → Plano → Implementação → Validação quando aplicável, com autorizações separadas e autoria de produção do utilizador.
+O estado das tarefas NEX-ARCH-03 a 05 está em [Coordenação](../../coordenacao/STATUS.md); as aceitações da 04/05 mantêm-se. O [roadmap de estabilização](09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06) tem prioridade sobre a expansão funcional da NEX-ARCH-06; não inicia sucessores nem revoga a sequência técnica abaixo. P0: pré-requisito do primeiro corte ou de um contrato posterior; P1: extração e paridade; P2: adoção e extensão após as garantias anteriores. Cada tarefa segue Diagnóstico → Plano → Implementação → Validação quando aplicável, com autorizações separadas e autoria de produção do utilizador salvo concessão expressa.
 
 | ID | Prioridade e entrega | Depende de | Critério de aceitação e fronteira |
 | --- | --- | --- | --- |

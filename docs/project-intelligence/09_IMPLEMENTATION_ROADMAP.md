@@ -16,6 +16,25 @@ Do not start by building more orchestration.
 
 Strengthen the Project Intelligence path and integrate it with the orchestration Hermes already provides.
 
+## Stabilization before NEX-ARCH-06
+
+The operator accepted the M6 publication NO-GO at `0be785e`. The historical
+acceptances of NEX-ARCH-04 and NEX-ARCH-05 are unchanged. This stabilization
+queue precedes functional expansion in NEX-ARCH-06; it does not change the
+historical phase numbering or authorize starting any successor.
+
+| Item | Scope | Status |
+| --- | --- | --- |
+| [NEX-STAB-01](../../coordenacao/tarefas/NEX-STAB-01.md) | ICM artifact readiness, mandatory refusals/limits, evidence provenance, identifiable module loads and architecture policy. | M2 documented; M5 requires explicit approval. |
+| NEX-STAB-02 — prioridade dos caminhos explícitos | Prefer eligible explicit paths within the collection budget and reserve their place before related consumers; report any omitted explicit targets and why. Both omissions were reproduced in the M6 base and candidate. | Future proposal, not started. |
+| NEX-STAB-03 — comunicação de incompletude | Compare the full result and the final Hermes summary from the same authorized invocation. M6 confirmed that the API and plugin preserve the indicators; loss in the summary is unproven. Fix only the layer shown to drop them. | Future proposal, not started. |
+| NEX-STAB-04 — precisão da análise de impacto | Separate built-in import provenance from homonymous local declarations. Preserve the local-import control while removing the false test association observed for `node:util`, `format.js` and `format.d.ts`. | Future proposal, not started. |
+| NEX-STAB-05 — paridade `workflowStage` | Decide whether to support API/plugin parity or document an API-only field. If parity is approved, preserve identity checks and rejection of invalid input. The divergence predates the M6 interval. | Future proposal, not started; contract decision required. |
+
+NEX-ARCH-06 remains unstarted. It and any evidence collection on real projects
+require separate authorization. The remote CI Lite and second-project release
+checks remain separate from this stabilization queue.
+
 ## Current roadmap terminology
 
 The numbered list below is the broader historical phase order. It is not

@@ -36,7 +36,14 @@ retained on record.
 [NEX-ARCH-05](../../coordenacao/tarefas/NEX-ARCH-05.md#aceitação-do-operador) is
 complete and formally accepted for cuts A–D at `f5f94db`, based on local
 validation and independent review. The local suite retains eight pre-existing
-failures; remote CI Lite validation remains pending. No publication or rollout.
+failures in its CRLF record; the same cases passed on the M6 LF replica. Remote
+CI Lite validation remains pending. No publication or rollout.
+The operator accepted the M6 publication NO-GO at `0be785e`. The priority is
+now [NEX-STAB-01](../../coordenacao/tarefas/NEX-STAB-01.md), prepared in M2 but
+awaiting explicit approval of its [M5 contract](../../coordenacao/execucoes/NEX-STAB-01.md).
+The [stabilization queue](../../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06)
+records NEX-STAB-02 to 05 separately as future proposals. Stabilization precedes
+functional expansion in NEX-ARCH-06 and does not reopen acceptance of 04/05.
 The [NEX-ARCH-06 handoff](../../coordenacao/tarefas/NEX-ARCH-05.md#passagem-de-trabalho-para-a-nex-arch-06)
 is prepared but not started. A new authorization is needed to begin 06a;
 collecting evidence on real projects requires explicit project scope. Use the
