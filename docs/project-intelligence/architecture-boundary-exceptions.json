@@ -24,7 +24,13 @@
       "id": "selection-independent",
       "roots": ["src/analyzers/common/analyzer-registry.js", "src/analyzers/common/analyzer-provider-contract.js"],
       "forbid": {
-        "paths": ["src/analyzers/external/serena-transport.js", "src/analyzers/external/snapshot-provider.js", "src/lib/direct-coupling-producer.js", "src/lib/track-a-symbol-resolution.js"],
+        "paths": [
+          "src/analyzers/external/serena-transport.js",
+          "src/analyzers/external/snapshot-provider.js",
+          "src/lib/direct-coupling-producer.js",
+          "src/lib/track-a-symbol-resolution.js",
+          "src/lib/symbol-target-completeness-witness.js"
+        ],
         "prefixes": ["src/analyzers/dotnet/", "src/analyzers/typescript/"]
       }
     },
@@ -32,7 +38,21 @@
       "id": "producers-independent",
       "roots": ["src/analyzers/dotnet/dotnet-analyzer.js", "src/analyzers/typescript/typescript-analyzer.js", "src/analyzers/typescript/static-import-provider.js", "src/analyzers/external/snapshot-provider.js", "src/lib/track-a-symbol-resolution.js", "src/lib/symbol-target-completeness-witness.js", "src/lib/direct-coupling-producer.js"],
       "forbid": {
-        "paths": ["src/server.js", "src/lib/analyzer-service.js", "src/lib/symbol-index.js", "src/lib/project-structure.js", "src/lib/task-context.js", "src/lib/project-impact.js", "src/lib/project-impact-service.js", "src/lib/effective-task-scope-service.js", "src/lib/task-conflict-comparison.js", "src/lib/guarded-task-context.js", "src/lib/local-project-synthesis.js", "src/analyzers/external/serena-transport.js"],
+        "paths": [
+          "src/server.js",
+          "src/lib/analyzer-service.js",
+          "src/lib/symbol-index.js",
+          "src/lib/project-structure.js",
+          "src/lib/task-context.js",
+          "src/lib/project-impact.js",
+          "src/lib/project-impact-service.js",
+          "src/lib/effective-task-scope-service.js",
+          "src/lib/compare-observed-tasks.js",
+          "src/lib/task-conflict-comparison.js",
+          "src/lib/guarded-task-context.js",
+          "src/lib/local-project-synthesis.js",
+          "src/analyzers/external/serena-transport.js"
+        ],
         "prefixes": ["src/routes/", "src/adapters/", "src/intelligence/", "integrations/"]
       }
     },
