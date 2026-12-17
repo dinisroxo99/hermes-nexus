@@ -1,5 +1,7 @@
 import path from "node:path";
-import { normalizeContextSources, compareContextStrings as compare, contextDigest, isContextPathAllowed } from "./project-context-files.js";
+import {
+  normalizeContextSources, compareContextStrings as compare, contextDigest, isContextPathAllowed, contextPathRank
+} from "./project-context-files.js";
 import { matchWorkspaceScopes } from "./workspace-scope.js";
 import { boundedContextText as text, contextError } from "./task-context-policy.js";
 import { isAnalyzerSymbolLabel } from "../analyzers/common/analyzer-provider-contract.js";
@@ -94,7 +96,7 @@ function selectSymbols({ task, projectId }, graph, byPath, { explicit, lexical }
   return { symbols, references };
 }
 
-function selectFiles({ task, includeExcerpts }, files, symbols, { explicit, lexical }) {
+function selectFiles({ task, includeExcerpts, filePriority }, files, symbols, { explicit, lexical }) {
   const targets = new Set(files.filter((file) => explicit(file.path)).map((file) => file.path));
   for (const node of symbols) targets.add(node.path);
   if (!task.paths.length && !task.symbols.length) {
@@ -105,6 +107,9 @@ function selectFiles({ task, includeExcerpts }, files, symbols, { explicit, lexi
     path: file.path, byteSize: file.byteSize, ...excerpt(file, includeExcerpts),
     provenance: source(file, trust, explicit(file.path) ? "task_path" : "related_symbol_or_name")
   }));
+  if (filePriority) {
+    fileItems.sort((a, b) => contextPathRank(filePriority, a.path) - contextPathRank(filePriority, b.path));
+  }
   const testItems = files.filter((file) => isTestPath(file.path)
     && (targets.has(file.path) || [...targets].some((target) => stem(target) === stem(file.path))))
     .map((file) => ({ path: file.path, confidence: "heuristic",

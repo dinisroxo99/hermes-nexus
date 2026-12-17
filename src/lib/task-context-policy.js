@@ -1,6 +1,7 @@
 import { validateProjectId } from "./project-registry.js";
 import { matchWorkspaceScopes } from "./workspace-scope.js";
 import { compareContextStrings, isContextPathAllowed } from "./project-context-files.js";
+import { validateRelativeProjectPath } from "./project-roots.js";
 
 export const TASK_CONTEXT_ANALYSIS_VERSION = "task-context-v1";
 export const TASK_CONTEXT_LIMITS = Object.freeze({
@@ -91,7 +92,7 @@ function normalizeWorkflowStage(stage, invalid) {
   return result;
 }
 
-export function normalizeTaskContextRequest(input) {
+export function normalizeTaskContextRequest(input, { prioritizeExplicit = false } = {}) {
   const invalid = () => contextError("invalid_task_context_request", "Invalid bounded task context request.");
   const fields = (object, allowed) => {
     if (!record(object) || Object.keys(object).some((key) => !allowed.includes(key))) throw invalid();
@@ -107,6 +108,8 @@ export function normalizeTaskContextRequest(input) {
   let paths;
   try { paths = matchWorkspaceScopes([], input.task.paths ?? [], { maxTaskPaths: 32 }).paths; } catch { throw invalid(); }
   if (paths.some((p) => !isContextPathAllowed(p))) throw invalid();
+  const filePriority = prioritizeExplicit && paths.length
+    ? [...new Set(input.task.paths.map((p) => validateRelativeProjectPath(p).relativePath))] : null;
   const rawSymbols = input.task.symbols ?? [];
   if (!Array.isArray(rawSymbols) || rawSymbols.length > 8) throw invalid();
   const symbols = [...new Set(rawSymbols.map((s) => text(s, 128, true)))].sort();
@@ -137,6 +140,7 @@ export function normalizeTaskContextRequest(input) {
   const task = { id: text(input.task.id, 128) || null, title: text(input.task.title, 200, true),
     description: text(input.task.description, 2000), paths, symbols };
   return { projectId: input.projectId, task, ...(worktree ? { worktree } : {}), limits,
+    ...(filePriority ? { filePriority } : {}),
     includeExcerpts: input.includeExcerpts === true,
     ...(input.includeExecutionHints === true ? { includeExecutionHints: true } : {}),
     ...(workflowStage ? { workflowStage } : {}) };

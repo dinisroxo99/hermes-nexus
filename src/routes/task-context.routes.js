@@ -25,7 +25,9 @@ export function createTaskContextHandler(dependencies = {}) {
         discoveredProjectsFile: path.join(config.dataDir, "discovered-projects.json")
       };
       const analyzer = config.serenaPythonImage ? { serena: { image: config.serenaPythonImage } } : undefined;
-      const pack = build({ ...body, projectId: params.projectId }, { registry, ...(analyzer ? { analyzer } : {}) });
+      const pack = build({ ...body, projectId: params.projectId }, {
+        registry, prioritizeExplicit: true, ...(analyzer ? { analyzer } : {})
+      });
       sendOk(res, 200, pack, "Task context constructed.");
     } catch (error) {
       const code = error?.code;

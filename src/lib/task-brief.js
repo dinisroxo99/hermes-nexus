@@ -115,7 +115,7 @@ export function buildTaskBrief(projectId, raw, options = {}, producers = {}) {
   if (request.paths.some((p) => crossesNestedBoundary(p, selected.excluded))) throw briefError("task_brief_boundary_excluded");
 
   const pack = (producers.buildProjectTaskContext || buildProjectTaskContext)(
-    { projectId, task: raw.task, ...selected.forwarded, includeExcerpts: false }, options);
+    { projectId, task: raw.task, ...selected.forwarded, includeExcerpts: false }, { ...options, prioritizeExplicit: true });
   const impact = (producers.buildProjectImpact || buildProjectImpact)(projectId,
     { paths: request.paths, ...selected.forwarded, includeTests: request.includeTests }, options);
   const current = observe(projectId, request.worktree, options.registry);

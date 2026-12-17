@@ -10,6 +10,12 @@ const EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".cs", ".csproj", ".sl
 
 export const compareContextStrings = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 export const contextDigest = (value) => createHash("sha256").update(value).digest("hex");
+export const contextPathContains = (target, file) => target === "." || target === file || file.startsWith(`${target}/`);
+
+export function contextPathRank(targets, file) {
+  const index = targets.findIndex((target) => contextPathContains(target, file));
+  return index < 0 ? targets.length : index;
+}
 
 export function isContextPathAllowed(value) {
   if (typeof value !== "string" || value.length > 1024 || /[\u0000-\u001f\u007f]/.test(value) || /^[A-Za-z]:/.test(value)) return false;

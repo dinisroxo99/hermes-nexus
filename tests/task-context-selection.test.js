@@ -49,6 +49,32 @@ test("task selection is bounded, deterministic, project-local and provenance-lab
   assert.deepEqual(selectTaskContext(request, { sourceFiles: [...sources].reverse(), graph: { nodes: [...graph.nodes].reverse(), edges: [...graph.edges].reverse() }, icm }), first);
 });
 
+test("one explicit target keeps its slot ahead of sixteen consumers", async () => {
+  const { normalizeTaskContextRequest: normalize, selectTaskContext: select } = await api();
+  const target = "src/target.ts";
+  const consumers = Array.from({ length: 16 }, (_, i) => `src/consumer-${String(i).padStart(2, "0")}.ts`);
+  const sourceFiles = [target, ...consumers].map((path) => ({ path, text: "export {};" }));
+  const graph = {
+    nodes: [target, ...consumers].map((file, i) => ({ id: file, file, label: `Symbol${i}`, kind: "function" })),
+    edges: consumers.map((from) => ({ from, to: target, relation: "uses" }))
+  };
+  const request = normalize({ projectId: "PrJ_A", task: { title: "Inspect target", paths: [target] },
+    limits: { files: 16 } }, { prioritizeExplicit: true });
+  const { files } = select(request, { sourceFiles, graph });
+  assert.deepEqual(files.items.map(({ path }) => path), [target, ...consumers.slice(0, 15)]);
+  assert.equal(files.truncated, true);
+});
+
+test("file selection follows the first occurrence of each normalized requested path", async () => {
+  const { normalizeTaskContextRequest: normalize, selectTaskContext: select } = await api();
+  const task = { title: "Inspect files", paths: ["src\\z.ts", "src/a.ts", "src/z.ts"] };
+  const request = normalize({ projectId: "PrJ_A", task,
+    limits: { files: 1 } }, { prioritizeExplicit: true });
+  assert.deepEqual(request.task.paths, ["src/a.ts", "src/z.ts"]);
+  const sourceFiles = ["src/a.ts", "src/z.ts"].map((path) => ({ path, text: "export {};" }));
+  assert.deepEqual(select(request, { sourceFiles }).files.items.map(({ path }) => path), ["src/z.ts"]);
+});
+
 test("excerpts are opt-in, UTF-8 bounded and redact common secret assignments", async () => {
   const { normalizeTaskContextRequest: normalize, selectTaskContext: select } = await api();
   const sourceFiles = [{ path: "safe.ts", text: "const password = 'SECRET_SENTINEL';\n" + "é".repeat(1000) }];

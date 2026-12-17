@@ -120,6 +120,64 @@ test("per-section omissions mark the pack incomplete even when the byte budget f
   assert.equal(pack.observation.incomplete, true);
 });
 
+test("bounded context retains one requested file and fifteen of its sixteen consumers", async (t) => {
+  const build = await builder();
+  const f = taskContextFixture(t);
+  f.write("z-target.ts", "export function target() { return 1; }\n");
+  const consumers = Array.from({ length: 16 }, (_, i) => `a-consumer-${String(i).padStart(2, "0")}.ts`);
+  for (const [i, file] of consumers.entries()) {
+    f.write(file, `import { target } from './z-target'; export function consumer${i}() { return target(); }\n`);
+  }
+  const input = { ...f.request, task: { title: "Inspect target", paths: ["z-target.ts"] }, limits: { files: 16 } };
+  const pack = build(input, { ...f.options, prioritizeExplicit: true });
+  assert.deepEqual(pack.sections.files.items.map(({ path }) => path), ["z-target.ts", ...consumers.slice(0, 15)]);
+  assert.equal(pack.sections.files.truncated, true);
+  assert.equal(pack.observation.incomplete, true);
+});
+
+test("explicit targets survive byte reduction in request order and report remaining omissions", async (t) => {
+  const build = await builder();
+  const f = taskContextFixture(t);
+  const middle = Array.from({ length: 24 }, (_, i) => `notes/item-${i}.md`);
+  const paths = ["notes/z-first.md", ...middle, "notes/a-last.md"];
+  for (const file of paths) f.write(file, `${"á".repeat(245)}\n`);
+  const input = { ...f.request, task: { title: "Inspect notes", paths }, includeExcerpts: true,
+    limits: { files: 32, maxBytes: 16384 } };
+  const pack = build(input, { ...f.options, prioritizeExplicit: true });
+  const retained = pack.sections.files.items.map(({ path }) => path);
+  assert.deepEqual(retained, paths.slice(0, retained.length));
+  assert.ok(retained.length > 0 && retained.length < paths.length);
+  assert.ok(pack.sections.diagnostics.items.some(({ code, path }) =>
+    code === "explicit_path_pack_byte_limit" && path === "notes/a-last.md"));
+  assert.equal(pack.sections.files.truncated, true);
+  assert.equal(pack.observation.incomplete, true);
+  assert.ok(Buffer.byteLength(JSON.stringify(pack)) <= 16384);
+});
+
+test("explicit omissions distinguish the file section limit from unobserved sources", async (t) => {
+  const build = await builder();
+  const f = taskContextFixture(t);
+  const options = { ...f.options, prioritizeExplicit: true };
+  const input = { ...f.request, task: { title: "Inspect files", paths: ["src/one.ts", "src/missing.ts"] },
+    limits: { files: 0 } };
+  const pack = build(input, options);
+  assert.ok(pack.sections.diagnostics.items.some(({ code, path }) =>
+    code === "explicit_path_file_section_limit" && path === "src/one.ts"));
+  assert.ok(pack.sections.diagnostics.items.some(({ code, path }) =>
+    code === "explicit_path_not_observed" && path === "src/missing.ts"));
+  const hidden = build({ ...input, limits: { files: 0, diagnostics: 0 } }, options);
+  assert.deepEqual(hidden.sections.diagnostics.items, []);
+  assert.equal(hidden.sections.diagnostics.truncated, true);
+  assert.equal(hidden.observation.incomplete, true);
+});
+
+test("without explicit paths the opted-in context keeps the existing result", async (t) => {
+  const build = await builder();
+  const f = taskContextFixture(t);
+  const input = { ...f.request, task: { title: "Inspect One" } };
+  assert.deepEqual(build(input, { ...f.options, prioritizeExplicit: true }), build(input, f.options));
+});
+
 test("worktree context excludes registered boundaries in the actual selected checkout", async (t) => {
   const build = await builder(); const f = taskContextFixture(t);
   const linked = f.worktree();
