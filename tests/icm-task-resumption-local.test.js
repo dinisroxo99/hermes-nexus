@@ -1,10 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { realpathSync } from "node:fs";
 import { devNull } from "node:os";
 import { fileURLToPath } from "node:url";
 import { createLocalIcmTaskSource, resumeLocalTask } from "../src/projects/icm-task-source.js";
+import { resolveTaskResumption, taskPath } from "../src/icm/task-resumption.js";
 
 const ROOT = realpathSync(fileURLToPath(new URL("../", import.meta.url)));
 const POSITIVE = "b299cc822d4b2a000381fd3ec67e1e429c1bf541";
@@ -19,6 +21,56 @@ const git = (args) => execFileSync("git", ["--no-optional-locks", ...args], {
     GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: devNull, GIT_TERMINAL_PROMPT: "0", GIT_ALLOW_PROTOCOL: "", GIT_NO_LAZY_FETCH: "1" }
 }).toString().trim();
 const repository = () => realpathSync(git(["rev-parse", "--path-format=absolute", "--git-common-dir"]));
+
+const PARENT = "TASK-1", CHILD = "TASK-2", SUMMARY = "docs/summary.md", ALTERNATE = "docs/alternate/CONTEXT.md";
+
+function documentaryFixture(required = true, childContract = PLAN) {
+  const task = (taskId, contract, input, fields) => {
+    const meta = { schema: "nexus-icm-task/v1", taskId, stage: { id: "plano", contract }, state: "orientacao_aprovada",
+      inputs: { pedido: `${input}#summary`, diagnostico: `${input}#summary` }, dependencies: [], ...fields };
+    return { coverage: "unique", ...observe(taskPath(taskId), `\`\`\`json\n${JSON.stringify(meta)}\n\`\`\`\n## Summary\n`) };
+  };
+  function observe(path, text) {
+    const bytes = Buffer.from(text), oid = createHash("sha256").update(bytes).digest("hex");
+    return { bytes, status: "verified", source: { path, kind: "local", oid } };
+  }
+  const header = "---\nstage: plano\nrequiredInputs: [diagnostico, pedido]\n---\n";
+  const fallback = "Se não existir execução local, usar o pedido e o diagnóstico referidos pela ficha canónica "
+    + "e assinalar a ausência dos artefactos locais.";
+  const declaredApproval = { decision: "aprovada", scope: "orientacao_arquitetural", source: `${DESIGN}#approval` };
+  const documents = new Map([[PLAN, observe(PLAN, header + fallback)], [ALTERNATE, observe(ALTERNATE, header)],
+    [SUMMARY, observe(SUMMARY, "## Summary\n")], [DESIGN, observe(DESIGN, "## Approval\n")]]);
+  const tasks = new Map([[PARENT, task(PARENT, PLAN, taskPath(PARENT), {
+    dependencies: [{ taskId: CHILD, required, condition: { stage: "plano" } }] })],
+  [CHILD, task(CHILD, childContract, SUMMARY, { approval: declaredApproval })]]);
+  const observations = { access: "verified", base: { repository: "repo", worktree: "wt", revision: "rev", policy: "v1",
+    kind: "local" }, tasks, documents };
+  return { tasks, documents, result: (taskId = PARENT) => resolveTaskResumption({ taskId }, observations) };
+}
+
+for (const [label, path, required] of [["approval", DESIGN, true], ["optional approval", DESIGN, false],
+  ["task", taskPath(CHILD), true], ["contract", PLAN, true], ["canonical input", SUMMARY, true]]) {
+  test(`documentary ${label} cannot support a decision without its origin`, () => {
+    const f = documentaryFixture(required), before = f.result();
+    assert.deepEqual([before.readiness, before.dependencies[0].status], ["ready_for_review", "verified"]);
+    delete (f.documents.get(path) ?? f.tasks.get(CHILD)).source.kind;
+    const result = f.result(), child = f.result(CHILD);
+    assert.equal(result.readiness, required ? "indeterminate" : "ready_for_review");
+    assert.equal(result.dependencies[0].status, path === SUMMARY ? "verified" : "unknown");
+    assert.ok(!result.base.provenance.some((entry) => entry.path === path));
+    if (path === SUMMARY) assert.ok(child.inputs.every(({ status }) => status === "unknown"));
+    else assert.deepEqual([child.approval, child.evidence], [null, null]);
+  });
+}
+
+test("an input with no admissible documentary role adds no provenance requirement to the Plan condition", () => {
+  const f = documentaryFixture(true, ALTERNATE), before = f.result();
+  delete f.documents.get(SUMMARY).source.kind;
+  assert.deepEqual(f.result(), before);
+  assert.equal(before.dependencies[0].status, "verified");
+  assert.equal(before.reason, "input_unverified");
+});
+
 function grant(revision = POSITIVE) {
   return { root: ROOT, worktree: ROOT, repository: repository(), revision, keyMode: "literal-git",
     paths: ["coordenacao/tarefas/", PLAN, DESIGN], capabilities: ["lookup-task", "read-document"] };
@@ -42,7 +94,8 @@ function controlled(initial = grant(), transform = ({ run }) => run()) {
 test("same HEAD, two explicit historical grants, no checkout or changes to the index", async () => {
   const before = [git(["rev-parse", "HEAD"]), git(["status", "--porcelain=v1"])];
   const positiveGrant = grant(), negativeGrant = grant(NEGATIVE);
-  const positive = await resumeLocalTask(ID, createLocalIcmTaskSource(() => positiveGrant));
+  const use = controlled(positiveGrant);
+  const positive = await resumeLocalTask(ID, use.source);
   const negative = await resumeLocalTask(ID, createLocalIcmTaskSource(() => negativeGrant));
   assert.equal(positive.resolution, "resolved");
   assert.equal(positive.readiness, "ready_for_review");
@@ -53,6 +106,18 @@ test("same HEAD, two explicit historical grants, no checkout or changes to the i
   assert.equal(positive.icm.level, 2);
   assert.equal(positive.icm.capabilities.key.status, "verified");
   assert.deepEqual(positive.base.contents.map(({ path }) => path), [TASK, DESIGN, PLAN]);
+  const blobs = Object.fromEntries(positive.base.contents.map(({ path, oid }) => [path, oid]));
+  const provenance = positive.base.provenance.map(({ path, kind, oid, anchor, usedBy }) =>
+    [path, kind, oid, anchor, usedBy.map(({ taskId, role, input }) => [taskId, role, input])]);
+  assert.deepEqual(provenance, [
+    [TASK, "git", TASK_OID, undefined, [[ID, "task", undefined]]],
+    [TASK, "git", TASK_OID, "diagnóstico-m1", [[ID, "input", "diagnostico"]]],
+    [TASK, "git", TASK_OID, "pedido-original", [[ID, "input", "pedido"]]],
+    [DESIGN, "git", blobs[DESIGN], "approved-direction--nex-arch-01", [[ID, "approval", undefined]]],
+    [PLAN, "git", blobs[PLAN], undefined, [[ID, "contract", undefined]]]
+  ]);
+  const reads = use.calls.filter(([cmd, type]) => cmd === "cat-file" && type === "blob").map((args) => args.at(-1));
+  assert.deepEqual(reads, [TASK, PLAN, DESIGN, TASK, PLAN, DESIGN].map((path) => blobs[path]));
   assert.equal(positive.source.oid, TASK_OID);
   assert.deepEqual(positive.inputs.map(({ status }) => status), ["verified", "verified"]);
   assert.equal(positive.evidence.type, "documentary");
@@ -61,6 +126,7 @@ test("same HEAD, two explicit historical grants, no checkout or changes to the i
   assert.deepEqual(positive.next, { taskId: "NEX-ARCH-02" });
   assert.equal(negative.reason, "source_unavailable");
   assert.equal(negative.base.revision, NEGATIVE);
+  assert.deepEqual(negative.base.provenance, []);
   assert.equal(negative.icm, undefined);
   assert.deepEqual([git(["rev-parse", "HEAD"]), git(["status", "--porcelain=v1"])], before);
 });

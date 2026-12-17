@@ -1,6 +1,7 @@
 import {
   checkTaskAnchor, DOCUMENT_BYTES, readTaskDeclaration, readTaskStage, selectTaskReceipt, STAGES, taskReference, validTaskId
 } from "./task-declarations.js";
+import { collectTaskProvenance, directKind, finaliseTaskProvenance } from "./task-provenance.js";
 
 export const ICM_TASK_LIMITS = Object.freeze({ documentBytes: DOCUMENT_BYTES, totalBytes: 512 * 1024,
   documents: 32, references: 32, depth: 8 });
@@ -44,7 +45,7 @@ function accessRefusal(observations) {
   return null;
 }
 
-function collect(limits) {
+function collect(limits, base) {
   let bytes = 0, references = 0, conflict = false;
   const documents = new Map(), keys = new Map(), diagnostics = new Map(), optional = [];
   const deniedPaths = new Set();
@@ -62,7 +63,8 @@ function collect(limits) {
       if (value.source.path !== path) value = unobserved;
       else if (cached?.source) {
         // A document read supplies bytes, not proof of the catalogue's key coverage.
-        conflict = cached.source.oid !== value.source.oid || cached.bytes?.byteLength !== value.bytes?.byteLength;
+        conflict = cached.source.oid !== value.source.oid || cached.bytes?.byteLength !== value.bytes?.byteLength
+          || directKind(cached.source, base) !== directKind(value.source, base);
         value = conflict ? unobserved : { ...value, bytes: cached.bytes };
       } else if (value.bytes?.byteLength > maxBytes) value = limit;
       else bytes += value.bytes?.byteLength ?? 0;
@@ -126,7 +128,8 @@ function *inputsFor(ctx, task, contract, { depth, required }) {
 }
 
 function *taskEvidence(ctx, task, stage, { depth, required }) {
-  const receiptObservation = task.executionId ? ctx.receipts?.get(`${task.taskId}:${task.executionId}`) : null;
+  const run = `${task.taskId}:${task.executionId}`;
+  const receiptObservation = task.executionId ? ctx.receipts?.get(run) : null;
   const receipt = selectTaskReceipt(receiptObservation, task, ctx.base, { contract: stage.source, inputs: stage.inputs });
   const bad = { unknown: "evidence_unverified", stale: "evidence_stale", ambiguous: "evidence_ambiguous", invalid: "evidence_unverified" };
   const fallback = stage.fallback.length > 0 && (receipt.status === "missing"
@@ -149,12 +152,13 @@ function *taskEvidence(ctx, task, stage, { depth, required }) {
     }
   }
   const stages = receipt.stages ?? (approval && !unresolved && task.stage.id === "plano" ? ["plano"] : []);
-  return { approval, fallback, stages, evidence: receipt.value ?? (approval
-    ? { type: "documentary", stage: task.stage.id, source: approval.source, gaps: ["technical_receipt_unobserved"] } : null) };
+  const proof = receipt.chain ? ctx.provenance.track(run, receipt.chain) : null;
+  return { approval, fallback, stages, proof, evidence: approval
+    ? { type: "documentary", stage: task.stage.id, source: approval.source, gaps: ["technical_receipt_unobserved"] } : null };
 }
 
 function *dependencyFor(ctx, dependency, active, required) {
-  const { taskId, condition } = dependency;
+  const { taskId } = dependency;
   const reference = taskPath(taskId);
   const entry = { ...dependency, reference, status: "unknown", source: null };
   if (active.includes(taskId)) {
@@ -162,17 +166,26 @@ function *dependencyFor(ctx, dependency, active, required) {
     return { ...entry, status: "invalid" };
   }
   const child = yield* visit(ctx, taskId, active, required);
+  ctx.finalise.push(() => applyDependency(ctx, entry, child, required));
+  return entry;
+}
+
+function applyDependency(ctx, entry, child, required) {
+  const { taskId, condition, reference } = entry;
   let code;
   if (child.issue === "task_not_found") code = "dependency_missing";
   else if (child.issue) code = fatalObservationReasons.includes(child.issue) ? child.issue : "dependency_unverified";
-  else if (child.dependencies.some((item) => item?.status === "invalid")) return { ...entry, status: "invalid", source: child.source };
+  else if (child.dependencies.some((item) => item?.required && item.status === "invalid")) {
+    return Object.assign(entry, { status: "invalid", source: child.source });
+  }
+  else if (ctx.provenance.issue(child.source) || ctx.provenance.issue(child.contract)) code = "dependency_unverified";
   else if (STAGES.indexOf(child.declared.stage) < STAGES.indexOf(condition.stage)) code = "dependency_incomplete";
   else if (!child.stages.includes(condition.stage)) code = "dependency_unverified";
-  if (!code) return { ...entry, status: "verified", source: child.source };
+  if (!code) return Object.assign(entry, { status: "verified", source: child.source });
   const blocked = code === "dependency_incomplete" || code === "dependency_missing";
   const admitted = code === "reference_denied" ? null : reference;
   ctx.note(code, admitted ?? taskId, required, { effect: blocked ? "blocked" : "indeterminate", withheld: taskId });
-  return { ...entry, reference: admitted, status: blocked ? "missing" : "unknown", source: child.source ?? null };
+  Object.assign(entry, { reference: admitted, status: blocked ? "missing" : "unknown", source: child.source ?? null });
 }
 
 function *visit(ctx, id, active, required) {
@@ -180,31 +193,24 @@ function *visit(ctx, id, active, required) {
   const observed = yield* ctx.read(path, depth, "task", id);
   const issue = taskIssue(observed);
   if (issue) return { issue };
+  ctx.finalise.push(() => ctx.provenance.use({ path }, { taskId: id, role: "task" }));
   const task = readTaskDeclaration(observed.bytes, id);
   if (task.status !== "verified") return { issue: task.reason, source: observed.source };
   const declared = task.value;
   const stage = yield* readReference(ctx, declared.stage.contract, depth + 1);
   if (stage.status !== "verified") return { issue: stage.reason ?? "source_unavailable", source: observed.source };
+  ctx.finalise.push(() => {
+    if (!ctx.provenance.issue(observed.source)) {
+      ctx.provenance.use(stage.source, { taskId: id, role: "contract", stage: declared.stage.id });
+    }
+  });
   const contract = readTaskStage(stage.bytes, declared.stage.id, stage.source.path);
   if (contract.status !== "verified") return { issue: contract.reason, source: observed.source };
   const nextActive = [...active, id];
   const scope = { depth: depth + 1, required };
   const inputs = yield* inputsFor(ctx, declared, contract.value, scope);
   const stageEvidence = { source: stage.source, inputs, fallback: contract.value.fallback };
-  const evidence = yield* taskEvidence(ctx, declared, stageEvidence, scope);
-  const technical = evidence.evidence?.type === "technical";
-  const currentBinding = technical && evidence.stages.includes(declared.stage.id);
-  if (!evidence.fallback && !currentBinding) {
-    for (const item of inputs) {
-      if (item.status !== "verified") continue;
-      item.status = "unknown";
-      item.source = null;
-      // Earlier technical evidence does not establish the current input role, even in Plan.
-      if (technical || !contract.value.fallback.includes(item.name)) {
-        ctx.note("input_unverified", item.reference, required, { withheld: item.name });
-      }
-    }
-  }
+  const { proof, fallback, ...evidence } = yield* taskEvidence(ctx, declared, stageEvidence, scope);
   const dependencies = [];
   for (const dependency of [...declared.dependencies].sort((a, b) => ordinal(a.taskId, b.taskId))) {
     const index = dependencies.length;
@@ -212,9 +218,12 @@ function *visit(ctx, id, active, required) {
     if (dependency.required) dependencies[index] = yield* dependencyFor(ctx, dependency, nextActive, required);
     else ctx.optional.push(function *() { dependencies[index] = yield* dependencyFor(ctx, dependency, nextActive, false); });
   }
-  return { source: observed.source, contract: stage.source, declared: { stage: declared.stage.id, state: declared.state },
-    inputs, dependencies, evidence: evidence.evidence, approval: evidence.approval, stages: evidence.stages,
+  const node = { source: observed.source, contract: stage.source,
+    declared: { stage: declared.stage.id, state: declared.state },
+    inputs, dependencies, ...evidence,
     next: declared.nextTaskId ? { taskId: declared.nextTaskId } : null };
+  ctx.finalise.push(() => finaliseTaskProvenance(ctx, node, { proof, fallback, stageEvidence, declared }, required));
+  return node;
 }
 
 function sortedDiagnostics(values) {
@@ -233,13 +242,21 @@ export function *observeTaskResumption(input, observations, policy) {
   const denied = accessRefusal(observations);
   if (denied) return denied;
   if (!validTaskId(input?.taskId)) return refusal("invalid_id", "blocked");
-  const ctx = { ...collect(limitsFor(policy)), base: observations.base, receipts: observations.receipts };
+  const { base: observedBase, receipts, receiptProvenance } = observations;
+  const ctx = { ...collect(limitsFor(policy), observedBase), base: observedBase, receipts, finalise: [] };
+  ctx.provenance = collectTaskProvenance({ ...ctx, observed: receiptProvenance });
   const task = yield* visit(ctx, input.taskId, [], true);
   for (const follow of ctx.optional) yield* follow();
+  const lateRefusal = accessRefusal(observations);
+  if (lateRefusal) return lateRefusal;
   if (ctx.hasSourceConflict()) return refusal("base_changed");
-  const contents = [...ctx.documents].filter(([, doc]) => doc.status === "verified" && doc.source?.oid)
+  // Required decisions are committed only after optional reads can no longer disclose a denied path.
+  ctx.provenance.settle();
+  for (const finalise of ctx.finalise) finalise();
+  const contents = [...ctx.documents].filter(([path, doc]) =>
+    ctx.visibleReference(path) && doc.status === "verified" && doc.source?.oid)
     .sort(([a], [b]) => ordinal(a, b)).map(([path, doc]) => ({ path, oid: doc.source.oid }));
-  const base = { ...ctx.base, contents };
+  const base = { ...ctx.base, contents, provenance: ctx.provenance.project() };
   if (task.issue) return projectIssue(task.issue, base, task.source);
   const diagnostics = sortedDiagnostics([...ctx.diagnostics.values()].map(({ withheld, ...item }) =>
     ({ ...item, reference: ctx.visibleReference(item.reference, withheld) })));
@@ -248,12 +265,16 @@ export function *observeTaskResumption(input, observations, policy) {
   const primary = fatal ?? diagnostics.find((item) => item.required);
   const readiness = diagnostics.some((item) => item.required && item.effect === "indeterminate") ? "indeterminate"
     : primary ? "blocked" : "ready_for_review";
-  for (const item of [...task.inputs, ...task.dependencies]) item.reference = ctx.visibleReference(item.reference);
+  for (const item of [...task.inputs, ...task.dependencies]) {
+    item.reference = ctx.visibleReference(item.reference);
+    if (item.source && !ctx.visibleReference(item.source.path)) item.source = null;
+  }
   const { contract, stages, ...projection } = task;
+  const key = !ctx.provenance.issue(task.source) ? { status: "verified", source: task.source, base } : undefined;
+  const contracts = key && !ctx.provenance.issue(contract) ? { status: "verified", source: contract, base } : undefined;
   return { resolution: fatal ? projectIssue(primary.code).resolution : "resolved", reason: primary?.code ?? null,
     readiness, base, ...projection, diagnostics: diagnostics.map(({ severity, effect, ...item }) => item),
-    icm: classifyIcmSupport({ contracts: { status: "verified", source: contract, base },
-      key: { status: "verified", source: task.source, base } }) };
+    icm: classifyIcmSupport({ contracts, key }) };
 }
 
 export function resolveTaskResumption(input, observations, policy) {

@@ -153,11 +153,12 @@ const ordinal = (left, right) => left < right ? -1 : left > right ? 1 : 0;
 const receiptId = (id) => typeof id === "string" && /^[a-zA-Z0-9][a-zA-Z0-9-]{0,63}$/.test(id);
 
 function boundReceipt(receipt, binding) {
-  if (!binding || !sameOrigin(receipt.contract, binding.contract) || !Array.isArray(receipt.inputs)
+  if (!sameOrigin(receipt.contract, binding?.contract) || !Array.isArray(binding?.inputs) || !Array.isArray(receipt.inputs)
       || receipt.inputs.length !== binding.inputs.length || receipt.inputs.length > 16
       || !receipt.inputs.every((item) => item && typeof item.name === "string")) return false;
   const inputs = [...receipt.inputs].sort((a, b) => ordinal(a.name, b.name));
-  return inputs.every((entry, i) => entry.name === binding.inputs[i].name && sameOrigin(entry.source, binding.inputs[i].source));
+  return inputs.every((entry, i) => entry.name === binding.inputs[i]?.name
+    && sameOrigin(entry.source, binding.inputs[i]?.source));
 }
 
 function receiptHead(applicable) {
@@ -176,17 +177,16 @@ function receiptHead(applicable) {
     }
   }
   const latest = [...applicable.values()].filter(({ receipt, rank }) => rank === highest && !superseded.has(receipt.id));
-  return latest.length === 1 ? latest[0].receipt : null;
+  return latest.length === 1 ? latest[0] : null;
 }
 
-function chainStages(latest, applicable) {
-  const stages = new Set([latest.stage]);
-  for (let id = latest.previous; id !== null;) {
-    const { receipt } = applicable.get(id);
-    stages.add(receipt.stage);
-    id = receipt.previous;
+function receiptChain(head, applicable) {
+  const chain = [];
+  for (let node = head; node;) {
+    chain.push(node);
+    node = applicable.get(node.receipt.previous);
   }
-  return STAGES.filter((stage) => stages.has(stage));
+  return chain;
 }
 
 // Operates on observations in scope, not on a receipt's claim that its prerequisites were verified.
@@ -215,16 +215,18 @@ export function selectTaskReceipt(observed, declared, base, current) {
       continue;
     }
     if (rank > stage) continue;
-    if (!boundReceipt(receipt, rank === stage ? current : observed.bindings?.get(receipt.stage))) {
+    const binding = rank === stage ? current : observed.bindings?.get(receipt.stage);
+    if (!boundReceipt(receipt, binding)) {
       unknown = true;
       continue;
     }
-    applicable.set(receipt.id, { receipt, rank });
+    applicable.set(receipt.id, { receipt, rank, priorBinding: rank === stage ? null : binding });
   }
   if (unknown || ambiguous) return { status: unknown ? "unknown" : "ambiguous" };
   if (!applicable.size) return { status: stale ? "stale" : "missing" };
-  const latest = receiptHead(applicable);
-  if (!latest) return { status: "ambiguous" };
-  return { status: "verified", stages: chainStages(latest, applicable),
-    value: { type: "technical", stage: latest.stage, source: latest.source, gaps: [] } };
+  const head = receiptHead(applicable);
+  if (!head) return { status: "ambiguous" };
+  const chain = receiptChain(head, applicable);
+  const stages = STAGES.filter((stage) => chain.some(({ receipt }) => receipt.stage === stage));
+  return { status: "verified", chain, stages };
 }
