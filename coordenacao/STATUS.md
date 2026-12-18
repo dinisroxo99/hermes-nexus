@@ -2,26 +2,46 @@
 
 ## Ponto de retoma
 
-**NEX-DOCS-01 encerrada e aceite pelo operador.** Base `main@8489105`.
-Aceites os blocos A (utilização e integração), B (contratos e arquitetura),
-C (estado e navegação) e D (coordenação). A revisão documental abrangeu 20
-ficheiros, as referências internas e a correspondência das 24 rotas HTTP com a
-[referência do serviço](../docs/SERVICE_REFERENCE.md). Ver [índice documental](../docs/README.md).
-Publicação Git autorizada. A aceitação não inclui testes da aplicação,
-verificação de instalações ou entrada em produção.
+**Última etapa: NEX-STAB-05, M4 documental.** Base técnica
+`098e3c6efc4b009c3a1ff2ac4d1a3ccf661280d9`. A última promoção local aceite foi
+`098e3c6` (NEX-STAB-04). O [roadmap de estabilização](../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06)
+reúne a evidência aceite de NEX-STAB-01 a 05 e da reserva de testes. A
+[decisão sobre `workflowStage`](../docs/hermes-tool-integration.md#icm-stage-context-over-http)
+mantém a capacidade em HTTP, sem alteração de runtime.
 
-**NEX-STAB-02 encerrada e aceite em `main@92ce1bc`:** [encerramento no âmbito funcional M2](tarefas/NEX-STAB-02.md#encerramento-no-âmbito-funcional-m2). Os commits `4a4e5c0` e `92ce1bc` correspondem ao delta validado. Reutilizados os 94 testes dirigidos, `npm run check` e a revisão independente favorável. **GO técnico para publicação Git no âmbito aceite**, sem autorização de push, CI remota, instalação ou rollout.
+- **Próximo passo arquitetural: NEX-ARCH-06a — inventário, não iniciado.**
+  A [passagem da NEX-ARCH-05](tarefas/NEX-ARCH-05.md#passagem-de-trabalho-para-a-nex-arch-06)
+  e a [sequência modular](../docs/project-intelligence/modular-migration.md#tarefas-e-dependências)
+  fixam a ordem: delimitar projetos, revisões, fontes e cobertura autorizados;
+  inventário antes de fechar o contrato (06b), contrato revisto antes da
+  migração (06c). Falta autorização explícita para iniciar 06a e âmbito
+  específico antes de recolher evidência em projetos reais.
+- **Compromisso de entrega independente: prova num segundo projeto real, pendente.**
+  Seguir os [critérios de entrega existentes](../docs/development/hermes-development.md#release-criteria)
+  e o [plano ativo](../.hermes/plans/2026-09-17_002050-project-intelligence-service-active.md#existing-delivery-track).
+  Falta nomear e autorizar o projeto, a revisão, a tarefa e os atos necessários
+  à prova completa, da atribuição ao patch sob controlo de âmbito e à validação
+  independente, incluindo os controlos negativos e a recuperação previstos.
+  O checkpoint de 16 de dezembro de 2026 em d3-array e as observações Context
+  → Impact da promoção não substituem a prova. Nem a prova inicia 06a, nem 06a
+  a satisfaz.
 
-**Sucessores não iniciados:** [NEX-STAB-03 a 05](../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06) mantêm-se como propostas antes da expansão funcional da NEX-ARCH-06. No modelo local e pessoal com fornecedores internos de confiança, priorizar correção, simplicidade, manutenção e casos reais. A [passagem da 06](tarefas/NEX-ARCH-05.md#passagem-de-trabalho-para-a-nex-arch-06) mantém-se como referência histórica; o inventário 06a continua sem autorização, e a recolha em projetos reais exige âmbito próprio.
-
-**Bloqueio de entrega, em paralelo:** o [plano ativo](../.hermes/plans/2026-09-17_002050-project-intelligence-service-active.md) mantém a [prova num segundo projeto e restantes critérios de entrega](../docs/development/hermes-development.md#release-criteria). O checkpoint de 16 de dezembro de 2026 em d3-array não substitui essa prova nem uma decisão de lançamento.
-
-**Ao retomar:** confirmar checkout e revisão, seguir a ficha e verificar se existe evidência posterior. Separar observações do código, instalação e testes executados. Esta página é um índice manual; não é telemetria nem aprovação para continuar.
+**Ao retomar:** confirmar checkout e revisão; seguir os documentos versionados
+acima e verificar se existe evidência posterior. Não é preciso recuperar uma
+sessão ou um recibo temporário para localizar as decisões e as pendências.
+Separar código, instalação e verificações executadas. Esta página não é
+telemetria nem autorização para continuar.
 
 ## Decisões anteriores
 
 As decisões abaixo aplicam-se às revisões indicadas. As recusas intermédias
 não substituem o encerramento posterior da mesma tarefa.
+
+**NEX-DOCS-01 encerrada e aceite pelo operador** em `main@8489105`: quatro blocos
+documentais, 20 ficheiros e correspondência das 24 rotas com a
+[referência do serviço](../docs/SERVICE_REFERENCE.md). Ver o [índice documental](../docs/README.md).
+A autorização de publicação desse corte não incluiu testes, instalações ou
+entrada em produção.
 
 **Arquitetura:** [NEX-ARCH-01](tarefas/NEX-ARCH-01.md) · diagnóstico M1 e proposta M2 consolidados em M4 a partir de `ea5fb2d`. A aprovação da orientação não autorizou por si só a implementação dos cortes seguintes.
 

@@ -30,13 +30,47 @@ reopen NEX-ARCH-04/05, authorize a successor or establish production readiness.
 | --- | --- | --- |
 | [NEX-STAB-01](../../coordenacao/tarefas/NEX-STAB-01.md#encerramento-no-âmbito-localgit) | ICM artifact readiness, mandatory refusals/limits, evidence provenance, identifiable module loads and architecture policy. | Closed at `2fb1616` for the current local/Git scope. In-memory receipt limitation deferred; structural candidate archived. Scoped Git publication GO, not published by this decision. |
 | [NEX-STAB-02 — prioridade dos caminhos explícitos](../../coordenacao/tarefas/NEX-STAB-02.md) | Prefer [eligible explicit paths](04_ICM_AND_CONTEXT_PACK.md#explicit-path-priority) during collection, selection and byte trimming; report observed omissions. | Closed and accepted for the M2 functional scope at `92ce1bc`. Both commits match the validated delta; 94 focused tests and independent review reused. Scoped technical GO for Git publication, not a push or rollout. |
-| NEX-STAB-03 — comunicação de incompletude | Compare the full result and the final Hermes summary from the same authorized invocation. M6 confirmed that the API and plugin preserve the indicators; loss in the summary is unproven. Fix only the layer shown to drop them. | Future proposal, not started. |
-| NEX-STAB-04 — precisão da análise de impacto | Separate built-in import provenance from homonymous local declarations. Preserve the local-import control while removing the false test association observed for `node:util`, `format.js` and `format.d.ts`. | Future proposal, not started. |
-| NEX-STAB-05 — paridade `workflowStage` | The [base plugin](../hermes-tool-integration.md#tool-availability) does not expose the HTTP field. Decide whether to retain that boundary or add parity. If parity is approved, preserve identity checks and rejection of invalid input. The divergence predates the M6 interval. | Future proposal, not started; contract decision required. |
+| NEX-STAB-03 — comunicação de incompletude | M6 confirmed that the API and plugin preserve the indicators. Compare the full result and final Hermes summary from the same invocation; fix only the layer shown to drop evidence. | Historical diagnosis accepted for the single `architect` turn on 17 December 2026 (`d3-array@94d4541`). The summary conveyed partial analysis, file truncation and the absence of diagnostics in the returned pack (`diagnostics: 0` was requested). No defect demonstrated in that turn; no code change. This does not establish summary behavior in `nexus` or on a later release. |
+| [Bounded test source reserve](#bounded-test-source-reserve) | Reserve part of the existing source budget for eligible tests after explicit paths. | Accepted and promoted locally in `870c328`. |
+| [NEX-STAB-04 — precisão da análise de impacto](#nex-stab-04-impact-precision) | Prevent false local dependency edges from explicit static `node:` imports and preserve legitimate local links. | Corrected and accepted; locally promoted in `098e3c6`. |
+| NEX-STAB-05 — `workflowStage` | [Alternative A approved](../hermes-tool-integration.md#icm-stage-context-over-http): keep stage selection and checks in HTTP; do not extend the base Hermes tool. | Documentary decision on `098e3c6`; no runtime change. |
 
-NEX-ARCH-06 remains unstarted. It and any evidence collection on real projects
-require separate authorization. The remote CI Lite and second-project release
-checks remain separate from this stabilization queue.
+### Bounded test source reserve
+
+On 18 December 2026, the operator accepted the local promotion of `870c328`.
+For the Nexus target observed, Impact retained the 29 previous files and their
+distances and added one test with a structural witness at distance two. The 23
+direct production consumers and the observed Context document sections survived;
+the d3-array control stayed stable. The reserve does not raise source limits and
+can displace non-explicit sources under pressure. The accepted observation
+remained partial. Optional tests for odd-slot rounding and cumulative byte
+exhaustion by individually eligible tests remain deferred.
+
+### NEX-STAB-04: Impact precision
+
+On 18 December 2026, the operator accepted the local promotion of `098e3c6` over
+`870c328`. The behavioral RED, unchanged assertions in GREEN, focused
+TypeScript/Context/Impact regressions and independent SPEC/QUALITY review were
+accepted. The isolated fixture showed false `node:util` associations disappear
+from structural edges, affected files, Impact candidates and Context tests. The
+mixed and relative controls retained their legitimate `format.d.ts` edges and
+distance-one witnesses. The production logic change is limited to the explicit
+static `node:` guard; traversal, candidate classification and budgets were not
+changed.
+
+After the local switch, the installed handlers passed the same scoped Context
+→ Impact check: the Nexus target retained 30 affected files, 23 direct
+production consumers and a structural test candidate at distance two; d3-array
+retained 65 affected files, 16 ordered candidates and the reference snapshot.
+Both observations remained partial. The rollback to `870c328` was rehearsed in
+isolation, not used in the real switch. Unprefixed imports and dynamic `import()`
+remain out of scope. An explicit `paths` mapping for `node:util` is a deferred
+coverage improvement, not a blocking defect.
+
+Local promotion is not remote Git publication, remote CI or exhaustive
+coverage. [The resumption point](../../coordenacao/STATUS.md#ponto-de-retoma)
+separates the next architectural step (NEX-ARCH-06a, not started) from the
+remaining second-project delivery proof.
 
 ## Current roadmap terminology
 

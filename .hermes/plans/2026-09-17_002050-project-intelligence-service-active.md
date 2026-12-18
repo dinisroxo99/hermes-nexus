@@ -20,10 +20,13 @@ boundaries. Defer secondary optimizations until the release checks pass.
 
 The [installed development checkpoint](../../docs/development/hermes-development.md#installed-development-checkpoint-2026-12-16)
 records six verified profiles, a native Kanban tester session, a guarded
-patch and independent acceptance on d3-array. Verify the whole
-assignment-to-patch flow on a second real project without changing
-profile settings. Record which handoffs require operator action. Include
-stale identity, competing intent and out-of-scope checks. Keep deployment
+patch and independent acceptance on d3-array. The full proof on a second real
+project remains pending and is independent of NEX-ARCH-06a. It needs a named,
+authorized project, revision, task and operational scope. Verify the whole
+assignment-to-patch flow without changing profile settings. Record which
+handoffs require operator action. Include stale identity, competing intent,
+out-of-scope checks and the recovery checks in the release criteria. The local
+stabilization promotions do not substitute for this proof. Keep deployment
 and unattended runtime enforcement separate from these development proofs.
 
 ### Architecture evolution — NEX-ARCH-01 / NEX-ARCH-02
@@ -53,15 +56,16 @@ push, remote CI, rollout, or production use.
 distinguishes collection order from delivery and documents bounded omissions.
 The two commits match the validated delta; the 94 focused tests, `npm run check`,
 and independent review were reused.
-The scoped Git publication GO is not authorization to push or deploy. The
-[stabilization queue](../../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06)
-keeps NEX-STAB-03 to 05 as unstarted proposals. Stabilization precedes functional
-expansion in NEX-ARCH-06 and does not reopen acceptance of 04/05.
+The scoped Git publication GO is not authorization to push or deploy. See the
+[accepted stabilization record](../../docs/project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06)
+for the subsequent diagnosis, local promotions and NEX-STAB-05 documentary
+decision. None of these reopens the NEX-ARCH-04/05 acceptances.
 The [NEX-ARCH-06 handoff](../../coordenacao/tarefas/NEX-ARCH-05.md#passagem-de-trabalho-para-a-nex-arch-06)
-is prepared but not started. A new authorization is needed to begin 06a;
-collecting evidence on real projects requires explicit project scope. Use the
-inventory before reviewing the provider contract or migrating providers. Follow
-the [coordination status](../../coordenacao/STATUS.md) for separate gates.
+is prepared but not started. The next architectural step is 06a (inventory).
+Starting it requires new authorization; collecting evidence on real projects
+requires explicit project scope. Use the inventory before reviewing the
+provider contract or migrating providers. Follow the
+[coordination status](../../coordenacao/STATUS.md) for separate gates.
 The [modular migration and task sequence](../../docs/project-intelligence/modular-migration.md)
 do not renumber the historical steps below. Concrete mechanisms, code, tests,
 installation, measurements and external-project access remain separately gated.

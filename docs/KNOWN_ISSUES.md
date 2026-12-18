@@ -12,8 +12,8 @@ Kanban cards remain the workflow authority; repository summaries do not close th
 | Area | Disposition | Practical consequence |
 |---|---|---|
 | Local ICM resumption | [NEX-STAB-01](../coordenacao/tarefas/NEX-STAB-01.md#encerramento-no-âmbito-localgit) closed with an in-memory receipt limitation deferred. | Do not describe the deferred correction as delivered. |
-| Impact precision | The [stabilization queue](project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06) records a false test association involving `node:util` and local `format` declarations. | Check import provenance before treating a candidate as affected. |
-| Hermes integration | The [base tool](hermes-tool-integration.md#tool-availability) omits `workflowStage`. Loss of incompleteness indicators in the final summary is not established. | Use HTTP for stage checks. Compare raw evidence and summary before attributing a defect. |
+| Impact precision | [NEX-STAB-04](project-intelligence/09_IMPLEMENTATION_ROADMAP.md#nex-stab-04-impact-precision) fixed false local edges for explicit static `node:` imports. | Unprefixed imports and dynamic `import()` remain outside that correction. Check import provenance before treating a candidate as affected. |
+| Hermes integration | [Stage checks are intentionally HTTP-only](hermes-tool-integration.md#icm-stage-context-over-http). The [NEX-STAB-03 observation](project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06) did not demonstrate summary loss in the accepted turn. | Do not generalize one turn to other profiles or releases. Compare the raw result and summary of the same invocation before attributing a defect. |
 | HTTP client lifecycle | R1 and R2 below remain deferred for the specified development baseline. | Development acceptance is not evidence of cleanup or unattended readiness. |
 
 The [explicit path priority change](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#explicit-path-priority)

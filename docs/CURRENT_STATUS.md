@@ -4,8 +4,10 @@
 
 ## Implementation snapshot
 
-Source baseline: `92ce1bc`; stabilization recorded in `8489105`. This is a
-repository snapshot, not an inspection of installed profiles or a release.
+Source baseline: `098e3c6`. This is a repository snapshot, not an inspection
+of installed profiles or a live check of the served release. Local promotion
+and acceptance are recorded separately in the
+[stabilization record](project-intelligence/09_IMPLEMENTATION_ROADMAP.md#stabilization-before-nex-arch-06).
 
 | Need | Available in source | Boundary |
 |---|---|---|
@@ -14,7 +16,7 @@ repository snapshot, not an inspection of installed profiles or a release.
 | Compare work | [Scope](effective-task-scope-http-route.md), [operation evidence](development/project-operation-observation.md), [conflicts](development/task-conflicts.md) | Classification is neither write permission nor scheduling. |
 | Ask about code | [Project Expert](ARCHITECTURE.md#project-expert), [validated history](development/run-history.md) | Local synthesis is optional. Past receipts do not validate local edits. |
 | Resume a task | [Local ICM reader](../src/projects/icm-task-source.js) and [resolver](../src/icm/task-resumption.js) | A separate local operation, not a Context Pack request or a registered Hermes tool. |
-| Work through Hermes | [Base and optional tools](hermes-tool-integration.md#tool-availability), [guarded worker](development/hermes-guarded-worker.md) | Explicit execution is not automatic enforcement across workers. |
+| Work through Hermes | [Base and optional tools](hermes-tool-integration.md#tool-availability), [guarded worker](development/hermes-guarded-worker.md) | Explicit execution is not automatic enforcement across workers. [Stage selection and checks](hermes-tool-integration.md#icm-stage-context-over-http) remain HTTP-only. |
 
 For the remaining second-project proof and operational checks, see the
 [release criteria](development/hermes-development.md#release-criteria). For
