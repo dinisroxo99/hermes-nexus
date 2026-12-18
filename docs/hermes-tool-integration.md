@@ -28,9 +28,10 @@ any of them is available.
 | `project_effective_task_scope` | Only with boolean `scope_enabled: true` (default `false`) | Locally composes accepted `pack` and `impact` into v1 WRITE/WATCH labels. No HTTP call; the handler may append a local collect-forward record. |
 
 The optional tool is **not** the [HTTP scope operation](effective-task-scope-http-route.md).
-For `workflowStage` or `includeExecutionHints`, use the HTTP Context endpoint;
-the base tool rejects those fields. Task Brief, operation observation, project
-questions and task conflicts are [service operations](SERVICE_REFERENCE.md#project-intelligence-api),
+For `workflowStage`, see [ICM stage context over HTTP](#icm-stage-context-over-http).
+`includeExecutionHints` is also HTTP-only; the base tool rejects both fields.
+Task Brief, operation observation, project questions and task conflicts are
+[service operations](SERVICE_REFERENCE.md#project-intelligence-api),
 not tools registered by this plugin. An MCP wrapper remains a proposal.
 
 ## Optional Nexus use in the h-nexus ICM workflow
@@ -44,7 +45,8 @@ step or a requirement for using Hermes.
    across modules or prepare a delegation, with explicit project-relative paths.
    Use `project_impact` only after accepting Context and when dependencies,
    consumers or test candidates could change a decision. Candidates are not
-   executed tests.
+   executed tests. Use [HTTP stage context](#icm-stage-context-over-http) when
+   the choice of a particular ICM contract or a structured stage check matters.
 2. **Check the baseline only before a useful, permitted query.** Confirm the tool
    is available in this session. Skip `nexus-sync --check --json` if the query
    adds no value. If the command is not on `PATH` and its local path is unknown,
@@ -68,6 +70,72 @@ step or a requirement for using Hermes.
    assessed. Neither an empty result nor `ok: true` proves no impact. On tool,
    sync or identity failure, record the gap and use Git, search and direct reads
    within the current permissions. Do not retry blindly or restart the service.
+
+## ICM stage context over HTTP
+
+**NEX-STAB-05 — alternative A, approved.** The base Hermes plugin intentionally
+does not expose `workflowStage`: it rejects the field before sending a request.
+Use the existing HTTP Context endpoint for stage selection and checks; no plugin
+or runtime change is required. Reconsider optional plugin exposure (B) only for
+a recurring workflow with a measurable benefit over direct reads or HTTP.
+Reserve a dedicated integration (C) for a distinct need, such as task resumption
+by ID or a compact stage handoff the Context Pack cannot serve. No new abstraction
+is approved. The [stage input study](development/stage-inputs.md#results) measures
+serialized bytes and check accuracy, not tokens, time or cost per accepted task.
+
+For selection, send this body to
+`POST /api/intelligence/projects/:projectId/task-context`, using the actual
+persisted ID in the route. Add a verified `worktree` locator if the observation
+must use a linked checkout rather than the registered checkout.
+
+```json
+{
+  "task": {
+    "title": "Review the TypeScript validation handoff",
+    "paths": ["src/analyzers/typescript/typescript-analyzer.js"]
+  },
+  "workflowStage": {"id": "validacao", "contextPath": "docs/workflows/icm/04-validacao/CONTEXT.md"},
+  "includeExcerpts": false
+}
+```
+
+This selects the indexed contract ahead of other documents, without adding it
+to `task.paths` or changing the graph. To check inputs, replace the
+`workflowStage` value in the same body with:
+
+```json
+{
+  "id": "validacao",
+  "contextPath": "docs/workflows/icm/04-validacao/CONTEXT.md",
+  "suppliedInputs": ["plano"]
+}
+```
+
+If the [validation contract](workflows/icm/04-validacao/CONTEXT.md) is observed
+and retained, its item reports `inputCheck.status: "missing"` and
+`missing: ["implementacao"]` even with excerpts off. Omitting `suppliedInputs`
+selects the contract without checking inputs. See the [stage contract](project-intelligence/04_ICM_AND_CONTEXT_PACK.md#explicit-workflow-context)
+for reference, prerequisite and transition checks.
+
+- **Declarations and observations are different.** The request names a stage
+  and claimed inputs; the pack records what was observed, with source path,
+  hash and trust labels on retained evidence. Matching names or hashes does not
+  establish approval, completed work or authority to read, write, delegate or
+  execute. Nexus supplies evidence; Hermes and the operator retain their
+  execution and approval responsibilities.
+- **Indexed does not mean delivered.** The count and byte limits may omit the
+  stage item with its checks; `limits.documents: 0` is an explicit example.
+  Inspect `sections.documents.workflowStage.sourceStatus`, the retained items,
+  `sections.documents.truncated` and `observation.incomplete`. A missing or
+  truncated item, or an empty diagnostics list, is not a successful check.
+  The [HTTP request limit](SERVICE_REFERENCE.md#task-context-pack) is 64 KiB,
+  separate from the pack's `limits.maxBytes` (64 KiB by default, 128 KiB maximum).
+- **Check identity at the client.** `expectedRevision` is a plugin argument,
+  not an HTTP body field. The plugin checks the returned project, worktree and
+  expected revision before accepting the pack. With direct HTTP, the caller
+  compares the returned project, locator, revision and both opaque IDs with its
+  verified baseline before reusing evidence. Neither method locks a revision
+  or grants access. For Context → Impact, verify the same snapshot as well.
 
 ## DEV-ADOPTION-1 — two-tool usage contract
 
