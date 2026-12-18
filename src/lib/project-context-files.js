@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { validateRelativeProjectPath, isPathInsideRoot } from "./project-roots.js";
 import { isIgnoredProjectScanDir } from "./project-scan-policy.js";
 import { isContextSecretSegment } from "./context-path-secret-policy.js";
+import { isTestPath } from "./test-path.js";
 
 export const CONTEXT_SOURCE_LIMITS = Object.freeze({ maxDepth: 8, maxEntries: 10000, maxFiles: 500, maxFileBytes: 128 * 1024, maxTotalBytes: 4 * 1024 * 1024 });
 const EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".cs", ".csproj", ".sln", ".slnx", ".py", ".go", ".rs", ".java", ".sh", ".bash", ".ps1", ".psm1", ".psd1", ".md", ".json", ".yaml", ".yml", ".txt"]);
@@ -47,7 +48,7 @@ function verifyDescriptor(fd, expected) {
   if (fs.readlinkSync(`/proc/self/fd/${fd}`) !== expected) throw new Error("Context source moved.");
 }
 
-function readSource(scan, absolute, relative) {
+function readSource(scan, absolute, relative, reserveBytes = Infinity) {
   const { root, limits, files, issue, includeFile } = scan;
   if (includeFile && !includeFile(relative)) return;
   if (files.length >= limits.maxFiles) { issue("source_file_limit", relative); return; }
@@ -60,7 +61,9 @@ function readSource(scan, absolute, relative) {
     if (!before.isFile() || before.size > limits.maxFileBytes || scan.bytes + before.size > limits.maxTotalBytes) {
       issue("source_byte_limit", relative); return;
     }
-    const buffer = Buffer.alloc(before.size + 1);
+    // Not fitting the reserve just defers the file to the ordinary queue.
+    if (before.size > reserveBytes) return false;
+    const buffer = Buffer.alloc(Math.min(before.size + 1, reserveBytes));
     const count = fs.readSync(fd, buffer, 0, buffer.length, 0);
     scan.bytes += count;
     const after = fs.fstatSync(fd);
@@ -153,6 +156,38 @@ function visitEntry(scan, { entry, absolute, relative, rank }, depth) {
   }
 }
 
+function advanceTestSources(scan, candidates) {
+  const processed = new Set();
+  if (scan.includeFile) return processed;
+  let bytes = Math.min(256 * 1024, Math.floor((scan.limits.maxTotalBytes - scan.bytes) / 16));
+  let places = Math.min(8, Math.floor((scan.limits.maxFiles - scan.files.length) / 2));
+  for (const { absolute, relative } of candidates) {
+    if (bytes <= 0 || places <= 0) break;
+    if (!isTestPath(relative)) continue;
+    const beforeBytes = scan.bytes;
+    const beforeFiles = scan.files.length;
+    if (readSource(scan, absolute, relative, bytes) === false) continue;
+    processed.add(relative);
+    bytes -= scan.bytes - beforeBytes;
+    places -= scan.files.length - beforeFiles;
+  }
+  return processed;
+}
+
+function readPrioritizedSources(scan) {
+  const ordered = [...scan.candidates.values()].sort((a, b) => a.rank - b.rank);
+  let next = 0;
+  for (; next < ordered.length && ordered[next].rank < scan.priorityPaths.length; next += 1) {
+    const { absolute, relative } = ordered[next];
+    readSource(scan, absolute, relative);
+  }
+  const remaining = ordered.slice(next);
+  const processed = advanceTestSources(scan, remaining);
+  for (const { absolute, relative } of remaining) {
+    if (!processed.has(relative)) readSource(scan, absolute, relative);
+  }
+}
+
 export function collectContextSources(project, options = {}, includeFile = null) {
   const limits = Object.fromEntries(Object.entries(CONTEXT_SOURCE_LIMITS).map(([key, max]) => [key,
     Number.isFinite(options[key]) ? Math.max(key === "maxDepth" ? 0 : 1, Math.min(max, Math.floor(options[key]))) : max
@@ -185,9 +220,7 @@ export function collectContextSources(project, options = {}, includeFile = null)
     // Finish discovering every explicit branch before spending entries on unrelated subtrees.
     scan.deferred = null;
     for (const entry of deferred) visitEntry(scan, entry, entry.depth);
-    for (const { absolute, relative } of [...candidates.values()].sort((a, b) => a.rank - b.rank)) {
-      readSource(scan, absolute, relative);
-    }
+    readPrioritizedSources(scan);
   }
   files.sort((a, b) => compareContextStrings(a.path, b.path));
   diagnostics.sort((a, b) => compareContextStrings(JSON.stringify(a), JSON.stringify(b)));
