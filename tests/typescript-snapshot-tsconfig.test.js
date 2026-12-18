@@ -5,6 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { gitFixture } from "./helpers/git-fixture.js";
 import { buildProjectImpact } from "../src/lib/project-impact-service.js";
+import { buildProjectTaskContext } from "../src/lib/task-context.js";
 import { analyzeTypeScriptProject } from "../src/analyzers/typescript/typescript-analyzer.js";
 
 // N1 tsconfig (user option A, snapshot mode only). C-* pin:
@@ -27,7 +28,13 @@ function project(t, files, { tests = true } = {}) {
   const manualProjectsFile = path.join(f.root, "projects.json");
   fs.writeFileSync(manualProjectsFile, JSON.stringify([{ name: "fixture", rootId: "test", relativePath: "main", projectId: "PrJ_N1T" }]));
   const options = { registry: { roots: [{ id: "test", path: f.root }], manualProjectsFile, discoveredProjectsFile: path.join(f.root, "d.json") } };
-  return { repo: f.repo, impact: (origin) => buildProjectImpact("PrJ_N1T", { paths: [origin], includeTests: true }, options) };
+  return {
+    repo: f.repo,
+    impact: (origin) => buildProjectImpact("PrJ_N1T", { paths: [origin], includeTests: true }, options),
+    context: (origin) => buildProjectTaskContext({
+      projectId: "PrJ_N1T", task: { title: "Dependency check", paths: [origin] }
+    }, options)
+  };
 }
 function snapshotGraph(files, root = "/__project_context__") {
   const all = { "package.json": "{\"type\":\"module\"}\n", ...files };
@@ -608,4 +615,55 @@ test("a baseUrl uses only snapshot files and does not count unmatched external p
   assert.deepEqual(consumerEdgesTo(admitted), ["modules/pkg.ts:a [importa]"]);
   assert.equal(admitted.unrep, 0);
   for (const call of hostCalls) assert.equal(call.mock.callCount(), 0);
+});
+
+test("NEX-STAB-04: explicit Node imports do not bind to local homonyms", async (t) => {
+  const origins = ["src/format.js", "src/format.d.ts"];
+  const local = ["tests/dual-source.test.ts", "tests/relative-control.test.ts"];
+  const consumer = (imports, use) => `${imports}\nexport function probe() { return ${use}; }\n`;
+  const files = {
+    [origins[0]]: "export function format(value) { return value; }",
+    [origins[1]]: "export declare function format(value: string): string;",
+    "tests/stdlib-direct.test.ts": consumer("import { format } from 'node:util';", "format('x')"),
+    "tests/stdlib-rename.test.ts": consumer("import { format as nativeFormat } from 'node:util';", "nativeFormat('x')"),
+    "tests/stdlib-default.test.ts": consumer("import format from 'node:util';", "format.format('x')"),
+    [local[1]]: consumer("import { format } from '../src/format.js';", "format('x')"),
+    [local[0]]: consumer(
+      "import { format as nativeFormat } from 'node:util';\nimport { format as localFormat } from '../src/format.js';",
+      "[nativeFormat('x'), localFormat('x')]"
+    ),
+    "tests/unrelated-native.test.ts": consumer("import { inspect } from 'node:util';", "inspect('x')")
+  };
+
+  const { result: graph } = snapshotGraph(files);
+  assert.equal(graph.success, true);
+  const byId = new Map(graph.nodes.map((node) => [node.id, node.file]));
+  assert.deepEqual([...new Set(byId.values())].sort(), Object.keys(files).sort());
+  const fixture = project(t, files, { tests: false });
+  const impacts = origins.map(fixture.impact);
+  const packs = origins.map(fixture.context);
+  for (const { provider } of [...impacts, ...packs.map((pack) => pack.analysis)]) {
+    assert.equal(provider.id, "native.typescript");
+  }
+
+  const edges = origins.map((origin) => graph.edges.filter((edge) => edge.relation === "imports"
+    && byId.get(edge.to) === origin).map((edge) => byId.get(edge.from)).sort());
+  const impacted = impacts.map((impact) => impact.affectedFiles.map(({ path, origins: [entry] }) =>
+    [path, entry.minimumDistance, entry.witness.basis]).sort());
+  const candidates = impacts.map((impact) => impact.affectedTests.candidates.map(({ path, provenance }) =>
+    [path, provenance.basis, provenance.reason]).sort());
+  const contextTests = packs.map((pack) => pack.sections.tests.items.map(({ path, confidence, provenance }) =>
+    [path, confidence, provenance.reason]).sort());
+  const surfaces = [
+    ["graph imports", edges, [[], local]],
+    ["affectedFiles", impacted, [[], local.map((file) => [file, 1, "structural"])]],
+    ["affectedTests.candidates", candidates, [[], local.map((file) => [file, "heuristic", "test_path_convention"])]],
+    ["Context Pack tests", contextTests, [[], local.map((file) => [file, "heuristic", "task_path_or_reference"])]],
+  ];
+  for (const [surface, actual, wanted] of surfaces) {
+    await t.test(surface, (child) => {
+      child.diagnostic(`NEX-STAB-04 ${JSON.stringify({ surface, origins, actual, expected: wanted })}`);
+      assert.deepEqual(actual, wanted);
+    });
+  }
 });

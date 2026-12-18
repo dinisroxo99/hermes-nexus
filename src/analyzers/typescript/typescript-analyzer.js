@@ -654,6 +654,8 @@ function extractImportEdges(sourceFile, relativePath, context) {
 
   for (const importDeclaration of sourceFile.getImportDeclarations()) {
     const moduleSpecifier = importDeclaration.getModuleSpecifierValue();
+    // Explicit Node imports cannot bind to project-local symbols.
+    if (moduleSpecifier.startsWith('node:')) continue;
     const barrelPath = barrelTargetPath(context.barrel, relativePath, moduleSpecifier);
     if (barrelPath) {
       for (const binding of importBindings(importDeclaration)) {
