@@ -33,6 +33,42 @@ the base tool rejects those fields. Task Brief, operation observation, project
 questions and task conflicts are [service operations](SERVICE_REFERENCE.md#project-intelligence-api),
 not tools registered by this plugin. An MCP wrapper remains a proposal.
 
+## Optional Nexus use in the h-nexus ICM workflow
+
+Use Nexus only when the task benefits from it. This guidance does not change
+ICM modes, manual approvals, or delegation via `model_map`. It is not a startup
+step or a requirement for using Hermes.
+
+1. **Choose by question.** Use Git, search and direct reads for focused work and
+   to verify source or local changes. Use `project_task_context` to gather context
+   across modules or prepare a delegation, with explicit project-relative paths.
+   Use `project_impact` only after accepting Context and when dependencies,
+   consumers or test candidates could change a decision. Candidates are not
+   executed tests.
+2. **Check the baseline only before a useful, permitted query.** Confirm the tool
+   is available in this session. Skip `nexus-sync --check --json` if the query
+   adds no value. If the command is not on `PATH` and its local path is unknown,
+   use Git and direct reads without installing or configuring anything. On exit
+   `0`, pass the verified full `analysis_sha` as `expectedRevision.commitSha`
+   to `project_task_context`, with the observed clean, linked worktree revision.
+   On exit `3`, sync only if that write is already authorised, then check again.
+   Without approval, or on refusal or error, continue locally. If
+   `development_dirty` is true, label Nexus results as the committed baseline
+   and inspect the local diff and untracked files directly.
+3. **Reuse compatible evidence.** The coordinator hands delegates the relevant
+   findings, scope, limits, coverage, SHA, worktree identities and `snapshotToken`
+   rather than repeating queries. For Impact, copy the IDs from accepted Context
+   as described in [the request contract](#context-first-then-impact-at-the-same-identity).
+   Combine or reuse results only for the same project, worktree, revision and
+   snapshot, and only within the observed scope. Shared evidence does not replace
+   independent verification.
+4. **Keep gaps visible and continue locally.** Preserve `observation.incomplete`,
+   `sections.files.truncated` and any reported reasons. `unsupported` means the
+   analysis is not supported in that scope; `not_evaluated` means it was not
+   assessed. Neither an empty result nor `ok: true` proves no impact. On tool,
+   sync or identity failure, record the gap and use Git, search and direct reads
+   within the current permissions. Do not retry blindly or restart the service.
+
 ## DEV-ADOPTION-1 — two-tool usage contract
 
 Normal development adoption is approved for exactly orchestrator, architect,

@@ -13,3 +13,7 @@ Esta é a entrada ICM para desenvolver o Nexus no seu repositório; não é uma 
 | Consultar a evolução arquitetural e o faseamento | [NEX-ARCH-01](tarefas/NEX-ARCH-01.md) |
 
 Abrir apenas a rota necessária. Para uma retoma, indicar a fonte, etapa, última evidência, bloqueio e ação possível. Se a informação faltar, dizer o que falta. Uma ficha ou um exemplo não concede permissões.
+
+Git, pesquisa e leitura direta são o ponto de partida. Só quando o Nexus
+acrescentar valor e o modo o permitir, abrir [Uso opcional do Nexus no ICM](../docs/hermes-tool-integration.md#optional-nexus-use-in-the-h-nexus-icm-workflow).
+Sem Nexus, seguir o fluxo normal.
